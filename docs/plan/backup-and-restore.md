@@ -38,6 +38,7 @@ Progress, kept current as work lands:
 | §3 restore + verification gate | **NOT STARTED** — asymmetric version rule, consistency pass, two modes (full / selective) |
 | §4 CI fixture profile | **NOT STARTED** — `expected.json` and the harness |
 | §5 retention by reachability | **NOT STARTED** — N dumps over one blob set |
+| §6 scrub at rest | **NOT STARTED** — the only check that catches rot in the backup store; interval is coupled to §5's window |
 
 ---
 
@@ -464,6 +465,67 @@ Compare with today's final line: `echo "[restore] Done."`
 
 ---
 
+## When integrity is checked — before AND after, for different reasons
+
+Asked 2026-11-15. "Before or after the restore?" is the right question and the
+answer is both, because the two check different things and only one of them can
+prevent a disaster:
+
+| | **pre-flight (before)** | **the gate (after)** |
+|---|---|---|
+| question | *can this bundle be restored at all?* | *is what I now have correct?* |
+| subject | the bundle | the restored instance |
+| cost | seconds — metadata only | a consistency sweep |
+| side effects | none | n/a, it is already done |
+| on failure | refuse to start | fail the restore, keep the old state |
+
+**Pre-flight, in order, cheapest first:**
+
+1. `manifest.json` parses and its `format` is understood.
+2. `dump_sha256` matches the dump on disk — the dump is the one the manifest
+   describes, and it is not truncated.
+3. `pg_restore --list` parses the archive. §0 already requires this at creation;
+   doing it again here costs milliseconds and catches rot in between.
+4. `blob_copied_count` / `blob_bytes` match what is actually in `blobs/` — the
+   bundle is not short. (Compare against the COPIED counts, not the referenced
+   ones; see §2 on supersets.)
+5. Version gates: `migration_head` not newer than the binary, `blob_format_max`
+   readable by it.
+
+**Why pre-flight is not optional for Mode A:** a destructive restore that
+starts with a truncated dump destroys the live state and then cannot finish.
+That is the worst outcome this tooling can produce, and it is exactly what
+today's `restore.sh` risks — it drops and recreates the database before
+`pg_restore` has proven it can read the archive. Blue/green (§3) removes the
+sting, which is one more argument for it: nothing is destroyed, so a failure
+mid-restore is survivable rather than terminal.
+
+**The gate, after:** `blobs_consistency` + `backend_consistency`, failing the
+restore on any finding — a restored database referencing a blob the backend
+does not have is precisely what they already detect. Then, for the CI profile,
+`expected.json` read back **through the product's own API** (§4).
+
+**What deliberately does NOT happen at pre-flight: full plaintext
+verification.** Decrypting, decompressing and hashing every blob in a
+multi-terabyte bundle is hours, and it would make every restore wait for a
+check whose failure mode (bit-rot in the backup store) does not depend on the
+restore. That work belongs at rest, amortised — §6 — with the post-flight gate
+covering the structural half and the plaintext half sampled if an operator
+wants belt-and-braces.
+
+**What each moment cannot catch**, stated because a checklist invites the
+assumption that it is complete:
+
+- creation-time verification cannot catch rot that happens *later*;
+- the scrub cannot catch data that was already logically wrong when backed up —
+  garbage in, garbage verified;
+- the post-flight gate proves the pair is *coherent*, not that the content is
+  *correct*: every row points at a blob that exists and hashes right, which is
+  silent about whether a migration mangled the metadata. That is what
+  `expected.json` is for, and it is the strongest argument for
+  [open question 4](#open-questions) — generating it for DR bundles too, so an
+  operator's restore is verified the way CI's is.
+
 ## §4 — CI fixture profile **NOT STARTED**
 
 The fixture is created once per released version, committed, and restored by
@@ -607,6 +669,29 @@ reclaimable only once **no retained dump references it** — the same ref-count
 shape as production, with far simpler inputs.
 
 CI fixtures are exempt: they are retained indefinitely and deliberately small.
+
+---
+
+## §6 — Scrub at rest **NOT STARTED**
+
+The check nobody builds, and the one that decides whether a backup is real. A
+`backup_scrub` registry job walks a bundle and re-verifies it *without
+restoring it*: `decrypt → decompress → BLAKE3` against each blob's name, plus
+`dump_sha256`. Registry-shaped for the same reasons as §2 — cursor paging so a
+terabyte bundle resumes where it stopped, retry-then-pause, and the shipped
+alert sinks, so a scrub that starts finding mismatches pages somebody while an
+earlier clean generation is still inside its retention window.
+
+**The scrub interval must be shorter than the retention window**, or rot can
+outlive every good copy: with 30 daily bundles and a 60-day scrub, a blob that
+rots on day 1 is discovered after the last clean generation has already been
+deleted. That coupling makes §5 and §6 one decision rather than two, and it is
+the reason §6 exists as a phase instead of a bullet under "future work".
+
+Needs the key (§ Three properties), so a scrub runs where the key lives. A
+backup host holding only ciphertext can participate only if the manifest
+carries stored-form digests — [open question 5](#open-questions) again, now
+with a second reason to answer yes.
 
 ---
 
