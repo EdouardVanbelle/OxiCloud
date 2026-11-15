@@ -31,7 +31,7 @@ Progress, kept current as work lands:
 
 | phase | state |
 |---|---|
-| §0 harden `backup.sh` | **NOT STARTED** — small, independent, worth doing regardless |
+| §0 delete `backup.sh` | **NOT STARTED** — one implementation (job + CLI); its defects become the job's acceptance criteria |
 | §0b `storage.blobs.stored_bytes` | **NOT STARTED** — pulled forward from compression; see below |
 | §1 bundle format + manifest | **NOT STARTED** — the foundation everything composes on |
 | §2 backup as a registry job | **NOT STARTED** — DB dump + blob copy, ordering, reclaim interlock |
@@ -91,31 +91,60 @@ because immutable blobs are shareable. This is what makes §5 cheap.
 
 ---
 
-## §0 — Harden `backup.sh` **NOT STARTED**
+## §0 — Delete `backup.sh`; one implementation **NOT STARTED**
 
-Independent of everything else, and the current script has defects that matter
-more than their size suggests:
+Decided 2026-11-15: the script goes, rather than being hardened. Its
+replacement is the registry job plus the `oxicloud backup` subcommand
+(§ Operational surface) — one implementation, reachable three ways. Hardening
+the shell copy would be investing in precisely what the standing rule against
+bash that duplicates production flows exists to prevent, and a second
+implementation of the backup path is the kind that drifts silently and is
+discovered during an incident.
+
+What the current script is:
 
 ```bash
 NOW="$(date '+%Y-%m-%d %H:%M:%S')"
 pg_dump postgres://postgres:postgres@localhost:5432/oxicloud -F c --disable-triggers > "backup.${NOW}.dump"
 ```
 
-- **No `set -euo pipefail`.** A failed `pg_dump` still leaves a file behind, via
-  the redirect. A truncated dump that looks like a successful backup is the
-  worst failure this tooling can have.
-- **The timestamp contains a space and colons**, so filenames are illegal on
-  SMB/Windows and awkward everywhere else. `%Y%m%dT%H%M%SZ` instead.
-- **Hardcoded sandbox credentials.** Should read `DATABASE_URL`, falling back to
-  the sandbox values only when it is unset.
-- **`--disable-triggers` on `pg_dump` is probably a no-op here.** That option is
-  documented as relevant only to `--data-only` dumps; this is a full custom-format
-  dump. It belongs on `pg_restore`, where `restore.sh` already correctly passes
-  it. Verify against `pg_dump --help` before removing, and if confirmed, fix the
-  command recorded in memory `bug_pg_dump_folders_circular_fk` too, since that
-  is where the flag was copied from.
-- **No verification.** At minimum, `pg_restore --list` the result to prove the
-  archive is readable before reporting success.
+Its defects are the acceptance criteria for the replacement — each one is a
+thing the job must not reproduce:
+
+- **No `set -euo pipefail`.** A failed `pg_dump` still leaves a file behind via
+  the redirect: a truncated dump that looks like a successful backup, which is
+  the worst failure this tooling can have. The job gets this structurally — a
+  failed child process is an `Err`, and the bundle is only named once complete.
+- **A timestamp containing a space and colons**, so filenames are illegal on
+  SMB/Windows. `%Y%m%dT%H%M%SZ`, as §1's bundle name already specifies.
+- **Hardcoded sandbox credentials.** The job uses the configured `DATABASE_URL`
+  like everything else.
+- **`--disable-triggers` on `pg_dump` is probably a no-op.** The option is
+  documented as relevant only to `--data-only` dumps; this is a full
+  custom-format dump. It belongs on `pg_restore`, where `restore.sh` already
+  correctly passes it. Verify against `pg_dump --help` before carrying it over,
+  and if confirmed, correct the command recorded in memory
+  `bug_pg_dump_folders_circular_fk`, which is where the flag was copied from.
+- **No verification.** `pg_restore --list` the archive before reporting
+  success — now part of pre-flight *and* creation (§ When integrity is checked).
+
+### What survives from `scripts/`
+
+Two things, and they are not the code:
+
+- **`restore.sh`'s hard-won knowledge must move into the Rust restore path**:
+  drop-and-recreate the whole database rather than `pg_restore --clean`, because
+  migrations added *after* the dump was taken survive the dump's DROPs and then
+  block them (`files_pkey` blocked by `file_attached_blobs_file_id_fkey`, hit
+  2026-08-30). That comment is the most valuable artefact in the directory and
+  it belongs beside the code that depends on it.
+- **A documented manual procedure**, in the operator docs rather than as a
+  script: `pg_dump` plus a copy of `.blobs`, for the case where the binary will
+  not start. A documented procedure cannot rot into a false promise the way a
+  five-line script can — which is exactly what the truncation defect above is.
+
+`restore.sh` stays until §3's restore path exists, since it is the only working
+restore today; it goes at the same time, by the same argument.
 
 ---
 
@@ -328,6 +357,112 @@ problem. It is the RESTORE-side and third-party-host cases where the key may be
 absent, and those are the ones § Three properties now qualifies.
 
 ---
+
+## Operational surface — triggering, destination, resumability
+
+### Triggering a backup: three doors, one job
+
+Registering `backup` in the jobs registry is what makes the surface free. The
+generic admin routes already exist — `POST /api/admin/jobs/{name}/trigger`,
+`/cancel`, `/pause`, `/runs` (`admin_handler.rs:3710` onward) — so the job
+inherits all four without a bespoke endpoint.
+
+| door | for | notes |
+|---|---|---|
+| `OXICLOUD_JOBS_SCHEDULED=backup=24h` | the normal case | **not scheduled by default.** An unconfigured destination would otherwise manufacture a daily failing job and train operators to ignore the alert |
+| `POST /api/admin/jobs/backup/trigger` | "before I upgrade" | the operator's button; already paged, cancellable, with run history |
+| `oxicloud backup` | CI fixtures, and cron that prefers not to speak HTTP | new subcommand in the existing dispatch slot beside `migrate` / `storage` / `user` (`main.rs:230`), which already loads `.env` and `OXICLOUD_CONFIG` first |
+
+The CLI must invoke the same job, not a parallel implementation — the standing
+rule against shell that duplicates production logic applies to Rust
+subcommands just as much.
+
+### Requesting a restore: CLI only, and deliberately not the other doors
+
+**Not an admin HTTP route**, for Mode A. The process cannot drop the database
+it is connected to — `restore.sh` has to terminate every connection first —
+and a destructive whole-instance restore invoked over HTTP on a serving
+instance is a footgun no confirmation dialog redeems. Mode B (selective) over
+HTTP is defensible later, scoped to a path and with a dry-run, because it is
+additive.
+
+**Not a startup job**, which is the tempting answer since `OXICLOUD_JOBS_STARTUP`
+already exists and container shapes want exactly that hook. A stale entry
+re-restores on every boot: under Kubernetes that is a crash-loop which destroys
+data repeatedly and converges on the backup's contents. If a container shape
+needs it, the only safe form is **self-disarming** — the restore consumes a
+one-shot marker (a file in the storage root, or a row) and a restart without
+re-arming is a no-op — and it must fail loudly, not silently skip, when the
+marker is present but the bundle is absent.
+
+So: `oxicloud restore <bundle>`, with `--into-schema` for Mode B and a flag for
+the blue/green target in Mode A. An operator action, at a shell, with the
+server stopped or pointed elsewhere.
+
+### Where the destination lives
+
+A **backend locator**, not a path: `local:/srv/backup`, `s3://bucket/prefix`,
+`azure://container/prefix` — the same abstraction drives already use. That is
+what makes same-provider server-side copy and the existing
+`backend_migration` walk available instead of a bespoke uploader. Config file
+with an `OXICLOUD_BACKUP_DESTINATION` override, like every other storage knob.
+
+**Use separate credentials from the live store.** A destination reachable with
+the production key is one compromised key away from losing both copies at once,
+and the deletion case is the one backups exist for. Where the provider supports
+it, the backup credential should be write-and-list but **not delete** — then
+§5's retention runs from a separate, narrower credential, and ransomware-shaped
+deletion cannot reach the bundles.
+
+**Pre-flight space check, because a backup that dies at 80% wasted the window:**
+
+- **Local destination:** `statvfs` free bytes against an estimate — the dump's
+  expected size plus the sum of `stored_bytes` for blobs the destination does
+  not already have. §0b is what makes that estimate possible at all, and the
+  incremental property is what makes it small.
+- **Object stores:** there is no free-space concept. Check credentials and do a
+  probe write instead; the failure modes there are permissions and quota, not
+  capacity.
+- **Refuse to start**, rather than warning and proceeding. Fail-fast on broken
+  configuration is the house rule, and a half-written bundle is worse than no
+  bundle because it looks like one.
+
+### The backup job is recoverable — in two stages with different resumability
+
+Yes, and it must follow
+[`jobs-handling-recoverable-error.md`](jobs-handling-recoverable-error.md):
+retry-then-pause at a cursor, never reporting success while having skipped work.
+It is long-running and talks to remote storage, so transient failure is the
+expected case, not the exceptional one.
+
+The two halves do not resume alike:
+
+| stage | resumable? | on pause |
+|---|---|---|
+| SQL dump | **no** — `pg_dump` is all-or-nothing | restart the dump |
+| blob copy | **yes** — idempotent, content-addressed, "skip if present" | resume from the cursor |
+
+So the cursor records which stage it stopped in **and the identity of the dump**,
+because the manifest binds one specific dump to one specific blob set. Resuming
+a copy against a newer dump would produce a bundle whose halves never coexisted.
+
+**The hazard that falls out of combining retry-then-pause with §2's reclaim
+interlock: an unbounded hold.** A backup paused at 03:00 and noticed at 09:00
+has held `backend_reclaim` for six hours, and `storage.pending_actions` grows
+the whole time — a paused backup becomes a slow-motion disk-space outage, on
+the live instance, caused by the safety mechanism.
+
+Two ways out, and it reframes [open question 1](#open-questions) rather than
+answering it:
+
+1. **Bound the interlock.** It releases after a maximum duration, and a resuming
+   job re-validates that every blob its dump references is still present —
+   redoing the dump if reclamation removed one. Correct, and more moving parts.
+2. **Prefer the grace period.** `pending_actions` retains entries longer than
+   the longest expected backup, and nothing is ever held. The "global setting
+   serving a local need" objection stands, but it has no unbounded-hold failure
+   mode — which is the stronger consideration now that pausing is a first-class
+   outcome rather than an error path.
 
 ## §3 — Restore + verification gate **NOT STARTED**
 
