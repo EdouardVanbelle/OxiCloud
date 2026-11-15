@@ -35,7 +35,7 @@ Progress, kept current as work lands:
 | §0b `storage.blobs.stored_bytes` | **NOT STARTED** — pulled forward from compression; see below |
 | §1 bundle format + manifest | **NOT STARTED** — the foundation everything composes on |
 | §2 backup as a registry job | **NOT STARTED** — DB dump + blob copy, ordering, reclaim interlock |
-| §3 restore + verification gate | **NOT STARTED** — asymmetric version rule, consistency pass |
+| §3 restore + verification gate | **NOT STARTED** — asymmetric version rule, consistency pass, two modes (full / selective) |
 | §4 CI fixture profile | **NOT STARTED** — `expected.json` and the harness |
 | §5 retention by reachability | **NOT STARTED** — N dumps over one blob set |
 
@@ -329,6 +329,106 @@ absent, and those are the ones § Three properties now qualifies.
 ---
 
 ## §3 — Restore + verification gate **NOT STARTED**
+
+### Two restore modes, and only one of them is destructive
+
+Raised 2026-11-15 with the scenario that matters most in practice: a user
+deletes a folder, purges the trash, and wants yesterday back — on an instance
+that is **healthy and must keep running**. The plan as written only had the
+other mode, and `restore.sh` drops and recreates the whole database, which is
+precisely what you cannot do here.
+
+| | **A — full restore (DR)** | **B — selective recovery** |
+|---|---|---|
+| live instance | gone, corrupt, or being replaced | healthy, serving traffic |
+| database | whole dump | a few rows, chosen by query |
+| blobs | whole set | the few the recovered rows reference |
+| destructive? | yes, by definition | **must not be** |
+| pivot | blue/green, see below | none — additive only |
+
+### The blob half needs no pivot, because content-addressing makes it additive
+
+Importing a blob is idempotent: the name IS the hash, so "skip if present,
+copy if absent" is the whole algorithm, and a half-finished import leaves
+orphans that no row references — harmless, and `backend_reclaim` already knows
+how to collect them. There is nothing to roll back, so there is nothing to
+pivot.
+
+**One rule carries the safety, and it is not partiality — it is poisoning.**
+Never let unverified bytes occupy a content-addressed name. If a corrupt blob
+lands at `<hash>.blob`, dedup will *skip* a future legitimate upload of that
+same content (the hash is already present) and serve the corruption forever,
+to every file that dedupes against it. A content-addressed store has no way to
+notice; that is the cost of the property that makes everything else cheap.
+
+Which is why restore must not `cp` into `.blobs` — and why it does not need a
+new `.incoming-blobs` either. **The staging already exists**: the local
+backend writes every upload into `{storage_root}/.dedup_temp/` and `rename(2)`s
+it into `.blobs` only after the bytes are down
+(`local_blob_backend.rs:286-298`). Restore should import **through the backend
+API**, not the filesystem, and inherit that for free — plus dedup, plus S3 and
+Azure working without a second implementation, plus `stored_bytes` (§0b)
+getting populated on the way in.
+
+So the answer to "`.incoming-blobs` then move?" is: that is exactly the right
+shape, and it is already built, one layer down, for the normal write path.
+
+### The pivot belongs to the database half
+
+Because rows cannot be half-merged. Two shapes, one per mode:
+
+**Mode B — a temp schema inside the LIVE database.** `pg_restore` the bundle's
+dump into `restore_<timestampZ>` rather than a separate database: one
+connection, one transaction, FK checks against live rows, and no `postgres_fdw`.
+Then query it to find what to recover, `INSERT … SELECT` into the live tables
+in a single transaction, and `DROP SCHEMA … CASCADE`. The temp schema is the
+"temp entry" you described, and keeping it inside the same database is what
+makes the final step atomic.
+
+**Mode A — blue/green, which is where your prefix/bucket instinct is exactly
+right.** Restore into a *second* database and a *second* blob location, verify
+the pair with the consistency gate below while the live instance keeps serving
+from the old one, then flip:
+
+| backend | green location | the flip |
+|---|---|---|
+| local | `{storage_root}/.blobs-restore-<ts>`, or a whole second storage root | config change, or an atomic symlink swap |
+| S3 / Azure | a second prefix, or a second bucket | config change |
+
+Nothing is mutated until the flip, rollback is flipping back, and the old
+store is still there to compare against. This is the one place a separate blob
+root earns its keep — not as staging, but as the green store.
+
+### Ordering is the mirror image of backup
+
+Backup is **dump first, then blobs**, so the copy is a superset of what the
+dump references. Restore is **blobs first, then rows**, for the same reason
+read from the other side: a row must never be visible while the blob it points
+at is missing. Both orderings follow from the same rule — the database is the
+thing that makes a blob *meaningful*, so it moves last on the way in and first
+on the way out.
+
+### What makes Mode B harder than it looks
+
+Worth naming now rather than discovering during an incident:
+
+- **Ref-counts.** Re-inserting file rows must go through the same accounting
+  the upload path uses, or `storage.file_blobs` ref-counts drift — and a wrong
+  ref-count is how a blob that is still referenced gets reclaimed. See
+  [[bug_dual_refcount_divergence]] for the shape of that failure.
+- **Path collisions.** The purged file's id is a UUID and will not collide,
+  but its *path* may now hold something else. Restoring into a
+  `Restored-<timestamp>/` folder sidesteps the question and lets the user
+  decide, which is better than a merge policy nobody asked for.
+- **Grants and drive membership.** A row restored without its ACL context is
+  either invisible or over-shared. The recovery query has to pull the grant
+  rows with the resources, and re-point them if the drive changed.
+- **What "yesterday" means for a chunked file.** Recovering a file means its
+  `chunk_manifests` row and every chunk blob, not just the file row.
+
+None of these block the design; they decide whether Mode B ships as a
+general-purpose tool or as a documented runbook for an operator with psql.
+That choice is [open question 6](#open-questions).
 
 ### The version rule is asymmetric
 
@@ -642,6 +742,14 @@ kind.
    instance, which is why it is a question and not an obvious yes). A Merkle
    root over the sorted blob list is the cheap middle: one digest proves the set
    is intact, at the cost of not naming *which* blob rotted.
+6. **Does selective recovery (Mode B) ship as a tool, or as a runbook?** The
+   blob half is trivial and the temp-schema pivot is mechanical, but ref-count
+   accounting, grant context, path collisions and chunk manifests all have to
+   be right or the recovery quietly corrupts something. A documented runbook
+   plus `restore --into-schema` (which does the `pg_restore` and stops) is
+   honest and shippable early; a `oxicloud restore --path /Documents/x --at
+   <bundle>` is the product answer and needs every bullet in § What makes Mode
+   B harder answered first.
 
 ## Decisions taken 2026-11-15
 
