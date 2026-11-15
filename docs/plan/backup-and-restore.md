@@ -32,6 +32,7 @@ Progress, kept current as work lands:
 | phase | state |
 |---|---|
 | §0 harden `backup.sh` | **NOT STARTED** — small, independent, worth doing regardless |
+| §0b `storage.blobs.stored_bytes` | **NOT STARTED** — pulled forward from compression; see below |
 | §1 bundle format + manifest | **NOT STARTED** — the foundation everything composes on |
 | §2 backup as a registry job | **NOT STARTED** — DB dump + blob copy, ordering, reclaim interlock |
 | §3 restore + verification gate | **NOT STARTED** — asymmetric version rule, consistency pass |
@@ -64,10 +65,25 @@ backup copies only what the target lacks. "Skip if exists" is the entire
 algorithm. Only the SQL dump is full each time — see § Incremental for why that
 split lands well, and why it applies to the DR profile only.
 
-**Self-verifying without the original.** Recompute BLAKE3 over a backed-up blob
-and compare against its own filename. A backup can be proven intact years
-later, offline, with no checksum sidecar — the names *are* the checksums. Most
-backup tools have to build this.
+**Self-verifying without the original — but only with the key.** Recompute
+BLAKE3 over a backed-up blob and compare against its own filename. A backup can
+be proven intact years later with no checksum sidecar — the names *are* the
+checksums.
+
+Corrected 2026-11-15, because the earlier phrasing ("offline, no sidecar") was
+wrong in a way that would have shipped: the content-address is BLAKE3 of
+**plaintext**, while what a bundle copies is the **stored** form — OXCPT header
++ nonce + ciphertext + tag on an encrypted drive today, and a compressed body
+under the v3 header once [`chunk-compression.md`](chunk-compression.md) lands.
+Hashing the copied object does not reproduce its name on either. The property
+holds after `decrypt → decompress`, not over the bytes on disk.
+
+**Decision (Ed, 2026-11-15): verification requires the encryption key, and the
+verifier reads it from the same place the server does** — `OXICLOUD_*` env or
+the TOML config. So `oxicloud backup verify` is a key-holding operation, not an
+offline one, and a backup host that holds only ciphertext cannot prove content
+integrity. It can still detect bit-rot if the manifest carries a digest of the
+stored form; whether to spend those bytes is [open question 5](#open-questions).
 
 **N dumps share one blob store.** Thirty daily dumps against a single blob set,
 because immutable blobs are shareable. This is what makes §5 cheap.
@@ -102,6 +118,36 @@ pg_dump postgres://postgres:postgres@localhost:5432/oxicloud -F c --disable-trig
 
 ---
 
+## §0b — `storage.blobs.stored_bytes`, pulled forward **NOT STARTED**
+
+Decided 2026-11-15: land the column with the backup work rather than with
+compression, because the manifest needs it immediately and because having two
+different meanings of "blob bytes" in flight at once is how the ambiguity gets
+baked in.
+
+`storage.blobs.size` keeps meaning **logical** (plaintext bytes, what the file
+layer sees). `stored_bytes` is the on-backend size — header + nonce + tag +
+body. Today those differ only by the OXCPT header and the AES-GCM overhead;
+after [`chunk-compression.md`](chunk-compression.md) they differ by the
+compression ratio, which is the number operators will actually ask about.
+
+Two notes on filling it, since the compression plan's "`NULL` means not yet
+measured, filled by the next read or by `backend_consistency` under
+`?repair=true`" was written for a retrofit:
+
+- **New writes can populate it exactly**, at no cost: the writer knows how many
+  bytes it just handed the backend. No heuristic, no sweep.
+- **Existing rows stay `NULL`** until a read or a repair sweep touches them, so
+  the manifest must treat `blob_bytes` as a lower bound while any `NULL`
+  remains — and say so, rather than reporting a confidently wrong total. A
+  bundle whose `stored_bytes` coverage is partial is still restorable; it just
+  cannot pre-detect a short copy as precisely.
+
+This is the one piece of compression groundwork worth doing before compression:
+it is additive, it has no on-disk format implications, and it removes an
+ambiguity from the manifest format that would otherwise need a format bump to
+fix later.
+
 ## §1 — Bundle format + manifest **NOT STARTED**
 
 A backup is three things that must travel together, plus a fourth for the CI
@@ -126,7 +172,8 @@ Without it you have two artifacts and a hope. It records:
 | `migration_head` | `_sqlx_migrations` head at dump time. Drives the version rule in §3 |
 | `oxicloud_version` | `OXICLOUD_VERSION` of the process that took it |
 | `backend_kind` + locator | Local / S3 / Azure, and where |
-| `blob_count`, `blob_bytes` | lets restore detect a partial bundle before starting |
+| `blob_count`, `blob_bytes` | lets restore detect a partial bundle before starting. **`blob_bytes` is the STORED total** — header + nonce + tag + compressed body — because that is what the copy actually transferred and what a partial bundle is short of. Record `blob_logical_bytes` alongside it so a restore can report "3.1 GB logical, 900 MB on disk" instead of one ambiguous number |
+| `blob_format_max` | the highest OXCPT body format in the bundle (`1`, or `3` once compression ships). Needed because the §3 version rule otherwise infers blob readability from `migration_head`, which only works by accident: compression happens to add a migration (`stored_bytes`), so the heads differ — but a future format change with no schema change would slip through and fail at first read instead of at the gate |
 | `dump_sha256` | the dump is *not* content-addressed, so it needs its own checksum |
 | `window_start`, `window_end` | the consistency window from §2 |
 | `source` | `live` or `snapshot` — see § Future. Costs nothing now, avoids a format bump later |
@@ -186,9 +233,17 @@ detected here rather than at restore time. `backend_migration` already walks
 blobs between backends; this is that walk with a different target and a
 different completion criterion.
 
-**Verification is free**: for each copied blob, recompute the hash and compare
-to its key. A mismatch means the source is already corrupt, which is worth
-knowing immediately and separately from the backup succeeding.
+**Verification is nearly free, and needs the key.** For each copied blob,
+`decrypt → decompress → BLAKE3` and compare to its key. A mismatch means the
+source is already corrupt, which is worth knowing immediately and separately
+from the backup succeeding.
+
+The decode step is what the earlier draft missed (see § Three properties): on an
+encrypted or compressed drive the bytes on the wire are not the bytes the hash
+names. The backup job runs inside the server process, so it already holds the
+key — this costs a decrypt and a decompress per blob, not a key-management
+problem. It is the RESTORE-side and third-party-host cases where the key may be
+absent, and those are the ones § Three properties now qualifies.
 
 ---
 
@@ -204,6 +259,11 @@ would block the entire second use case:
 | **newer** than the binary | **refuse.** The dump contains schema the code does not know. Unrestorable; say so rather than attempting it. |
 | equal | restore |
 | **older** | **restore and let migrations run.** This is not a degraded case — it *is* the regression test. |
+
+The same rule applies independently to `blob_format_max`: a bundle whose blobs
+are v3 cannot be restored into a binary that only reads v1, and that is a
+different question from the schema head. Two gates, same asymmetry — refuse
+newer, accept older, because accepting older is the whole point of §4.
 
 ### A restore is not done when `pg_restore` exits
 
@@ -322,6 +382,20 @@ correctly refused.
 Express the ops as capabilities (`read`, `write`, `share`) rather than role
 names — `GrantRole` versus `DriveRole` naming could legitimately change and the
 fixture should not break on a rename.
+
+### A Vault drive can only be verified by its user
+
+Decided 2026-11-15, ahead of any E2E work, because it constrains the schema
+rather than the implementation. On a `Vault` drive the server never holds the
+plaintext — v2 bodies are opaque by design — so `sha256` of "the downloaded
+bytes" is unproducible by the backup tool and unassertable by CI. The only party
+that can verify such content is the client that holds the key, i.e. the user.
+
+So a fixture covering a Vault drive carries **behavioural** assertions only:
+the bytes are stable across two reads, the size and id are unchanged, the
+conditional request still 304s. Nothing in `strict` can apply to it. That is
+not a gap to close later — it is what end-to-end encryption means, and a
+fixture that claimed otherwise would be asserting the server had broken it.
 
 ### What this catches that nothing currently does
 
@@ -474,3 +548,25 @@ kind.
 4. **Should `expected.json` be generated for the DR profile too?** It costs
    little and would make every operator backup self-verifying on restore, not
    just the CI ones.
+5. **Does the manifest carry a digest of each blob's STORED form?** New, from
+   the § Three properties correction. Plaintext verification needs the key
+   (decided), so a backup host that holds only ciphertext can prove nothing
+   about content — but a stored-form digest would still let it detect bit-rot
+   without any key at all, for 32 bytes per blob (~320 MB on a 10M-blob
+   instance, which is why it is a question and not an obvious yes). A Merkle
+   root over the sorted blob list is the cheap middle: one digest proves the set
+   is intact, at the cost of not naming *which* blob rotted.
+
+## Decisions taken 2026-11-15
+
+Recorded here so the reasoning survives the diff, and because three of them
+constrain the §1 format — which must be right first time, since old fixtures
+have to stay readable by definition.
+
+| # | decision |
+|---|---|
+| Verification needs the key | And the verifier reads it from the same `OXICLOUD_*` env / TOML config the server uses. `oxicloud backup verify` is therefore a key-holding operation; § Three properties no longer claims otherwise. |
+| `blob_bytes` is the stored total | With `blob_logical_bytes` beside it. Ambiguity resolved before the format exists rather than after. |
+| `blob_format_max` in the manifest | A second, independent gate next to `migration_head`. Blob readability is not a schema question. |
+| `stored_bytes` lands now (§0b) | Pulled forward from the compression plan; additive, no format implications. |
+| Vault drives are behavioural-only in `expected.json` | The server cannot verify what it cannot read; only the user can. |
