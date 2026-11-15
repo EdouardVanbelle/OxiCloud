@@ -38,7 +38,7 @@ Progress, kept current as work lands:
 | §3 restore + verification gate | **NOT STARTED** — asymmetric version rule, consistency pass, two modes (full / selective) |
 | §4 CI fixture profile | **NOT STARTED** — `expected.json` and the harness |
 | §5 retention by reachability | **NOT STARTED** — N dumps over one blob set |
-| §6 scrub at rest | **NOT STARTED** — the only check that catches rot in the backup store; interval is coupled to §5's window |
+| §6 scrub at rest | **NOT STARTED** — `backend_consistency ?deep=true` with the manifest as its registry side; interval coupled to §5's window |
 
 ---
 
@@ -674,13 +674,47 @@ CI fixtures are exempt: they are retained indefinitely and deliberately small.
 
 ## §6 — Scrub at rest **NOT STARTED**
 
-The check nobody builds, and the one that decides whether a backup is real. A
-`backup_scrub` registry job walks a bundle and re-verifies it *without
-restoring it*: `decrypt → decompress → BLAKE3` against each blob's name, plus
-`dump_sha256`. Registry-shaped for the same reasons as §2 — cursor paging so a
-terabyte bundle resumes where it stopped, retry-then-pause, and the shipped
-alert sinks, so a scrub that starts finding mismatches pages somebody while an
-earlier clean generation is still inside its retention window.
+The check nobody builds, and the one that decides whether a backup is real:
+re-verify a bundle *without restoring it*, so rot is found while an earlier
+clean generation is still retained.
+
+**It is not a new check.** The bit-rot verification already ships:
+
+| job | subject | what it catches | needs a live DB? |
+|---|---|---|---|
+| `blobs_consistency` | the database alone | DB-side reference integrity — ref-counts, rows pointing nowhere | **yes** |
+| `backend_consistency` | DB ↔ backend key sets, merge-joined | `blob_orphaned` (bytes nobody references), `blob_missing_from_backend` (`data_loss` — a row whose bytes are gone) | **yes** |
+| `backend_consistency ?deep=true` | the same pairs, bytes read back | `blob_corrupted` — "the key exists on both sides but the bytes behind it no longer hash to it. Silent bit-rot" — and `blob_unreadable` | **yes** |
+
+Deep mode is opt-in because it costs a full read of every blob, and it already
+carries cursor paging, cancel polling and resume. A scrub must not grow a
+second hasher.
+
+**What is missing is the subject, not the check.** All three jobs operate on a
+live pair: `storage.blobs` on one side, a backend enumeration on the other. A
+bundle at rest has no database — it has a dump *file* and a blob directory, and
+restoring the dump to obtain a registry side is the post-flight gate, not a
+scrub.
+
+The manifest is the missing registry side. `backend_consistency`'s deep walk
+notes that "the only DB input is the hash", and a manifest listing the bundle's
+blob names supplies exactly that. So §6 is:
+
+> `backend_consistency`, with the bundle's manifest standing in for
+> `storage.blobs` and the bundle's blob directory as the backend.
+
+New code is a manifest-backed registry source plus a schedule — not a service.
+It inherits the finding kinds (a rotted backup reports `blob_corrupted` with the
+same severity and shape as a rotted live store), the paging, the resume and the
+alert sinks.
+
+Two boundaries of that shape:
+
+- **`blobs_consistency` stays out.** A bundle's ref-counts live inside the dump;
+  verifying them means restoring it, which is the gate's job.
+- **The dump needs its own check**, not being content-addressed: `dump_sha256`
+  from the manifest plus `pg_restore --list` to prove the archive parses. Both
+  are cheap and belong in the same pass.
 
 **The scrub interval must be shorter than the retention window**, or rot can
 outlive every good copy: with 30 daily bundles and a 60-day scrub, a blob that
