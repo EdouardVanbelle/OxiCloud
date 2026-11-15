@@ -233,6 +233,87 @@ detected here rather than at restore time. `backend_migration` already walks
 blobs between backends; this is that walk with a different target and a
 different completion criterion.
 
+### How the bytes move is per-backend — the pairing is not
+
+Asked 2026-11-15: can the blob half just be `cp -r storage/.blobs backup/`?
+Yes, and for the local backend it is the fastest correct answer. But it is a
+**strategy inside the job**, not an alternative to it. A bare `cp -r` with no
+dump bound to it, no window and no manifest is the "`pg_dump` + `rsync`,
+documented as a runbook" option under § Rejected alternatives — the copy is not
+what makes a bundle, the pairing with the dump it was taken against is.
+
+Three properties of the local backend make the bulk copy sound:
+
+- `.blobs/<first-2-hex>/<hash>.blob` — flat, 256-way sharded, interpretable
+  without the database.
+- Writes are `write_all + sync_all` then `rename(2)` into place
+  (`local_blob_backend.rs`), so a file at its final path is always complete.
+  A copy cannot catch a half-written blob.
+- Blobs are immutable and deletion is deferred, so the tree only grows during
+  the window unless `backend_reclaim` runs — which §2's interlock already
+  governs.
+
+| backend pair | strategy | cost |
+|---|---|---|
+| local → same filesystem | `cp --reflink=auto`, or hardlinks | O(metadata); space-free until divergence. Hardlinks are safe *because* blobs are immutable and reclaim `unlink`s rather than truncates |
+| local → other filesystem | `cp -r` / `rsync` | bytes, once |
+| S3 → S3, Azure → Azure | server-side `CopyObject` / AzCopy | no egress, no bytes through the host — this is NOT a network copy |
+| cross-provider | the existing `backend_migration` walk | bytes over the wire; the job already does this |
+
+The manifest records which strategy produced the bundle.
+
+**A bulk copy takes a superset**, including orphans and blobs queued for
+reclaim. That is the safe direction — a superset cannot produce the "dump
+references a missing blob" failure §2 exists to prevent — but it means
+`blob_count` will exceed the number of blobs the dump actually references. So
+§1's partial-bundle detection needs BOTH numbers: `blob_referenced_count` from
+the dump and `blob_copied_count` from the copy. Comparing the wrong pair would
+report a healthy superset bundle as corrupt.
+
+**Copy `.blobs`, not the storage root.** `.thumbnails` and `.transcoded` are
+derived and regenerable; `.dedup_temp` is scratch. Including them inflates the
+bundle with content that must not be restored authoritatively. Exclude
+`*.replace.*.tmp` too — a crash between `sync_all` and `rename` leaves one
+behind, and it is reaped at boot rather than being a blob.
+
+#### Does the copy need a read-only window?
+
+Asked 2026-11-15. For correctness: **no**, and it is worth writing down why,
+once, because the answer depends on three separate properties and compression
+will add more in-place rewriting to the mix.
+
+There are only three things that can happen to `.blobs` while a copy runs:
+
+| mutation | effect on the copy |
+|---|---|
+| **a new blob is written** | harmless either way. The dump was taken first, so every blob it references already existed before the copy started; anything newer is unreferenced by this bundle whether it lands in the copy or not |
+| **a blob is rewritten in place** — `backend_rotate`, `backend_rechunk`, and compression's recompress rows | safe *only* because the writer does `write_all + sync_all` then `rename(2)`. The reader sees the old bytes or the new bytes, never a mix — and both decode to the same plaintext, since the content-address is BLAKE3 of plaintext and a rewrite never changes it |
+| **a blob is deleted** | the only real hazard, and the one §2's reclaim interlock exists for |
+
+So the ordering rule plus the interlock already cover it, which is why
+§ Rejected alternatives turns down a read-only window: deferred deletion
+removes the hazard at no availability cost.
+
+Two caveats rather than a flat "never":
+
+- **If open question 5 lands as a stored-form digest**, an in-place rewrite
+  during the copy makes that digest unstable even though the plaintext is
+  unchanged — the bytes genuinely differ before and after. Either pause
+  `backend_rotate` alongside `backend_reclaim` for the window, or compute the
+  digest from what was copied rather than from the source.
+- **A provably quiescent window is already available** if an operator wants
+  one: the ACL engine's `migration_readonly` short-circuit refuses every
+  mutating permission globally, with its own audit reason. Heavier than the
+  interlock and strictly unnecessary for the reasons above, but it exists, it
+  is audited, and it is the natural companion to the snapshot-source path in
+  § Future — snapshot while quiescent, then copy from the snapshot at leisure.
+
+**The bulk path trades detection for speed, and the job buys it back.** The
+DB-driven walk notices a blob the database expects but the backend lost, at
+backup time. `cp -r` notices nothing. So verification below is unconditional,
+whichever strategy moved the bytes — it is the step that makes a fast copy
+trustworthy rather than merely quick.
+
 **Verification is nearly free, and needs the key.** For each copied blob,
 `decrypt → decompress → BLAKE3` and compare to its key. A mismatch means the
 source is already corrupt, which is worth knowing immediately and separately
@@ -526,6 +607,11 @@ kind.
   bad backup is indistinguishable from a good one until needed.
 - **Taking the instance read-only for the window.** Removes the ordering problem
   outright, but deferred deletion already removes it at no availability cost.
+  Rejected as the DEFAULT, not as a capability: `migration_readonly` exists and
+  is audited, and §2 names the two cases where reaching for it is reasonable —
+  a stored-form digest that must be stable across an in-place rewrite, and the
+  snapshot-source path, where the quiescent moment is a snapshot rather than a
+  whole copy window.
 - **Logical export (a JSON/tar of files via the API).** Portable and
   version-independent, but loses ids, grants, ref-counts, trash state and
   sharing — so it cannot test whether *this* data survives an upgrade, only
