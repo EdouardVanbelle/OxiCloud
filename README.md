@@ -34,7 +34,7 @@
   If something is missing, <a href="https://github.com/enoiko/enoiko/issues/new?template=feature_request.md">ask for a feature</a> or <a href="https://github.com/enoiko/enoiko/issues/new?template=documentation_request.md">request a docs improvement</a>.
 </p>
 
-![Enoiko dashboard](<images/Captura de pantalla 2026-05-28 a las 22.35.08.png>)
+![Enoiko dashboard](<images/screenshot.png>)
 
 ## Why People Try Enoiko
 
