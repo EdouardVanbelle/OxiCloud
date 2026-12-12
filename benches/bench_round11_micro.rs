@@ -233,7 +233,7 @@ fn build_status_json(major: u32, minor: u32, patch: u32, version_string: &str) -
         "needsDbUpgrade": false,
         "version": format!("{}.{}.{}.1", major, minor, patch),
         "versionstring": version_string,
-        "productname": "OxiCloud",
+        "productname": "Enoiko",
         "edition": ""
     });
     serde_json::to_vec(&v).expect("status json")
@@ -1233,7 +1233,7 @@ fn sample_event(ical_kb: usize) -> EventRep {
         end: 1_784_503_600,
         all_day: false,
         rrule: Some("FREQ=MONTHLY;BYDAY=1MO".into()),
-        ical_uid: "evt-0198c9a0@oxicloud".into(),
+        ical_uid: "evt-0198c9a0@enoiko".into(),
         ical_data: format!(
             "BEGIN:VEVENT\r\nUID:evt@x\r\nSUMMARY:Reunión\r\n{}END:VEVENT\r\n",
             "ATTENDEE;CN=Persona;PARTSTAT=ACCEPTED:mailto:p@example.org\r\n".repeat(ical_kb * 16)

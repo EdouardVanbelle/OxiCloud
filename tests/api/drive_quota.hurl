@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — D4 per-drive quota enforcement
+# Enoiko — D4 per-drive quota enforcement
 # =============================================================
 # Pins the upload-time per-drive quota refusal. Scope:
 #

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – response headers on the STATIC WEB layer
+# Enoiko – response headers on the STATIC WEB layer
 # (`interfaces/web/mod.rs`, not `/api`)
 #
 # Scope note, because it explains what is missing here rather than

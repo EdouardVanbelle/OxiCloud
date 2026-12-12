@@ -1,6 +1,6 @@
 # Storage Fine Tuning
 
-This page is for sysadmins who want to tune **where** OxiCloud places
+This page is for sysadmins who want to tune **where** Enoiko places
 upload data on disk and **why** the placement matters for throughput
 and memory. The defaults work; the gains from a tuned layout are
 significant on busy instances or constrained containers.
@@ -43,13 +43,13 @@ Two practical consequences:
 
 ## Upload size caps — what each one bounds
 
-Three independent caps control how large an upload OxiCloud will
+Three independent caps control how large an upload Enoiko will
 accept. Pick them with disk sizing in mind: the chunk directory must
 be able to hold the worst case (cap × concurrent sessions).
 
 | Variable | Default | What it caps | When it fires |
 |---|---|---|---|
-| `OXICLOUD_MAX_UPLOAD_SIZE` | 10 GB | **Whole-file ceiling.** Applies to both direct PUT (per-body) and chunked uploads (declared `total_size`). The absolute upper bound on any single file in OxiCloud. | Chunked: at `POST /api/uploads` against the JSON-declared `total_size`, before any chunk is uploaded. Direct PUT: indirectly via `OXICLOUD_DIRECT_PUT_MAX_BYTES`, which is expected to be ≤ `OXICLOUD_MAX_UPLOAD_SIZE`. |
+| `OXICLOUD_MAX_UPLOAD_SIZE` | 10 GB | **Whole-file ceiling.** Applies to both direct PUT (per-body) and chunked uploads (declared `total_size`). The absolute upper bound on any single file in Enoiko. | Chunked: at `POST /api/uploads` against the JSON-declared `total_size`, before any chunk is uploaded. Direct PUT: indirectly via `OXICLOUD_DIRECT_PUT_MAX_BYTES`, which is expected to be ≤ `OXICLOUD_MAX_UPLOAD_SIZE`. |
 | `OXICLOUD_DIRECT_PUT_MAX_BYTES` | 1 GiB | **Non-chunked PUT body.** Per-request cap for `PUT /webdav/...` and `PUT /remote.php/dav/files/.../...`. Set below `OXICLOUD_MAX_UPLOAD_SIZE` so larger files are pushed onto the chunked protocol — which is resumable on failure. | During body streaming, as a per-frame accumulator. Excess → 413 with a "use chunked upload" hint. |
 | `OXICLOUD_CHUNK_MAX_BYTES` | 100 MB | **Per-chunk body** in a chunked-upload session (`PATCH /api/uploads/{id}` or `PUT /remote.php/dav/uploads/.../chunk`). Independent of the whole-file cap — a 5 GB file in 100 MB chunks is 50 PATCHes each bounded by this. | During chunk-body streaming. Excess → 413. |
 
@@ -62,12 +62,12 @@ protocol. The reason is **resilience**: a direct PUT at 95 % of 5 GB
 that drops loses everything (the partially ingested chunks are
 reclaimed by GC, but the client must restart from byte 0). The same
 drop on a chunked upload loses one ~5 MB chunk; the client retries
-that chunk and continues. NextCloud desktop and the OxiCloud web UI
+that chunk and continues. NextCloud desktop and the Enoiko web UI
 already switch to chunked at ~10 MB (`CHUNKED_UPLOAD_THRESHOLD`).
 
 ### Disk sizing
 
-OxiCloud streams bodies frame-by-frame, so **RAM** is bounded
+Enoiko streams bodies frame-by-frame, so **RAM** is bounded
 (~10 MB per in-flight upload for the CDC ingest buffers) regardless
 of the caps. **Disk space** scales with the caps:
 
@@ -167,7 +167,7 @@ design. Each writer tags its output so they never interfere:
 | NC chunked subtree | `nextcloud/{user}/{uuid}/` — under its own root subdir |
 
 The 24-hour orphan-session cleanup loop filters strictly on the
-`oxi-chunk-` prefix, so it can NEVER delete a non-OxiCloud directory
+`oxi-chunk-` prefix, so it can NEVER delete a non-Enoiko directory
 that happens to live alongside chunked sessions.
 
 ## Quick verification

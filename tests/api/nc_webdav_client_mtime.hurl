@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — X-OC-Mtime lands in content_modified_at, and stays
+# Enoiko — X-OC-Mtime lands in content_modified_at, and stays
 #            there across metadata mutations
 # =============================================================
 # Covers plan §1's trust bounds and §2's repoint

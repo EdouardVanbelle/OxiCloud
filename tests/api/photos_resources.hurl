@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – GET /api/photos/resources (§1 of the photos → /resources migration)
+# Enoiko – GET /api/photos/resources (§1 of the photos → /resources migration)
 # =============================================================
 # Pins the normalized envelope shape, the item-level photo signals
 # (sort_date, captured_at, orientation, has_gps, width, height), the
@@ -63,7 +63,7 @@ jsonpath "$.items" isCollection
 
 # ─────────────────────────────────────────────────────────────
 # Step 4 — Upload a JPEG with real EXIF and confirm the item-
-#          level fields (scenario 2). Reuses `oxicloud-logo.jpg`
+#          level fields (scenario 2). Reuses `enoiko-logo.jpg`
 #          already used by photos_etag.hurl / photos_multigrant
 #          — content-addressed blob stays shared.
 # ─────────────────────────────────────────────────────────────
@@ -207,7 +207,7 @@ jsonpath "$.items" count == 0
 #          DB may be fresh with only the step-4 upload on alice's
 #          personal drive, so upload a second row explicitly.
 #          Use a distinct fixture (fixtures/many/img-00000.png
-#          vs step 4's oxicloud-logo.jpg) so there is no filename
+#          vs step 4's enoiko-logo.jpg) so there is no filename
 #          collision in the home folder; each row is a bona-fide
 #          separate file.
 # ─────────────────────────────────────────────────────────────
@@ -571,12 +571,12 @@ HTTP *
 
 # ─────────────────────────────────────────────────────────────
 # Step 8d — §9 within-drive content_hash dedup. Alice's drive
-#          carries two unique blobs today: oxicloud-logo.jpg
+#          carries two unique blobs today: enoiko-logo.jpg
 #          (`photo_file_id`) and img-00000.png (`photo_file_id_2`).
-#          Upload a SECOND copy of oxicloud-logo.jpg under a new
+#          Upload a SECOND copy of enoiko-logo.jpg under a new
 #          folder — same content_hash, different file row — and
 #          verify the gallery still returns exactly two items,
-#          with the newer copy winning the oxicloud-logo blob's
+#          with the newer copy winning the enoiko-logo blob's
 #          representation (DISTINCT ON picks the newest by
 #          `(media_sort_date, id)`).
 # ─────────────────────────────────────────────────────────────
@@ -608,7 +608,7 @@ dedup_photo_id: jsonpath "$.id"
 # three asserts below pin the §9 property regardless of what
 # else sits in the drive:
 #   - `dedup_photo_id` (newer upload) IS in the response — it's
-#     the winner of the (oxicloud-logo) blob's dedup group.
+#     the winner of the (enoiko-logo) blob's dedup group.
 #   - `photo_file_id` (step 4's older upload of the same bytes)
 #     is NOT in the response — the DISTINCT ON picked the newer
 #     sibling, squeezing this one out.

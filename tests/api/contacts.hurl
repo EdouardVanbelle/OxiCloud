@@ -1,13 +1,13 @@
 # =============================================================
-# OxiCloud – Contacts API end-to-end scenario
+# Enoiko – Contacts API end-to-end scenario
 # =============================================================
 # Run:
 #   hurl --variables-file tests/api/hurl.vars --test tests/api/contacts.hurl
 #
 # Variables required (see hurl.vars):
 #   base_url   – e.g. http://localhost:8087
-#   username   – OxiCloud username
-#   password   – OxiCloud password
+#   username   – Enoiko username
+#   password   – Enoiko password
 # =============================================================
 
 
@@ -291,7 +291,7 @@ jsonpath "$[*].id" not contains {{book_id}}
 
 
 # ─────────────────────────────────────────────────────────────
-# Step 14 – List the system address book (OxiCloud users)
+# Step 14 – List the system address book (Enoiko users)
 # ─────────────────────────────────────────────────────────────
 GET {{base_url}}/api/address-books/system/contacts
 Authorization: Bearer {{token}}

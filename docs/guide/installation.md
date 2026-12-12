@@ -4,7 +4,7 @@
 
 ```bash
 git clone https://github.com/DioCrafts/OxiCloud.git
-cd OxiCloud
+cd Enoiko
 cp example.env .env
 docker compose up -d
 ```
@@ -18,7 +18,7 @@ services:
   postgres:
     image: postgres:18.2-alpine3.23
     environment:
-      POSTGRES_DB: oxicloud
+      POSTGRES_DB: enoiko
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     ports:
@@ -57,7 +57,7 @@ Requires **Rust 1.93+** and **PostgreSQL 13+**.
 
 ```bash
 git clone https://github.com/DioCrafts/OxiCloud.git
-cd OxiCloud
+cd Enoiko
 cp example.env .env
 
 # Edit .env and set OXICLOUD_DB_CONNECTION_STRING for runtime
@@ -67,22 +67,22 @@ cargo build --release
 cargo run --release
 ```
 
-`OXICLOUD_DB_CONNECTION_STRING` is the runtime setting read by OxiCloud. `DATABASE_URL` is only needed for SQLx build-time checks.
+`OXICLOUD_DB_CONNECTION_STRING` is the runtime setting read by Enoiko. `DATABASE_URL` is only needed for SQLx build-time checks.
 
 ## Kubernetes (Helm)
 * Please note the and external postgresql is required (for instance, create it with cncf postgreqsl operator), More information [HERE](https://cloudnative-pg.io/)
 * Please pay attention to pvc name change if you are using this charte with an already existing installation, you'll have to migrate the data.
 
 ```bash
-helm upgrade --install oxicloud charts/oxicloud \
+helm upgrade --install enoiko charts/oxicloud \
   -f charts/oxicloud/values.yaml
 ```
 
 Verify:
 
 ```bash
-kubectl get pods -n oxicloud
-kubectl logs statefulset/oxicloud -n oxicloud
+kubectl get pods -n enoiko
+kubectl logs statefulset/oxicloud -n enoiko
 ```
 
 ## Client Setup

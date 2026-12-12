@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – `shared_worker_bus` discovery via /api/config
+# Enoiko – `shared_worker_bus` discovery via /api/config
 # =============================================================
 # Pins the Gate-3 server-flag wire shape so a careless edit to
 # `FeaturesDto` can't silently drop the field. The FE factory

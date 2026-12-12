@@ -430,7 +430,7 @@ unlinks the file on evict.
 
 ### Open
 
-Needs a stakeholder — the current OxiCloud deployment target
+Needs a stakeholder — the current Enoiko deployment target
 (household / small team self-host) doesn't need this. Would wait for a
 real request from a regulated-tenant deployment before implementing.
 Shape of the knob is captured here so if the request lands, the design
@@ -519,7 +519,7 @@ automatically contributes to the shared tier counters.
 
 ### Why
 
-The header currently stamps only two of OxiCloud's blob-serving
+The header currently stamps only two of Enoiko's blob-serving
 endpoints: `GET /api/files/{id}` and
 `GET /api/files/{id}/thumbnail/{size}`. Native WebDAV, NextCloud
 WebDAV, NC preview, NC avatar, WOPI contents, and delta-download

@@ -42,7 +42,7 @@ psql -v ON_ERROR_STOP=1 -c "
     ON CONFLICT (username) DO NOTHING;
 " >/dev/null
 
-# The OxiCloud server normally provisions a default Personal drive +
+# The Enoiko server normally provisions a default Personal drive +
 # its root folder + Owner role_grant on user creation via
 # PersonalDriveLifecycleHook (D0). This script bypasses that pipeline
 # — it INSERTs directly into auth.users — so we mirror the hook's

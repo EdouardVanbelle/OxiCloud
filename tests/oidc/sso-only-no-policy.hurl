@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — SSO-only WITHOUT auto-redirect policy
+# Enoiko — SSO-only WITHOUT auto-redirect policy
 # =============================================================
 # Sibling to tests/oidc/sso-only.hurl. Both run against
 # server-with-oidc-only-no-policy.env (OXICLOUD_AUTH_METHODS=oidc but

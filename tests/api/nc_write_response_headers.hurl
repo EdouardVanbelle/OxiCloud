@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — NC write responses carry OC-FileId + X-OC-MTime
+# Enoiko — NC write responses carry OC-FileId + X-OC-MTime
 # =============================================================
 # Regression found by tests/nextcloudcmd (2026-10-22): the NC
 # chunked-upload assembly MOVE answered 201 with ETag/OC-ETag but

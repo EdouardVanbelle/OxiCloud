@@ -1,6 +1,6 @@
 # Thumbnails and Transcoding
 
-OxiCloud optimizes image delivery with two complementary features:
+Enoiko optimizes image delivery with two complementary features:
 
 - WebP thumbnail generation in three sizes
 - On-the-fly image transcoding for browsers that advertise WebP support
@@ -39,20 +39,20 @@ Thumbnail responses include:
 ### Generation flow
 
 1. Upload succeeds through the file API
-2. If the MIME type is supported, OxiCloud starts thumbnail generation in a background task
+2. If the MIME type is supported, Enoiko starts thumbnail generation in a background task
 3. If a thumbnail is requested before pre-generation completes, the request can generate it lazily
 4. Future requests are served from memory or disk cache
 
 ## Image Transcoding
 
-OxiCloud can serve a smaller WebP version of uploaded JPEG, PNG, or GIF files when the client advertises WebP support in the `Accept` header.
+Enoiko can serve a smaller WebP version of uploaded JPEG, PNG, or GIF files when the client advertises WebP support in the `Accept` header.
 
 ### Rules
 
 - Files over 5 MB skip transcoding
 - Existing WebP files are not transcoded again
 - SVG and BMP are not transcoded
-- If the WebP output is larger than the original, OxiCloud serves the original file instead
+- If the WebP output is larger than the original, Enoiko serves the original file instead
 
 ### Storage layout
 

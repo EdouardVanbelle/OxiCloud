@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – Cross-user permission / IDOR scenarios
+# Enoiko – Cross-user permission / IDOR scenarios
 # =============================================================
 # Verifies the ownership checks added to FolderService::create_folder
 # and FileManagementService move/copy/rename, plus the shared

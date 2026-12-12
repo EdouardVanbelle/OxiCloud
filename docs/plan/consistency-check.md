@@ -22,7 +22,7 @@
 
 ## Context
 
-OxiCloud persists state in several independent subsystems: content-addressable
+Enoiko persists state in several independent subsystems: content-addressable
 blobs on disk / S3, thumbnails (server-generated per blob + user-uploaded per
 file), text-extraction cache, audio metadata cache, `storage.folders` + `file_metadata`,
 `storage.trash`, `storage.drives.used_bytes`, WebDAV dead properties, and more.
@@ -807,7 +807,7 @@ count decreases by one per PR.
   live in the existing services (dedup GC's reaper, storage_usage
   reconciler); a future admin surface could trigger targeted repair
   after human review.
-- **Distributed scheduling**. Single-process. If OxiCloud ever runs
+- **Distributed scheduling**. Single-process. If Enoiko ever runs
   multi-node, add `SELECT … FOR UPDATE SKIP LOCKED` on the run rows.
 - **Byte-exact whole-table snapshot verification**. The `concurrent_safe
   = false` case — reserved for a future `DeepBlobConsistencyCheck` that

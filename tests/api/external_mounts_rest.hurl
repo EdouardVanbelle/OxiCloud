@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — External file mounts over the REST API (the SPA)
+# Enoiko — External file mounts over the REST API (the SPA)
 # =============================================================
 # Regression pins for #793 (reported 2026-10-06): REST prechecks
 # parsed `ext:<mount>:<node>` ids as UUIDs and answered 404 before
@@ -303,7 +303,7 @@ Authorization: Bearer {{token}}
 HTTP 200
 [Asserts]
 header "Content-Length" == "32"
-body == "Hello from OxiCloud Hurl tests.\n"
+body == "Hello from Enoiko Hurl tests.\n"
 
 
 GET {{base_url}}/api/files/{{file_id}}?metadata=true

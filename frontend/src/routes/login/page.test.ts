@@ -306,7 +306,7 @@ it('rejects a registration with mismatched passwords without calling the API', a
 	expect(auth.register).not.toHaveBeenCalled();
 });
 
-// AtalayaLabs/Enoiko#677 — client-side length gate reads
+// AtalayaLabs/OxiCloud#677 — client-side length gate reads
 // `serverConfig.auth.min_password_length` (default 8 in unit-test
 // context, since `serverConfig.load()` is never called here). A
 // too-short password must be refused BEFORE any API call — pre-fix

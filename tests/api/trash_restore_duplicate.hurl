@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — restoring an item whose name is now taken must 409
+# Enoiko — restoring an item whose name is now taken must 409
 # =============================================================
 # Pin for the trash-restore-into-live-collision case: a user
 # trashes "foo", creates a NEW "foo" at the same location, then

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# OxiCloud — Baseline: NC WebDAV MOVE / COPY / DELETE + Trashbin
+# Enoiko — Baseline: NC WebDAV MOVE / COPY / DELETE + Trashbin
 # =============================================================
 # Groups G + K from BASELINE_TESTS_NC_WEBDAV.md (14 scenarios).
 # Combined into one file because G8 (DELETE) feeds K1-K4

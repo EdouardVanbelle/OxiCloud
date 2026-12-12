@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — admin dashboard advisory flags
+# Enoiko — admin dashboard advisory flags
 # =============================================================
 # Pins the shape and current-env values of the two advisory flags
 # surfaced on `GET /api/admin/dashboard`:

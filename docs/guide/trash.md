@@ -1,6 +1,6 @@
 # Trash & Recycle Bin
 
-OxiCloud provides a trash system that soft-deletes files and folders, allowing users to restore or permanently remove them.
+Enoiko provides a trash system that soft-deletes files and folders, allowing users to restore or permanently remove them.
 
 ## How It Works
 

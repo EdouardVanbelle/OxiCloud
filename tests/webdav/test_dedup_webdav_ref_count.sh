@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# OxiCloud – Dedup ref_count via WebDAV (two uploads + overwrite)
+# Enoiko – Dedup ref_count via WebDAV (two uploads + overwrite)
 # =============================================================
 # Scenario:
 #   1. PUT dedup-test.jpg via WebDAV as file A
@@ -184,13 +184,13 @@ pass "ref_count == 2: both files reference the same blob"
 # ── Step 5: Overwrite file B with different content ───────────────────────────
 # swap_blob_hash calls remove_reference on the old hash → manifest ref_count 2→1
 
-echo "  step 5: PUT $FILE_B (oxicloud-logo.jpg, new content)..."
+echo "  step 5: PUT $FILE_B (enoiko-logo.jpg, new content)..."
 STATUS=$(webdav_put "$FILE_B" "$FIXTURE_OTHER" "image/jpeg")
 [[ "$STATUS" == "204" ]] || fail "PUT $FILE_B (overwrite) expected 204, got $STATUS"
 pass "PUT $FILE_B overwrite → 204"
 
 # ── Step 5b: B's content_hash flipped, A's unchanged ─────────────────────────
-# After overwrite, B references a new blob (oxicloud-logo.jpg)
+# After overwrite, B references a new blob (enoiko-logo.jpg)
 # whose BLAKE3 differs from BLOB_HASH; A still holds the original.
 # A weaker but local-fixture-agnostic check than asserting B's new
 # exact hash (avoids hardcoding a second BLAKE3) — proves that the

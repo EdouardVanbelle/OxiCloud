@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — the chunked upload preserves the client's source mtime
+# Enoiko — the chunked upload preserves the client's source mtime
 # =============================================================
 # Plan §9, last gap. Three of the four upload paths took
 # `source_modified_at`; this one did not, so a client finalising a

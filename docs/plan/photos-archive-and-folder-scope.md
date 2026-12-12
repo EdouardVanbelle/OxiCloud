@@ -6,7 +6,7 @@
 
 ## Context
 
-OxiCloud's photos view today is a flat time-ordered feed of every
+Enoiko's photos view today is a flat time-ordered feed of every
 image/video resource visible to the caller. Two user problems surface
 from that:
 
@@ -55,7 +55,7 @@ time.
 - **Albums.** A different model (user-named containers with ordinals,
   covers, sharing semantics). Deferred to its own plan.
 - **Folder archive.** Not planned — Google Photos doesn't offer it,
-  OxiCloud has trash for the "retire a folder" case. If raised later,
+  Enoiko has trash for the "retire a folder" case. If raised later,
   it's one new table (`folder_archives`) mirroring F1's shape.
 
 ## Design
@@ -71,7 +71,7 @@ The semantic that decides: *who owns the hide-this decision?*
   one disgruntled Viewer wipes the Owner's grid; if Viewers can't,
   Viewers have no library-hygiene recourse on shared drives).
 
-OxiCloud photos aim for Google-Workspace feature ambition
+Enoiko photos aim for Google-Workspace feature ambition
 (`AGENTS.md`). The per-user model matches that UX convention and
 sidesteps the permission tangle. On a personal drive (single-user)
 the two models are indistinguishable, so no regression.

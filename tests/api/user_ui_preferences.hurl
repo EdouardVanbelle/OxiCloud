@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — auth.users.ui_preferences round-trip
+# Enoiko — auth.users.ui_preferences round-trip
 # =============================================================
 # The `ui_preferences` JSONB column is the SPA's cross-device
 # backing store for pure UI toggles (hide dotfiles, view mode,

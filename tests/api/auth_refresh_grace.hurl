@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — refresh-token grace: a lost response is not theft
+# Enoiko — refresh-token grace: a lost response is not theft
 # =============================================================
 # `docs/plan/refresh-token-grace.md`. Sibling of
 # `auth_session_lifecycle.hurl`, which pins the STRICT half of the

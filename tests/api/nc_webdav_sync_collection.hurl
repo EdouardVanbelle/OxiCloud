@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — NextCloud sync-collection (RFC 6578)
+# Enoiko — NextCloud sync-collection (RFC 6578)
 # =============================================================
 # Real incremental sync on the NC surface too — same change log
 # (`storage.folder_sync_changes`) the plain-WebDAV surface uses, via

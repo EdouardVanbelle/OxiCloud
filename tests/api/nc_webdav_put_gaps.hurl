@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — NextCloud PUT gaps closed by bringing handle_put up to
+# Enoiko — NextCloud PUT gaps closed by bringing handle_put up to
 # parity with handle_patch
 # =============================================================
 # `nc_webdav_patch_consistency.hurl` covers the same four gap classes

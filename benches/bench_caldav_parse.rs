@@ -249,7 +249,7 @@ mod before {
 /// STATUS and X-props. `variant` 0 = timed master with RRULE, 1 = all-day,
 /// 2 = exception override (RECURRENCE-ID).
 fn build_vevent_body(i: usize, variant: usize) -> String {
-    let uid = format!("evt-{i:05}@oxicloud.bench");
+    let uid = format!("evt-{i:05}@enoiko.bench");
     let mut v = String::with_capacity(1400);
     v.push_str("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OxiCloud//NONSGML Calendar//EN\r\n");
     v.push_str("BEGIN:VEVENT\r\n");
@@ -440,11 +440,11 @@ fn main() {
                 let master = i - 1;
                 make_dto(
                     i,
-                    &format!("evt-{master:05}@oxicloud.bench"),
+                    &format!("evt-{master:05}@enoiko.bench"),
                     Some(Utc.with_ymd_and_hms(2026, 8, 12, 9, 0, 0).unwrap()),
                 )
             } else {
-                make_dto(i, &format!("evt-{i:05}@oxicloud.bench"), None)
+                make_dto(i, &format!("evt-{i:05}@enoiko.bench"), None)
             }
         })
         .collect();

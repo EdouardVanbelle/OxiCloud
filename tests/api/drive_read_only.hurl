@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – Drive `read_only` policy (full freeze / legal-hold)
+# Enoiko – Drive `read_only` policy (full freeze / legal-hold)
 # =============================================================
 # Run:
 #   hurl --variables-file tests/api/test.env --file-root tests \

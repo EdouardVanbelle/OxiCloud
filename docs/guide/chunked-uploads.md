@@ -1,6 +1,6 @@
 # Chunked Uploads
 
-OxiCloud exposes resumable chunked uploads under `/api/uploads`. The protocol is TUS-like in spirit, but the concrete API is OxiCloud-specific: create a session, stream chunks with `PATCH`, inspect progress with `HEAD`, then finalize the assembled file.
+Enoiko exposes resumable chunked uploads under `/api/uploads`. The protocol is TUS-like in spirit, but the concrete API is Enoiko-specific: create a session, stream chunks with `PATCH`, inspect progress with `HEAD`, then finalize the assembled file.
 
 ## Upload Flow
 
@@ -104,4 +104,4 @@ This removes the in-progress session and temporary chunk data.
 
 ## Frontend Behavior
 
-The OxiCloud web UI can switch to chunked uploads for larger files, track aggregate progress, and retry individual chunks without restarting the full transfer.
+The Enoiko web UI can switch to chunked uploads for larger files, track aggregate progress, and retry individual chunks without restarting the full transfer.

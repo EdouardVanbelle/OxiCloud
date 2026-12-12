@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — D2/D3a drive membership + create-drive end-to-end
+# Enoiko — D2/D3a drive membership + create-drive end-to-end
 # =============================================================
 # D2 coverage (steps 1-12, personal-drive-only world):
 #   1. `GET /api/drives` exposes `caller_role` on every row.

@@ -41,7 +41,7 @@ SERVER_PID=""
 
 cleanup() {
   if [[ -n "$SERVER_PID" ]]; then
-    log "Stopping OxiCloud server (pid $SERVER_PID)..."
+    log "Stopping Enoiko server (pid $SERVER_PID)..."
     kill "$SERVER_PID" 2>/dev/null || true
     wait "$SERVER_PID" 2>/dev/null || true
   fi
@@ -67,23 +67,23 @@ set +a
 source "$COMMON/wipe-storage.sh"
 wipe_storage "$OXICLOUD_STORAGE_PATH"
 
-# ── 3. Start OxiCloud server with the drive-root-variant config ───────────────
+# ── 3. Start Enoiko server with the drive-root-variant config ───────────────
 
 BUILD_TARGET="${BUILD_TARGET:-debug}"
 OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/oxicloud"
 
 if [[ ! -x "$OXICLOUD_BIN" ]]; then
-  log "Building OxiCloud server ($BUILD_TARGET)..."
+  log "Building Enoiko server ($BUILD_TARGET)..."
   # `--features dev` (debug; `plugins` for release) to share one artifact with every other build of this
   # binary — see `tests/common/cargo_build.sh`.
   case "$BUILD_TARGET" in
-    debug)   (cd "$REPO_ROOT" && cargo build --features dev --bin oxicloud               2>&1 | tail -n 20) || die "cargo build failed" ;;
-    release) (cd "$REPO_ROOT" && cargo build --features plugins --release --bin oxicloud 2>&1 | tail -n 20) || die "cargo build --release failed" ;;
+    debug)   (cd "$REPO_ROOT" && cargo build --features dev --bin enoiko               2>&1 | tail -n 20) || die "cargo build failed" ;;
+    release) (cd "$REPO_ROOT" && cargo build --features plugins --release --bin enoiko 2>&1 | tail -n 20) || die "cargo build --release failed" ;;
     *)       die "Unsupported BUILD_TARGET='$BUILD_TARGET' (expected 'debug' or 'release')" ;;
   esac
 fi
 
-log "Starting OxiCloud server with WEBDAV_DRIVE_LISTING_PREFIX='' on port $SERVER_PORT..."
+log "Starting Enoiko server with WEBDAV_DRIVE_LISTING_PREFIX='' on port $SERVER_PORT..."
 "$OXICLOUD_BIN" --config "$COMMON/server-webdav-drive-root.env" &
 SERVER_PID=$!
 log "Waiting for server at $base_url..."

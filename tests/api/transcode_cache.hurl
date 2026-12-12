@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – Transcode caching: positive and negative
+# Enoiko – Transcode caching: positive and negative
 #
 # Pins that a WebP transcode is computed ONCE per distinct content and
 # then answered from the derived tier, in both directions:

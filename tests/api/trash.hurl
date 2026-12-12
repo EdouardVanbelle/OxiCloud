@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – Trash API end-to-end scenario
+# Enoiko – Trash API end-to-end scenario
 # =============================================================
 # Depends on files-folders.hurl having run first (home folder
 # with test1 and test2-renamed must exist).

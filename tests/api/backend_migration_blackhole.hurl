@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – backend_migration against an endpoint that never answers
+# Enoiko – backend_migration against an endpoint that never answers
 #
 # The regression test asked for by
 # `docs/plan/jobs-handling-recoverable-error.md` §Testing: assert that

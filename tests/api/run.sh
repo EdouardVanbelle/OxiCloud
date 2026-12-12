@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Full Hurl API test runner.
-# Starts postgres + OxiCloud server, runs Hurl tests, tears everything down.
+# Starts postgres + Enoiko server, runs Hurl tests, tears everything down.
 #
 # Usage (from repo root):
 #   bash tests/api/run.sh                      # everything
@@ -281,7 +281,7 @@ cleanup() {
   # tree alive on platforms that refuse to unlink open files.
   rm -rf "$MOUNT_FIXTURE_ROOT"
   if [[ -n "$SERVER_PID" ]]; then
-    log "Stopping OxiCloud server (pid $SERVER_PID)..."
+    log "Stopping Enoiko server (pid $SERVER_PID)..."
     kill "$SERVER_PID" 2>/dev/null || true
     wait "$SERVER_PID" 2>/dev/null || true
   fi
@@ -297,7 +297,7 @@ trap cleanup EXIT
 
 # ── 0. WOPI mock discovery ────────────────────────────────────────────────────
 # Serves the static discovery.xml `OXICLOUD_WOPI_DISCOVERY_URL`
-# points at (server.env pins port 9100). Started BEFORE OxiCloud so
+# points at (server.env pins port 9100). Started BEFORE Enoiko so
 # the server's cache-fill on first WOPI request finds it. The mock
 # is stdlib-only Python (no deps) — see the file header for what it
 # returns and why it's cheap.
@@ -323,7 +323,7 @@ set +a
 source "$COMMON/wipe-storage.sh"
 wipe_storage "$OXICLOUD_STORAGE_PATH"
 
-# ── 3. Start OxiCloud server ──────────────────────────────────────────────────
+# ── 3. Start Enoiko server ──────────────────────────────────────────────────
 
 BUILD_TARGET="${BUILD_TARGET:-debug}"
 OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/oxicloud"
@@ -365,13 +365,13 @@ if (( NEED_BUILD )); then
   # Wording matters now that this runs every time: nothing here cleans, and on
   # an unchanged tree it is a no-op of a second or two. Only a cold target/
   # takes minutes.
-  log "Building OxiCloud server ($BUILD_TARGET) — incremental; minutes only on a cold target/..."
+  log "Building Enoiko server ($BUILD_TARGET) — incremental; minutes only on a cold target/..."
   # Cargo's debug profile is the implicit default (`cargo build` alone)
   # — there is NO `--profile debug` flag (it would error). Only the
   # release path needs an explicit flag.
   case "$BUILD_TARGET" in
-    debug)   cargo_build_logged "OxiCloud server (debug)"             --bin oxicloud || die "cargo build failed" ;;
-    release) cargo_build_logged "OxiCloud server (release)" --release --bin oxicloud || die "cargo build --release failed" ;;
+    debug)   cargo_build_logged "Enoiko server (debug)"             --bin enoiko || die "cargo build failed" ;;
+    release) cargo_build_logged "Enoiko server (release)" --release --bin enoiko || die "cargo build --release failed" ;;
     *)       die "Unsupported BUILD_TARGET='$BUILD_TARGET' (expected 'debug' or 'release')" ;;
   esac
 fi
@@ -403,7 +403,7 @@ export OXICLOUD_THEMES_PATH="$THEME_FIXTURE_ROOT"
 # scripts/helpers/make-geoip-fixture.py; its contents are pinned by the
 # unit test `the_committed_fixture_holds_what_the_api_scenario_expects`.
 export OXICLOUD_GEOIP_DATABASE_PATH="$REPO_ROOT/tests/fixtures/geoip-country-test.mmdb"
-log "Starting OxiCloud server ($BUILD_TARGET) on port $SERVER_PORT..."
+log "Starting Enoiko server ($BUILD_TARGET) on port $SERVER_PORT..."
 # `--config` pins the env file the binary reads AND suppresses the default
 # `.env` probe in main.rs, so a developer's repo-root `.env` can never leak
 # into a test run. Bash also sourced the same file above, so anything the
@@ -978,7 +978,7 @@ fi
 #
 # Selector name: the scenario's own, `auth_email_verified_required`.
 if selected auth_email_verified_required; then
-  log "Restarting OxiCloud with OXICLOUD_REQUIRE_VERIFIED_EMAIL=true..."
+  log "Restarting Enoiko with OXICLOUD_REQUIRE_VERIFIED_EMAIL=true..."
   if [[ -n "$SERVER_PID" ]]; then
     kill "$SERVER_PID" 2>/dev/null || true
     wait "$SERVER_PID" 2>/dev/null || true

@@ -3,7 +3,7 @@
 #
 # python-caldav (https://github.com/python-caldav/caldav) is the same
 # maintained client library used to test radicale, xandikos, davical.
-# Driving OxiCloud through it exercises the code paths that real
+# Driving Enoiko through it exercises the code paths that real
 # clients (Thunderbird, Apple Calendar, Gnome Calendar, DAVx⁵) hit —
 # it's the closest cognate to what `litmus` does for WebDAV, but for
 # the CalDAV surface.
@@ -59,7 +59,7 @@ cleanup() {
         log "── end server log tail ─────────────────────────────────────"
     fi
     if [[ -n "$SERVER_PID" ]]; then
-        log "Stopping OxiCloud (pid $SERVER_PID)..."
+        log "Stopping Enoiko (pid $SERVER_PID)..."
         kill "$SERVER_PID" 2>/dev/null || true
         wait "$SERVER_PID" 2>/dev/null || true
     fi
@@ -72,7 +72,7 @@ trap cleanup EXIT
 
 bash "$COMMON/spawn-db.sh"
 
-# ── 2. Start OxiCloud ────────────────────────────────────────────────────────
+# ── 2. Start Enoiko ────────────────────────────────────────────────────────
 
 set -a
 # shellcheck source=../common/server.env
@@ -110,20 +110,20 @@ OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/oxicloud"
 # going through the justfile — a rare workflow. Documented on
 # `just test-caldav` for the record.
 if [[ ! -x "$OXICLOUD_BIN" ]]; then
-    log "Building OxiCloud ($BUILD_TARGET) — no pre-built binary at $OXICLOUD_BIN..."
+    log "Building Enoiko ($BUILD_TARGET) — no pre-built binary at $OXICLOUD_BIN..."
     # `--features dev` (debug; `plugins` for release) to share one artifact with every other build of
     # this binary — see `tests/common/cargo_build.sh`.
     case "$BUILD_TARGET" in
-        debug)   (cd "$REPO_ROOT" && cargo build --features dev --bin oxicloud               2>&1 | tail -n 20) || die "cargo build failed" ;;
-        release) (cd "$REPO_ROOT" && cargo build --features plugins --release --bin oxicloud 2>&1 | tail -n 20) || die "cargo build --release failed" ;;
+        debug)   (cd "$REPO_ROOT" && cargo build --features dev --bin enoiko               2>&1 | tail -n 20) || die "cargo build failed" ;;
+        release) (cd "$REPO_ROOT" && cargo build --features plugins --release --bin enoiko 2>&1 | tail -n 20) || die "cargo build --release failed" ;;
         *)       die "Unsupported BUILD_TARGET='$BUILD_TARGET' (expected 'debug' or 'release')" ;;
     esac
     [[ -x "$OXICLOUD_BIN" ]] || die "Build completed but $OXICLOUD_BIN is missing"
 else
-    log "Using pre-built OxiCloud at $OXICLOUD_BIN ($BUILD_TARGET)"
+    log "Using pre-built Enoiko at $OXICLOUD_BIN ($BUILD_TARGET)"
 fi
 
-log "Starting OxiCloud ($BUILD_TARGET) on port $SERVER_PORT..."
+log "Starting Enoiko ($BUILD_TARGET) on port $SERVER_PORT..."
 # `--config` pins the env file, suppressing the default `.env` probe so
 # a developer's repo-root `.env` can never leak into a test run.
 #

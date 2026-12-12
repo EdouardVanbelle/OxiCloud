@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — error-response wire shape (post-normalization)
+# Enoiko — error-response wire shape (post-normalization)
 # =============================================================
 # Pins the uniform `ApiErrorBody` body shape every REST handler
 # returns on 4xx/5xx after `chore/wire-apierrorbody-responses`:

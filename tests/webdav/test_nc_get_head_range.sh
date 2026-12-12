@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# OxiCloud — Baseline: NC WebDAV GET / HEAD / Range
+# Enoiko — Baseline: NC WebDAV GET / HEAD / Range
 # =============================================================
 # Group E from BASELINE_TESTS_NC_WEBDAV.md (6 scenarios).
 #

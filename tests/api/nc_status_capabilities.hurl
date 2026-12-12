@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Baseline: NC status + capabilities
+# Enoiko — Baseline: NC status + capabilities
 # =============================================================
 # Group A from BASELINE_TESTS_NC_WEBDAV.md (4 scenarios).
 #
@@ -23,7 +23,7 @@ jsonpath "$.installed"     == true
 jsonpath "$.maintenance"   == false
 jsonpath "$.version"       exists
 jsonpath "$.versionstring" exists
-jsonpath "$.productname"   == "OxiCloud"
+jsonpath "$.productname"   == "Enoiko"
 
 
 # ─────────────────────────────────────────────────────────────
@@ -50,7 +50,7 @@ jsonpath "$.ocs.meta.statuscode"       == 100
 jsonpath "$.ocs.meta.message"          == "OK"
 jsonpath "$.ocs.data.version.major"    exists
 jsonpath "$.ocs.data.capabilities"     exists
-jsonpath "$.ocs.data.capabilities.theming.name" == "OxiCloud"
+jsonpath "$.ocs.data.capabilities.theming.name" == "Enoiko"
 # F5 (docs/plan/nc-sync-client-findings.md): the NC client sizes its chunks
 # from this value; without it a lowered OXICLOUD_CHUNK_MAX_BYTES /
 # OXICLOUD_DIRECT_PUT_MAX_BYTES turned every desktop upload into a 413.
@@ -73,7 +73,7 @@ jsonpath "$.ocs.meta.statuscode"       == 200
 jsonpath "$.ocs.meta.message"          == "OK"
 jsonpath "$.ocs.data.version.major"    exists
 jsonpath "$.ocs.data.capabilities"     exists
-jsonpath "$.ocs.data.capabilities.theming.name" == "OxiCloud"
+jsonpath "$.ocs.data.capabilities.theming.name" == "Enoiko"
 # F5 (docs/plan/nc-sync-client-findings.md): the NC client sizes its chunks
 # from this value; without it a lowered OXICLOUD_CHUNK_MAX_BYTES /
 # OXICLOUD_DIRECT_PUT_MAX_BYTES turned every desktop upload into a 413.

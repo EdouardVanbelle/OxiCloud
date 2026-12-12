@@ -1,6 +1,6 @@
 # ReBAC Authorization
 
-OxiCloud uses **Relationship-Based Access Control** (ReBAC): access is
+Enoiko uses **Relationship-Based Access Control** (ReBAC): access is
 expressed as a typed triple
 
 ```
@@ -195,7 +195,7 @@ just like users. The Rust types live in
 
 ## Two kinds of cascading
 
-OxiCloud has **two independent cascades** that compose on every permission
+Enoiko has **two independent cascades** that compose on every permission
 check for the storage-tree resources (`Drive`, `Folder`, `File`). Standalone
 resource types (`Calendar`, `AddressBook`, `Playlist`) skip cascade entirely
 — the engine resolves them via a direct `role_grants` lookup keyed by

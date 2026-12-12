@@ -7,11 +7,11 @@
 
 use bytes::Bytes;
 use futures::stream;
-use enoiko::application::ports::blob_storage_ports::{
+use oxicloud::application::ports::blob_storage_ports::{
     BlobStorageBackend, BlobStream, StorageHealthStatus,
 };
-use enoiko::domain::errors::DomainError;
-use enoiko::infrastructure::services::dedup_service::DedupService;
+use oxicloud::domain::errors::DomainError;
+use oxicloud::infrastructure::services::dedup_service::DedupService;
 use sqlx::postgres::PgPoolOptions;
 use std::collections::HashMap;
 use std::future::Future;

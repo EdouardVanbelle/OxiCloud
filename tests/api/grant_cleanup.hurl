@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Expired-grant purge (GrantCleanupService)
+# Enoiko — Expired-grant purge (GrantCleanupService)
 # =============================================================
 # Regression coverage for the daily purge that deletes rows from
 # `storage.role_grants` whose `expires_at` is more than

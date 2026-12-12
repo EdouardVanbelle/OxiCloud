@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – Thumbnail ETag is keyed on CONTENT, not on file id
+# Enoiko – Thumbnail ETag is keyed on CONTENT, not on file id
 # =============================================================
 # Regression guard for a stale-cache bug.
 #

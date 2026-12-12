@@ -93,7 +93,7 @@ nc_status_propfind_depth0() {
 }
 
 # Count `<d:response>` (or `<D:response>`) children in a multistatus
-# body. Case-insensitive on the namespace prefix because OxiCloud's
+# body. Case-insensitive on the namespace prefix because Enoiko's
 # two DAV surfaces use different cases: the NC handler emits
 # `<d:response>` (lowercase prefix), while the native `/webdav/`
 # handler emits `<D:response>` (uppercase prefix). RFC 4918 §14 only

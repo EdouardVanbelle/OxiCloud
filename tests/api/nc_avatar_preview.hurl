@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Baseline: NC avatar + preview
+# Enoiko — Baseline: NC avatar + preview
 # =============================================================
 # Group L from BASELINE_TESTS_NC_WEBDAV.md (3 scenarios).
 #

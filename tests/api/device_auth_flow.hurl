@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Device-authorization grant (RFC 8628) end-to-end
+# Enoiko — Device-authorization grant (RFC 8628) end-to-end
 # =============================================================
 # The device-auth endpoints had ZERO Hurl coverage before Phase 4
 # because the Rust handlers lacked `#[utoipa::path]` annotations

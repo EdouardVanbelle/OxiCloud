@@ -1,15 +1,15 @@
 # TOML configuration file
 
-OxiCloud is configured through `OXICLOUD_*` environment variables ([env.md](./env.md)). A TOML file is a second way to supply the same settings, for operators who would rather keep one annotated, structured, version-controlled file than a flat list of exports.
+Enoiko is configured through `OXICLOUD_*` environment variables ([env.md](./env.md)). A TOML file is a second way to supply the same settings, for operators who would rather keep one annotated, structured, version-controlled file than a flat list of exports.
 
 ```bash
-oxicloud --config /etc/oxicloud/oxicloud.toml
-OXICLOUD_CONFIG=/etc/oxicloud/oxicloud.toml oxicloud
+enoiko --config /etc/oxicloud/oxicloud.toml
+OXICLOUD_CONFIG=/etc/oxicloud/oxicloud.toml enoiko
 ```
 
 Both forms accept either a TOML file (recognised by the `.toml` extension) or a `.env` file, as before. `OXICLOUD_CONFIG` is also honoured by the `opaque`, `migrate` and `storage` subcommands, which cannot parse the flag.
 
-A copy-ready starting point ships as [`oxicloud.example.toml`](/oxicloud.example.toml).
+A copy-ready starting point ships as [`enoiko.example.toml`](/oxicloud.example.toml).
 
 ## The mapping
 
@@ -70,7 +70,7 @@ An environment variable with the same typo is simply never read — the server b
 compiled defaults  <  config file  <  environment
 ```
 
-The file is read before anything reads a setting, and it fills in only what the environment does not already carry. A variable set for the process therefore wins — which is what `-e` on a container, a systemd `Environment=` line or a one-off `OXICLOUD_…=… oxicloud` is for. The boot line says how many settings yielded that way:
+The file is read before anything reads a setting, and it fills in only what the environment does not already carry. A variable set for the process therefore wins — which is what `-e` on a container, a systemd `Environment=` line or a one-off `OXICLOUD_…=… enoiko` is for. The boot line says how many settings yielded that way:
 
 ```
 loaded 34 settings from /etc/oxicloud/oxicloud.toml (2 overridden by the environment)

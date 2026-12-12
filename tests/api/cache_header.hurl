@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – `X-Oxicloud-Cache` response header on file inline reads
+# Enoiko – `X-Oxicloud-Cache` response header on file inline reads
 #
 # Pins the three-value header produced by `build_cached_response` in
 # `interfaces/api/handlers/file_handler.rs`. The matrix the server

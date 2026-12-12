@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — `%2F` / `%5C` inside a WebDAV path segment (#315)
+# Enoiko — `%2F` / `%5C` inside a WebDAV path segment (#315)
 # =============================================================
 # The DAV handlers percent-decoded the WHOLE path before splitting on
 # `/`, so `a%2Fb` silently became the nested path `a/b` (MKCOL/PUT

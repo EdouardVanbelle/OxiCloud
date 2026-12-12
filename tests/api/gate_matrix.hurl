@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — GATE MATRIX: the cells no other api test covers
+# Enoiko — GATE MATRIX: the cells no other api test covers
 # =============================================================
 # PR 1 step 4 (`docs/plan/scope-gates.md` § Rollout) removes three
 # middleware layers and one service-level owner check, replacing

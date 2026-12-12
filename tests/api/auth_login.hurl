@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — login dispatcher (PR 17)
+# Enoiko — login dispatcher (PR 17)
 # =============================================================
 # After PR 17 the `username` field on /api/auth/login accepts BOTH
 # a username (no `@`) and an email address. The server dispatches

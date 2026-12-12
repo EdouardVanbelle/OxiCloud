@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# OxiCloud – Dedup ref_count: multi-chunk CDC file via WebDAV
+# Enoiko – Dedup ref_count: multi-chunk CDC file via WebDAV
 # =============================================================
 # Case A (files < 64kB = 1 chunk) is treated in tests/api/dedup_blob_cleanup.hurl
 # Validates Case B of the cleanup_if_orphaned fix:

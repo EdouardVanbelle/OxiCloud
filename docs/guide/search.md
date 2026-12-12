@@ -1,6 +1,6 @@
 # Search
 
-OxiCloud provides authenticated file and folder search with a
+Enoiko provides authenticated file and folder search with a
 cursor-paginated response, filter/sort query parameters, recursive
 traversal, and in-memory result caching.
 

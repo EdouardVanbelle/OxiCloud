@@ -21,7 +21,7 @@ clients remain unobserved.
 
 The end state is specified
 in [`docs/architecture/dates.md`](../architecture/dates.md) — this plan is only
-how to get there. Triggered by a review of the four date surfaces (OxiCloud
+how to get there. Triggered by a review of the four date surfaces (Enoiko
 columns, the browser File API, NextCloud DAV, RFC 4918) which found that
 `storage.files.updated_at` is doing the work of three different timestamps, and
 that two NextCloud properties already on the wire read the wrong columns.

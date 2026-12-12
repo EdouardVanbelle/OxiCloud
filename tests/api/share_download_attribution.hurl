@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — which link pays for a download
+# Enoiko — which link pays for a download
 # =============================================================
 # A browser can hold several share links at once (`oxi_shares`), and the
 # ring is ordered by last unlock — re-opening a link moves it to the back.

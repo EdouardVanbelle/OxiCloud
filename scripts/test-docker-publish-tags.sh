@@ -193,7 +193,7 @@ channel=main
 tags:
   ghcr.io/edouardvanbelle/enoiko:main" \
     EVENT_NAME=push GITHUB_REF=refs/heads/main \
-    REGISTRY_IMAGE=DioCrafts/Enoiko \
+    REGISTRY_IMAGE=enoiko/enoiko \
     GHCR_REGISTRY_IMAGE=ghcr.io/EdouardVanbelle/Enoiko \
     SKIP_DOCKERHUB=true
 
@@ -206,7 +206,7 @@ tags:
   ghcr.io/edouardvanbelle/enoiko:0.8.7
   ghcr.io/edouardvanbelle/enoiko:latest" \
     EVENT_NAME=release RELEASE_TAG=v0.8.7 \
-    REGISTRY_IMAGE=DioCrafts/Enoiko \
+    REGISTRY_IMAGE=enoiko/enoiko \
     GHCR_REGISTRY_IMAGE=ghcr.io/EdouardVanbelle/Enoiko
 
 REGISTRY_IMAGE="$_orig_dh"

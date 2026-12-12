@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Baseline: search surface
+# Enoiko — Baseline: search surface
 # =============================================================
 # Pins `/api/search` and `/api/search/suggest` plus the
 # cross-user isolation property: a search MUST NEVER surface a

@@ -1,4 +1,4 @@
-# OxiCloud Design System
+# Enoiko Design System
 
 The single source of truth for how the frontend looks, behaves, and stays
 accessible. Pairs with [TOKENS.md](TOKENS.md) (auto-generated token reference)
@@ -64,7 +64,7 @@ These are enforced/aided by CI scripts and must hold for every new surface.
 - **Mark.** The cloud glyph ([`logo-plain.svg`](../frontend/static/logo/logo-plain.svg)).
   Always rendered from the real SVG (never a stock `fa-cloud`). On surfaces it
   sits in an accent-gradient tile via the `.brand-mark` component.
-- **Wordmark.** "OxiCloud", weight 700, tight tracking. The accent-coloured
+- **Wordmark.** "Enoiko", weight 700, tight tracking. The accent-coloured
   "Oxi" lockup is the ownable treatment.
 - **Accent.** Orange→coral `#ff5e3a → #ff2d55` — warm and distinctive in a
   blue-dominated cloud-storage market; nods to Rust oxidation. It is the *only*

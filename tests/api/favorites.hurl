@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – Favorites API end-to-end scenario
+# Enoiko – Favorites API end-to-end scenario
 # =============================================================
 # Depends on files-folders.hurl having run first:
 #   - home folder exists with sub-folders test1 and test2-renamed

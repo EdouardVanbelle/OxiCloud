@@ -2,14 +2,14 @@
 
 ## Docker Image
 
-OxiCloud uses a multi-stage Alpine build producing a **~40 MB** image:
+Enoiko uses a multi-stage Alpine build producing a **~40 MB** image:
 
 1. **Base** — shared build dependencies (`musl-dev`, `pkgconfig`, `openssl-dev`, `libpq-dev`)
 2. **Cacher** — pre-builds the dependency layer for fast rebuilds
-3. **Builder** — compiles OxiCloud (`rust:1.94.0-alpine3.23`)
+3. **Builder** — compiles Enoiko (`rust:1.94.0-alpine3.23`)
 4. **Runtime** — minimal Alpine (`alpine:3.23.3`) with `libgcc`, `ca-certificates`, `libpq`, `tzdata`, `su-exec`
 
-The final image runs as non-root user `oxicloud` (UID/GID 1001 by default — overridable via `PUID`/`PGID`, see [Matching the storage volume's UID/GID](#matching-the-storage-volumes-uidgid) below). Exposed port: **8086**.
+The final image runs as non-root user `enoiko` (UID/GID 1001 by default — overridable via `PUID`/`PGID`, see [Matching the storage volume's UID/GID](#matching-the-storage-volumes-uidgid) below). Exposed port: **8086**.
 
 ## Docker Compose
 
@@ -24,15 +24,15 @@ services:
       # a no-op. See "Postgres credentials and ports" below.
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-      POSTGRES_DB: ${POSTGRES_DB:-oxicloud}
-    # Deliberately NO host port mapping. The oxicloud service reaches
+      POSTGRES_DB: ${POSTGRES_DB:-enoiko}
+    # Deliberately NO host port mapping. The enoiko service reaches
     # postgres over the internal bridge network by service name;
     # exposing 5432 to the host binds on 0.0.0.0 and makes the default
     # credentials externally reachable. Local psql / exporters belong
     # in a `docker-compose.override.yml` (gitignored by Compose
     # convention) binding to 127.0.0.1 — see the section below.
     networks:
-      - oxicloud
+      - enoiko
     volumes:
       - pg_data:/var/lib/postgresql/
     healthcheck:
@@ -50,7 +50,7 @@ services:
     ports:
       - "8086:8086"
     networks:
-      - oxicloud
+      - enoiko
     env_file:
       - .env
     volumes:
@@ -72,7 +72,7 @@ This example mirrors the repository's current `docker-compose.yml`. If you deplo
 
 ### Postgres credentials and ports
 
-**Credentials**. The compose file parameterizes the Postgres service's `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` via `.env` with fallback defaults (`postgres` / `postgres` / `oxicloud`) that match the historical hardcoded values — a `docker compose pull` + `up` on an existing deployment is a no-op.
+**Credentials**. The compose file parameterizes the Postgres service's `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` via `.env` with fallback defaults (`postgres` / `postgres` / `enoiko`) that match the historical hardcoded values — a `docker compose pull` + `up` on an existing deployment is a no-op.
 
 For **new** installs set a strong password BEFORE the first `docker compose up`:
 
@@ -88,15 +88,15 @@ Once the Postgres cluster has been initialized, **changing POSTGRES_USER / POSTG
 ```sh
 # Rotate the password on an existing cluster:
 docker compose exec postgres \
-    psql -U postgres -d oxicloud -c "ALTER USER postgres WITH PASSWORD 'new-strong-password'"
+    psql -U postgres -d enoiko -c "ALTER USER postgres WITH PASSWORD 'new-strong-password'"
 # Then update POSTGRES_PASSWORD + OXICLOUD_DB_CONNECTION_STRING + DATABASE_URL
-# in .env and `docker compose up -d` to reload the oxicloud service with the
+# in .env and `docker compose up -d` to reload the enoiko service with the
 # new string. (POSTGRES_PASSWORD in the Postgres service env is used by
 # `pg_isready` for the healthcheck only; the role password lives in the
 # cluster.)
 ```
 
-**Ports**. The committed compose file does NOT map Postgres's port 5432 to the host — the `oxicloud` service reaches `postgres` through Docker's internal bridge network by service name, which is enough for every production use case. Binding 5432 to the host (and especially to `0.0.0.0:5432`, which `ports: "5432:5432"` does by default) would make a weak default password externally reachable; the omission is deliberate.
+**Ports**. The committed compose file does NOT map Postgres's port 5432 to the host — the `enoiko` service reaches `postgres` through Docker's internal bridge network by service name, which is enough for every production use case. Binding 5432 to the host (and especially to `0.0.0.0:5432`, which `ports: "5432:5432"` does by default) would make a weak default password externally reachable; the omission is deliberate.
 
 **For dev / ops that need local `psql`**, add a `docker-compose.override.yml` beside the main compose file. Compose auto-loads it on every `docker compose` command, and the file is gitignored by convention — your overrides never leak into commits:
 
@@ -110,19 +110,19 @@ services:
       - "127.0.0.1:5432:5432"
 ```
 
-Then `psql -h 127.0.0.1 -U ${POSTGRES_USER:-postgres} oxicloud` from the host.
+Then `psql -h 127.0.0.1 -U ${POSTGRES_USER:-postgres} enoiko` from the host.
 
 For a Prometheus `postgres_exporter` or similar on the same host, the same override shape applies — bind to `127.0.0.1` and point the exporter at it.
 
 ### Matching the storage volume's UID/GID
 
-By default the container runs the application as `oxicloud:oxicloud` (UID/GID **1001:1001**). The entrypoint runs as root on first boot, chowns `/app/storage` + `/app/static` to that user, then drops privileges via `su-exec`.
+By default the container runs the application as `oxicloud:enoiko` (UID/GID **1001:1001**). The entrypoint runs as root on first boot, chowns `/app/storage` + `/app/static` to that user, then drops privileges via `su-exec`.
 
 On NAS deployments the host-side storage dataset is often already owned by a specific non-1001 UID that can't easily be changed (TrueNAS Scale apps run as `568:568`, Synology Container Manager assigns `1026:100`, Unraid uses whatever the share's `nobody:users` mapping says). Mounting such a dataset into `/app/storage` leaves the server unable to write to it — the application exits silently after service initialization and the container restarts in a loop.
 
 Two ways to fix:
 
-**Option 1 — Set `PUID` / `PGID` env vars (recommended)**. The entrypoint rewrites the oxicloud user's UID/GID to match before the chown. Idempotent across reboots.
+**Option 1 — Set `PUID` / `PGID` env vars (recommended)**. The entrypoint rewrites the enoiko user's UID/GID to match before the chown. Idempotent across reboots.
 
 ```yaml
   oxicloud:
@@ -147,7 +147,7 @@ Two ways to fix:
 
 `PUID`/`PGID` is the more forgiving path and the one to use unless you have a specific reason to run the container unprivileged from PID 1. The two mechanisms are compatible: if both are set, the Docker `user:` directive wins (the entrypoint runs as that user, skips the UID rewrite).
 
-**Option 3 — Rootless Docker or userns-remap (host-side fix)**. The kernel's user namespaces can map UID 1001 inside the container to an arbitrary host UID without the container knowing. No `PUID`/`PGID` or `user:` directive needed; the baked-in `oxicloud` user at UID 1001 keeps running inside the container, but the host sees whatever UID the mapping decides. This is the "proper" solution when the deployment platform supports it:
+**Option 3 — Rootless Docker or userns-remap (host-side fix)**. The kernel's user namespaces can map UID 1001 inside the container to an arbitrary host UID without the container knowing. No `PUID`/`PGID` or `user:` directive needed; the baked-in `enoiko` user at UID 1001 keeps running inside the container, but the host sees whatever UID the mapping decides. This is the "proper" solution when the deployment platform supports it:
 
 ```sh
 # Rootless Docker — install per https://docs.docker.com/engine/security/rootless/
@@ -178,15 +178,15 @@ If your platform supports it (standard Linux hosts, Kubernetes with user-namespa
 ### Install
 
 ```bash
-helm upgrade --install oxicloud charts/oxicloud \
+helm upgrade --install enoiko charts/oxicloud \
   -f charts/oxicloud/values.yaml
 ```
 
 ### Verify
 
 ```bash
-kubectl get pods -n oxicloud
-kubectl logs statefulset/oxicloud -n oxicloud
+kubectl get pods -n enoiko
+kubectl logs statefulset/oxicloud -n enoiko
 ```
 
 ### WOPI Verification
@@ -194,18 +194,18 @@ kubectl logs statefulset/oxicloud -n oxicloud
 If Collabora/OnlyOffice is enabled:
 
 ```bash
-kubectl logs statefulset/oxicloud -n oxicloud | grep "WOPI discovery loaded"
+kubectl logs statefulset/oxicloud -n enoiko | grep "WOPI discovery loaded"
 ```
 
 ## Reverse Proxy & Subpath Deployments
 
-**OxiCloud does not terminate TLS itself.** The server speaks plain HTTP on
+**Enoiko does not terminate TLS itself.** The server speaks plain HTTP on
 its listen port and expects a reverse proxy in front to handle HTTPS. For
 any internet-facing deployment, running one of the proxies below is the
 recommended shape — without it, cookies, DPoP, OIDC callbacks and share
 links all travel in clear text.
 
-OxiCloud runs happily behind any reverse proxy (nginx, Apache, Caddy, Traefik).
+Enoiko runs happily behind any reverse proxy (nginx, Apache, Caddy, Traefik).
 Two rules apply to every proxy setup:
 
 1. Set `OXICLOUD_BASE_URL` to the public URL (e.g. `https://cloud.example.com`)
@@ -217,7 +217,7 @@ Two rules apply to every proxy setup:
 
 ### Traefik (Docker Compose, same host)
 
-For a deployment where Traefik and OxiCloud run as containers on the same Docker host, the clean shape is a `docker-compose.override.yml` that attaches OxiCloud to Traefik's external network, drops the host port exposure, and adds the router labels. The base `docker-compose.yml` stays untouched.
+For a deployment where Traefik and Enoiko run as containers on the same Docker host, the clean shape is a `docker-compose.override.yml` that attaches Enoiko to Traefik's external network, drops the host port exposure, and adds the router labels. The base `docker-compose.yml` stays untouched.
 
 Prerequisites — created once on the host, outside the compose file:
 
@@ -227,21 +227,21 @@ Prerequisites — created once on the host, outside the compose file:
 docker network create traefik-net
 ```
 
-Then alongside OxiCloud's `docker-compose.yml`:
+Then alongside Enoiko's `docker-compose.yml`:
 
 ```yaml
 # docker-compose.override.yml — gitignored by Compose convention
 services:
   oxicloud:
     # The committed compose maps 8086 to the host; with Traefik in
-    # front, nothing outside the Docker network should reach OxiCloud
+    # front, nothing outside the Docker network should reach Enoiko
     # directly. `!reset []` REPLACES the base ports list rather than
     # appending (Compose default list behaviour is merge). Needs
     # Compose v2.24+ — see "Postgres credentials and ports" above.
     ports: !reset []
 
     networks:
-      - oxicloud          # base — keep for postgres reachability
+      - enoiko          # base — keep for postgres reachability
       - traefik-net       # add — so Traefik can route to us
 
     labels:
@@ -249,20 +249,20 @@ services:
       - "traefik.docker.network=traefik-net"
       # Router — adjust the Host rule to your domain and `websecure`
       # to whatever your Traefik calls its TLS entrypoint.
-      - "traefik.http.routers.oxicloud-secure.rule=Host(`cloud.example.com`)"
-      - "traefik.http.routers.oxicloud-secure.entrypoints=websecure"
-      - "traefik.http.routers.oxicloud-secure.tls=true"
-      - "traefik.http.routers.oxicloud-secure.tls.certresolver=letsencrypt"
-      # Service — the port OxiCloud actually listens on INSIDE the
+      - "traefik.http.routers.enoiko-secure.rule=Host(`cloud.example.com`)"
+      - "traefik.http.routers.enoiko-secure.entrypoints=websecure"
+      - "traefik.http.routers.enoiko-secure.tls=true"
+      - "traefik.http.routers.enoiko-secure.tls.certresolver=letsencrypt"
+      # Service — the port Enoiko actually listens on INSIDE the
       # container (`OXICLOUD_SERVER_PORT`), not any host-side port.
-      - "traefik.http.services.oxicloud.loadbalancer.server.port=8086"
+      - "traefik.http.services.enoiko.loadbalancer.server.port=8086"
 
 networks:
   traefik-net:
     external: true
 ```
 
-OxiCloud-side env (set in your `.env`):
+Enoiko-side env (set in your `.env`):
 
 ```sh
 OXICLOUD_BASE_URL=https://cloud.example.com
@@ -270,7 +270,7 @@ OXICLOUD_BASE_URL=https://cloud.example.com
 # no explicit setting needed. See `example.env` for the full
 # auto-detect matrix.
 
-# REQUIRED when a reverse proxy sits in front. Without it, OxiCloud
+# REQUIRED when a reverse proxy sits in front. Without it, Enoiko
 # refuses to honour X-Forwarded-For / X-Forwarded-Proto from Traefik,
 # every request looks like it came from the Docker bridge gateway,
 # and DPoP breaks with `dpop.verify_failed reason=wrong_htu` because
@@ -316,8 +316,8 @@ Checks after `docker compose up -d`:
 
 ```sh
 # Container attached to BOTH networks:
-docker inspect oxicloud --format '{{range $k,$_ := .NetworkSettings.Networks}}{{$k}} {{end}}'
-# Expected: oxicloud traefik-net
+docker inspect enoiko --format '{{range $k,$_ := .NetworkSettings.Networks}}{{$k}} {{end}}'
+# Expected: enoiko traefik-net
 
 # Traefik dashboard (if enabled) shows the router at Host(`cloud.example.com`)
 # with TLS resolved via letsencrypt. The service lists one healthy backend
@@ -333,7 +333,7 @@ WebSocket upgrade (message bus, WOPI, collab) works without any extra labels —
 
 ### Caddy
 
-Caddy is the shortest reverse-proxy config OxiCloud supports — automatic HTTPS via Let's Encrypt is built in, `reverse_proxy` passes `X-Forwarded-*` and handles the WebSocket upgrade without any extra directives. The example below assumes both Caddy and OxiCloud run on the same host (bare-metal binary or systemd service); for a containerized Caddy next to a containerized OxiCloud, the shape is identical to Traefik above — a shared external network, `ports: !reset []` on OxiCloud, and the trust CIDR set to the Docker bridge pool.
+Caddy is the shortest reverse-proxy config Enoiko supports — automatic HTTPS via Let's Encrypt is built in, `reverse_proxy` passes `X-Forwarded-*` and handles the WebSocket upgrade without any extra directives. The example below assumes both Caddy and Enoiko run on the same host (bare-metal binary or systemd service); for a containerized Caddy next to a containerized Enoiko, the shape is identical to Traefik above — a shared external network, `ports: !reset []` on Enoiko, and the trust CIDR set to the Docker bridge pool.
 
 `/etc/caddy/Caddyfile`:
 
@@ -345,21 +345,21 @@ cloud.example.com {
 
 That is the entire proxy config. The three things that matter — TLS cert, `X-Forwarded-Proto`, WebSocket upgrade — are all defaults, and Caddy renews certs on its own.
 
-OxiCloud-side env (set in your `.env` or systemd unit):
+Enoiko-side env (set in your `.env` or systemd unit):
 
 ```sh
 OXICLOUD_BASE_URL=https://cloud.example.com
 
-# Both services run on the host, so Caddy connects to OxiCloud via
+# Both services run on the host, so Caddy connects to Enoiko via
 # loopback and the request's source address is 127.0.0.1.
 OXICLOUD_TRUST_PROXY_CIDR=127.0.0.0/8
 ```
 
-Then `systemctl reload caddy` (or `caddy run --config /etc/caddy/Caddyfile` out of a shell). On the first request to `cloud.example.com` Caddy fetches a certificate via the HTTP-01 challenge, serves OxiCloud over HTTPS, and renews on its own — no cert-resolver block, no `certbot` cron, no manual `nginx -s reload` on renewal.
+Then `systemctl reload caddy` (or `caddy run --config /etc/caddy/Caddyfile` out of a shell). On the first request to `cloud.example.com` Caddy fetches a certificate via the HTTP-01 challenge, serves Enoiko over HTTPS, and renews on its own — no cert-resolver block, no `certbot` cron, no manual `nginx -s reload` on renewal.
 
 ### Serving under a subpath
 
-To serve OxiCloud under a URL prefix instead of a (sub)domain root — e.g.
+To serve Enoiko under a URL prefix instead of a (sub)domain root — e.g.
 `https://example.com/oxicloud` — set `OXICLOUD_BASE_PATH=/oxicloud` and include
 the prefix in `OXICLOUD_BASE_URL` (`https://example.com/oxicloud`). That is the
 whole configuration: the prefix is a runtime setting, so the same binary and the
@@ -413,15 +413,15 @@ prefixed ones.
 
 ## Outbound TLS and Trust Store
 
-Every outbound TLS connection OxiCloud makes — to PostgreSQL, SMTP, OIDC providers, webhook endpoints, Azure Blob Storage, S3-compatible storage (AWS, MinIO, Backblaze B2, Cloudflare R2, Wasabi…), WOPI editor discovery (Collabora Online / OnlyOffice), and plugin-manifest HTTP fetches — validates certificates against the **operating system's native trust store**.
+Every outbound TLS connection Enoiko makes — to PostgreSQL, SMTP, OIDC providers, webhook endpoints, Azure Blob Storage, S3-compatible storage (AWS, MinIO, Backblaze B2, Cloudflare R2, Wasabi…), WOPI editor discovery (Collabora Online / OnlyOffice), and plugin-manifest HTTP fetches — validates certificates against the **operating system's native trust store**.
 
-OxiCloud does not ship a bundled Mozilla root list. There is no OxiCloud-side CA configuration knob. The trust store is whatever the host OS says it is.
+Enoiko does not ship a bundled Mozilla root list. There is no Enoiko-side CA configuration knob. The trust store is whatever the host OS says it is.
 
 ### What this gives you
 
-- **Internal / corporate CAs work out of the box.** Add your CA to the OS trust store once, and OxiCloud trusts it for *every* outbound TLS surface — PG, SMTP, OIDC, webhooks, Azure, S3 — without any OxiCloud configuration change.
-- **CA distrust propagates automatically.** When a root CA gets compromised and the OS vendor ships a `ca-certificates` package update marking it distrusted, OxiCloud picks that up on the next process restart. No OxiCloud release required.
-- **One trust story across the whole stack.** The CAs trusted by your PG client, your `curl` test, and OxiCloud are the same set — fewer "it works in one place but not the other" mysteries.
+- **Internal / corporate CAs work out of the box.** Add your CA to the OS trust store once, and Enoiko trusts it for *every* outbound TLS surface — PG, SMTP, OIDC, webhooks, Azure, S3 — without any Enoiko configuration change.
+- **CA distrust propagates automatically.** When a root CA gets compromised and the OS vendor ships a `ca-certificates` package update marking it distrusted, Enoiko picks that up on the next process restart. No Enoiko release required.
+- **One trust story across the whole stack.** The CAs trusted by your PG client, your `curl` test, and Enoiko are the same set — fewer "it works in one place but not the other" mysteries.
 
 ### Adding an internal CA — by deployment shape
 
@@ -431,7 +431,7 @@ The CA file must be **PEM-encoded** (base64 between `-----BEGIN CERTIFICATE-----
 openssl x509 -inform der -in root.der -out root.crt
 ```
 
-Pick the recipe that matches how you run OxiCloud.
+Pick the recipe that matches how you run Enoiko.
 
 #### Linux host (bare-metal binary or systemd service)
 
@@ -445,8 +445,8 @@ sudo update-ca-certificates
 sudo cp my-internal-root.pem /etc/pki/ca-trust/source/anchors/
 sudo update-ca-trust
 
-# Restart OxiCloud so the trust store is re-read on process start
-sudo systemctl restart oxicloud
+# Restart Enoiko so the trust store is re-read on process start
+sudo systemctl restart enoiko
 ```
 
 #### Docker (recommended — rebuild the image)
@@ -458,8 +458,8 @@ RUN update-ca-certificates
 ```
 
 ```bash
-docker build -t oxicloud-internal .
-docker run -d --name oxicloud oxicloud-internal
+docker build -t enoiko-internal .
+docker run -d --name enoiko enoiko-internal
 ```
 
 Clean separation: the CA is baked into your downstream image, no runtime mounts to re-create after each `docker rm`.
@@ -474,7 +474,7 @@ cat /etc/ssl/certs/ca-certificates.crt my-internal-root.crt \
   > /etc/oxicloud/ca-bundle.crt
 
 # Mount it over the container's bundle
-docker run -d --name oxicloud \
+docker run -d --name enoiko \
   -v /etc/oxicloud/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro \
   atalayalabs/oxicloud:latest
 ```
@@ -500,7 +500,7 @@ Mount your CA bundle as a `Secret` or `ConfigMap` into the pod's trust path. The
 extraVolumes:
   - name: internal-ca
     secret:
-      secretName: oxicloud-internal-ca   # kubectl create secret generic …
+      secretName: enoiko-internal-ca   # kubectl create secret generic …
                                           #   --from-file=ca-bundle.crt=/path/…
 extraVolumeMounts:
   - name: internal-ca
@@ -511,13 +511,13 @@ extraVolumeMounts:
 
 ### Minimal / distroless deployments
 
-OxiCloud's binary expects a populated OS trust store. If you deploy on a minimal base image that does not include CA certificates (scratch, distroless, some Alpine variants), outbound TLS fails with `certificate verify failed, no issuer certificate`. The fix is a one-line package install:
+Enoiko's binary expects a populated OS trust store. If you deploy on a minimal base image that does not include CA certificates (scratch, distroless, some Alpine variants), outbound TLS fails with `certificate verify failed, no issuer certificate`. The fix is a one-line package install:
 
 - **Alpine** / Alpine-based Docker image: `apk add --no-cache ca-certificates`
 - **Debian slim / distroless-cc**: already includes `ca-certificates`
 - **scratch**: copy `/etc/ssl/certs/ca-certificates.crt` from a builder stage, or switch to `distroless-cc`
 
-The official OxiCloud Docker image already installs `ca-certificates` — no action needed if you use it as a base.
+The official Enoiko Docker image already installs `ca-certificates` — no action needed if you use it as a base.
 
 ### Verifying your CA is trusted
 
@@ -530,8 +530,8 @@ OXICLOUD_DB_CONNECTION_STRING=postgres://user:pass@internal-pg.corp.lan:5432/oxi
 Then start OxiCloud:
 
 - **Clean startup** → trust store sees your CA. Done.
-- **`certificate verify failed, unable to get local issuer certificate`** → the CA isn't where OxiCloud is looking. Re-check: PEM format, correct trust-store directory for the distribution, refresh command ran successfully, container restarted after the cert was installed.
-- **`certificate verify failed, Hostname mismatch`** → trust store is fine; your cert's `subjectAltName` doesn't match the hostname in the connection string. OxiCloud trust is working — fix the cert.
+- **`certificate verify failed, unable to get local issuer certificate`** → the CA isn't where Enoiko is looking. Re-check: PEM format, correct trust-store directory for the distribution, refresh command ran successfully, container restarted after the cert was installed.
+- **`certificate verify failed, Hostname mismatch`** → trust store is fine; your cert's `subjectAltName` doesn't match the hostname in the connection string. Enoiko trust is working — fix the cert.
 
 The same recipe works for every other outbound surface. Replace the PG URL with any of these to verify the matching surface against your internal CA:
 
@@ -544,7 +544,7 @@ The same recipe works for every other outbound surface. Replace the PG URL with 
 | **Webhooks** | `OXICLOUD_WEBHOOK_URL` |
 | **WOPI (Collabora / OnlyOffice)** | `OXICLOUD_WOPI_DISCOVERY_URL` |
 
-If one surface works and another fails against the same internal CA, the gap is not OxiCloud's trust story — all eight surfaces share the OS trust store at runtime. Look at the cert chain for the failing endpoint specifically (`openssl s_client -connect host:port -showcerts`).
+If one surface works and another fails against the same internal CA, the gap is not Enoiko's trust story — all eight surfaces share the OS trust store at runtime. Look at the cert chain for the failing endpoint specifically (`openssl s_client -connect host:port -showcerts`).
 
 ## Feature Dependency Matrix
 
@@ -567,7 +567,7 @@ If one surface works and another fails against the same internal CA, the gap is 
 ## IP geolocation database
 
 Resolving a session address to a country needs a MaxMind-format `.mmdb` that
-**you supply** — OxiCloud ships none and downloads none at boot. The feature
+**you supply** — Enoiko ships none and downloads none at boot. The feature
 is off until `OXICLOUD_GEOIP_DATABASE_PATH` is set.
 
 ### Why it is not in the image
@@ -580,7 +580,7 @@ Deliberately not baked at build time, for four reasons:
 - DB-IP Lite is CC BY 4.0 and may be redistributed, but **MaxMind's GeoLite2
   may not** — each user obtains it under their own account. Baking one picks
   a vendor on your behalf;
-- `oxicloud geoip update` swaps the file in place, so it must live on a
+- `enoiko geoip update` swaps the file in place, so it must live on a
   **volume** or every update is lost on the next restart;
 - setting the path for you would enable a privacy-adjacent feature nobody
   asked for.
@@ -606,10 +606,10 @@ Fetch it once, then on a schedule:
 
 ```sh
 # First install, and every refresh thereafter:
-docker compose exec oxicloud oxicloud geoip update
+docker compose exec enoiko enoiko geoip update
 
 # Monthly, from the HOST's crontab — the container has no cron:
-0 4 3 * *  cd /srv/oxicloud && docker compose exec -T oxicloud oxicloud geoip update
+0 4 3 * *  cd /srv/oxicloud && docker compose exec -T enoiko enoiko geoip update
 ```
 
 `-T` matters in cron: without a TTY, `exec` fails on a non-interactive
@@ -664,9 +664,9 @@ run asks the sharper question "is a newer release out?".
 ### Binary / systemd
 
 ```sh
-oxicloud geoip update                 # honours OXICLOUD_GEOIP_DATABASE_PATH
-oxicloud geoip update --path /var/lib/oxicloud/geoip/dbip-country-lite.mmdb
-oxicloud geoip update --url https://mirror.internal/dbip-country-lite.mmdb.gz
+enoiko geoip update                 # honours OXICLOUD_GEOIP_DATABASE_PATH
+enoiko geoip update --path /var/lib/oxicloud/geoip/dbip-country-lite.mmdb
+enoiko geoip update --url https://mirror.internal/dbip-country-lite.mmdb.gz
 ```
 
 A systemd timer is the tidier form of the cron above; the command is
@@ -678,7 +678,7 @@ Nothing in the reader is vendor-specific: it reads `country.iso_code` and
 never branches on `database_type`, so a GeoLite2 Country **or City**
 database works unchanged. Refresh it with MaxMind's own `geoipupdate` on
 your schedule and point `OXICLOUD_GEOIP_DATABASE_PATH` at the result —
-`oxicloud geoip update` is then unnecessary, and no background job of ours
+`enoiko geoip update` is then unnecessary, and no background job of ours
 will fight yours. The About dialog credits whichever vendor is actually
 loaded.
 

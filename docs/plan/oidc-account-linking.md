@@ -11,7 +11,7 @@ on `auth.users`.
 
 ## UX flow — auto-link on first OIDC login (majority case)
 
-Handles the case where a user already has a local OxiCloud account and
+Handles the case where a user already has a local Enoiko account and
 tries "Sign in with SSO" (or is auto-redirected under the standalone-OIDC
 policy) for the first time. Without auto-link, today's flow refuses with
 "A user with email X already exists — contact admin to link your OIDC
@@ -20,7 +20,7 @@ below. Auto-link removes that friction for the common case:
 
 **Trigger:** OIDC login callback lookup misses on `(iss, sub)` AND on
 the legacy-label fallback (Phase B), but the IdP-returned email matches
-an existing OxiCloud user.
+an existing Enoiko user.
 
 **Decision tree** (all checks under normalized-email comparison):
 
@@ -48,13 +48,13 @@ link flow below, or the admin can intervene.
 
 The classic account-takeover attack: attacker creates a rogue IdP
 account with the victim's email → OIDC login → auto-link → hijacks the
-victim's OxiCloud account.
+victim's Enoiko account.
 
 Mitigation is the industry-standard **`email_verified=true` gate**: the
 IdP itself has verified the user controls the email, so the attacker
 can't just claim any email in their own IdP account.
 
-Safe in OxiCloud's current single-IdP model because:
+Safe in Enoiko's current single-IdP model because:
 - Admin explicitly configures ONE trusted IdP (`OXICLOUD_OIDC_ISSUER_URL`)
 - Same trust chain as JIT auto-provisioning today (which we already
   gate on `email_verified` when `OXICLOUD_REQUIRE_VERIFIED_EMAIL=true`)
@@ -120,9 +120,9 @@ Ran BEFORE the UPDATE. Any refusal returns
 | Check | Refuse reason | Rationale |
 |---|---|---|
 | Session valid (state's `user_id` matches an active session) | `session_expired` | Cookie invalidated during the IdP round-trip; treat as auth failure |
-| IdP-returned email matches OxiCloud email after normalization | `email_mismatch` | Prevents "link Bob's identity to my account, then Bob logs in via OIDC and lands here" |
+| IdP-returned email matches Enoiko email after normalization | `email_mismatch` | Prevents "link Bob's identity to my account, then Bob logs in via OIDC and lands here" |
 | IdP provided an email at all | `email_not_provided` | Without email we can't verify identity ownership — refuse |
-| Identity `(kind, iss, sub)` not already linked to a DIFFERENT user | `already_linked_elsewhere` | Prevents linking the same OIDC identity to two OxiCloud accounts |
+| Identity `(kind, iss, sub)` not already linked to a DIFFERENT user | `already_linked_elsewhere` | Prevents linking the same OIDC identity to two Enoiko accounts |
 | Current user isn't linked to a DIFFERENT identity | `already_linked` | User must unlink first — no silent identity swap |
 | Same identity as currently-linked → idempotent success | (no error) | Repeat link is a no-op success |
 
@@ -153,7 +153,7 @@ ASCII-normalized already).
 
 Behavior matrix:
 
-| OxiCloud email | IdP email | Match? |
+| Enoiko email | IdP email | Match? |
 |---|---|---|
 | `alice@example.com` | `alice@example.com` | ✅ |
 | `alice@example.com` | `Alice@example.com` | ✅ (case) |
@@ -163,8 +163,8 @@ Behavior matrix:
 | `alice@example.com` | (missing) | ❌ (`email_not_provided`) |
 
 Legitimate-but-refused cases (documented, admin unlinks+relinks):
-- User changed email on IdP but not on OxiCloud
-- User's IdP email uses a different domain than OxiCloud email
+- User changed email on IdP but not on Enoiko
+- User's IdP email uses a different domain than Enoiko email
 
 ## Unlink refusal — retain a working direct login
 
@@ -271,7 +271,7 @@ Same anti-drift discipline as other structured audit events (per
 2. **Auto-link refused — email_verified=false** — fake IdP returns
    the matching email but with `email_verified=false`; login refuses
    with `auto_link_email_not_verified`.
-3. **Auto-link refused — normalized email ambiguity** — two OxiCloud
+3. **Auto-link refused — normalized email ambiguity** — two Enoiko
    users exist (`alice@example.com` AND `alice+work@example.com`);
    fake IdP returns `alice@example.com`; both normalize to the same
    value; login refuses with `email_ambiguous`.
@@ -289,7 +289,7 @@ authenticated session):
 6. **Email mismatch refuse** — Alice starts link, `/control/set-email`
    on the fake IdP flips to `bob@example.com`; callback refuses,
    redirects to `/profile?link_error=email_mismatch`.
-7. **+alias normalization link** — Alice's OxiCloud email is
+7. **+alias normalization link** — Alice's Enoiko email is
    `alice@example.com`, fake IdP returns `alice+oidc@example.com` —
    link succeeds (both normalize to `alice@example.com`).
 8. **Already linked elsewhere** — Alice links; Bob logs in and starts
@@ -330,7 +330,7 @@ authenticated session):
 
 **Deferred:**
 - Step-up auth before link start
-- Admin-mediated link/unlink via `oxicloud federation` (proper for
+- Admin-mediated link/unlink via `enoiko federation` (proper for
   "user changed IdP email" recovery scenario)
 - OCM link (same shape, different kind)
 - Multi-federation (multiple linked identities per user — see

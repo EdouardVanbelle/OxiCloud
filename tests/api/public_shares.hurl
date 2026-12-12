@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Baseline: public-share token surface
+# Enoiko — Baseline: public-share token surface
 # =============================================================
 # Pins the legacy tokenized share flow (`/api/shares` to mint,
 # `/api/s/{token}/*` to consume) — the only public-facing

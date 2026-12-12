@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — NFC normalization on write (regression pin)
+# Enoiko — NFC normalization on write (regression pin)
 # =============================================================
 # Regression pin for AtalayaLabs/OxiCloud#706. The bug: macOS Finder
 # and other NFD-emitting clients uploaded folder names in decomposed

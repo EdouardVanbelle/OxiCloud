@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – Recent items API end-to-end scenario
+# Enoiko – Recent items API end-to-end scenario
 # =============================================================
 # Depends on files-folders.hurl having run first:
 #   - home folder exists with test1 and test2-renamed

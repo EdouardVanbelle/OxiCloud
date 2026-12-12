@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# OxiCloud – Chunked upload API + dedup check
+# Enoiko – Chunked upload API + dedup check
 # =============================================================
 # Uploads free_video_over_1MB.mp4 (2760653 bytes) in 3 chunks
 # of 1 MiB each via the TUS-like chunked upload API, then:

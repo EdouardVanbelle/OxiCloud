@@ -1,6 +1,6 @@
 # Backend Storage
 
-OxiCloud writes uploaded files to a **backend storage** — the physical place where the bytes actually live. Three kinds are supported:
+Enoiko writes uploaded files to a **backend storage** — the physical place where the bytes actually live. Three kinds are supported:
 
 - **Local disk** — a folder on the server.
 - **S3-compatible** — AWS S3, OVH, MinIO, Backblaze B2, Cloudflare R2, DigitalOcean Spaces, Wasabi.
@@ -21,7 +21,7 @@ OXICLOUD_STORAGE_local_main_BACKEND=local
 OXICLOUD_STORAGE_local_main_ROOT_DIR=/srv/oxicloud
 
 OXICLOUD_STORAGE_s3_prod_BACKEND=s3
-OXICLOUD_STORAGE_s3_prod_S3_BUCKET=my-oxicloud-bucket
+OXICLOUD_STORAGE_s3_prod_S3_BUCKET=my-enoiko-bucket
 OXICLOUD_STORAGE_s3_prod_S3_REGION=gra
 OXICLOUD_STORAGE_s3_prod_S3_ENDPOINT_URL=https://s3.gra.io.cloud.ovh.net
 OXICLOUD_STORAGE_s3_prod_S3_ACCESS_KEY=…
@@ -43,7 +43,7 @@ Any backend can be encrypted at rest by adding an encryption key to it:
 OXICLOUD_STORAGE_s3_prod_ENCRYPTION_KEY=aes-256-gcm:…   # base64 of 32 random bytes
 ```
 
-A key can be generated from **Settings → Storage → Generate key** in the admin panel. Set the same key on a new backend during migration and OxiCloud re-encrypts the data as it copies.
+A key can be generated from **Settings → Storage → Generate key** in the admin panel. Set the same key on a new backend during migration and Enoiko re-encrypts the data as it copies.
 
 The bare shorthand `OXICLOUD_STORAGE_s3_prod_ENCRYPTION_KEY=<key>` (no `aes-256-gcm:` prefix) also works and is treated as AES-256-GCM. Use the explicit form once you have more than one key in the list — see [Rotating an encryption key](#rotating-an-encryption-key) below.
 
@@ -123,7 +123,7 @@ Once a backend is declared, it appears on the admin **Storage** tab as a card:
 Each card has three buttons:
 
 - **Test** — connects to the backend and does a small write / read / delete round-trip. On success it reports the round-trip time. On failure it tells you exactly what went wrong (bad credentials, wrong region, missing permission, unreachable host). Nothing persists on the backend after the test.
-- **Blob consistency** — runs a full integrity audit against that backend. It verifies every file OxiCloud knows about is present on this backend and reports any missing pieces on the Jobs tab.
+- **Blob consistency** — runs a full integrity audit against that backend. It verifies every file Enoiko knows about is present on this backend and reports any missing pieces on the Jobs tab.
 - **Migrate & activate** — visible on non-active backends. Moves all data to this backend and makes it the new active one. Details below.
 
 ## Migrating between backends
@@ -158,7 +158,7 @@ The admin panel refuses to start a migration in two cases:
 
 ### Verifying a migration
 
-After a migration completes, the "Blob consistency" button on the new backend runs a full audit. It walks every file OxiCloud knows about and confirms it's really present on the backend, byte-for-byte. Results appear on the Jobs tab. A clean run confirms the migration was complete.
+After a migration completes, the "Blob consistency" button on the new backend runs a full audit. It walks every file Enoiko knows about and confirms it's really present on the backend, byte-for-byte. Results appear on the Jobs tab. A clean run confirms the migration was complete.
 
 ## Repairing a stuck config
 
@@ -167,16 +167,16 @@ If you rename or remove a backend from `.env` while it was still the active one,
 ```
 active_backend_name = `s3_prod`, but no entry with that name is declared in
 OXICLOUD_STORAGE_ENTRIES. Available: [local_main]. […]
-oxicloud storage select <one-of-the-available-names>
+enoiko storage select <one-of-the-available-names>
 ```
 
 Run the command it suggests to pick a still-declared backend and the server will boot again on the next start:
 
 ```
-oxicloud storage select local_main
+enoiko storage select local_main
 ```
 
-This just updates which backend OxiCloud considers active — it doesn't move any data.
+This just updates which backend Enoiko considers active — it doesn't move any data.
 
 ## Common gotchas
 

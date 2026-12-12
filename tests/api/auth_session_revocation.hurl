@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — revocation stops a session NOW, not at renewal
+# Enoiko — revocation stops a session NOW, not at renewal
 # =============================================================
 # `auth.sessions.revoked` lives on the row holding the REFRESH
 # token, and the auth middleware reads `claims.sid` only to feed

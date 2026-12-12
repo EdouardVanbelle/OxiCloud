@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# OxiCloud – legacy sidecar → blob migration (both import jobs)
+# Enoiko – legacy sidecar → blob migration (both import jobs)
 # =============================================================
 # Exercises `thumb_derived_import` and `thumb_attached_import` end to end,
 # which nothing else does: their unit tests cover only the directory walk,

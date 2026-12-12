@@ -106,7 +106,7 @@ need a special-case branch, not because writers emit them. See § 4.
 ### Fingerprint rendering
 
 Unchanged. V3's `key_fp` is the same `SHA-256(key_material)[..8]`
-colon-hex rendering as V1 — admin panel, boot log, `oxicloud storage
+colon-hex rendering as V1 — admin panel, boot log, `enoiko storage
 fingerprint` CLI, rotate audit lines. Same string means same key
 across V1 and V3.
 
@@ -325,7 +325,7 @@ Each step is independently testable:
   only wins on `comp=1 enc=0` blobs (no help on encrypted drives) and
   needs a manifest-aware wire protocol for range reads and client-side
   integrity verification — that's a sync-client feature (manifest-aware
-  by design), not a compression feature. Reopen when the OxiCloud
+  by design), not a compression feature. Reopen when the Enoiko
   desktop sync client plan lands; until then, serve browsers via
   standard `Content-Encoding`.
 

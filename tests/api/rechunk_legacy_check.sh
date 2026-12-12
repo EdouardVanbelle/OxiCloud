@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# OxiCloud – pre-CDC whole-file blob → CDC chunks (`backend_rechunk`)
+# Enoiko – pre-CDC whole-file blob → CDC chunks (`backend_rechunk`)
 # =============================================================
 # Exercises the `backend_rechunk` job end to end. Nothing else can: the
 # conversion only has anything to do when *legacy* data exists, and a test
@@ -210,7 +210,7 @@ if [[ ! -s "$FIXTURE" ]]; then
   log "generating fixture → $FIXTURE"
   if command -v openssl >/dev/null 2>&1; then
     head -c 3145728 /dev/zero \
-      | openssl enc -aes-256-ctr -pass pass:oxicloud-rechunk-fixture -nosalt 2>/dev/null \
+      | openssl enc -aes-256-ctr -pass pass:enoiko-rechunk-fixture -nosalt 2>/dev/null \
       > "$FIXTURE"
   else
     head -c 3145728 /dev/urandom > "$FIXTURE"

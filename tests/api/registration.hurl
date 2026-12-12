@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — email-only registration (PR 18)
+# Enoiko — email-only registration (PR 18)
 # =============================================================
 # PR 18 makes `password` (and `username`) optional in
 # `POST /api/auth/register`. Email-only signup:

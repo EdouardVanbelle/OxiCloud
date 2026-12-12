@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – D5 drive policies: `forbid_public_links`
+# Enoiko – D5 drive policies: `forbid_public_links`
 # =============================================================
 # Run:
 #   hurl --variables-file tests/api/test.env --file-root tests \
@@ -10,7 +10,7 @@
 #   default-false. The first key shipped is `forbid_public_links`,
 #   which blocks anonymous token-share creation on every resource
 #   in the drive. Enforced at `share_service::create_shared_link`;
-#   mutated by `PATCH /api/drives/{id}/policies` (OxiCloud-admin
+#   mutated by `PATCH /api/drives/{id}/policies` (Enoiko-admin
 #   only — the carve-out closes the self-policing-soft-cap hole
 #   where an owner could disable a policy, share, and re-enable).
 #
@@ -170,7 +170,7 @@ jsonpath "$.forbid_external_sharing"    == false
 jsonpath "$.forbid_cross_drive_move"    == false
 
 
-# Authz gate — negative case. The PATCH is OxiCloud-admin only.
+# Authz gate — negative case. The PATCH is Enoiko-admin only.
 # Anything below admin role gets a 404 (anti-enum — same shape as
 # "drive does not exist", so a probe can't tell apart "no such
 # drive" from "policies are admin-managed").
@@ -772,7 +772,7 @@ HTTP 200
 
 # ─────────────────────────────────────────────────────────────
 # Step 11c — `forbid_owner_role_change` locks the Owner roster
-#            against owner mutation. Only OxiCloud admin can
+#            against owner mutation. Only Enoiko admin can
 #            change the Owner set when this policy is on.
 #
 # Fixture at this point: dp_owner is Owner on the shared drive,

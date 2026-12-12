@@ -1,6 +1,6 @@
 # UI conventions
 
-The rules a surface has to follow to look like the rest of OxiCloud.
+The rules a surface has to follow to look like the rest of Enoiko.
 
 **Why this file exists:** [components.md](/architecture/components) answers
 *what already exists* so nobody writes a second one. This answers *how a

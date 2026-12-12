@@ -18403,7 +18403,7 @@
           },
           "password": {
             "type": "string",
-            "description": "The plain-text app password — shown only ONCE.\nFormat: `enoiko-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX`"
+            "description": "The plain-text app password — shown only ONCE.\nFormat: `oxicloud-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX`"
           },
           "scopes": {
             "type": "string",
@@ -18724,7 +18724,7 @@
           "min_password_length": {
             "type": "integer",
             "format": "int32",
-            "description": "Minimum password length (UTF-8 bytes). Mirrors\n`AuthConfig::min_password_length`, which every server-side\npassword-bearing endpoint uses. The SPA gates submit on the\nsame value so users see the failure instantly instead of\nafter a round-trip. See AtalayaLabs/Enoiko#677.",
+            "description": "Minimum password length (UTF-8 bytes). Mirrors\n`AuthConfig::min_password_length`, which every server-side\npassword-bearing endpoint uses. The SPA gates submit on the\nsame value so users see the failure instantly instead of\nafter a round-trip. See AtalayaLabs/OxiCloud#677.",
             "minimum": 0
           },
           "oidc": {
@@ -19600,7 +19600,7 @@
           },
           "scopes": {
             "type": "string",
-            "description": "Scopes, space- or comma-separated (e.g. `enoiko:files:rw`).\nOmitted means the default set: files, calendar and contacts at\n`:rw`, plus `sharing:ro`."
+            "description": "Scopes, space- or comma-separated (e.g. `oxicloud:files:rw`).\nOmitted means the default set: files, calendar and contacts at\n`:rw`, plus `sharing:ro`."
           }
         }
       },
@@ -20865,7 +20865,7 @@
           },
           "scope": {
             "type": "string",
-            "description": "Scopes, space- or comma-separated (e.g. `enoiko:files:rw`)"
+            "description": "Scopes, space- or comma-separated (e.g. `oxicloud:files:rw`)"
           }
         }
       },
@@ -22270,7 +22270,7 @@
           },
           "token": {
             "type": "string",
-            "description": "The fully-qualified token, e.g. `enoiko:files:rw`.\n\nIncluded so a client can build a scope string without reimplementing\nthe `enoiko:` prefix rule — the namespace exists so Enoiko areas\ncannot collide with OIDC's reserved names, and a client that guesses\nat it gets a value the parser rejects."
+            "description": "The fully-qualified token, e.g. `oxicloud:files:rw`.\n\nIncluded so a client can build a scope string without reimplementing\nthe `oxicloud:` prefix rule — the namespace exists so Enoiko areas\ncannot collide with OIDC's reserved names, and a client that guesses\nat it gets a value the parser rejects."
           }
         }
       },
@@ -22698,7 +22698,7 @@
             }
           }
         ],
-        "description": "Uniform outcome the supervisor logs and stores for every job dispatch.\n\nTwo variants, deliberately. Distinguishing *why* a job failed\n(handler returned Err, `tokio::time::timeout` tripped,\n`catch_unwind` caught a panic) is a **diagnostic** concern — it\nbelongs in a `cause` tracing field the supervisor sets, not in a\ncontrol-flow branch every consumer of `match outcome` has to\nthink about. See `docs/plan/job-registry.md` Part 1 §JobOutcome.\n\n`Ok::count` is the row/record count the job reports as its primary\nscalar (rows scanned, blobs migrated, thumbnails checked). `extra`\nis a free-form JSON blob for job-specific fields the caller wants\nsurfaced to `enoiko::scheduler` log lines."
+        "description": "Uniform outcome the supervisor logs and stores for every job dispatch.\n\nTwo variants, deliberately. Distinguishing *why* a job failed\n(handler returned Err, `tokio::time::timeout` tripped,\n`catch_unwind` caught a panic) is a **diagnostic** concern — it\nbelongs in a `cause` tracing field the supervisor sets, not in a\ncontrol-flow branch every consumer of `match outcome` has to\nthink about. See `docs/plan/job-registry.md` Part 1 §JobOutcome.\n\n`Ok::count` is the row/record count the job reports as its primary\nscalar (rows scanned, blobs migrated, thumbnails checked). `extra`\nis a free-form JSON blob for job-specific fields the caller wants\nsurfaced to `oxicloud::scheduler` log lines."
       },
       "JobParam": {
         "type": "object",

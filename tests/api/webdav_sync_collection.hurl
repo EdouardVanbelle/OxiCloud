@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — WebDAV sync-collection (RFC 6578) for the file surface
+# Enoiko — WebDAV sync-collection (RFC 6578) for the file surface
 # =============================================================
 # Real incremental sync, backed by `storage.folder_sync_changes`
 # (see migrations/20261126000000_folder_sync_changes.sql,

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — CardDAV sync-collection (RFC 6578)
+# Enoiko — CardDAV sync-collection (RFC 6578)
 # =============================================================
 # Real incremental sync for contacts, backed by
 # `carddav.contact_sync_changes` (see

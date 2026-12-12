@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — magic-link login for password users
+# Enoiko — magic-link login for password users
 # =============================================================
 # Regression pin for the `OXICLOUD_AUTH_POLICIES=permit_magic_link_for_password_users`
 # switch. Default eligibility ladder refuses `has_password` accounts

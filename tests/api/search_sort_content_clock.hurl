@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — search's `order_by=modified_at` sorts on the content clock
+# Enoiko — search's `order_by=modified_at` sorts on the content clock
 # =============================================================
 # Covers the §3 bugfix, which shipped without a test.
 #

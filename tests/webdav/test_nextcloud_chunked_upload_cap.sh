@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# OxiCloud — NextCloud chunked upload cap + streaming check
+# Enoiko — NextCloud chunked upload cap + streaming check
 # =============================================================
 # Validates the per-chunk `storage.chunk_max_bytes` cap on the
 # NextCloud-compat chunked-upload surface (`/remote.php/dav/uploads/`),

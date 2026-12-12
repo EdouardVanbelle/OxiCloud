@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Public-link download limits
+# Enoiko — Public-link download limits
 # =============================================================
 # Pins the cap a link owner sets at creation (`max_downloads`):
 #

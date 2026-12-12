@@ -2,7 +2,7 @@
 
 ## Context
 
-OxiCloud runs several fire-and-forget background daemons today, each
+Enoiko runs several fire-and-forget background daemons today, each
 spawned by a service factory in `src/common/di.rs` at startup:
 
 | Service | Cadence | Shape |
@@ -400,7 +400,7 @@ extend it into one.
   interested."* Reactive. Multiple listeners per event type.
   Publish + subscribe API. Fan-out semantics.
 
-Event-reactive work in OxiCloud goes through the existing lifecycle
+Event-reactive work in Enoiko goes through the existing lifecycle
 hooks — `FileLifecycleHook`, `BlobLifecycleHook`,
 `UserLifecycleHook`. Those already support multi-subscription and
 event-typed dispatch. Never add subscription machinery to
@@ -1112,7 +1112,7 @@ alert email on the following:
 - **Any job dispatch returns `JobOutcome::Err`.** Applies to both
   Part 1 handler errors and Part 2 recoverable `RunOutcome::Failed`
   (which translates to `Err` via `run_or_resume`'s bridge). Subject
-  line: `[OxiCloud] Job <name> failed`. Body includes: job name,
+  line: `[Enoiko] Job <name> failed`. Body includes: job name,
   cause (`handler|timeout|panicked`), error message, run_id (Part 2
   only), elapsed_ms, log-timestamp for grep, link to
   `/admin/jobs?highlight=<name>` when the UI lands.
@@ -1258,7 +1258,7 @@ No such need today.
 - **Retention pruning of terminal `recoverable_runs` rows.** Deferred
   until the volume warrants a policy.
 - **Prometheus / OpenMetrics export.** Log-only for now.
-- **Distributed scheduling.** Single-process. If OxiCloud ever runs
+- **Distributed scheduling.** Single-process. If Enoiko ever runs
   multi-node, `SELECT … FOR UPDATE SKIP LOCKED` on the runs table is
   the pattern; not now.
 - **Backfill on startup.** If the process is down when a Part 1 job's

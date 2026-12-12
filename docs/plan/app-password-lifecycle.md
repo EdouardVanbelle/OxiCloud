@@ -768,7 +768,7 @@ So the terminal page stops being a dead end. Today it says the equivalent of
 ```
 Your client is connected.
 
-[Continue to OxiCloud]        [Sign out of this browser]
+[Continue to Enoiko]        [Sign out of this browser]
 ```
 
 **Both affordances, deliberately.** Pairing previously left NO session
@@ -941,7 +941,7 @@ behind the one-click grant the next subsection describes. It is not merely
 that the OIDC path skipped a prompt — it never established a browser
 session at all, and minted the credential itself. Collapsing it into the
 ordinary `WebLogin` result fixed both halves and is what makes the success
-page's "Continue to OxiCloud" possible under SSO.
+page's "Continue to Enoiko" possible under SSO.
 
 **`prepare_oidc_authorize_for_nextcloud` was a 28-line copy** of
 `prepare_oidc_authorize` differing only by passing `Some(token)` instead of
@@ -1091,7 +1091,7 @@ the only lifecycle action a client can trigger. It is broken in two ways
 that this plan's decisions touch directly:
 
 - **it can only revoke NextCloud-format tokens.** `nc_normalize_password`
-  uppercases and strips dashes, so an `oxicloud-`-prefixed credential resolves
+  uppercases and strips dashes, so an `enoiko-`-prefixed credential resolves
   to prefix `OXICLOUD` while those rows store a 17-char lowercase prefix. No
   candidate matches, nothing is revoked. (Side finding from #900.)
 - **it reports success unconditionally.** Three layers: `nc_token_prefix`
@@ -1110,7 +1110,7 @@ success when it matched nothing: a 404, or at minimum an audit line with
 revoked nothing.
 
 The format limitation must be fixed in the same change, or "delete" is still
-a lie for half the credentials: the lookup needs to try the `oxicloud-`
+a lie for half the credentials: the lookup needs to try the `enoiko-`
 prefix form as well as the NextCloud one, rather than normalising everything
 through `nc_normalize_password`.
 

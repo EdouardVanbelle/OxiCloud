@@ -1,10 +1,10 @@
 # File Deduplication
 
-OxiCloud uses **content-defined chunking (CDC)** with **FastCDC** and **BLAKE3** to deduplicate files at the sub-file level. Instead of storing only whole-file blobs, OxiCloud can split a file into variable-size chunks, reuse unchanged chunks across versions, and track the ordered chunk list in PostgreSQL.
+Enoiko uses **content-defined chunking (CDC)** with **FastCDC** and **BLAKE3** to deduplicate files at the sub-file level. Instead of storing only whole-file blobs, Enoiko can split a file into variable-size chunks, reuse unchanged chunks across versions, and track the ordered chunk list in PostgreSQL.
 
 ## How It Works
 
-1. OxiCloud analyzes the uploaded file with FastCDC
+1. Enoiko analyzes the uploaded file with FastCDC
 2. The file is split into variable-size chunks from **64 KB** to **1 MB**, targeting an average of **256 KB**
 3. Each chunk is hashed with **BLAKE3** and checked against the blob index
 4. Only new chunks are written to the blob backend
@@ -41,13 +41,13 @@ In those cases, unchanged chunks can be reused and only the modified portions ne
 
 ## Backward Compatibility
 
-Older uploads stored before CDC are still readable. When OxiCloud does not find a matching manifest row, it falls back to legacy whole-file blob reads.
+Older uploads stored before CDC are still readable. When Enoiko does not find a matching manifest row, it falls back to legacy whole-file blob reads.
 
 ## Cleanup Behavior
 
 When a file is permanently deleted:
 
-1. OxiCloud decrements the manifest reference count
+1. Enoiko decrements the manifest reference count
 2. If the last manifest reference disappears, chunk refcounts are decremented
 3. Chunks with `ref_count = 0` are removed from the blob index and then deleted from the backend
 

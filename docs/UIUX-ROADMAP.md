@@ -1,4 +1,4 @@
-# OxiCloud — Roadmap UI/UX: de 4.8 a 10
+# Enoiko — Roadmap UI/UX: de 4.8 a 10
 
 > Plan de trabajo derivado de la auditoría multi-agente del frontend (`/static`).
 > Cada tarea está anclada a archivos reales. Las fases son secuenciales: **Fase 0
@@ -84,7 +84,7 @@
 
 ### Jerarquía de headings ✅ — cada página con un único h1, sin saltos
 - [x] **f1-h-index** (S) — modal-title `h3→h2` (selector `.modal-header h2,h3` actualizado) → orden `h1→h2→h2`.
-- [x] **f1-h-login** (S) — `<h1 class="sr-only">OxiCloud</h1>` añadido (usa la utilidad `.sr-only` de Fase 0); paneles quedan h2.
+- [x] **f1-h-login** (S) — `<h1 class="sr-only">Enoiko</h1>` añadido (usa la utilidad `.sr-only` de Fase 0); paneles quedan h2.
 - [x] **f1-h-admin** (M) — `<h1 class="sr-only">Admin panel</h1>` añadido; secciones h2, subsecciones h3.
 - [x] **f1-h-profile** (S) — panel de error `h2→h1` (queda h1 propio en cada panel excluyente).
 - [x] **f1-h-rest** (S) — share/device-verify ya tenían h1 (verificado); nextcloud-login/success/error `h2→h1`.
@@ -298,7 +298,7 @@
 - [x] **f3-login-bg** (L) — Fondo del login: gris plano → **gradiente atmosférico** (dos radiales de brand-glow sutil sobre `--color-bg-page`). En dark, el glow cálido sobre el navy se ve premium.
 - [x] **f3-share-bg** (M) — Mismo gradiente en share **y** device-verify (antes `bg-hover` plano) → primera impresión coherente.
 - [x] **f3-card-elevation-ext** (M) — Las 3 tarjetas externas (auth-panel/share-card/dag-card) unificadas a `box-shadow: var(--shadow-xl)` + `border-radius: var(--radius-3xl)`.
-- [x] **f3-share-trust-footer** (M) — Footer estático "🔒 Secured by OxiCloud" en la página de share. _Expiry/password badge dinámicos → follow-up JS._
+- [x] **f3-share-trust-footer** (M) — Footer estático "🔒 Secured by Enoiko" en la página de share. _Expiry/password badge dinámicos → follow-up JS._
 - [x] **f3-logo-motion** (S) — El hover del logo ya respeta reduced-motion (vía el guard global de a11y.css).
 - [~] **f3-share-attribution** (M+S) — **Diferido:** "compartido por" requiere exponerlo en la API (backend Rust) + render.
 - [~] **f3-share-preview** (L) — **Diferido:** preview inline de archivo (JS + thumbnail).

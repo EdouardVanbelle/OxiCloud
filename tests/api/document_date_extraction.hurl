@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – a document's own creation date, end to end
+# Enoiko – a document's own creation date, end to end
 #
 # `storage.content_metadata.created_at` means "the date the bytes
 # claim", whatever the format — not "the EXIF capture date". This

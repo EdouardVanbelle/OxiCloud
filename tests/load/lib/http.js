@@ -1,11 +1,11 @@
-// Shared HTTP helpers for OxiCloud k6 load tests.
+// Shared HTTP helpers for Enoiko k6 load tests.
 // Centralises the base URL and adds the Bearer token + JSON Content-Type
 // headers expected by every protected endpoint.
 
 import http from 'k6/http';
 
 /**
- * Base URL of the OxiCloud server under test.
+ * Base URL of the Enoiko server under test.
  * Read from K6_BASE_URL (set by run.sh), defaulting to the load-suite port.
  */
 export const BASE = __ENV.K6_BASE_URL || 'http://localhost:8088';

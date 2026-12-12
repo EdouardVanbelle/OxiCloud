@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – Files & Folders API end-to-end scenario
+# Enoiko – Files & Folders API end-to-end scenario
 # =============================================================
 # Run:
 #   hurl --variables-file tests/api/test.env --test tests/api/files-folders.hurl
@@ -312,7 +312,7 @@ jsonpath "$.error_type" == "InvalidInput"
 
 
 # ─────────────────────────────────────────────────────────────
-# Step 18 – Upload oxicloud-logo.jpg into the home folder
+# Step 18 – Upload enoiko-logo.jpg into the home folder
 # ─────────────────────────────────────────────────────────────
 POST {{base_url}}/api/files/upload
 Authorization: Bearer {{token}}
@@ -324,7 +324,7 @@ HTTP 201
 [Captures]
 logo_id: jsonpath "$.id"
 [Asserts]
-jsonpath "$.name" == "oxicloud-logo.jpg"
+jsonpath "$.name" == "enoiko-logo.jpg"
 jsonpath "$.mime_type" == "image/jpeg"
 jsonpath "$.folder_id" == {{home_folder_id}}
 
@@ -340,7 +340,7 @@ Authorization: Bearer {{token}}
 HTTP 200
 [Asserts]
 jsonpath "$" count == 1
-jsonpath "$[0].name" == "oxicloud-logo.jpg"
+jsonpath "$[0].name" == "enoiko-logo.jpg"
 jsonpath "$[0].mime_type" == "image/jpeg"
 jsonpath "$[0].category" == "Image"
 

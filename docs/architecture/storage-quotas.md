@@ -1,6 +1,6 @@
 # Storage Quotas
 
-OxiCloud supports per-user storage quotas to limit disk usage.
+Enoiko supports per-user storage quotas to limit disk usage.
 
 ## Enabling Quotas
 

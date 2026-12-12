@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – Derived blobs survive a copy, and are SHARED not duplicated
+# Enoiko – Derived blobs survive a copy, and are SHARED not duplicated
 # =============================================================
 # Guards ONE property, the one that was actually broken:
 #

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# OxiCloud – Storage disk-cleanup verification
+# Enoiko – Storage disk-cleanup verification
 # =============================================================
 # 1. Moves every live file and folder to trash via the REST API.
 # 2. Calls DELETE /api/trash/empty to permanently delete all

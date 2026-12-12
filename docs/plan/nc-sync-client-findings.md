@@ -2,7 +2,7 @@
 
 **Status: open for discussion (2026-10-22).** Found by the
 `tests/nextcloudcmd/` suite, which runs the real Nextcloud sync engine
-(`nextcloudcmd` 3.16.7) against OxiCloud while files change on both sides.
+(`nextcloudcmd` 3.16.7) against Enoiko while files change on both sides.
 F2 and F3 are fixed with that suite; the rest are recorded here so they can
 be decided deliberately instead of patched in passing. F1 (metadata
 operations rewrote a file's mtime and ETag) and F6 (creates ignored
@@ -61,7 +61,7 @@ interval (no re-download results from that). Pinned by
 ## F5 — chunk size not advertised
 
 NC 28+ servers advertise `files.chunked_upload.max_size`, which the client
-reads to size its chunks. OxiCloud does not. With the default
+reads to size its chunks. Enoiko does not. With the default
 `OXICLOUD_DIRECT_PUT_MAX_BYTES` (1 GiB) this does not matter. An operator
 who lowers it — or `OXICLOUD_CHUNK_MAX_BYTES` — below the client's default
 chunk size makes desktop uploads fail with 413, because the client has no

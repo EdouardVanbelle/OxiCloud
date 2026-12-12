@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — metadata mutations must NOT move the content clock
+# Enoiko — metadata mutations must NOT move the content clock
 # =============================================================
 # §1's verification half, which shipped without it: "rename, move,
 # trash, grant and favourite leave the column **untouched** while still

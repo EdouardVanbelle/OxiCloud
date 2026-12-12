@@ -243,7 +243,7 @@ class Dav:
             f"expected one trash entry for {original_location!r}, got "
             f"{[e.trash_original_location for e in self.trash()]}"
         )
-        # OxiCloud restores to the original location and ignores Destination
+        # Enoiko restores to the original location and ignores Destination
         # (pinned in tests/webdav/test_nc_move_copy_delete_trash.sh K2); the
         # header is sent anyway because the NC wire format requires it.
         resp = self.http.request(
@@ -432,7 +432,7 @@ class SyncClient:
         assert self._proc is None, "a sync is already running"
         time.sleep(SETTLE_S)
         self.runs += 1
-        self._name = f"oxicloud-ncc-{uuid.uuid4().hex[:12]}"
+        self._name = f"enoiko-ncc-{uuid.uuid4().hex[:12]}"
         with (self.log_dir / f"sync-{self.runs:03d}.log").open("wb") as log:
             self._proc = subprocess.Popen(
                 self._cmd(self._name, uplimit, downlimit), stdout=log, stderr=subprocess.STDOUT

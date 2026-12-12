@@ -5,7 +5,7 @@
 
 ## Context
 
-Today every resource (folder, file) in OxiCloud has a single user owner
+Today every resource (folder, file) in Enoiko has a single user owner
 recorded directly on the row (`storage.folders.user_id`,
 `storage.files.user_id`). Sharing is layered on top via ReBAC grants in
 `storage.access_grants`. The model is simple and has carried us this far,
@@ -39,7 +39,7 @@ container concept:
 
 The shift is large but the model is well-understood — it's the same
 pattern Google Workspace's Shared Drives and Microsoft SharePoint
-Document Libraries use. OxiCloud users coming from those services will
+Document Libraries use. Enoiko users coming from those services will
 recognise it instantly.
 
 ## Prerequisite — PR D-Prep: `access_grants → role_grants`
@@ -454,7 +454,7 @@ that try to bypass it now hit a DB-level wall.
 | Per-resource grant outward | yes (subject to drive policies) | yes | yes |
 | Cross-drive move | yes (subject to `forbid_cross_drive_move`) | yes | yes |
 | Kind conversion | no — always default-personal | yes → may be promoted to `kind='shared'` later (drops the single-user restriction, picks up members) | no |
-| Change `quota_bytes` | N/A — `drives.quota_bytes` is NULL for personal drives. The envelope is `auth.users.storage_quota_bytes` (admin-only — §7) | N/A — same | **OxiCloud admin only** (not the drive owner — §7) |
+| Change `quota_bytes` | N/A — `drives.quota_bytes` is NULL for personal drives. The envelope is `auth.users.storage_quota_bytes` (admin-only — §7) | N/A — same | **Enoiko admin only** (not the drive owner — §7) |
 
 ### 4. Roles → permission bundles
 
@@ -465,7 +465,7 @@ expansion:
 |---|---|
 | `viewer` | `Read` |
 | `editor` | `Read`, `Create`, `Update`, `Comment` |
-| `owner`  | `Read`, `Create`, `Update`, `Comment`, `Delete`, `Share`, *and* drive-level admin (rename, manage non-Owner members). **Policy mutation and quota mutation are OxiCloud-admin only (§7, §8)** — owners cannot self-grant capacity or relax compliance gates. Owner-role mutations are admin-only when `forbid_owner_role_change` is on (§8). |
+| `owner`  | `Read`, `Create`, `Update`, `Comment`, `Delete`, `Share`, *and* drive-level admin (rename, manage non-Owner members). **Policy mutation and quota mutation are Enoiko-admin only (§7, §8)** — owners cannot self-grant capacity or relax compliance gates. Owner-role mutations are admin-only when `forbid_owner_role_change` is on (§8). |
 
 ### 5. Permission resolution — additive over `role_grants`
 
@@ -590,11 +590,11 @@ Reconciliation runs on the maintenance pool — never blocks
 uploads. Drift between deltas and the sweep is bounded by the
 sweep interval (default 10 min).
 
-#### Quota mutation is OxiCloud-admin only
+#### Quota mutation is Enoiko-admin only
 
 Changing `drives.quota_bytes` (shared drives only) is **not** in
 the drive `owner` role bundle (§4). It requires the tenant-level
-OxiCloud admin role (`auth.users.role = 'admin'`), checked in the
+Enoiko admin role (`auth.users.role = 'admin'`), checked in the
 handler for `PATCH /api/drives/{id}/quota` (the admin gate lives
 on the endpoint even though the URL follows the `/api/drives/`
 prefix — the taxonomy split is by capability, not by URL depth).
@@ -725,9 +725,9 @@ Each drive carries a `policies` JSON object. Six known keys for v1:
 }
 ```
 
-#### Mutation: OxiCloud-admin only
+#### Mutation: Enoiko-admin only
 
-`PATCH /api/drives/{id}/policies` is **OxiCloud-admin only** — the
+`PATCH /api/drives/{id}/policies` is **Enoiko-admin only** — the
 same carve-out that guards `drives.quota_bytes` and
 `users.storage_quota_bytes` (§7). The original design had policies
 owner-mutable, but that made them **self-policing soft caps**: an
@@ -1511,7 +1511,7 @@ Two layers to keep distinct:
 
 **Storage layer — per blob.** Face fingerprints are keyed on
 `blob_hash` (BLAKE3), FK to `storage.blobs.hash`. Fingerprints
-are deterministic from content bytes, and OxiCloud dedups
+are deterministic from content bytes, and Enoiko dedups
 content via blob hash — so a photo uploaded into N drives (or N
 times by N users) produces *one* fingerprint set, computed once,
 reused forever. Cascade-deletes when the blob is GC'd (ref_count
@@ -1757,7 +1757,7 @@ us a real rollback window while the new model bakes in production.
 | **D2 — drive membership API + per-drive trash auth** | `POST /api/drives/{id}/members`, `DELETE`, `PUT` for role changes — thin handlers that translate to `role_grants` INSERT/DELETE/UPDATE with `resource_type='drive'`. `Resource::Drive(Uuid)` (added in D-Prep at the enum level) gets its specialised handler surface here. Shared-drive last-owner protection. Group-as-subject support reuses the existing `subject_groups` machinery. **Personal-drive guards** (`add_member`, `remove_member`, `delete_drive` refuse on `kind='personal'` — see §2). **Per-drive trash authorisation** (§12): trash listing filters by drive(s) the caller can read; trash mutations (send/restore/permanent-delete) require `role='owner'` on the drive; `storage.trash_items` VIEW updated to surface `drive_id`; orphan/aborted-upload sweep becomes per-drive. | Medium |
 | **D3 — group-owned shared drives** | "Create shared drive" flow — admin or group owner triggers, drive created with `kind='shared'`, initial owner row is the group. Group-deletion guard refuses if the group is the last owner of any drive. Drive-rename, drive-delete. | Low |
 | **D4 — per-drive quota** | Move storage accounting off `auth.users.storage_used_bytes` onto `storage.drives.used_bytes`. **Re-point the existing per-user incremental CTE** (introduced in v0.7.0 — see `b5b80549`, `d6987329`) at drive rows; don't reinvent the counting logic. Upload paths check `drive.quota_bytes` instead of (or in addition to) the user's quota for the dual-write window. **Per-chunk incremental quota check on the NC chunked path** (see §13): MKCOL refuses when the drive is already over quota; each PUT chunk runs an O(1) `used + session_so_far + chunk_size > quota` test and refuses with 507 within one chunk of wasted upload. Closes a pre-existing wart where NC clients could upload GB before learning they were over quota. Reconciliation job runs once per day to fix drift. | Medium |
-| **D5 — policies** | JSONB policies column + enforcement at the known callsites. **Mutation is OxiCloud-admin only** (the original "owner-mutable" plan made policies self-policing soft caps — see §8). Five policies in v1: `forbid_public_links`, `forbid_external_sharing`, `forbid_sharing`, `forbid_cross_drive_move`, and `forbid_owner_role_change`. Ship one at a time if you want fine-grained rollout in that order. | Low |
+| **D5 — policies** | JSONB policies column + enforcement at the known callsites. **Mutation is Enoiko-admin only** (the original "owner-mutable" plan made policies self-policing soft caps — see §8). Five policies in v1: `forbid_public_links`, `forbid_external_sharing`, `forbid_sharing`, `forbid_cross_drive_move`, and `forbid_owner_role_change`. Ship one at a time if you want fine-grained rollout in that order. | Low |
 | **D6 — cross-drive move + audit** | Move folder/file between drives (allowed by default; gated by `forbid_cross_drive_move` policy on the source drive). Audit events for every drive lifecycle event (`drive.created`, `drive.member_added`, `drive.member_removed`, `drive.policy_changed`, `drive.deleted`, `resource.moved_between_drives`). | Low |
 | **D7 — back-compat sweep** | Drop `user_id` from `storage.folders` / `storage.files`. Drop dual-write code. Drop or deprecate `auth.users.storage_quota_bytes`. **Provenance columns (`created_by`, `updated_by`) stay** — they were populated from D0 and are now the sole source of authorship signal. | Low — but the point of no return |
 

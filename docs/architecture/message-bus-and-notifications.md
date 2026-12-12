@@ -1,6 +1,6 @@
 # Message Bus & Persistent Notifications
 
-OxiCloud has two coupled subsystems that together power its real-time
+Enoiko has two coupled subsystems that together power its real-time
 UX — a **live message bus** over WebSocket for "something just
 happened, refresh your view", and a **persistent notifications
 table** for "you need to know about this even if you weren't
@@ -341,7 +341,7 @@ first.
 ### Per-tab mode (default)
 
 Every open browser tab holds its own WebSocket to `/api/rt/ws`.
-Simple, uniform, works on every browser OxiCloud supports —
+Simple, uniform, works on every browser Enoiko supports —
 including Safari < 16.4, enterprise Chromium with
 `SharedWorkerAllowed=false`, iOS PWA, and sandboxed iframes.
 

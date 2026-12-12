@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — SSO-only posture: server-side /login 302 + RP-initiated logout
+# Enoiko — SSO-only posture: server-side /login 302 + RP-initiated logout
 # =============================================================
 # Complements tests/oidc/oidc.hurl (which runs with OXICLOUD_AUTH_METHODS
 # accepting password + oidc and never fires the auto-redirect middleware).
@@ -81,7 +81,7 @@ header "Location" == "/api/auth/oidc/authorize"
 #          bounces here on failure (Keycloak returns to
 #          post_logout_redirect_uri with ?error= on some flows); a
 #          middleware that redirected regardless would ping-pong the
-#          browser between OxiCloud and the failing IdP forever.
+#          browser between Enoiko and the failing IdP forever.
 #          Falling through to the SPA lets the login page render the
 #          error banner.
 # ─────────────────────────────────────────────────────────────

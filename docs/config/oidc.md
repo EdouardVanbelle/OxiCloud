@@ -1,24 +1,24 @@
 # OIDC / SSO
 
-OxiCloud supports OpenID Connect for single sign-on with providers like **Keycloak**, **Authentik**, **Authelia**, **Google**, and **Azure AD**.
+Enoiko supports OpenID Connect for single sign-on with providers like **Keycloak**, **Authentik**, **Authelia**, **Google**, and **Azure AD**.
 
 ## How It Works
 
 1. User clicks "Sign in with SSO" on the login page
 2. Browser redirects to the identity provider (IdP)
 3. User authenticates with their existing credentials
-4. IdP redirects back to OxiCloud with an auth code
-5. OxiCloud exchanges the code for user info and issues its own JWT tokens
+4. IdP redirects back to Enoiko with an auth code
+5. Enoiko exchanges the code for user info and issues its own JWT tokens
 
 ## Architecture
 
 OIDC follows the Authorization Code Flow and keeps a clear split between provider communication and local session handling.
 
 - `OidcService` discovers provider metadata, builds authorization URLs, exchanges authorization codes, and validates the token response
-- `AuthApplicationService` coordinates user lookup or auto-provisioning and then issues OxiCloud's own access and refresh tokens
+- `AuthApplicationService` coordinates user lookup or auto-provisioning and then issues Enoiko's own access and refresh tokens
 - the auth handler exposes the public OIDC endpoints under `/api/auth/oidc/*`
 
-After the browser returns from the IdP, OxiCloud does not reuse the provider token for app requests. It converts the identity into its own JWT session model.
+After the browser returns from the IdP, Enoiko does not reuse the provider token for app requests. It converts the identity into its own JWT session model.
 
 ## Configuration
 
@@ -31,7 +31,7 @@ OXICLOUD_OIDC_REDIRECT_URI="https://oxicloud.example.com/api/auth/oidc/callback"
 OXICLOUD_OIDC_SCOPES="openid profile email"
 OXICLOUD_OIDC_FRONTEND_URL="https://oxicloud.example.com"
 OXICLOUD_OIDC_AUTO_PROVISION=true
-OXICLOUD_OIDC_ADMIN_GROUPS="oxicloud-admins"
+OXICLOUD_OIDC_ADMIN_GROUPS="enoiko-admins"
 OXICLOUD_OIDC_PROVIDER_NAME="Authentik"
 ```
 
@@ -94,7 +94,7 @@ This allows one external identity to map to one local user record and supports j
 
 ### Auto-linking existing local users
 
-When `OXICLOUD_OIDC_AUTO_LINK_EMAIL_MATCH=true` (default) and the subject-based lookup misses on an OIDC login, OxiCloud tries to match by the IdP-returned email address instead. If exactly one local user's email matches (under `+alias`-stripping normalization) AND the IdP returned `email_verified=true`, the OIDC identity is auto-linked to that existing user — no admin round-trip, no manual SQL, no self-service flow needed. Great UX for enabling SSO on top of an existing user base.
+When `OXICLOUD_OIDC_AUTO_LINK_EMAIL_MATCH=true` (default) and the subject-based lookup misses on an OIDC login, Enoiko tries to match by the IdP-returned email address instead. If exactly one local user's email matches (under `+alias`-stripping normalization) AND the IdP returned `email_verified=true`, the OIDC identity is auto-linked to that existing user — no admin round-trip, no manual SQL, no self-service flow needed. Great UX for enabling SSO on top of an existing user base.
 
 Refusal cases (fall through to the standard "email already exists" error):
 
@@ -102,7 +102,7 @@ Refusal cases (fall through to the standard "email already exists" error):
 - More than one local user's email normalizes to the same value (rare but possible with `alice@example.com` and `alice+work@example.com`) — refused as `email_ambiguous`.
 - The matched user is already linked to a different OIDC identity — refused as `already_linked_elsewhere`.
 
-Security model: safe under OxiCloud's single-IdP configuration (admin explicitly chose and configured the IdP; the `email_verified` gate means the IdP has vouched for the user's ownership of that email). NOT safe for future multi-IdP federation where any WebFinger-discovered IdP is accepted — deferred to that flow.
+Security model: safe under Enoiko's single-IdP configuration (admin explicitly chose and configured the IdP; the `email_verified` gate means the IdP has vouched for the user's ownership of that email). NOT safe for future multi-IdP federation where any WebFinger-discovered IdP is accepted — deferred to that flow.
 
 For users who need explicit consent for every OIDC link (compliance requirements), set `OXICLOUD_OIDC_AUTO_LINK_EMAIL_MATCH=false`. The self-service link flow (profile page "Connect Single Sign-On" button) remains available regardless.
 
@@ -119,7 +119,7 @@ services:
     environment:
       OXICLOUD_OIDC_ENABLED: "true"
       OXICLOUD_OIDC_ISSUER_URL: "https://keycloak.example.com/realms/your-realm"
-      OXICLOUD_OIDC_CLIENT_ID: "oxicloud"
+      OXICLOUD_OIDC_CLIENT_ID: "enoiko"
       OXICLOUD_OIDC_CLIENT_SECRET: "your-client-secret"
       OXICLOUD_OIDC_REDIRECT_URI: "https://oxicloud.example.com/api/auth/oidc/callback"
       OXICLOUD_OIDC_FRONTEND_URL: "https://oxicloud.example.com"

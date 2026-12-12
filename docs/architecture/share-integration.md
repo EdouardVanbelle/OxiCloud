@@ -1,6 +1,6 @@
 # Share Integration
 
-OxiCloud supports public file and folder sharing through signed share links. A share can be public, password-protected, or time-limited.
+Enoiko supports public file and folder sharing through signed share links. A share can be public, password-protected, or time-limited.
 
 > **Where the role and expiration live now.** Both the granted role and the expiration timestamp are stored on the `storage.role_grants` row that represents the share, not on the share row itself. They are evaluated by the same `AuthorizationEngine` that handles user and group grants — see [ReBAC Authorization](/architecture/rebac-authorization). The `storage.shares` row keeps only the token-side metadata (public token, password hash, item name, access count).
 
@@ -57,14 +57,14 @@ Share metadata is persisted separately from the file content itself. The shared 
 
 1. A user selects a file or folder in the UI
 2. The frontend submits a request to `/api/shares/`
-3. OxiCloud validates the target and requested permissions
+3. Enoiko validates the target and requested permissions
 4. The backend generates a token and public URL
 5. The share metadata is saved and returned to the caller
 
 ### Opening a share link
 
 1. A guest opens `/api/s/{token}`
-2. OxiCloud verifies the token and checks expiration
+2. Enoiko verifies the token and checks expiration
 3. If the share is password protected, the client verifies the password first
 4. Access is counted and the shared resource is returned according to the granted permissions
 

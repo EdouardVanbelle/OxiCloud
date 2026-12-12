@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Full k6 load-test runner.
-# Starts postgres + OxiCloud server, seeds fixtures, runs k6 scenarios,
+# Starts postgres + Enoiko server, seeds fixtures, runs k6 scenarios,
 # compares results against baseline/load.json, tears everything down.
 #
 # Usage (from repo root):
@@ -47,7 +47,7 @@ command -v node >/dev/null 2>&1 || die "node >= 18 is required for compare.mjs"
 SERVER_PID=""
 cleanup() {
   if [[ -n "$SERVER_PID" ]]; then
-    log "Stopping OxiCloud server (pid $SERVER_PID)..."
+    log "Stopping Enoiko server (pid $SERVER_PID)..."
     kill "$SERVER_PID" 2>/dev/null || true
     wait "$SERVER_PID" 2>/dev/null || true
   fi
@@ -57,7 +57,7 @@ trap cleanup EXIT
 
 bash "$COMMON/spawn-db.sh"
 
-# NOTE: do NOT run init-test-schema.sh here. The OxiCloud server applies
+# NOTE: do NOT run init-test-schema.sh here. The Enoiko server applies
 # sqlx migrations on startup; applying them via raw psql first leaves the
 # server's _sqlx_migrations tracking table empty, which makes the second
 # pass try to re-ALTER tables that already have the column (e.g. migration
@@ -81,22 +81,22 @@ OXICLOUD_BIN="$TARGET_DIR/$BUILD_TARGET/oxicloud"
 SEED_BIN="$TARGET_DIR/$BUILD_TARGET/load-seed"
 
 # Build both bins in one invocation. `load_seed_bin` is an empty marker
-# feature that gates the load-seed bin without affecting oxicloud's dep
-# graph, so cargo plans a single workspace build and oxicloud compiles
+# feature that gates the load-seed bin without affecting enoiko's dep
+# graph, so cargo plans a single workspace build and enoiko compiles
 # exactly once. (See Cargo.toml comments on `load_seed_bin`.)
 if [[ ! -x "$OXICLOUD_BIN" || ! -x "$SEED_BIN" ]]; then
-  log "Building OxiCloud + load-seed ($BUILD_TARGET)..."
+  log "Building Enoiko + load-seed ($BUILD_TARGET)..."
   if [[ "$BUILD_TARGET" == "release" ]]; then
-    cargo build --release --features load_seed_bin --bin oxicloud --bin load-seed
+    cargo build --release --features load_seed_bin --bin enoiko --bin load-seed
   else
-    cargo build --features load_seed_bin --bin oxicloud --bin load-seed
+    cargo build --features load_seed_bin --bin enoiko --bin load-seed
   fi
 fi
 
 # Start the server FIRST so its sqlx::migrate! populates _sqlx_migrations
 # against the clean DB. The seeder then runs against the migrated schema
 # while the server is still alive (it issues plain INSERTs, no DDL).
-log "Starting OxiCloud server ($BUILD_TARGET) on port $SERVER_PORT..."
+log "Starting Enoiko server ($BUILD_TARGET) on port $SERVER_PORT..."
 "$OXICLOUD_BIN" &
 SERVER_PID=$!
 wait_for_http "$base_url/ready" 120

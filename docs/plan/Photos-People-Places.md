@@ -16,7 +16,7 @@ This plan adds, in three phases:
 1. **Places** — a map of geotagged photos. *Most of the data already exists.*
 2. **People** — face detection, embedding, identity clustering ("like Apple/Google Photos").
 
-All work follows OxiCloud conventions: hexagonal layering, **AuthZ enforced only in the
+All work follows Enoiko conventions: hexagonal layering, **AuthZ enforced only in the
 application service layer** via `*_with_perms(caller_id)` methods calling
 `AuthorizationEngine::require(...)`, **audit logging on every denial**
 (`target: "audit"`), feature flags (`OXICLOUD_ENABLE_*`), native `UUID` columns, sqlx
@@ -109,7 +109,7 @@ migrations, and a **vanilla-JS / vanilla-CSS** frontend (design tokens from
 **Map (no third-party APIs, self-host, extreme perf):**
 - **Engine:** MapLibre GL JS v5 (BSD-3, WebGL2, vendorable UMD, no framework).
 - **Basemap:** self-hosted **Protomaps `.pmtiles`** (single file) served by Axum via the
-  **`pmtiles`** Rust crate over HTTP Range — OxiCloud serves its own basemap. Global
+  **`pmtiles`** Rust crate over HTTP Range — Enoiko serves its own basemap. Global
   z0–6 ≈ 60 MB; regional extracts on demand; planet ≈ 120 GB.
 - **Clustering:** client-side **Supercluster** (MapLibre `cluster: true`, in a web worker)
   up to ~100k points; beyond that, **plain-SQL grid/geohash aggregation** by zoom+bbox —
@@ -230,7 +230,7 @@ from "skipped" to "decode error". `image/avif` is absent for the same reason.
 per AGENTS.md, and worse than GPL for this project specifically: §13
 triggers on *network interaction*, which is what a self-hosted server
 serving thumbnails over HTTP does. The commercial option (they advertise
-$1 startup licences) does not rescue it — OxiCloud is self-hosted, so
+$1 startup licences) does not rescue it — Enoiko is self-hosted, so
 **every operator** would need their own licence, which is exactly the
 "no feature gated behind a licence key" prohibition, pushed onto users.
 

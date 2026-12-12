@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – same-content rewrite must not leak a blob reference
+# Enoiko – same-content rewrite must not leak a blob reference
 # =============================================================
 # Regression test for the `manifest_refcount_mismatch` findings on
 # Ed's live S3 deployment (2026-09), traced to one guard in

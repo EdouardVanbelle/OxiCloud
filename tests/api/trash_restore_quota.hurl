@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — trash restore honours drive quota
+# Enoiko — trash restore honours drive quota
 # =============================================================
 # Pin for the restore-into-over-quota case: a user trashes an
 # item while the drive is within budget, the drive subsequently

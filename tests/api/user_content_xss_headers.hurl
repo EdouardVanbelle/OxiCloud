@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — stored XSS via user-uploaded HTML / SVG (user report)
+# Enoiko — stored XSS via user-uploaded HTML / SVG (user report)
 #
 # A user reported that uploading an .html file and opening it inline
 # executed its script. Confirmed:

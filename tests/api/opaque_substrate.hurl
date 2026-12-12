@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — OPAQUE aPAKE (Phase 0 substrate) — inertness smoke
+# Enoiko — OPAQUE aPAKE (Phase 0 substrate) — inertness smoke
 # =============================================================
 # The full OPAQUE handshake is NOT testable in Hurl (every message
 # contains session-random OPRF blinding + AKE nonces that can't be

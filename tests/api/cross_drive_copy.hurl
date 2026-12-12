@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — D6 cross-drive COPY + drive_id resolution
+# Enoiko — D6 cross-drive COPY + drive_id resolution
 # =============================================================
 # Run:
 #   hurl --variables-file tests/api/test.env --file-root tests \

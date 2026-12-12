@@ -52,6 +52,12 @@ env:
   # `ghcr.io/enoiko/enoiko` with no config at all — and a fork of THIS
   # repo opting in via `vars.ENABLE_DOCKER_PUBLISH=true` lands in its own
   # namespace, unchanged.
+  # A DEFAULT ONLY — `build-and-push` recomputes it lowercased.
+  # OCI repository names must be lowercase and
+  # `github.repository_owner` preserves the owner's casing, so an
+  # owner like `Enoiko` yields `ghcr.io/Enoiko/enoiko`, which docker
+  # rejects outright. Actions expressions have no `tolower()`, so the
+  # fix has to be a shell step.
   GHCR_REGISTRY_IMAGE: ghcr.io/${{ github.repository_owner }}/enoiko
 
 # Cancel superseded `:main` builds if commits land in quick succession
@@ -131,7 +137,7 @@ jobs:
     #    skipped; the result check still blocks on real failures.
     #
     # 2. Publishing is enabled for THIS repo. Canonical
-    #    `AtalayaLabs/Enoiko` always publishes. Forks stay quiet by
+    #    `enoiko/enoiko` always publishes. Forks stay quiet by
     #    default (no accidental GHCR packages / wasted CI minutes when
     #    someone forks just to read code); a fork owner who wants to
     #    test-publish sets `ENABLE_DOCKER_PUBLISH=true` under
@@ -139,7 +145,7 @@ jobs:
     if: |
       always() &&
       (needs.test.result == 'success' || needs.test.result == 'skipped') &&
-      (github.repository == 'AtalayaLabs/Enoiko' || vars.ENABLE_DOCKER_PUBLISH == 'true')
+      (github.repository == 'enoiko/enoiko' || vars.ENABLE_DOCKER_PUBLISH == 'true')
     permissions:
       contents: read
       packages: write
@@ -151,6 +157,17 @@ jobs:
     env:
       HAS_DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN != '' }}
     steps:
+      # OCI repository names must be lowercase, and `${OWNER,,}` is the
+      # only way to get there: Actions expressions cannot lowercase, so the
+      # workflow-level default above is wrong for any owner with a capital
+      # letter — `Enoiko/enoiko` among them. Writing to $GITHUB_ENV
+      # overrides that default for the rest of this job.
+      - name: Resolve image names (OCI requires lowercase)
+        env:
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          echo "GHCR_REGISTRY_IMAGE=ghcr.io/${OWNER,,}/enoiko" >> "$GITHUB_ENV"
+          echo "resolved GHCR image: ghcr.io/${OWNER,,}/enoiko"
       - name: Checkout
         uses: actions/checkout@v4
         with:

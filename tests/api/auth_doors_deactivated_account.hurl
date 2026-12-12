@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — every login door refuses a deactivated account
+# Enoiko — every login door refuses a deactivated account
 # =============================================================
 # A cross-cutting gate pin, in the role AGENTS.md gives
 # `external_users.hurl`: one file asserting ONE property across

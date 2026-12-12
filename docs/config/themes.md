@@ -23,7 +23,7 @@ Put all your CSS in `index.css`, for example:
 ```
 
 Use `resources/themes/tokens.css` as a reference for variables. No build step is
-needed: OxiCloud serves `index.css` unchanged and does not load sibling files.
+needed: Enoiko serves `index.css` unchanged and does not load sibling files.
 Images and fonts must already be publicly available; theme folders are not asset hosts.
 Relative URLs resolve against `/themes/active.css` (under the deployment's base
 path), not against the theme folder. Do not put secrets in CSS: the active
@@ -98,7 +98,7 @@ frontend and server. Installed `index.css` files instead require only a catalogu
 refresh. Structural tokens and accessibility overrides remain in the frontend's
 `base/variables.css` and `base/a11y.css`. Prefer overriding semantic tokens;
 component selectors depend on application markup and may need updates between
-releases. OxiCloud does not validate CSS syntax or guarantee contrast for custom
+releases. Enoiko does not validate CSS syntax or guarantee contrast for custom
 themes. Test light, dark, system and increased-contrast modes.
 
 The loader bounds and reads files at startup or explicit refresh. `ThemeService`

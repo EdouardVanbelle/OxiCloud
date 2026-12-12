@@ -1,12 +1,12 @@
-# What is OxiCloud?
+# What is Enoiko?
 
-OxiCloud is a self-hosted cloud platform written in Rust. It provides file storage, calendar sync (CalDAV), contacts sync (CardDAV), and office document editing (WOPI) — all from a single binary.
+Enoiko is a self-hosted cloud platform written in Rust. It provides file storage, calendar sync (CalDAV), contacts sync (CardDAV), and office document editing (WOPI) — all from a single binary.
 
-NextCloud was too slow on a home server. So OxiCloud was built to run on minimal hardware and stay out of the way.
+NextCloud was too slow on a home server. So Enoiko was built to run on minimal hardware and stay out of the way.
 
-## OxiCloud vs NextCloud
+## Enoiko vs NextCloud
 
-| Metric | OxiCloud | NextCloud |
+| Metric | Enoiko | NextCloud |
 |--------|----------|-----------|
 | **Language** | Rust (compiled, zero-cost abstractions) | PHP (interpreted) |
 | **Docker image** | ~40 MB (Alpine, static binary) | ~1 GB+ (Apache + PHP + modules) |
@@ -21,21 +21,21 @@ NextCloud was too slow on a home server. So OxiCloud was built to run on minimal
 | **WOPI** | Built-in | Via apps |
 | **OIDC / SSO** | Built-in | Via apps |
 
-> NextCloud is a mature, feature-rich ecosystem. OxiCloud targets users who prioritise raw performance, simplicity, and low resource usage over plugin breadth.
+> NextCloud is a mature, feature-rich ecosystem. Enoiko targets users who prioritise raw performance, simplicity, and low resource usage over plugin breadth.
 
 ## Data integrity
 
-A storage product is only as good as its ability to never lose or corrupt your bytes. OxiCloud takes that promise literally and backs it with a set of **consistency jobs** that run quietly in the background.
+A storage product is only as good as its ability to never lose or corrupt your bytes. Enoiko takes that promise literally and backs it with a set of **consistency jobs** that run quietly in the background.
 
 Each job inspects a different slice of your deployment — the files you've uploaded, the folders you've organised them into, the drives you share with teammates, the memberships of your groups, the blobs backing content-addressable deduplication — and reports any discrepancy it finds. By default these checks are **discovery-only**: nothing is changed on disk, nothing is deleted, nothing is repaired unless you explicitly ask for it. Findings surface in the admin dashboard with enough context for you to decide what to do.
 
-When something goes wrong — a job hits an unexpected error, or a run surfaces inconsistencies worth your attention — OxiCloud can **notify operators** through email or a webhook. You pick the channels and the severity threshold; the server routes alerts accordingly. You can be away from the dashboard for weeks at a time and still hear from the system the moment it needs you.
+When something goes wrong — a job hits an unexpected error, or a run surfaces inconsistencies worth your attention — Enoiko can **notify operators** through email or a webhook. You pick the channels and the severity threshold; the server routes alerts accordingly. You can be away from the dashboard for weeks at a time and still hear from the system the moment it needs you.
 
-The alternative — hoping nothing ever drifts and discovering a corrupted file months later — is not a hosting posture OxiCloud is willing to take.
+The alternative — hoping nothing ever drifts and discovering a corrupted file months later — is not a hosting posture Enoiko is willing to take.
 
 ## Testing
 
-OxiCloud ships with approximately **4,500 automated tests** that run on every change. They span every layer of the stack, from the smallest Rust function to full browser-driven user journeys:
+Enoiko ships with approximately **4,500 automated tests** that run on every change. They span every layer of the stack, from the smallest Rust function to full browser-driven user journeys:
 
 - **~1,258 Rust unit tests** — pure-logic checks on domain entities, services, parsers, and policy engines
 - **~101 Rust integration tests** — service-layer flows against a real PostgreSQL database

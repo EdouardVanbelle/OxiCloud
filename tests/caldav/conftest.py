@@ -25,7 +25,7 @@ import pytest
 # Silence pycaldav's chatty logging during test setup.
 #
 # python-caldav's `make_calendar()` internally does MKCALENDAR +
-# PROPPATCH-displayname. OxiCloud's MKCALENDAR assigns its own
+# PROPPATCH-displayname. Enoiko's MKCALENDAR assigns its own
 # server-side UUID (spec deviation, see fresh_calendar fixture),
 # so the follow-up PROPPATCH lands on a URL the server doesn't
 # know → 500 / 404. pycaldav catches and moves on ("calendar
@@ -120,7 +120,7 @@ def fresh_calendar(dav_client: caldav.DAVClient):
     workers (`pytest -n auto` in the future) don't collide, and every
     test teardown drops the calendar — no cross-test bleed.
 
-    Server-URL rebind: OxiCloud's MKCALENDAR assigns its own UUID and
+    Server-URL rebind: Enoiko's MKCALENDAR assigns its own UUID and
     ignores the URL slug the client PUT to (design choice — the URL
     slug becomes the display name when the request body is empty; the
     canonical URL is `/caldav/<server-uuid>/`). python-caldav's
@@ -181,7 +181,7 @@ def make_addressbook(dav_client: caldav.DAVClient, carddav_url: str) -> str:
     """Create an address book and return its server-authoritative URL
     (string, trailing `/`). The caller deletes it.
 
-    OxiCloud's MKCOL assigns its own UUID and ignores the URL slug we PUT
+    Enoiko's MKCOL assigns its own UUID and ignores the URL slug we PUT
     to (RFC 6352 leaves this implementation-defined), so the slug URL is
     NOT the book's URL. Discover the canonical one via PROPFIND Depth 1 on
     the CardDAV root and match by displayname. Shared by the

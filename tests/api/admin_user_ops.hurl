@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Baseline: admin user-mutation surface
+# Enoiko — Baseline: admin user-mutation surface
 # =============================================================
 # Exercises the cluster of admin-only `PUT /api/admin/users/{id}/*`
 # endpoints that operators rely on for incident response:

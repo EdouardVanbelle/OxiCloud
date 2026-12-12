@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — NC multi-drive MOVE destination-prefix regressions
+# Enoiko — NC multi-drive MOVE destination-prefix regressions
 # =============================================================
 # Regression coverage for two sibling bugs discovered 2026-07-12
 # when the multi-drive `admin~{drive-uuid}` credential shape was

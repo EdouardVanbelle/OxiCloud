@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — a recursive copy preserves each file's type rank
+# Enoiko — a recursive copy preserves each file's type rank
 # =============================================================
 # Guards the defect fixed by
 # `migrations/20261103000009_copy_folder_tree_category_order.sql`.

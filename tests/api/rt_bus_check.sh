@@ -4,7 +4,7 @@
 #
 # Hurl is HTTP-only and cannot open a WebSocket, so the WS half of the test
 # runs through `rt-hurl-helper` (a small Rust bin gated on `test_utils`).
-# This script orchestrates it against a live oxicloud server: bootstraps
+# This script orchestrates it against a live enoiko server: bootstraps
 # state with curl, exercises the bus, asserts on the helper's JSON output.
 #
 # Nine scenarios:
@@ -1170,7 +1170,7 @@ log "S17 OK"
 # Two sockets, one user, one .md file. Socket B subscribes to
 # `collab:<file_id>` and touches a ready-file the moment the server
 # ack's it. Socket A then subscribes AND fires a `0x01` UPDATE frame
-# whose payload is a Yjs update that inserts "Hello OxiCloud from S18"
+# whose payload is a Yjs update that inserts "Hello Enoiko from S18"
 # at position 0. The server's `CollabSessionService::apply_update`
 # broadcasts the raw update bytes on its per-actor outbox, and the
 # WS forwarder task installed for socket B's subscription pipes them
@@ -1210,7 +1210,7 @@ rm -f "$upload_resp"
 [[ -n "$s18_file_id" && "$s18_file_id" != "null" ]] \
   || die "S18: could not extract file id from upload response"
 
-s18_content="Hello OxiCloud from S18"
+s18_content="Hello Enoiko from S18"
 ready_s18="$(mktemp -t rtbus_s18_ready.XXXXXX)"; rm -f "$ready_s18"
 
 # Socket B — listener. Blocks on inbound 0x01 with matching file_id.
@@ -1437,7 +1437,7 @@ log "S20 OK (seed_bytes=$seed_bytes, sync-step-2 payload_len=$payload_len)"
 # ── Scenario 21 — Debounced flush-to-blob (C7 write side) ───────────────────
 # End-to-end proof that the writer bridge is wired:
 #   1. Upload a .md whose blob content is known ("seed").
-#   2. Open a collab session and write "Hello OxiCloud from S21" via the
+#   2. Open a collab session and write "Hello Enoiko from S21" via the
 #      fanout-write helper — this fires the actor's apply_update
 #      which arms the debouncer.
 #   3. Wait past the idle threshold (200 ms from server.env → give
@@ -1485,7 +1485,7 @@ rm -f "$upload_resp"
 [[ -n "$s21_mtime_before" && "$s21_mtime_before" != "null" ]] \
   || die "S21: upload response carried no modified_at"
 
-s21_content="Hello OxiCloud from S21"
+s21_content="Hello Enoiko from S21"
 if ! "$HELPER_BIN" collab-fanout-write \
      --url "$ws_url" \
      --token "$user1_token" \
@@ -1566,7 +1566,7 @@ s22_file_id=$(jq -r '.id' "$upload_resp")
 rm -f "$upload_resp"
 [[ -n "$s22_file_id" && "$s22_file_id" != "null" ]] || die "S22: could not extract file id"
 
-s22_content="Hello OxiCloud from S22"
+s22_content="Hello Enoiko from S22"
 # The write happens INSIDE the collab-flush invocation below, on the same
 # connection — deliberately, and it is what makes `flushed:true` assertable.
 #
@@ -1653,7 +1653,7 @@ log "S22 OK"
 # job pipeline (not just the service-level `gc_stale` method covered
 # by unit tests):
 #
-#   1. Upload an empty .md, write "Hello OxiCloud from S23" via
+#   1. Upload an empty .md, write "Hello Enoiko from S23" via
 #      collab, `rt.collab_flush` so the blob carries the CRDT text.
 #   2. Wait past the shrunken TTL (server.env sets IDLE_TTL_SECONDS=1;
 #      2 s here is 2× headroom for a slow runner).
@@ -1690,7 +1690,7 @@ s23_file_id=$(jq -r '.id' "$upload_resp")
 rm -f "$upload_resp"
 [[ -n "$s23_file_id" && "$s23_file_id" != "null" ]] || die "S23: could not extract file id"
 
-s23_content="Hello OxiCloud from S23"
+s23_content="Hello Enoiko from S23"
 if ! "$HELPER_BIN" collab-fanout-write \
      --url "$ws_url" --token "$user1_token" \
      --file "$s23_file_id" --content "$s23_content" \

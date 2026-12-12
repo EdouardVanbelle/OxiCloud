@@ -409,12 +409,12 @@ fn section_v1() {
     // A contact WITHOUT full_name (exercises the FN fallback), with a
     // multi-line-free NOTE (the common case) and a REV stamp.
     let c = BenchContact {
-        uid: "c-round19@oxicloud.test".into(),
+        uid: "c-round19@enoiko.test".into(),
         first_name: Some("Ada".into()),
         last_name: Some("Lovelace".into()),
         full_name: None,
         email: vec![
-            ("home".into(), "ada@oxicloud.test".into()),
+            ("home".into(), "ada@enoiko.test".into()),
             ("work".into(), "a.lovelace@work.test".into()),
         ],
         notes: Some("Met at the analytical-engine expo; follow up re: punch cards.".into()),

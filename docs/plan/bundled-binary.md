@@ -2,13 +2,13 @@
 
 ## Context
 
-Users have asked for a way to run OxiCloud without Docker — a plain
+Users have asked for a way to run Enoiko without Docker — a plain
 binary. Today `release.yml` only creates a GitHub Release with notes;
 no binary is attached. The Docker workflow (`docker-publish.yml`) ships
 multi-arch images, but that's a separate audience.
 
 The blocker for a "just download and run" experience is that the
-`oxicloud` binary depends on the SvelteKit build output (`static-dist/`
+`enoiko` binary depends on the SvelteKit build output (`static-dist/`
 under `<static_path>/static-dist/`, resolved by
 `src/interfaces/web/mod.rs::resolve_static_path` at boot). Two files
 to distribute per platform is friction; a single self-contained binary
@@ -24,12 +24,12 @@ The ask has two parts:
 
 The intended outcome: a `v0.9.0` release attaches **4 musl-static
 tarballs** (Linux amd64/arm64 + macOS Intel/Apple Silicon), each
-~15-30 MB, containing a **single `oxicloud` binary** with assets +
+~15-30 MB, containing a **single `enoiko` binary** with assets +
 operator tools + one-off migrations all baked in. User extracts the
 tarball, sets `DATABASE_URL`, runs `./oxicloud` — server up.
-Subcommands (`oxicloud opaque setup`, `oxicloud migrate
+Subcommands (`enoiko opaque setup`, `enoiko migrate
 nfc-filenames --dry-run`) provide operator access to the same tools
-currently split across `oxicloud-cli` and `migrate-nfc-filenames`.
+currently split across `enoiko-cli` and `migrate-nfc-filenames`.
 
 Design shape (confirmed 2026-08-27):
 
@@ -39,7 +39,7 @@ Design shape (confirmed 2026-08-27):
   compression** — smaller binary
 - **`bundled-assets` is opt-in** — default `cargo build` unchanged;
   `just dev` still uses the filesystem `ServeDir` with Vite HMR
-- **Single unified binary** — `oxicloud`, `oxicloud-cli`, and
+- **Single unified binary** — `enoiko`, `enoiko-cli`, and
   `migrate-nfc-filenames` collapse into one clap-driven executable
   with implicit-server default (backwards compat with existing Docker
   CMD / systemd units)
@@ -50,16 +50,16 @@ From `Cargo.toml` + `src/bin/`:
 
 | Binary | Path | Purpose | Ship to end users? |
 |---|---|---|---|
-| `oxicloud` | `src/main.rs` (implicit) | Server | **YES** |
-| `oxicloud-cli` | `src/bin/oxicloud-cli.rs` | Operator toolbox (`opaque setup/reset`) | **MERGED** — absorbed into `oxicloud` per Deliverable 1b |
-| `migrate-nfc-filenames` | `src/bin/migrate-nfc-filenames.rs` | One-off filename migration (historical, June 2026 fix) | **MERGED** — absorbed into `oxicloud migrate nfc-filenames` per Deliverable 1a→1b |
+| `enoiko` | `src/main.rs` (implicit) | Server | **YES** |
+| `enoiko-cli` | `src/bin/oxicloud-cli.rs` | Operator toolbox (`opaque setup/reset`) | **MERGED** — absorbed into `enoiko` per Deliverable 1b |
+| `migrate-nfc-filenames` | `src/bin/migrate-nfc-filenames.rs` | One-off filename migration (historical, June 2026 fix) | **MERGED** — absorbed into `enoiko migrate nfc-filenames` per Deliverable 1a→1b |
 | `generate-openapi` | `src/bin/generate-openapi.rs` | Regenerate `resources/gen/openapi.json` | NO — dev tool, gate behind `dev_tools` feature |
 | `opaque-hurl-helper` | `src/bin/opaque-hurl-helper.rs` | Hurl test companion (OPRF client) | NO — gate behind `test_utils` feature |
 | `dpop-hurl-helper` | `src/bin/dpop-hurl-helper.rs` | Hurl test companion (ES256 DPoP proof) | NO — gate behind `test_utils` feature |
 | `load-seed` | `src/bin/load-seed.rs` | Test fixture seeder | Already gated behind `load_seed_bin` feature ✅ |
 
 After Deliverables 1 + 1a + 1b, `cargo build --release --bins`
-produces exactly ONE binary: `oxicloud`. That single binary ships in
+produces exactly ONE binary: `enoiko`. That single binary ships in
 the tarball and in the Docker image.
 
 ## Deliverables
@@ -94,7 +94,7 @@ path = "src/bin/generate-openapi.rs"
 required-features = ["dev_tools"]      # NEW gate — `just openapi` flips it
 
 # [[bin]] name = "migrate-nfc-filenames"    ← DELETED per Deliverable 1a
-# [[bin]] name = "oxicloud-cli"             ← DELETED per Deliverable 1b
+# [[bin]] name = "enoiko-cli"             ← DELETED per Deliverable 1b
 ```
 
 Existing invocations that need adjustment:
@@ -108,10 +108,10 @@ Existing invocations that need adjustment:
   branch)
 
 After these edits + Deliverables 1a + 1b: `cargo build --release --bins`
-produces exactly ONE binary — `oxicloud`. Everything else falls out of
+produces exactly ONE binary — `enoiko`. Everything else falls out of
 the default build set.
 
-### 1a. Merge `migrate-nfc-filenames` into `oxicloud-cli`
+### 1a. Merge `migrate-nfc-filenames` into `enoiko-cli`
 
 The standalone `migrate-nfc-filenames` binary is a June-2026 one-off:
 it cleans up NFD/NFC filename collisions in databases populated
@@ -120,7 +120,7 @@ before the write-time fix (`normalize_storage_name()` at
 `src/infrastructure/repositories/pg/file_blob_read_repository.rs:1062`).
 New installs never need it; only pre-June 2026 databases do.
 
-`oxicloud-cli`'s header docstring (`src/bin/oxicloud-cli.rs:20-23`)
+`enoiko-cli`'s header docstring (`src/bin/oxicloud-cli.rs:20-23`)
 already documents the growth pattern for absorbing tools like this:
 
 > *"each new domain gets its own module below (e.g. `mod opaque`)
@@ -129,8 +129,8 @@ already documents the growth pattern for absorbing tools like this:
 > so a future extraction is a file move."*
 
 Note: this Deliverable is an intermediate step. Deliverable 1b then
-absorbs `oxicloud-cli` itself into `oxicloud`, so the final CLI form
-becomes `oxicloud migrate nfc-filenames --dry-run` — but 1a lands
+absorbs `enoiko-cli` itself into `enoiko`, so the final CLI form
+becomes `enoiko migrate nfc-filenames --dry-run` — but 1a lands
 first so the migration logic is proven inside the clap subcommand
 tree before the main-binary merge.
 
@@ -147,13 +147,13 @@ Edits:
   comment at :170, `COPY --chmod=755 --from=app` at :173).
 - **Update `docs/plan/benchmake-and-performance-tracking.md`** — 2
   references to `migrate-nfc-filenames` at lines :44 and :161. Reword
-  to reference `oxicloud-cli migrate nfc-filenames` (or, after 1b,
-  `oxicloud migrate nfc-filenames`) and update the Cargo.toml
+  to reference `enoiko-cli migrate nfc-filenames` (or, after 1b,
+  `enoiko migrate nfc-filenames`) and update the Cargo.toml
   placement example.
 - **Any operator runbook** that documents `docker exec <container>
   migrate-nfc-filenames --dry-run` becomes `docker exec <container>
-  oxicloud-cli migrate nfc-filenames --dry-run` (intermediate) then
-  `docker exec <container> oxicloud migrate nfc-filenames --dry-run`
+  enoiko-cli migrate nfc-filenames --dry-run` (intermediate) then
+  `docker exec <container> enoiko migrate nfc-filenames --dry-run`
   after 1b.
 
 Effort: ~1.5 hours mechanical. Extracts the "should the tarball ship
@@ -165,10 +165,10 @@ Future v1.0 removal path (deferred): delete `mod migrate` block + one
 enum variant + docs. Much cleaner than removing a whole `.rs` file +
 Cargo entry + Dockerfile refs.
 
-### 1b. Merge `oxicloud-cli` into `oxicloud`
+### 1b. Merge `enoiko-cli` into `enoiko`
 
 Single binary — server + operator tools + migrations — with an
-**implicit-server** subcommand tree. `oxicloud` with no arguments
+**implicit-server** subcommand tree. `enoiko` with no arguments
 starts the server (backwards compat with existing Docker CMD /
 systemd units / user configs). Subcommands add operator actions on
 top.
@@ -176,33 +176,33 @@ top.
 After merge, the CLI shape is:
 
 ```
-$ oxicloud --help
-Usage: oxicloud [OPTIONS] [COMMAND]
+$ enoiko --help
+Usage: enoiko [OPTIONS] [COMMAND]
 
 Commands:
     opaque      OPAQUE aPAKE substrate management
     migrate     One-time data migrations
 
-If no command is given, oxicloud starts the server (see docs/config).
+If no command is given, enoiko starts the server (see docs/config).
 ```
 
 Concrete forms:
 
-- `oxicloud` — start server (unchanged)
-- `oxicloud opaque setup` — was `oxicloud-cli opaque setup`
-- `oxicloud opaque reset --user alice --dry-run` — was `oxicloud-cli
+- `enoiko` — start server (unchanged)
+- `enoiko opaque setup` — was `enoiko-cli opaque setup`
+- `enoiko opaque reset --user alice --dry-run` — was `enoiko-cli
   opaque reset ...`
-- `oxicloud migrate nfc-filenames --dry-run` — was
+- `enoiko migrate nfc-filenames --dry-run` — was
   `migrate-nfc-filenames --dry-run` (via Deliverable 1a)
 
-**Backwards-compat guarantee**: `oxicloud` with no args continues to
-start the server. Every existing `CMD ["oxicloud"]`, `ExecStart=/usr/local/bin/oxicloud`,
+**Backwards-compat guarantee**: `enoiko` with no args continues to
+start the server. Every existing `CMD ["enoiko"]`, `ExecStart=/usr/local/bin/oxicloud`,
 docker-compose entry, and k8s Deployment keeps working unchanged.
 Users updating to v0.9.0 see no surprise.
 
-**Migration impact**: the user-visible break is that `oxicloud-cli
+**Migration impact**: the user-visible break is that `enoiko-cli
 opaque setup` (etc.) no longer exists as a separate binary. Given the
-current audience for `oxicloud-cli` is very small (essentially only
+current audience for `enoiko-cli` is very small (essentially only
 the maintainer), the migration cost is trivial. Any user who had
 scripted it can adapt with a one-line find/replace.
 
@@ -217,14 +217,14 @@ Edits:
   `opaque` and `migrate` submodules moved from
   `src/bin/oxicloud-cli.rs`. Each subcommand module keeps its
   self-contained shape per the growth pattern documented in the
-  old `oxicloud-cli.rs` header.
+  old `enoiko-cli.rs` header.
 - **Delete `src/bin/oxicloud-cli.rs`** entirely.
-- **Delete the `[[bin]] name = "oxicloud-cli"` block** in `Cargo.toml`.
-- **`Dockerfile`** — drop all 4 references to `oxicloud-cli` (build
+- **Delete the `[[bin]] name = "enoiko-cli"` block** in `Cargo.toml`.
+- **`Dockerfile`** — drop all 4 references to `enoiko-cli` (build
   target lines + COPY steps). Simplified build command becomes
-  `cargo build --release --bin oxicloud` — single-binary.
-- **Docs** — all `docker exec <container> oxicloud-cli <domain>
-  <action>` become `docker exec <container> oxicloud <domain>
+  `cargo build --release --bin enoiko` — single-binary.
+- **Docs** — all `docker exec <container> enoiko-cli <domain>
+  <action>` become `docker exec <container> enoiko <domain>
   <action>`. Same shape, one fewer word.
 
 Effort: ~2 hours mechanical. Comparable to Deliverable 1a but with
@@ -235,8 +235,8 @@ branch.
 ONE binary:
 
 ```
-oxicloud-0.9.0-<triple>/
-├── oxicloud              (single file, server + tools + embedded assets)
+enoiko-0.9.0-<triple>/
+├── enoiko              (single file, server + tools + embedded assets)
 ├── example.env
 ├── LICENSE
 └── README-install.md
@@ -282,7 +282,7 @@ Measured footprint (2026-08-27):
 | **`.tar.gz` compressed** | **4.65 MB** | realistic embed cost after brotli/gzip inside binary |
 | **`.tar.xz` compressed** | **4.22 MB** | not what rust-embed uses; reference only |
 
-Expected release-binary size with embed: `oxicloud` today ships in
+Expected release-binary size with embed: `enoiko` today ships in
 the 30-60 MB range (stripped, LTO). Add ~5-10 MB for embedded
 static-dist. Tarball compression on top → ~20-30 MB shipped per
 platform. Four platforms × ~25 MB = ~100 MB per release. Well within
@@ -470,9 +470,9 @@ without the container gymnastics.
    errors on older distros. One binary works everywhere.
 4. **Simpler install docs.** "Download this file, run it" without
    a "which glibc do you have?" branch.
-5. **Marginal perf hit is invisible under I/O-bound OxiCloud workloads.**
+5. **Marginal perf hit is invisible under I/O-bound Enoiko workloads.**
    Musl's `malloc` and DNS resolver quirks matter for allocation-heavy
-   / DNS-heavy servers; OxiCloud is neither.
+   / DNS-heavy servers; Enoiko is neither.
 
 **External runtime dependencies** — complete list. Codebase audit
 2026-08-27 confirmed `ffmpeg` is the ONLY `Command::new` invocation
@@ -513,7 +513,7 @@ per-distro-per-version story with per-extension setup.
 testing story on Windows are all extra work.
 
 **Pi 2 / 32-bit ARM (`armv7-unknown-linux-gnueabihf`) excluded** —
-1 GB RAM is below OxiCloud's practical floor even with face indexing
+1 GB RAM is below Enoiko's practical floor even with face indexing
 disabled.
 
 **Building strategy for Linux musl targets** — run the compilation
@@ -556,8 +556,8 @@ One archive per platform. **Four files inside**, all rooted under a
 per-version-per-triple directory so extraction lands cleanly:
 
 ```
-oxicloud-0.9.0-<triple>/
-├── oxicloud              ← the single binary (server + tools + embedded assets)
+enoiko-0.9.0-<triple>/
+├── enoiko              ← the single binary (server + tools + embedded assets)
 ├── example.env           ← copied verbatim from repo root (50 KB, all env vars documented)
 ├── LICENSE               ← copied verbatim from repo root
 └── README-install.md     ← NEW, ~100 lines, tarball-audience-specific
@@ -569,7 +569,7 @@ Deliberate exclusions:
   screenshots, tech stack, contribution guide. Wrong orientation for a
   downloaded tarball. Users get `README-install.md` instead — shorter,
   focused on "how do I run this thing on this box?"
-- **`oxicloud.service` systemd unit** — inlined as a copy-paste block in
+- **`enoiko.service` systemd unit** — inlined as a copy-paste block in
   `README-install.md`. Users have to customize `User=` /
   `WorkingDirectory=` anyway; a documented example beats a shipped file
   that pretends to be canonical.
@@ -596,7 +596,7 @@ Deliberate exclusions:
 - **Support links** — GitHub Issues, docs site
 - **Docker note** — for users who want the container path instead
 
-Tarball name: `oxicloud-<version>-<triple>.tar.gz`.
+Tarball name: `enoiko-<version>-<triple>.tar.gz`.
 
 macOS tarballs stay `.tar.gz` too (not `.zip`) — Homebrew formulas
 handle either, and it keeps the CI packaging step uniform. Same
@@ -622,8 +622,8 @@ Three-stage pipeline, shared frontend build:
    - download static-dist artifact into repo-root static-dist/
    - Linux targets: docker run rust:1.96-alpine3.24, cargo build inside
    - macOS targets: rustup target add + native cargo build
-   - cargo build --release --features bundled-assets --bin oxicloud
-   - tar czf oxicloud-<version>-<triple>.tar.gz oxicloud-<version>-<triple>/
+   - cargo build --release --features bundled-assets --bin enoiko
+   - tar czf enoiko-<version>-<triple>.tar.gz enoiko-<version>-<triple>/
    - upload tarball as per-platform artifact
 
 3. release              (ubuntu-latest, needs: binary-build)
@@ -676,7 +676,7 @@ unique and immutable, so a superseded release build has nothing to
 cancel.
 
 Publish gate: same fork-friendly pattern as `docker-publish.yml` —
-`if: github.repository == 'AtalayaLabs/OxiCloud' ||
+`if: github.repository == 'enoiko/enoiko' ||
 vars.ENABLE_BINARY_RELEASE == 'true'`. Prevents forks from
 auto-attaching binaries to their own tag pushes.
 
@@ -703,14 +703,14 @@ auto-attaching binaries to their own tag pushes.
 
 ### 7. `Cargo.toml` `[package.metadata.binstall]` block
 
-Free win: `cargo binstall oxicloud` starts working once the tarballs
+Free win: `cargo binstall enoiko` starts working once the tarballs
 land on GitHub Releases with predictable names. Two-line metadata
 block declares the URL template:
 
 ```toml
 [package.metadata.binstall]
 pkg-url = "{ repo }/releases/download/v{ version }/oxicloud-{ version }-{ target }.tar.gz"
-bin-dir = "oxicloud-{ version }-{ target }/{ bin }{ binary-ext }"
+bin-dir = "enoiko-{ version }-{ target }/{ bin }{ binary-ext }"
 ```
 
 No CI change; the tarballs already follow this shape from Deliverable 4.
@@ -720,7 +720,7 @@ No CI change; the tarballs already follow this shape from Deliverable 4.
 - `Cargo.toml` — add `bundled-assets` + `dev_tools` features,
   `required-features` on gated bins, `rust-embed` optional dep,
   `[package.metadata.binstall]` block. Delete the
-  `[[bin]] name = "oxicloud-cli"` and `[[bin]] name = "migrate-nfc-filenames"`
+  `[[bin]] name = "enoiko-cli"` and `[[bin]] name = "migrate-nfc-filenames"`
   blocks (Deliverables 1a + 1b).
 - `src/main.rs` — add clap parsing at the top of `main()`. If a
   subcommand is present → dispatch via new `src/cli/` module; otherwise
@@ -729,7 +729,7 @@ No CI change; the tarballs already follow this shape from Deliverable 4.
 - `src/cli/mod.rs` — NEW. Root of the operator-tools tree; contains
   `Domain` enum + submodules moved from `src/bin/oxicloud-cli.rs`.
 - `src/cli/opaque.rs` — NEW. `opaque setup` + `opaque reset` moved
-  from the old `oxicloud-cli.rs`.
+  from the old `enoiko-cli.rs`.
 - `src/cli/migrate.rs` — NEW. `migrate nfc-filenames` — the ~149
   non-boilerplate lines from the old `migrate-nfc-filenames.rs`,
   wrapped as a clap subcommand.
@@ -783,7 +783,7 @@ No CI change; the tarballs already follow this shape from Deliverable 4.
 
 1. **Local squash check**: after Cargo.toml + `src/cli/` edits, run
    `cargo build --release --bins` and confirm exactly ONE binary
-   appears in `target/release/` (`oxicloud`). Run `cargo build --release
+   appears in `target/release/` (`enoiko`). Run `cargo build --release
    --bins --features test_utils` and confirm the two hurl helpers
    appear. `cargo build --release --bins --features dev_tools`
    should surface `generate-openapi`. Confirm subcommand shape via:
@@ -791,7 +791,7 @@ No CI change; the tarballs already follow this shape from Deliverable 4.
      domains
    - `target/release/oxicloud opaque setup` — prints a fresh
      ServerSetup base64 line (unchanged behaviour vs the old
-     `oxicloud-cli opaque setup`)
+     `enoiko-cli opaque setup`)
    - `target/release/oxicloud migrate nfc-filenames --dry-run`
      (against a sandbox DB) — same behaviour as the old
      `migrate-nfc-filenames --dry-run`
@@ -802,7 +802,7 @@ No CI change; the tarballs already follow this shape from Deliverable 4.
 2. **Local bundled-assets smoke**:
    ```
    (cd frontend && npm ci && npm run build)     # writes ../static-dist/
-   cargo build --release --features bundled-assets --bin oxicloud
+   cargo build --release --features bundled-assets --bin enoiko
    # Wipe static-dist/ or point OXICLOUD_STATIC_PATH somewhere
    # nonexistent to force the embedded path to be exercised.
    mv static-dist/ static-dist.hidden/
@@ -848,14 +848,14 @@ No CI change; the tarballs already follow this shape from Deliverable 4.
 1. **Feature-flag squash** (Deliverable 1). Cargo.toml edits +
    `just openapi` / `tests/api/run.sh` invocation fixes. Verify
    `cargo build --release --bins` no longer builds hurl helpers.
-2. **Merge migrate-nfc-filenames into oxicloud-cli** (Deliverable 1a).
+2. **Merge migrate-nfc-filenames into enoiko-cli** (Deliverable 1a).
    Move logic to `mod migrate` submodule. Delete standalone bin.
-   Verify `oxicloud-cli migrate nfc-filenames --dry-run` works.
-3. **Merge oxicloud-cli into oxicloud** (Deliverable 1b). Move
+   Verify `enoiko-cli migrate nfc-filenames --dry-run` works.
+3. **Merge enoiko-cli into enoiko** (Deliverable 1b). Move
    `src/bin/oxicloud-cli.rs` contents into new `src/cli/` module,
    wire clap into `main.rs` with implicit-server default. Delete
-   `src/bin/oxicloud-cli.rs`. Verify `oxicloud` (no args) still
-   starts the server; `oxicloud opaque setup` + `oxicloud migrate
+   `src/bin/oxicloud-cli.rs`. Verify `enoiko` (no args) still
+   starts the server; `enoiko opaque setup` + `enoiko migrate
    nfc-filenames --dry-run` work.
 4. **Add `bundled-assets` feature** (Deliverable 2). `rust-embed` +
    `build.rs` guard + `src/interfaces/web/embedded.rs` + locale
@@ -868,14 +868,14 @@ No CI change; the tarballs already follow this shape from Deliverable 4.
    `OXICLOUD_ENABLE_VIDEO_THUMBNAILS=false` callout for tarball users
    without ffmpeg.
 7. **Add `[package.metadata.binstall]` block** (Deliverable 7).
-   One-line change enabling `cargo binstall oxicloud`.
+   One-line change enabling `cargo binstall enoiko`.
 8. **Fix the `OXICLOUD_ENABLE_VIDEO_THUMBNAILS` doc gap** — add to
    `example.env` + `docs/env.md` per memory
    `bug_env_docs_video_thumbnails_missing`. Small companion edit
    surfaced by the binary-install docs work.
 9. **Cut a test tag** (`v0.9.0-rc1`?) on a fork with
    `vars.ENABLE_BINARY_RELEASE=true`. Confirm tarballs attach to the
-   Release, SHA256SUMS present, `cargo binstall oxicloud` works.
+   Release, SHA256SUMS present, `cargo binstall enoiko` works.
 10. **When happy, cut on canonical.**
 
 Total scope: ~2.5 days of careful work.

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — the folder entry-list clock and the file content clock
+# Enoiko — the folder entry-list clock and the file content clock
 # =============================================================
 # Covers plan §8 (`storage.folders.content_modified_at`) and the file
 # half of §1/§2 (`storage.files.content_modified_at`).

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# OxiCloud — NextCloud single-file PUT BLAKE3 round-trip
+# Enoiko — NextCloud single-file PUT BLAKE3 round-trip
 # =============================================================
 # Validates that the NextCloud single-file PUT surface
 # (`PUT /remote.php/dav/files/{user}/{path}`) writes byte-exact
@@ -18,7 +18,7 @@
 #     PUT (different handler, same spool helper).
 #
 # Together these three pin BLAKE3 correctness on all three of
-# OxiCloud's first-class file-write surfaces.
+# Enoiko's first-class file-write surfaces.
 #
 # Prerequisites:
 #   - Server running at $base_url with admin credentials.

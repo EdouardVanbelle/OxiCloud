@@ -1,4 +1,4 @@
-// Fake OpenID Connect Identity Provider for the OxiCloud OIDC
+// Fake OpenID Connect Identity Provider for the Enoiko OIDC
 // integration test (tests/oidc/oidc.hurl).
 //
 // Wraps panva/node-oidc-provider — a spec-compliant OP — with a
@@ -47,12 +47,12 @@ const TEST_USER_EMAIL = 'oidc@example.com';
 const TEST_USER_NAME = 'OIDC Test User';
 const TEST_USER_GIVEN_NAME = 'OIDC';
 const TEST_USER_FAMILY_NAME = 'Test';
-// `picture` is the OIDC claim; OxiCloud persists it as `User.image`
+// `picture` is the OIDC claim; Enoiko persists it as `User.image`
 // (a URL or data URI). We use a stable HTTP URL so a simple equality
 // check works in the Hurl assertion.
 const TEST_USER_PICTURE = 'https://example.com/oidc-test-user.png';
 // The second fixture: an identity this OP knows but has no picture for.
-// OxiCloud treats a missing `picture` claim as "the IdP does not manage
+// Enoiko treats a missing `picture` claim as "the IdP does not manage
 // this avatar", so the user owns it and may set their own — and a later
 // sign-in must not wipe what they set. Reached with
 // `POST /control/set-sub {"sub": "sub-user-without-picture"}`.
@@ -75,9 +75,9 @@ const TEST_USER_NO_PICTURE_USERNAME = 'oidcnopicture';
 // app roles.
 const TEST_USER_GROUPS = ['admin-users'];
 
-// OxiCloud's base URL — derived from the callback URI so run.sh only
+// Enoiko's base URL — derived from the callback URI so run.sh only
 // has one place (test.env) to change the port. Used by the BCL control
-// endpoint to POST logout_tokens back to OxiCloud.
+// endpoint to POST logout_tokens back to Enoiko.
 const OXICLOUD_BASE_URL =
   process.env.OXICLOUD_BASE_URL_FOR_BCL || 'http://localhost:8087';
 const BCL_KID = 'fake-idp-key-1';
@@ -85,7 +85,7 @@ const BCL_EVENT = 'http://schemas.openid.net/event/backchannel-logout';
 
 // ── Runtime-toggleable state for negative tests ────────────────────────
 // `email_verified` is normally true; the test flips it to false via
-// `POST /control/email-verified/false` to drive OxiCloud's anti-takeover
+// `POST /control/email-verified/false` to drive Enoiko's anti-takeover
 // rejection branch (auth_application_service.rs: only `email_verified`
 // callers reach JIT-provisioning), then flips back. Module-level state
 // because oidc-provider doesn't pass test-specific context into the
@@ -112,13 +112,13 @@ let emailOverride = null;
 let subOverride = null;
 
 // The `sid` claim of the most recently issued id_token, so the Hurl
-// suite can target OxiCloud's per-session BCL branch
+// suite can target Enoiko's per-session BCL branch
 // (`revoke_sessions_by_oidc_sid`) with a sid that actually MATCHES a
 // session. Without it only the sub-only revoke-all branch was reachable,
 // and the branch real IdPs normally use had no positive coverage.
 //
 // Captured off the wire rather than out of the library: the sid is
-// minted inside node-oidc-provider and OxiCloud deliberately never
+// minted inside node-oidc-provider and Enoiko deliberately never
 // echoes it back (`dto_never_leaks_oidc_sid` pins that the session DTO
 // must not carry it, not even a prefix), so neither side can be asked.
 // But an id_token is a plain JWT by specification, so reading the claim
@@ -177,7 +177,7 @@ function captureSid(res) {
 // JWKs via configuration.jwks and exports the public halves at
 // /jwks.json; keeping our own reference to the private key means we
 // can also mint valid logout_token JWTs from the /control endpoint,
-// so OxiCloud's back-channel-logout validator (which fetches the same
+// so Enoiko's back-channel-logout validator (which fetches the same
 // JWKS) accepts them.
 const { publicKey: bclPublicKey, privateKey: bclPrivateKey } =
   await generateKeyPair('RS256', { extractable: true });
@@ -191,7 +191,7 @@ const _bclPublicKeyRef = bclPublicKey; // kept for symmetry / debugging
 const configuration = {
   clients: [
     {
-      client_id: 'oxicloud-test',
+      client_id: 'enoiko-test',
       client_secret: 'test-client-secret-not-used-in-prod',
       // 8087: automated tests/oidc/oidc.hurl suite. 8090: human-run
       // tests/oidc/run-manual-sso-only.sh (SSO-only auto-redirect check).
@@ -204,18 +204,18 @@ const configuration = {
       grant_types: ['authorization_code'],
       response_types: ['code'],
       token_endpoint_auth_method: 'client_secret_post',
-      // Back-Channel Logout 1.0 wire-up. The URI is where OxiCloud's
+      // Back-Channel Logout 1.0 wire-up. The URI is where Enoiko's
       // handler lives (POST /api/auth/oidc/backchannel-logout). With
       // session_required = true, the OP MUST include `sid` in both the
       // id_token AND the logout_token — mirrors Keycloak's "Backchannel
-      // Logout Session Required" client toggle. OxiCloud persists the
+      // Logout Session Required" client toggle. Enoiko persists the
       // id_token sid on auth.sessions.oidc_sid so per-device revocation
       // works; without session_required we'd fall back to sub-based
       // (all-device) revocation.
       backchannel_logout_uri: `${OXICLOUD_BASE_URL}/api/auth/oidc/backchannel-logout`,
       backchannel_logout_session_required: true,
       // RP-initiated logout — required for tests/oidc/sso-only.hurl to
-      // exercise the `post_logout_url` shape returned by OxiCloud's
+      // exercise the `post_logout_url` shape returned by Enoiko's
       // /api/auth/logout when the session is OIDC-backed. The `/login`
       // URLs on both automated (8087) and manual (8090) ports are
       // registered so both runners can drive the flow.
@@ -229,7 +229,7 @@ const configuration = {
 
   // Register the private JWK we generated above. The library uses it
   // to sign id_tokens; the public half is served at /jwks.json and is
-  // what OxiCloud's OidcService caches for id_token AND logout_token
+  // what Enoiko's OidcService caches for id_token AND logout_token
   // signature verification (they share the same JWKS per BCL 1.0).
   jwks: { keys: [bclPrivateJwk] },
 
@@ -238,7 +238,7 @@ const configuration = {
   claims: {
     openid: ['sub'],
     email: ['email', 'email_verified'],
-    // `profile` is the standard scope OxiCloud requests
+    // `profile` is the standard scope Enoiko requests
     // (OXICLOUD_OIDC_SCOPES in server-with-oidc.env). It covers every
     // claim the JIT-provisioning code in auth_application_service.rs
     // reads except email — name + given/family + picture +
@@ -280,12 +280,12 @@ const configuration = {
           // Two fixtures, not a mutable flag: this OP sends a picture for
           // every sub EXCEPT `TEST_USER_SUB_NO_PICTURE`. Swapping sub via
           // `POST /control/set-sub` is how a test becomes the other user,
-          // and each is JIT-provisioned as its own OxiCloud account — so
+          // and each is JIT-provisioned as its own Enoiko account — so
           // the two cases cannot interfere, and neither depends on the
           // order the tests run in.
           //
           // The claim is omitted ENTIRELY for that sub: `picture: ""` is
-          // still a claim, and OxiCloud's rule turns on it being absent.
+          // still a claim, and Enoiko's rule turns on it being absent.
           ...(noPicture ? {} : { picture: TEST_USER_PICTURE }),
           groups: TEST_USER_GROUPS,
         };
@@ -304,11 +304,11 @@ const configuration = {
     // session-destroy path (which would require driving OP session
     // lifecycle from the test); the /control/backchannel-logout
     // endpoint below mints a spec-compliant logout_token directly
-    // and POSTs it to OxiCloud. That's the same wire shape a real
-    // IdP produces, so OxiCloud's validator is exercised end-to-end.
+    // and POSTs it to Enoiko. That's the same wire shape a real
+    // IdP produces, so Enoiko's validator is exercised end-to-end.
     backchannelLogout: { enabled: true },
     // RP-Initiated Logout 1.0. Turning it on advertises
-    // `end_session_endpoint` in discovery so OxiCloud's
+    // `end_session_endpoint` in discovery so Enoiko's
     // `build_end_session_url` (invoked from POST /api/auth/logout)
     // returns a real URL instead of None. Without this the SSO-only
     // Hurl assertion `post_logout_url is present` fails silently.
@@ -319,7 +319,7 @@ const configuration = {
   // preferred_username, picture, email, …) directly into the ID token
   // instead of keeping them at /userinfo only.
   //
-  // OxiCloud's OIDC client (auth_application_service.rs:2085) only
+  // Enoiko's OIDC client (auth_application_service.rs:2085) only
   // calls /userinfo when the ID token lacks `email` — with the email
   // scope granted the ID token DOES carry email, so userinfo never
   // runs, and the default (conformIdTokenClaims: true) means `picture`
@@ -349,7 +349,7 @@ const oidcHandler = provider.callback();
 
 // `/control/*` paths are test-only hooks the Hurl suite uses to
 // flip IdP-side state between flows (e.g. force email_verified=false
-// to exercise OxiCloud's anti-takeover rejection branch). Kept on the
+// to exercise Enoiko's anti-takeover rejection branch). Kept on the
 // SAME port as the OIDC endpoints so we don't have to thread two ports
 // through every test config. Never used in production-shaped flows.
 async function handleControl(req, res) {
@@ -452,9 +452,9 @@ async function handleControl(req, res) {
   if (req.method === 'POST' && url.pathname === '/control/backchannel-logout') {
     // Body shape: `{ sub?: string, sid?: string }`. Optional so the test
     // can exercise both revocation modes:
-    //   * sub only → OxiCloud falls back to revoke-by-subject (kills all
+    //   * sub only → Enoiko falls back to revoke-by-subject (kills all
     //     the user's sessions).
-    //   * sid present → OxiCloud revokes just the session bound to that
+    //   * sid present → Enoiko revokes just the session bound to that
     //     sid (per-device path — the "typical" mode when
     //     backchannel_logout_session_required is on).
     // Default to sub-only against the built-in test user when neither is
@@ -486,7 +486,7 @@ async function handleControl(req, res) {
     const jwt = await new SignJWT(payload)
       .setProtectedHeader({ alg: 'RS256', kid: BCL_KID, typ: 'JWT' })
       .setIssuer(ISSUER)
-      .setAudience('oxicloud-test')
+      .setAudience('enoiko-test')
       .setIssuedAt(now)
       .setJti(`bcl-${now}-${Math.random().toString(36).slice(2, 10)}`)
       .sign(bclPrivateKey);
@@ -523,7 +523,7 @@ async function handleControl(req, res) {
 }
 
 // One-line per-request log — useful when a future test fails
-// mysteriously ("did OxiCloud actually call /me?" / "is the
+// mysteriously ("did Enoiko actually call /me?" / "is the
 // /authorize redirect hitting the right URL?"). Kept because it's
 // low-noise and makes the next debugging session 10x easier; the
 // payload-dumping diagnostics that helped land the
@@ -565,7 +565,7 @@ const server = http.createServer(async (req, res) => {
 // The library redirects /authorize to /auto/<uid>. We pull the
 // interaction state, sign the test user in (prompt=login), then grant
 // every requested claim+scope (prompt=consent). The provider issues
-// the authorization code and 302s back to OxiCloud's callback.
+// the authorization code and 302s back to Enoiko's callback.
 async function handleAuto(req, res) {
   const details = await provider.interactionDetails(req, res);
   const {
@@ -588,7 +588,7 @@ async function handleAuto(req, res) {
       clientId: params.client_id,
     });
     if (params.scope) grant.addOIDCScope(params.scope);
-    // Explicitly grant every profile claim OxiCloud reads at JIT
+    // Explicitly grant every profile claim Enoiko reads at JIT
     // provisioning (see src/application/services/auth_application_service.rs
     // around line 2257). `addOIDCClaims` is additive to whatever the
     // scope already implies, so listing them here is belt-and-braces

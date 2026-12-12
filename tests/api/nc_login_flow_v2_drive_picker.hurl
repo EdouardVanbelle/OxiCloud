@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — NC Login Flow v2 — password path, multi-drive picker
+# Enoiko — NC Login Flow v2 — password path, multi-drive picker
 # =============================================================
 # Sibling to `nc_login_flow_v2.hurl` (protocol init + poll edge
 # cases). Where that file exercises the wire shape, THIS file

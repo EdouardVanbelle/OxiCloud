@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – resilience to a malformed PDF upload
+# Enoiko – resilience to a malformed PDF upload
 #
 # Server-side defense already exists: `text_extractor::extract_pdf`
 # wraps `pdf_extract::extract_text_from_mem` in `catch_unwind` and

@@ -49,7 +49,7 @@ asserted to be a string (the control endpoint returns null before any
 login, so a failed capture would silently take the sub-only branch).
 Getting a matching sid needed the mock IdP to record the claim off its
 own token-endpoint response, because the sid is minted inside
-node-oidc-provider and OxiCloud never echoes it — `dto_never_leaks_oidc_sid`
+node-oidc-provider and Enoiko never echoes it — `dto_never_leaks_oidc_sid`
 pins that the session DTO must not carry it, not even a prefix.
 
 That run also retired a note in the same suite that had documented the

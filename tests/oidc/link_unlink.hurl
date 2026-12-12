@@ -1,11 +1,11 @@
 # =============================================================
-# OxiCloud — OIDC account link / unlink coverage
+# Enoiko — OIDC account link / unlink coverage
 # =============================================================
 # Complements tests/oidc/oidc.hurl (which exercises the login
 # flow end-to-end). This file focuses on the self-service link
 # and unlink flows introduced by
 # docs/plan/oidc-account-linking.md. It runs AFTER oidc.hurl in
-# the OIDC suite so the fake-IdP + OxiCloud server are already
+# the OIDC suite so the fake-IdP + Enoiko server are already
 # up.
 #
 # ENTRY STATE (post-oidc.hurl):

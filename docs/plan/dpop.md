@@ -6,7 +6,7 @@
 
 ## Motivation
 
-OxiCloud's current session-binding stack:
+Enoiko's current session-binding stack:
 
 1. `HttpOnly` cookies (JS can't read the token)
 2. `SameSite=Strict` (cross-site can't send the cookie)
@@ -20,7 +20,7 @@ DPoP (RFC 9449) closes this gap by binding the session to a browser-held private
 
 ## Design decisions locked upfront
 
-**Scope**: **DPoP-lite** for OxiCloud's own session cookies (OPAQUE, OIDC, magic-link, admin-password). NOT full RFC 9449 resource-server mode or OIDC-bearer binding — those are Phase 2 (deferred, see end).
+**Scope**: **DPoP-lite** for Enoiko's own session cookies (OPAQUE, OIDC, magic-link, admin-password). NOT full RFC 9449 resource-server mode or OIDC-bearer binding — those are Phase 2 (deferred, see end).
 
 **Crypto**: **ES256** (ECDSA P-256 + SHA-256). Universal `SubtleCrypto` support, RFC 9449 mandatory-to-support, ~90-byte public keys, ~50µs verify on modern CPUs.
 
@@ -71,7 +71,7 @@ DPoP (RFC 9449) closes this gap by binding the session to a browser-held private
 ## Gate 2 — Client keypair lifecycle
 
 - New module `frontend/src/lib/auth/dpop.ts`:
-  - `ensureKeypair(): Promise<CryptoKeyPair>` — read from IndexedDB (`db: "oxicloud-dpop"`, store: `"keypair"`), else generate P-256 with `extractable: false`, persist, return.
+  - `ensureKeypair(): Promise<CryptoKeyPair>` — read from IndexedDB (`db: "enoiko-dpop"`, store: `"keypair"`), else generate P-256 with `extractable: false`, persist, return.
   - `computeJkt(pubKey: CryptoKey): Promise<string>` — export public key JWK, canonicalise (RFC 7638), SHA-256, base64url — the thumbprint.
   - `clearKeypair(): Promise<void>` — deletes the IndexedDB entry; called from logout.
   - Concurrency: wrap the ensure path in `navigator.locks.request("dpop-keypair", ...)` so two tabs opened simultaneously don't race to generate two keypairs.
@@ -316,7 +316,7 @@ The allowlist exempts ONLY the missing-proof reject. Proofs that ARE sent on the
 
 2. **JWK thumbprint canonicalisation subtlety**. RFC 7638 requires a specific JSON member order (`{"crv":..., "kty":..., "x":..., "y":...}` alphabetical) and NO whitespace. Small deviations from library defaults produce different SHA-256s and thus mismatched thumbprints. Write a unit test with the RFC 7638 §3.1 example vector to lock the canonicalisation on both client and server before shipping.
 
-3. **JWK header inflation on every request**. Each proof carries a ~300-byte JWT (mostly the JWK header). At high RPS this is measurable network overhead. Not a blocker at OxiCloud's expected load; note it for the perf budget review.
+3. **JWK header inflation on every request**. Each proof carries a ~300-byte JWT (mostly the JWK header). At high RPS this is measurable network overhead. Not a blocker at Enoiko's expected load; note it for the perf budget review.
 
 4. **Nonce cache DoS**. An attacker generating requests without valid sessions can force the server to issue nonces indefinitely, growing the moka cache. Mitigations: (a) cache is size-capped (LRU eviction), (b) rate-limit `/api/auth/dpop/bind` and other unauthenticated paths that could trigger issuance. Neither is DPoP-specific — existing rate limits apply.
 

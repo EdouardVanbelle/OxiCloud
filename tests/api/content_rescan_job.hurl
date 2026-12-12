@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — the `content_rescan` job's wire surface
+# Enoiko — the `content_rescan` job's wire surface
 # =============================================================
 # The job itself is covered by unit tests (the decision table, the
 # container-probe rules) and a DB integration test (the fan-out, the
@@ -59,7 +59,7 @@ jsonpath "$" isCollection
 # Step 2 — Trigger, DETACHED. 202 + `detached: true`, not the
 #          200 outcome envelope every inline job returns.
 # ─────────────────────────────────────────────────────────────
-POST {{base_url}}/api/admin/jobs/content_rescan/trigger?dry_run=true&mime_prefix=application/x-oxicloud-nothing
+POST {{base_url}}/api/admin/jobs/content_rescan/trigger?dry_run=true&mime_prefix=application/x-enoiko-nothing
 Authorization: Bearer {{admin_token}}
 
 HTTP 202

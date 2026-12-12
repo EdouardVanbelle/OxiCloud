@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — created_ip vs last_seen_ip
+# Enoiko — created_ip vs last_seen_ip
 #
 #     created_at    created_ip    where the session was made
 #     last_seen_at  last_seen_ip  where it is being used

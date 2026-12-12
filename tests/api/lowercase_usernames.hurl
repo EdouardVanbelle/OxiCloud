@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — usernames are case-insensitive (silent lowercase on ingest)
+# Enoiko — usernames are case-insensitive (silent lowercase on ingest)
 # =============================================================
 # Pin for `docs/plan/username-lowercase.md`. The plan makes usernames
 # case-insensitive by canonicalising to lowercase in

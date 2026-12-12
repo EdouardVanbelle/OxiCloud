@@ -77,7 +77,7 @@ wait_for_postgres_ready() {
 # which is success for our purposes.
 create_azurite_container() {
   local acc=devstoreaccount1
-  local cont=oxicloud-test
+  local cont=enoiko-test
   # Azurite's fixed development key — hardcoded in the image, published
   # by Microsoft, and valid against nothing but a local emulator.
   local key='Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw=='

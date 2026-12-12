@@ -40,7 +40,7 @@
 # the OpenAPI generators and these harnesses share one lib build. It is
 # runtime-identical to `plugins`: `test_utils` and `dev_tools` only unlock
 # extra bins (the Hurl helpers, the spec generators). Callers pass
-# `--bin oxicloud` (or `--bin <helper>`) so a server build doesn't also link
+# `--bin enoiko` (or `--bin <helper>`) so a server build doesn't also link
 # every one of those against the lib.
 #
 # Release builds stay on `plugins` because that is what CI's `build` job

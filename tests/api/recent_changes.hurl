@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — GET /api/files/recent-changes
+# Enoiko — GET /api/files/recent-changes
 # =============================================================
 # "What changed lately, and who changed it"
 # (`docs/plan/recently-modified.md`). Wire-level pins for the parts a

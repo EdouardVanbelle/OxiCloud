@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – CalDAV role mapping on shared calendars (#776)
+# Enoiko – CalDAV role mapping on shared calendars (#776)
 # =============================================================
 # A calendar shared through `POST /api/grants` must behave over
 # CalDAV the way its role says:

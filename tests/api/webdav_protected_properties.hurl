@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — WebDAV protected properties (RFC 4918 §9.2 / §15)
+# Enoiko — WebDAV protected properties (RFC 4918 §9.2 / §15)
 # =============================================================
 # `DeadPropertyStore` lets a PROPPATCH set arbitrary namespace/name
 # pairs verbatim (RFC 4918 §4.2). Without a denylist, a client could

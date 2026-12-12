@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────
-# OxiCloud — App-password ownership: a user owns their own
+# Enoiko — App-password ownership: a user owns their own
 #            credentials and cannot touch anyone else's.
 #
 # `app_passwords.hurl` covers shape and lifecycle, but runs

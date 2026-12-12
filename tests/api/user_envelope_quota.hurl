@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – User envelope quota (sum of personal drives)
+# Enoiko – User envelope quota (sum of personal drives)
 # =============================================================
 # Run:
 #   hurl --variables-file tests/api/test.env --file-root tests \

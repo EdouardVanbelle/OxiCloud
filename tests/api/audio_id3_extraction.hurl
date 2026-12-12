@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — ID3 tags actually reach the API, and one parse serves
+# Enoiko — ID3 tags actually reach the API, and one parse serves
 # every copy of the content
 # =============================================================
 # The audio twin of `photos_exif_extraction.hurl`, and the gap here was
@@ -95,7 +95,7 @@ retry-interval: 250
 HTTP 200
 [Asserts]
 jsonpath "$.title"        == "Sniff Test"
-jsonpath "$.artist"       == "OxiCloud QA"
+jsonpath "$.artist"       == "Enoiko QA"
 jsonpath "$.album"        == "Fixture Sessions"
 # TPE2, read by walking frames by hand rather than a typed accessor —
 # its own failure mode, and silent.
@@ -135,7 +135,7 @@ Authorization: Bearer {{jwt}}
 HTTP 200
 [Asserts]
 jsonpath "$.title"        == "Sniff Test"
-jsonpath "$.artist"       == "OxiCloud QA"
+jsonpath "$.artist"       == "Enoiko QA"
 jsonpath "$.album_artist" == "Various QA"
 jsonpath "$.year"         == 2019
 

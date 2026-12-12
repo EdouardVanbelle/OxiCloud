@@ -1,6 +1,6 @@
 # Authentication
 
-OxiCloud ships with JWT-based authentication and Argon2id password hashing for local accounts. It also exposes status and OIDC-related auth endpoints under the same `/api/auth` namespace, plus a magic-link (email link) sign-in flow for accounts that don't use a password.
+Enoiko ships with JWT-based authentication and Argon2id password hashing for local accounts. It also exposes status and OIDC-related auth endpoints under the same `/api/auth` namespace, plus a magic-link (email link) sign-in flow for accounts that don't use a password.
 
 ## Core Endpoints
 
@@ -23,7 +23,7 @@ OxiCloud ships with JWT-based authentication and Argon2id password hashing for l
 | `GET` | `/api/auth/oidc/providers` | Report which self-service auth methods this deployment offers (see fields below) |
 | `GET` | `/api/auth/oidc/authorize` | Build the authorization redirect URL |
 | `GET` | `/api/auth/oidc/callback` | Handle provider redirect callback |
-| `POST` | `/api/auth/oidc/exchange` | Exchange the auth code for OxiCloud session tokens |
+| `POST` | `/api/auth/oidc/exchange` | Exchange the auth code for Enoiko session tokens |
 
 `GET /api/auth/oidc/providers` fields:
 
@@ -155,12 +155,12 @@ Password-using deployments will opt in via three env vars:
 2. **`OXICLOUD_AUTH_OPAQUE_SERVER_SETUP`** — generated once and persisted like your JWT secret. Rotating this invalidates every user's registration; treat it as one of the crown jewels. Two ways to generate:
    ```bash
    # Docker (recommended in production — no toolchain needed):
-   docker run --rm ghcr.io/atalayalabs/oxicloud:latest oxicloud opaque setup
+   docker run --rm ghcr.io/atalayalabs/oxicloud:latest enoiko opaque setup
 
    # From a source checkout:
-   cargo run --bin oxicloud -- opaque setup
+   cargo run --bin enoiko -- opaque setup
    ```
-   Both print the base64 value on stdout (with guidance on stderr, so shell pipelines like `$(docker run ... oxicloud opaque setup)` capture cleanly).
+   Both print the base64 value on stdout (with guidance on stderr, so shell pipelines like `$(docker run ... enoiko opaque setup)` capture cleanly).
 3. **`OXICLOUD_AUTH_OPAQUE_KSF_*`** — client-side Argon2id key-stretching cost. Defaults (46 MiB / 1 iter / 1 lane) match OWASP's interactive-auth recommendation. See the next section for the rationale + when to bump.
 
 The `OXICLOUD_HASH_*` variables (server-side legacy Argon2) and `OXICLOUD_AUTH_OPAQUE_KSF_*` (client-side OPAQUE Argon2) are intentionally separate: the server-side path is RAM-bounded by concurrent-login traffic and needs to stay modest; the client-side path is single-user per attempt and can be tuned independently. Tuning them together would force a bad compromise in one direction or the other.
@@ -215,19 +215,19 @@ Unknown tokens are logged-and-skipped at startup so a typo doesn't silently zero
 
 ## RP-initiated OIDC logout
 
-When a session was minted through OIDC, `POST /api/auth/logout` returns a JSON body containing `post_logout_url`. The SPA reads this and navigates the browser there via `window.location.replace(url)` — the IdP kills its SSO cookie and redirects the browser back to `<oxicloud>/login`. Without this hop the IdP session stays alive: the very next `/login` visit would silently re-authenticate through the still-valid SSO cookie, which under `auto_redirect_if_standalone_oidc` looks like the logout button did nothing (shared-computer scenario).
+When a session was minted through OIDC, `POST /api/auth/logout` returns a JSON body containing `post_logout_url`. The SPA reads this and navigates the browser there via `window.location.replace(url)` — the IdP kills its SSO cookie and redirects the browser back to `<enoiko>/login`. Without this hop the IdP session stays alive: the very next `/login` visit would silently re-authenticate through the still-valid SSO cookie, which under `auto_redirect_if_standalone_oidc` looks like the logout button did nothing (shared-computer scenario).
 
 Requirements:
 
 - **IdP discovery must advertise `end_session_endpoint`** (OIDC Session Management 1.0). Keycloak does by default. If your IdP doesn't, `post_logout_url` is omitted and the SPA falls back to a local-only logout; the IdP session ends only when it naturally times out.
-- **The OIDC client must register `<oxicloud-base-url>/login` as a valid post-logout redirect URI.** Keycloak calls this field "Valid post logout redirect URIs" on the client's Settings tab. If it's missing, the IdP shows its own error page after logging out instead of returning the user to OxiCloud.
-- Backend uses `AppConfig::base_url()` (i.e. `OXICLOUD_BASE_URL` if set, else derived from `server_host` / `server_port`) to build the redirect URI. Set `OXICLOUD_BASE_URL` when the browser reaches OxiCloud through a URL different from what the server binds locally (reverse proxy, Docker, TLS-terminating LB).
+- **The OIDC client must register `<enoiko-base-url>/login` as a valid post-logout redirect URI.** Keycloak calls this field "Valid post logout redirect URIs" on the client's Settings tab. If it's missing, the IdP shows its own error page after logging out instead of returning the user to Enoiko.
+- Backend uses `AppConfig::base_url()` (i.e. `OXICLOUD_BASE_URL` if set, else derived from `server_host` / `server_port`) to build the redirect URI. Set `OXICLOUD_BASE_URL` when the browser reaches Enoiko through a URL different from what the server binds locally (reverse proxy, Docker, TLS-terminating LB).
 
 The `id_token` used as `id_token_hint` is captured at login time from the OIDC token-exchange response and persisted on `auth.sessions.oidc_id_token`. Non-OIDC sessions leave the column NULL and `POST /api/auth/logout` returns `{}` (local-only logout).
 
 ## OIDC Back-Channel Logout
 
-Complements RP-initiated logout by letting the **IdP** kick OxiCloud sessions server-to-server, without any browser involvement. Fires when:
+Complements RP-initiated logout by letting the **IdP** kick Enoiko sessions server-to-server, without any browser involvement. Fires when:
 
 - The user logged out of another RP (single sign-out across your fleet).
 - An admin revoked the user's SSO session from the Keycloak admin console.
@@ -237,11 +237,11 @@ Endpoint: `POST /api/auth/oidc/backchannel-logout`. Public (no auth middleware, 
 
 **IdP-side setup (Keycloak):**
 
-1. On the client's Settings tab, set **Backchannel Logout URL** to `<oxicloud-base-url>/api/auth/oidc/backchannel-logout`.
-2. Turn on **Backchannel Logout Session Required**. This makes Keycloak include the `sid` claim on both id_tokens (which OxiCloud persists on `auth.sessions.oidc_sid`) AND on the logout_tokens it sends. With `sid` present, OxiCloud revokes only the specific device that logged out; without it, we fall back to revoking every session belonging to the same OIDC subject (all of the user's OxiCloud devices).
-3. Leave **Backchannel Logout Revoke Offline Sessions** off unless you have a reason — OxiCloud uses only online sessions today.
+1. On the client's Settings tab, set **Backchannel Logout URL** to `<enoiko-base-url>/api/auth/oidc/backchannel-logout`.
+2. Turn on **Backchannel Logout Session Required**. This makes Keycloak include the `sid` claim on both id_tokens (which Enoiko persists on `auth.sessions.oidc_sid`) AND on the logout_tokens it sends. With `sid` present, Enoiko revokes only the specific device that logged out; without it, we fall back to revoking every session belonging to the same OIDC subject (all of the user's Enoiko devices).
+3. Leave **Backchannel Logout Revoke Offline Sessions** off unless you have a reason — Enoiko uses only online sessions today.
 
-**What OxiCloud validates on the logout_token** (per OIDC Back-Channel Logout 1.0):
+**What Enoiko validates on the logout_token** (per OIDC Back-Channel Logout 1.0):
 
 - Signature via the IdP's JWKS (same key material as id_token validation).
 - `iss` matches the discovery document's issuer.
@@ -343,7 +343,7 @@ Reasons:
   in future); an app password grants only the DAV surface it was
   minted for.
 
-**User workflow:** in the OxiCloud web UI, *Profile → App Passwords →
+**User workflow:** in the Enoiko web UI, *Profile → App Passwords →
 Create*, name it, copy the token shown once, and use `username +
 token` in the DAV client. See
 [DAV Client Setup](/guide/dav-client-setup#before-you-start-get-an-app-password).

@@ -184,7 +184,7 @@ regressions (the `file_id → blob_hash` cache invalidation bug fixed in
 | E1 | Upload 32 B text → `GET` it | 200; body equals upload; `Content-Type: text/plain`; `ETag` header present and quoted (`"…"`); `Last-Modified` present; `Content-Length: 32` |
 | E2 | `HEAD` on E1's file | Same headers as E1; empty body; no Content-Length disagreement |
 | E3 | `GET` on non-existent path | 404 |
-| E4 | `GET` on a collection | Whatever OxiCloud returns today (likely 200 with empty body or 404) — pin the current behavior and document |
+| E4 | `GET` on a collection | Whatever Enoiko returns today (likely 200 with empty body or 404) — pin the current behavior and document |
 | E5 | Upload 1 MB random → `GET` with `Range: bytes=0-1023` | 206; body is exactly 1024 bytes; `Content-Range: bytes 0-1023/1048576`; `Accept-Ranges: bytes` |
 | E6 | `GET` with `If-None-Match: "<etag>"` matching the stored ETag | 304; empty body; no Content-Length |
 
@@ -339,7 +339,7 @@ Setup: `alice` and `bob`, each with home folder + a file `secret.txt`.
 
 | ID | Step | Assertions |
 |---|---|---|
-| P1 | `PROPFIND /remote.php/dav/files/admin/` no `Authorization` header | 401; `WWW-Authenticate: Basic realm="OxiCloud"` |
+| P1 | `PROPFIND /remote.php/dav/files/admin/` no `Authorization` header | 401; `WWW-Authenticate: Basic realm="Enoiko"` |
 | P2 | Same with wrong password | 401; audit log emits `target=audit event=auth.login_rejected reason=bad_password` (or NC-specific equivalent) |
 | P3 | 6 wrong attempts within the lockout window from `IP1` (test env: window 60 s, threshold 5) → 7th attempt **with correct password** | 401 / 429 (locked); audit log emits `target=audit event=auth.nc_basic_rejected reason=account_ip_locked` |
 | P4 | Continuing P3: same correct credentials from a different `IP2` | 200 (per-IP scope; the #323 regression guard) |
@@ -387,7 +387,7 @@ regression signal even if the rest hasn't shipped.
 
 ## 7. Open questions / TODOs before implementation
 
-- **C4**: confirm whether OxiCloud's policy says "admin can read any user
+- **C4**: confirm whether Enoiko's policy says "admin can read any user
   profile" (200) or "admin can only read self" (403). Pin behavior before
   writing the assertion.
 - **E4**: pin behavior of `GET` on a collection (currently appears to be

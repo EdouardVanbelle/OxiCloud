@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Chunked upload size cap + streaming verification
+# Enoiko — Chunked upload size cap + streaming verification
 # =============================================================
 # Validates `storage.chunk_max_bytes` (env `OXICLOUD_CHUNK_MAX_BYTES`,
 # set to 4 MiB by `tests/common/server.env`) on the REST chunked upload

@@ -8,7 +8,7 @@
 
 ## Context
 
-OxiCloud today has no server-push channel. Every "live-ish" surface
+Enoiko today has no server-push channel. Every "live-ish" surface
 (folder listing, job dashboard, share dialog, admin session count) is
 either stale-until-refresh or polled by the SPA. That leaves a whole
 category of features unreachable — collab editing, presence,
@@ -176,7 +176,7 @@ Deferred — see the Roadmap section's `## Deferred` block and the
   lives in real tables (`notifications`, `collab.doc_sessions`, …);
   the bus is a live-delivery optimization, always best-effort.
 - Chat / DM / voice / video / screen share. Explicitly out of scope
-  for OxiCloud — that's Nextcloud Talk territory, not a file-server
+  for Enoiko — that's Nextcloud Talk territory, not a file-server
   job.
 - Wildcard subscriptions (`folder:*`). Breaks per-subscribe AuthZ and
   makes revocation semantics fuzzy.
@@ -1334,7 +1334,7 @@ but there is no commitment to sequencing.
 
 #### Workspace UX (formerly "Phase B")
 
-Turns OxiCloud from a file store into a shared workspace. Ship when
+Turns Enoiko from a file store into a shared workspace. Ship when
 a specific feature here graduates from "would be nice" to "the
 product needs it".
 
@@ -1469,7 +1469,7 @@ covers the low-hanging fruit; both items below layer on top.
 - **Web Push for truly-offline delivery** — service-worker-backed
   push notifications delivered by the browser vendor (FCM for
   Chrome, Mozilla autopush for Firefox, Apple Push for Safari)
-  even when the user has no OxiCloud tab open. Complements the
+  even when the user has no Enoiko tab open. Complements the
   WS-based notification stream: WS delivers to foreground tabs;
   Web Push delivers to closed browsers. Requires server-side
   push-subscription store, per-vendor endpoint delivery (usually

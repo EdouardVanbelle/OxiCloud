@@ -1,11 +1,11 @@
 # DAV Client Setup
 
-This page collects platform-specific connection steps for OxiCloud's WebDAV, CalDAV, and CardDAV endpoints.
+This page collects platform-specific connection steps for Enoiko's WebDAV, CalDAV, and CardDAV endpoints.
 
 ## Before you start: get an app password
 
 Every DAV client — WebDAV, CalDAV, CardDAV — authenticates with an
-**app password**, not your regular OxiCloud account password. Your
+**app password**, not your regular Enoiko account password. Your
 account password is deliberately refused on `/webdav/`, `/caldav/`, and
 `/carddav/`. This applies whether you signed up with a password, use
 magic-link login, or authenticate via SSO/OIDC — app passwords are the
@@ -13,7 +13,7 @@ only credential shape that works uniformly across all account types.
 
 **Generate one:**
 
-1. Open OxiCloud in your browser and sign in as usual.
+1. Open Enoiko in your browser and sign in as usual.
 2. Go to **Profile → App Passwords**.
 3. Click **Create**, give it a memorable name (e.g. "Thunderbird laptop",
    "iPhone contacts"), and copy the token shown once.
@@ -28,9 +28,9 @@ in one specific client.
 
 | Use case | URL |
 | --- | --- |
-| WebDAV file access | `https://your-oxicloud-server/webdav/` |
-| CalDAV calendar sync | `https://your-oxicloud-server/caldav` |
-| CardDAV contact sync | `https://your-oxicloud-server/carddav` |
+| WebDAV file access | `https://your-enoiko-server/webdav/` |
+| CalDAV calendar sync | `https://your-enoiko-server/caldav` |
+| CardDAV contact sync | `https://your-enoiko-server/carddav` |
 
 ## WebDAV
 
@@ -38,8 +38,8 @@ in one specific client.
 
 1. Open File Explorer
 2. Right-click This PC and choose Add a network location or Map network drive
-3. Enter `https://your-oxicloud-server/webdav/`
-4. Provide your OxiCloud username and an **app password** (see
+3. Enter `https://your-enoiko-server/webdav/`
+4. Provide your Enoiko username and an **app password** (see
    [above](#before-you-start-get-an-app-password) — your regular account
    password will be rejected)
 
@@ -52,33 +52,33 @@ If Windows refuses the connection, check the `WebClient` service and verify thes
 
 1. Open Finder
 2. Choose Go -> Connect to Server or press Cmd+K
-3. Enter `https://your-oxicloud-server/webdav/`
-4. Sign in with your OxiCloud username and an **app password** (see
+3. Enter `https://your-enoiko-server/webdav/`
+4. Sign in with your Enoiko username and an **app password** (see
    [above](#before-you-start-get-an-app-password))
 
 ### Linux
 
-- GNOME Files: use `davs://your-oxicloud-server/webdav/`
-- KDE Dolphin: use `webdavs://your-oxicloud-server/webdav/`
-- `davfs2`: mount `https://your-oxicloud-server/webdav/` to a local directory
+- GNOME Files: use `davs://your-enoiko-server/webdav/`
+- KDE Dolphin: use `webdavs://your-enoiko-server/webdav/`
+- `davfs2`: mount `https://your-enoiko-server/webdav/` to a local directory
 
 ## CalDAV
 
 ### Apple Calendar
 
-Use an advanced CalDAV account and point it at `https://your-oxicloud-server/caldav`.
+Use an advanced CalDAV account and point it at `https://your-enoiko-server/caldav`.
 
 ### Thunderbird
 
 Create a network calendar and use a CalDAV location such as:
 
 ```text
-https://your-oxicloud-server/caldav/calendars/your-calendar-id
+https://your-enoiko-server/caldav/calendars/your-calendar-id
 ```
 
 ### Android with DAVx5
 
-Use Login with URL and username, then point the base URL at `https://your-oxicloud-server/caldav`.
+Use Login with URL and username, then point the base URL at `https://your-enoiko-server/caldav`.
 
 ### Outlook on Windows
 
@@ -88,19 +88,19 @@ Use a CalDAV plugin such as CalDAV Synchronizer and register the calendar endpoi
 
 ### Apple Contacts
 
-Create a CardDAV account using `https://your-oxicloud-server/carddav`.
+Create a CardDAV account using `https://your-enoiko-server/carddav`.
 
 ### Thunderbird
 
 Use a remote address book with a URL such as:
 
 ```text
-https://your-oxicloud-server/carddav/address-books/your-address-book-id
+https://your-enoiko-server/carddav/address-books/your-address-book-id
 ```
 
 ### Android with DAVx5
 
-Use the CardDAV base URL `https://your-oxicloud-server/carddav`.
+Use the CardDAV base URL `https://your-enoiko-server/carddav`.
 
 ### Outlook on Windows
 

@@ -37,7 +37,7 @@ and get "invalid credentials" instead of a successful login.
 1. **Silently lowercase on ingest** (registration, admin-create, OIDC
    provisioning, rename). Never reject uppercase input from clients —
    accept liberally, store strictly (Postel's Law).
-2. **Explicit migration** (`oxicloud migrate lowercase-usernames
+2. **Explicit migration** (`enoiko migrate lowercase-usernames
    [--dry-run]`). The server never mutates `auth.users` at boot. Ops
    MUST run the migration explicitly. Follows the
    [[feedback_no_silent_auto_repair]] rule: consistency tenants are
@@ -48,7 +48,7 @@ and get "invalid credentials" instead of a successful login.
 4. **Collision tiebreak** on migration: `(last_login_at DESC NULLS
    LAST, created_at ASC)`. Winner keeps the canonical lowercased name.
    Losers get `-2`, `-3`, … suffix (increment until free), matching the
-   pattern in `oxicloud migrate nfc-filenames`.
+   pattern in `enoiko migrate nfc-filenames`.
 5. **Active accounts only** in the boot check + migration. Soft-deleted
    / disabled rows are skipped (they don't block usable logins). NULL
    usernames (OPAQUE-migrated accounts) are skipped in every layer —
@@ -321,8 +321,8 @@ FATAL: cannot start — <N> user account(s) have non-lowercase usernames.
 
 Before this version can boot, run the migration:
 
-  oxicloud migrate lowercase-usernames --dry-run     # preview
-  oxicloud migrate lowercase-usernames               # apply
+  enoiko migrate lowercase-usernames --dry-run     # preview
+  enoiko migrate lowercase-usernames               # apply
 
 Affected accounts (up to 20 shown; full list via the dry-run):
 
@@ -337,7 +337,7 @@ Sessions and grants survive the rename (they key on user_id).
 
 ### 7. Migration CLI
 
-New action under `oxicloud migrate`:
+New action under `enoiko migrate`:
 
 ```rust
 // src/cli/migrate.rs — extend the Action enum
@@ -430,7 +430,7 @@ version ships:
 - Server auto-lowercases non-colliding mixed-case usernames at
   first boot. No ops action needed for the common case.
 - On `LOWER(username)` collision (`Alice` + `alice` both active),
-  the server refuses to boot; ops runs `oxicloud migrate
+  the server refuses to boot; ops runs `enoiko migrate
   lowercase-usernames`. Exact CLI command shown in the refusal.
 - Nextcloud desktop clients will prompt for a one-time re-sync on
   first PROPFIND after upgrade. Files are ETag-verified, not
@@ -512,9 +512,9 @@ wording.
   - Collision path: `INSERT INTO auth.users … 'Alice'` on top of
     existing `alice`; boot server → verify refusal message names both
     rows + exact CLI shown, server exits non-zero.
-  - `oxicloud migrate lowercase-usernames --dry-run` → verify report
+  - `enoiko migrate lowercase-usernames --dry-run` → verify report
     of collision + tiebreak decision
-  - `oxicloud migrate lowercase-usernames` → verify apply, one row
+  - `enoiko migrate lowercase-usernames` → verify apply, one row
     keeps `alice`, other gets `alice-2`
   - Boot again → succeeds (Clean outcome)
   - `curl -u ALICE:pass https://oxicloud/remote.php/dav/files/ALICE/…`
@@ -585,7 +585,7 @@ Full enumeration in the Deliverables sections above. Grouped summary:
    decode) + `session.rs::extract_url_user` (lowercase return).
 6. Add the boot-time verification helper (`src/common/username_migration.rs`)
    + wire into `main.rs`.
-7. Extend `oxicloud migrate` with `lowercase-usernames [--dry-run]` —
+7. Extend `enoiko migrate` with `lowercase-usernames [--dry-run]` —
    DB pass + chunked-upload directory rename.
 8. Test seed audit (grep pass).
 9. Add hurl coverage.
@@ -623,4 +623,4 @@ directory) are the ones needing careful review — enumerated above.
   - `docs/plan/auth-simplification.md` — the broader auth surface this
     fits within
   - Prior similar migration:
-    `oxicloud migrate nfc-filenames` in `src/cli/migrate.rs`
+    `enoiko migrate nfc-filenames` in `src/cli/migrate.rs`

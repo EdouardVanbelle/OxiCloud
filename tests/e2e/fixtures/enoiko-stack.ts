@@ -2,7 +2,7 @@ import * as path from 'path';
 import { loadEnv } from '../load-env';
 
 /**
- * A running, isolated OxiCloud stack: one Postgres container + one OxiCloud
+ * A running, isolated Enoiko stack: one Postgres container + one Enoiko
  * app container (Svelte SPA baked in, served by the Rust binary) wired
  * together on a private Docker network. Both publish random host ports, so
  * any number of stacks can run in parallel without collisions.
@@ -22,7 +22,7 @@ const POSTGRES_IMAGE = 'postgres:18.2-alpine3.23';
 const APP_PORT = 8086;
 
 /**
- * Start a fully isolated OxiCloud stack via Testcontainers.
+ * Start a fully isolated Enoiko stack via Testcontainers.
  *
  * The app image is, in order of preference:
  *   1. `$OXICLOUD_IMAGE` — a prebuilt tag (recommended in CI: build once,
@@ -66,7 +66,7 @@ export async function startStack(): Promise<Stack> {
         // recompile only changed crates. (CI uses the default `builder` stage.)
         .withBuildkit()
         .withBuildArgs({ VITE_E2E: '1', BUILDER: 'builder-cache', BIN_DIR: '/app/bin' })
-        .build('oxicloud-e2e:latest', {
+        .build('enoiko-e2e:latest', {
           deleteOnExit: false,
         });
 

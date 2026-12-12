@@ -2,7 +2,7 @@
 
 A **drive** is a self-contained storage space with its own folder tree,
 its own members, its own quota, and its own settings. Drives are how
-OxiCloud separates "my personal files" from "our team's shared files"
+Enoiko separates "my personal files" from "our team's shared files"
 without mixing them together.
 
 Every user who signs up with a full account gets a **Personal drive**
@@ -64,7 +64,7 @@ remove someone (except the last remaining Owner), change a member's
 role, or set an expiration date on a membership.
 
 Other settings — **quota** and **policies** (see below) — are set by
-your OxiCloud admin, not by drive Owners. This is a compliance
+your Enoiko admin, not by drive Owners. This is a compliance
 choice: if Owners could relax a policy, mint a share, and then
 re-enable the policy, the policy wouldn't really enforce anything.
 Owners can see the current settings, but changing them goes through
@@ -191,7 +191,7 @@ connects to your **Personal drive** by default. Adding the account
 in the app "just works" without any extra configuration.
 
 To sync a **Shared drive** from a Nextcloud client, add a **second
-account** in the app pointing at OxiCloud. At sign-in, pick the
+account** in the app pointing at Enoiko. At sign-in, pick the
 drive you want that account to sync. Each drive you want to keep in
 sync becomes one Nextcloud account entry.
 
@@ -250,6 +250,6 @@ Connect to `.../webdav/@drive/`. The drives you can reach appear as
 folders; pick one and go.
 
 **Sync a Shared drive with the Nextcloud desktop app.**
-Add a second account in the app, pointing at the same OxiCloud
+Add a second account in the app, pointing at the same Enoiko
 server. At sign-in, pick the Shared drive. The app treats each
 drive-account pair as a separate sync.

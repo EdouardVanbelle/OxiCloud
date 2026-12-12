@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — external → internal account upgrade
+# Enoiko — external → internal account upgrade
 # =============================================================
 # Covers the `POST /api/auth/upgrade-to-internal` endpoint end-to-end:
 # admin-creates an external user, external user logs in, calls upgrade,

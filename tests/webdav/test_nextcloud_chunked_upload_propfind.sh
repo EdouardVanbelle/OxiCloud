@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# OxiCloud – NextCloud chunked-upload PROPFIND (resume support)
+# Enoiko – NextCloud chunked-upload PROPFIND (resume support)
 # =============================================================
 # Verifies the PROPFIND handler on /remote.php/dav/uploads/{user}/{upload_id}.
 #
@@ -9,7 +9,7 @@
 # resuming an interrupted chunked upload. Without it the client gets
 # 405 METHOD_NOT_ALLOWED and either restarts the whole upload from
 # scratch or fails outright. This was a real bug reported against the
-# OxiCloud NC gateway by an admin running NC Android 3.31.1.
+# Enoiko NC gateway by an admin running NC Android 3.31.1.
 #
 # Sequence:
 #   1. Login → JWT, then mint an app password (NC surface requires

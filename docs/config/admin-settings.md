@@ -1,6 +1,6 @@
 # Admin Settings
 
-OxiCloud exposes an admin API for runtime configuration, dashboard stats, and user administration. All routes live under `/api/admin` and require an authenticated admin JWT.
+Enoiko exposes an admin API for runtime configuration, dashboard stats, and user administration. All routes live under `/api/admin` and require an authenticated admin JWT.
 
 ## Settings Endpoints
 
@@ -136,7 +136,7 @@ Typical dashboard fields include:
 
 ## OIDC Settings Priority
 
-When the same setting exists in multiple places, OxiCloud resolves it in this order:
+When the same setting exists in multiple places, Enoiko resolves it in this order:
 
 1. Environment variables such as `OXICLOUD_OIDC_*`
 2. Values stored in the admin settings table
@@ -183,10 +183,10 @@ Runs are recoverable — status, cursor, and per-blob failure findings all live 
 If an entry is renamed or removed from `.env` while the DB pointer still names the old one, boot aborts with a clear error pointing at:
 
 ```
-oxicloud storage select <name>
+enoiko storage select <name>
 ```
 
-This one-shot repair command re-runs the same env-parse the server does at boot, verifies `<name>` is declared in `OXICLOUD_STORAGE_ENTRIES`, updates `admin_settings.storage.active_backend_name` in the DB, and exits. Operator then restarts normally. See [Environment Variables — Storage Entries](/config/env#storage-entries-multi-entry-recommended) for the model, and [`oxicloud --help`](https://github.com/oxicloud/oxicloud/blob/main/src/main.rs) for the full flag list.
+This one-shot repair command re-runs the same env-parse the server does at boot, verifies `<name>` is declared in `OXICLOUD_STORAGE_ENTRIES`, updates `admin_settings.storage.active_backend_name` in the DB, and exits. Operator then restarts normally. See [Environment Variables — Storage Entries](/config/env#storage-entries-multi-entry-recommended) for the model, and [`enoiko --help`](https://github.com/oxicloud/oxicloud/blob/main/src/main.rs) for the full flag list.
 
 ### Auditing entries other than the active one
 

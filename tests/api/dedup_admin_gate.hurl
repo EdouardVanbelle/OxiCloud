@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Dedup admin gate + URL move
+# Enoiko — Dedup admin gate + URL move
 # =============================================================
 # Regression pin for AuthZ audit #24 + #25 (2026-07-12).
 #

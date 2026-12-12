@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — a NextCloud pairing survives a magic-link sign-in
+# Enoiko — a NextCloud pairing survives a magic-link sign-in
 # =============================================================
 # **The one path where the continuation is most easily lost.** A
 # pairing starts in the NextCloud client, the browser opens the
@@ -98,7 +98,7 @@ HTTP 200
 [Captures]
 magic_token: jsonpath "$.text_body" regex "/magic/v1/([A-Za-z0-9_-]+)"
 [Asserts]
-jsonpath "$.subject" == "Sign in to OxiCloud"
+jsonpath "$.subject" == "Sign in to Enoiko"
 jsonpath "$.text_body" contains "/magic/v1/"
 # The pairing token must NOT be in the email. It is associated
 # server-side; putting it here would let anyone who could read OR

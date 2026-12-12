@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – Dedup blob lifecycle (bugs 3 & 4)
+# Enoiko – Dedup blob lifecycle (bugs 3 & 4)
 # =============================================================
 # Verifies that when two files share the same blob (dedup hit)
 # and both are permanently deleted, the blob lifecycle is correct.

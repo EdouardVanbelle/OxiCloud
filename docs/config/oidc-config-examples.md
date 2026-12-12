@@ -1,6 +1,6 @@
 # OIDC Config Examples
 
-This page collects provider-specific OpenID Connect examples for OxiCloud. Use it together with the base reference in [OIDC / SSO](/config/oidc).
+This page collects provider-specific OpenID Connect examples for Enoiko. Use it together with the base reference in [OIDC / SSO](/config/oidc).
 
 ## Base Environment Variables
 
@@ -10,9 +10,9 @@ OXICLOUD_OIDC_PROVIDER_NAME="Display Name"
 OXICLOUD_OIDC_ISSUER_URL="https://provider.example.com/realms/your-realm"
 OXICLOUD_OIDC_CLIENT_ID="your-client-id"
 OXICLOUD_OIDC_CLIENT_SECRET="your-client-secret"
-OXICLOUD_OIDC_REDIRECT_URI="https://your-oxicloud.example.com/api/auth/oidc/callback"
+OXICLOUD_OIDC_REDIRECT_URI="https://your-enoiko.example.com/api/auth/oidc/callback"
 OXICLOUD_OIDC_SCOPES="openid profile email"
-OXICLOUD_OIDC_FRONTEND_URL="https://your-oxicloud.example.com"
+OXICLOUD_OIDC_FRONTEND_URL="https://your-enoiko.example.com"
 OXICLOUD_OIDC_AUTO_PROVISION="true"
 OXICLOUD_OIDC_ADMIN_GROUPS="admin-group"
 OXICLOUD_OIDC_DISABLE_PASSWORD_LOGIN="false"
@@ -20,8 +20,8 @@ OXICLOUD_OIDC_DISABLE_PASSWORD_LOGIN="false"
 
 ## Authentik
 
-1. Create an OAuth2 or OpenID Connect application for OxiCloud
-2. Register `https://your-oxicloud.example.com/api/auth/oidc/callback` as the callback URL
+1. Create an OAuth2 or OpenID Connect application for Enoiko
+2. Register `https://your-enoiko.example.com/api/auth/oidc/callback` as the callback URL
 3. Copy the generated client ID and client secret
 
 ```yaml
@@ -41,14 +41,14 @@ services:
 
 ## Authelia
 
-Configure an OIDC client in Authelia and allow OxiCloud's redirect URI.
+Configure an OIDC client in Authelia and allow Enoiko's redirect URI.
 
 ```yaml
 identity_providers:
   oidc:
     clients:
-      - id: oxicloud
-        description: OxiCloud
+      - id: enoiko
+        description: Enoiko
         public: false
         redirect_uris:
           - https://oxicloud.example.com/api/auth/oidc/callback
@@ -62,13 +62,13 @@ services:
     environment:
       OXICLOUD_OIDC_PROVIDER_NAME: "Authelia"
       OXICLOUD_OIDC_ISSUER_URL: "https://authelia.example.com"
-      OXICLOUD_OIDC_CLIENT_ID: "oxicloud"
+      OXICLOUD_OIDC_CLIENT_ID: "enoiko"
       OXICLOUD_OIDC_CLIENT_SECRET: "your-client-secret"
 ```
 
 ## Keycloak
 
-1. Create a confidential client named `oxicloud`
+1. Create a confidential client named `enoiko`
 2. Set the valid redirect URI to `https://oxicloud.example.com/api/auth/oidc/callback`
 3. Copy the generated client secret
 
@@ -79,9 +79,9 @@ services:
     environment:
       OXICLOUD_OIDC_PROVIDER_NAME: "Keycloak"
       OXICLOUD_OIDC_ISSUER_URL: "https://keycloak.example.com/realms/your-realm"
-      OXICLOUD_OIDC_CLIENT_ID: "oxicloud"
+      OXICLOUD_OIDC_CLIENT_ID: "enoiko"
       OXICLOUD_OIDC_CLIENT_SECRET: "your-keycloak-client-secret"
-      OXICLOUD_OIDC_ADMIN_GROUPS: "oxicloud-admins"
+      OXICLOUD_OIDC_ADMIN_GROUPS: "enoiko-admins"
 ```
 
 ## Troubleshooting
@@ -89,7 +89,7 @@ services:
 ### Failed to discover the provider
 
 - Verify the issuer URL exactly matches the provider's discovery URL base
-- Check DNS, TLS, and network reachability from the OxiCloud container or host
+- Check DNS, TLS, and network reachability from the Enoiko container or host
 
 ### Invalid redirect URI
 

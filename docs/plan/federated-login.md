@@ -1,9 +1,9 @@
 # Federated Login — Autodiscovery Without RP Registration
 
-The goal: a user types `alice@example.com` (or a URL), OxiCloud discovers
+The goal: a user types `alice@example.com` (or a URL), Enoiko discovers
 their identity provider via a well-known probe on `example.com`, initiates
 whatever auth flow that provider speaks, and gets back a stable
-`(issuer, subject)` pair. **Zero pre-registration of OxiCloud with every
+`(issuer, subject)` pair. **Zero pre-registration of Enoiko with every
 provider.** Fully-meshed federation — no social-login intermediary.
 
 This is separate from [OCM](./ocm.md) which federates SHARED RESOURCES
@@ -15,7 +15,7 @@ whose home isn't ours.
 Every social-login flow today (Google Sign-In, Sign in with Apple, GitHub
 OAuth) requires the RP to register upfront in the provider's admin console:
 get a client_id, configure redirect URIs, get approval. This works for
-centralized RPs but breaks the mesh: every OxiCloud instance would need to
+centralized RPs but breaks the mesh: every Enoiko instance would need to
 register with every user's IdP.
 
 The dream is what BrowserID *almost* was — RP discovers identity
@@ -113,7 +113,7 @@ right for us.
 **OAuth 2.0 device flow (RFC 8628)** — solves "log in on a TV using your
 phone." Not autodiscovery.
 
-## OxiCloud strategy — WebFinger + strategy-per-provider
+## Enoiko strategy — WebFinger + strategy-per-provider
 
 Compose the alive-and-useful pieces:
 
@@ -133,7 +133,7 @@ discover(identifier)
   └─ Else: hard-fail with actionable message
        "No autodiscovery signal at example.com. Options:
         (a) ask your admin to enable WebFinger/OIDC on your domain;
-        (b) ask this OxiCloud admin to pre-register example.com;
+        (b) ask this Enoiko admin to pre-register example.com;
         (c) use a supported IdP account."
 ```
 
@@ -157,7 +157,7 @@ id_token → federation_kind='oidc', federation_issuer=iss, federation_subject=s
 ```
 Discovered authorization_endpoint URL (and token_endpoint from same discovery)
   ↓
-Redirect user with client_id = OxiCloud's own URL, redirect_uri, state, PKCE
+Redirect user with client_id = Enoiko's own URL, redirect_uri, state, PKCE
   ↓
 User consents on their IdP
   ↓

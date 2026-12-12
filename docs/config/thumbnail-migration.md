@@ -56,13 +56,13 @@ catch a blob that exists on disk without its database row, or the
 reverse.
 
 ```bash
-systemctl stop oxicloud     # or: docker compose stop oxicloud
+systemctl stop enoiko     # or: docker compose stop enoiko
 ```
 
 **2. Snapshot the database.**
 
 ```bash
-pg_dump --format=custom --file=oxicloud-preflight.dump "$DATABASE_URL"
+pg_dump --format=custom --file=enoiko-preflight.dump "$DATABASE_URL"
 ```
 
 Use `--format=custom`; restoring it needs `pg_restore --disable-triggers`,
@@ -73,7 +73,7 @@ plain SQL restore cannot order correctly.
 is what the migration touches:
 
 ```bash
-tar -czf oxicloud-thumbnails-preflight.tar.gz -C "$STORAGE_PATH" .thumbnails
+tar -czf enoiko-thumbnails-preflight.tar.gz -C "$STORAGE_PATH" .thumbnails
 ```
 
 A whole-directory snapshot is better if you have the space — filesystem
@@ -144,7 +144,7 @@ removed and the blob that replaced it. To review what a migration
 removed:
 
 ```bash
-journalctl -u oxicloud | grep sidecar_deleted
+journalctl -u enoiko | grep sidecar_deleted
 ```
 
 A sidecar is only ever deleted after its replacement has been read back

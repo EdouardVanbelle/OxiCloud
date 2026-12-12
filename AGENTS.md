@@ -2,7 +2,7 @@
 
 This file provides guidance to coding agents (Claude Code, Codex, Cursor, Aider, …) working with this repository. Claude Code reads it via `@AGENTS.md` in `CLAUDE.md`.
 
-# Purpose — what OxiCloud is, and what it is not
+# Purpose — what Enoiko is, and what it is not
 
 Read this before designing anything. Most "should we…" questions are answered by
 the scale target rather than by taste.
@@ -22,7 +22,7 @@ the scale target rather than by taste.
   service decomposition) for a load that will never arrive; equally, never ship
   anything O(users) per request, or a table scan that is fine at 50 users and
   fatal at 10k.
-- **Not a mass hoster.** OxiCloud does not claim to serve millions of users on one
+- **Not a mass hoster.** Enoiko does not claim to serve millions of users on one
   deployment, and trade-offs should not pretend otherwise.
 - **Decentralised by intent.** Many instances federating beats one large instance —
   OpenCloudMesh is one route. Prefer designs that survive "this is one of many
@@ -32,7 +32,7 @@ Targets:
 
 - **Feature ambition: Google Workspace / Office 365.** Breadth of capability is a
   goal, not scope creep.
-- **Collaboration is the main feature axis.** OxiCloud is not a personal backup
+- **Collaboration is the main feature axis.** Enoiko is not a personal backup
   drive that happens to have sharing bolted on — sharing, shared drives, grants,
   co-editing (WOPI) and live updates are the product. When choosing what to build
   or how to build it, the multi-user case is the primary one, not the case to
@@ -71,8 +71,8 @@ Where two conflict, resilience and security win, and the cost is documented.
 # Architecture
 
 This project is split into two parts:
-- `/src` — OxiCloud Backend server in **Rust**
-- `/frontend` — OxiCloud Frontend: a **SvelteKit (Svelte 5) + TypeScript** single-page app built with Vite
+- `/src` — Enoiko Backend server in **Rust**
+- `/frontend` — Enoiko Frontend: a **SvelteKit (Svelte 5) + TypeScript** single-page app built with Vite
 
 > Vite builds the SvelteKit app to `static-dist/`, which the Rust web layer
 > serves in release. The legacy vanilla-JS `/static` frontend has been removed.
@@ -82,7 +82,7 @@ This project is split into two parts:
 ## Backend Build & Dev Commands
 
 ```bash
-cargo build --features dev --bin oxicloud          # Dev build
+cargo build --features dev --bin enoiko          # Dev build
 cargo build --release                              # Optimized release build
 cargo run --features dev                           # Run server (port 8086)
 cargo test --features dev --lib --bins --tests     # Run all unit tests
@@ -420,15 +420,15 @@ The test is the spec, not the path: if an operation appears in
 it by construction.
 
 **Do not write `security(...)` in `#[utoipa::path]`.** The engine derives
-the spec's auth markers from the operation's policy — `x-oxicloud-policy`
+the spec's auth markers from the operation's policy — `x-enoiko-policy`
 and the `security` array itself. A hand-written one can only agree or be
 wrong, and `just gen-openapi` reports every disagreement.
 
-`x-oxicloud-policy` is `Policy` field for field, on EVERY operation, with
+`x-enoiko-policy` is `Policy` field for field, on EVERY operation, with
 explicit nulls:
 
 ```json
-"x-oxicloud-policy": { "role": null, "principal": "user", "scope": null }
+"x-enoiko-policy": { "role": null, "principal": "user", "scope": null }
 ```
 
 Keys are the struct's field names deliberately, so the published contract

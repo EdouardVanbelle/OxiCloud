@@ -169,7 +169,7 @@ and leave `updated_at` alone, by design:
 - **One-off backfills** — `drive_id`, `created_by`, `category_order` and the
   two `content_modified_at` backfills are migrations, deliberately invisible
   to ctime so a schema change does not look like user activity.
-- **The `oxicloud migrate` CLI's NFC rename** (`cli/migrate.rs`) renames rows
+- **The `enoiko migrate` CLI's NFC rename** (`cli/migrate.rs`) renames rows
   with a bare `SET name = $1`. Arguably an oversight rather than a decision,
   but harmless: it runs once, offline.
 

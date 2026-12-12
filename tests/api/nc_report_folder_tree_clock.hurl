@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — a folder's getlastmodified is the SAME by REPORT and PROPFIND
+# Enoiko — a folder's getlastmodified is the SAME by REPORT and PROPFIND
 # =============================================================
 # Plan §2's last open gap, closed 2026-10-27.
 #

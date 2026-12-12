@@ -104,7 +104,7 @@ IdP. The #251 env-lock check treats the list as one locked field.
 ### Docs
 
 `docs/config/oidc.md`, `docs/config/env.md`, `example.env`,
-`oxicloud.example.toml` (TOML: array or comma string — follow how the
+`enoiko.example.toml` (TOML: array or comma string — follow how the
 other list-valued `OXICLOUD_*` keys parse). Note that `OXICLOUD_COOKIE_SECURE=true`
 still blocks login on a plain-`http` LAN origin; that is existing behaviour,
 not changed here.

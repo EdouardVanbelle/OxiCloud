@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — instant-upload (dedup fast-path) per-drive quota
+# Enoiko — instant-upload (dedup fast-path) per-drive quota
 # =============================================================
 # Pins the per-drive quota check on the `POST /api/files/by-hash`
 # endpoint (behind the SPA's `instantUploadOwned` fast-path).

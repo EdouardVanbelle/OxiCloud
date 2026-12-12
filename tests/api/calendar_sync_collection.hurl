@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — CalDAV sync-collection (RFC 6578)
+# Enoiko — CalDAV sync-collection (RFC 6578)
 # =============================================================
 # Real incremental sync for calendar events, backed by
 # `caldav.calendar_sync_changes` (see

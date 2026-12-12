@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — WOPI authorization at token redemption
+# Enoiko — WOPI authorization at token redemption
 # =============================================================
 # Regression coverage for the WOPI verb-handler bypass documented in
 # memory note `wopi-authz-bypass`. Two bugs closed:
@@ -25,7 +25,7 @@
 #     round-trip verify-able through the suite
 #   * WOPI discovery served by `tests/common/wopi_mock_discovery.py`
 #     started by run.sh — mock URL points at a black-hole editor
-#     so we only assert on OxiCloud's own responses
+#     so we only assert on Enoiko's own responses
 # =============================================================
 
 

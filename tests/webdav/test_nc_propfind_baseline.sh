@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# OxiCloud — Baseline: NC WebDAV PROPFIND + OPTIONS
+# Enoiko — Baseline: NC WebDAV PROPFIND + OPTIONS
 # =============================================================
 # Group D from BASELINE_TESTS_NC_WEBDAV.md (11 scenarios).
 #
@@ -247,7 +247,7 @@ pass "D5: non-existent path returns 404"
 # ─────────────────────────────────────────────────────────────
 # D7 — PROPFIND Depth: infinity behaviour
 #
-# OxiCloud's NC PROPFIND streaming handler treats `Depth: infinity`
+# Enoiko's NC PROPFIND streaming handler treats `Depth: infinity`
 # the same as `Depth: 1` (the branch is literally
 # `if depth != "0" { … one level … }` — see
 # `interfaces/nextcloud/webdav_handler.rs::build_nc_streaming_propfind`).
@@ -260,7 +260,7 @@ pass "D5: non-existent path returns 404"
 # The test pins this: `Depth: infinity` on /sub-d/ returns the
 # same 5 responses as `Depth: 1` (sub-d itself + 2 files + 2
 # sub-subfolders), with the nested gamma.txt NOT present. If
-# OxiCloud later starts honouring infinity (full descent → 6
+# Enoiko later starts honouring infinity (full descent → 6
 # responses including gamma.txt) or refusing it (403), this
 # assertion catches the change.
 #

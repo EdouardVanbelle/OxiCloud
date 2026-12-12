@@ -1,4 +1,4 @@
-"""nextcloudcmd ↔ OxiCloud sync convergence.
+"""nextcloudcmd ↔ Enoiko sync convergence.
 
 Each scenario changes the local tree, the server tree, or both, runs the
 real Nextcloud sync engine, and requires both trees to end byte-identical

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – CalDAV recurring events with RECURRENCE-ID overrides
+# Enoiko – CalDAV recurring events with RECURRENCE-ID overrides
 # =============================================================
 # End-to-end regression for AtalayaLabs/OxiCloud#528.
 #

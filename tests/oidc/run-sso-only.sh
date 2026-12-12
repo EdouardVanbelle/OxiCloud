@@ -2,7 +2,7 @@
 # AUTOMATED SSO-only integration test — two phases.
 #
 # Both phases run against the SAME fake IdP + SAME database (spawned
-# once) but restart OxiCloud between them so the boot config differs:
+# once) but restart Enoiko between them so the boot config differs:
 #
 #   Phase A — server-with-oidc-only-no-policy.env
 #             OXICLOUD_AUTH_METHODS=oidc, no AUTH_POLICIES
@@ -24,7 +24,7 @@
 #
 # Phase order matters: A runs first because it doesn't touch DB state
 # (no admin bootstrap). B runs second and does the admin bootstrap via
-# JIT provisioning. Restarting OxiCloud between phases is cheap
+# JIT provisioning. Restarting Enoiko between phases is cheap
 # (~500ms) and cleaner than a hot config reload.
 #
 # Sibling script tests/oidc/run-manual-sso-only.sh runs Phase B only
@@ -32,7 +32,7 @@
 # flow — keep both: this script proves the wire contract, the manual
 # one proves the UX.
 #
-# Ports: OxiCloud on 8090, fake IdP on 1081 (distinct from 8087 / 1080
+# Ports: Enoiko on 8090, fake IdP on 1081 (distinct from 8087 / 1080
 # so this can run alongside `just api-test` or a local dev server).
 #
 # Prerequisites: docker, cargo, node >= 20, npm, hurl >= 4.0.
@@ -89,7 +89,7 @@ start_oxicloud() {
   OXICLOUD_SERVER_PORT=$SERVER_PORT
   OXICLOUD_STORAGE_PATH="$REPO_ROOT/tests/oidc/storage"
   set +a
-  log "Starting OxiCloud (config: $(basename "$env_file"))..."
+  log "Starting Enoiko (config: $(basename "$env_file"))..."
   "$OXICLOUD_BIN" --config "$env_file" &
   SERVER_PID=$!
   wait_for_http "$base_url/ready" 120
@@ -98,7 +98,7 @@ start_oxicloud() {
 
 stop_oxicloud() {
   if [[ -n "$SERVER_PID" ]]; then
-    log "Stopping OxiCloud (pid $SERVER_PID)..."
+    log "Stopping Enoiko (pid $SERVER_PID)..."
     kill "$SERVER_PID" 2>/dev/null || true
     wait "$SERVER_PID" 2>/dev/null || true
     SERVER_PID=""
@@ -158,17 +158,17 @@ if [[ ! -f "$DIST_DIR/index.html" ]]; then
     && npm run build) || die "Frontend build failed; static-dist/ is required"
 fi
 
-# ── 4. Build OxiCloud once ─────────────────────────────────────────────────
+# ── 4. Build Enoiko once ─────────────────────────────────────────────────
 BUILD_TARGET="${BUILD_TARGET:-debug}"
 OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/oxicloud"
 
 if [[ ! -x "$OXICLOUD_BIN" ]]; then
-  log "Building OxiCloud server ($BUILD_TARGET)..."
+  log "Building Enoiko server ($BUILD_TARGET)..."
   # `--features dev` (debug; `plugins` for release) to share one artifact with every other build of this
   # binary — see `tests/common/cargo_build.sh`.
   case "$BUILD_TARGET" in
-    debug)   (cd "$REPO_ROOT" && cargo build --features dev --bin oxicloud               2>&1 | tail -n 20) || die "cargo build failed" ;;
-    release) (cd "$REPO_ROOT" && cargo build --features plugins --release --bin oxicloud 2>&1 | tail -n 20) || die "cargo build --release failed" ;;
+    debug)   (cd "$REPO_ROOT" && cargo build --features dev --bin enoiko               2>&1 | tail -n 20) || die "cargo build failed" ;;
+    release) (cd "$REPO_ROOT" && cargo build --features plugins --release --bin enoiko 2>&1 | tail -n 20) || die "cargo build --release failed" ;;
     *)       die "Unsupported BUILD_TARGET='$BUILD_TARGET' (expected 'debug' or 'release')" ;;
   esac
 fi

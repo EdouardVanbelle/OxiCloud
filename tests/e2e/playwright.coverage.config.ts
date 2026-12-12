@@ -172,7 +172,7 @@ function serverCommand(): string {
   const cargo = `bash "${startScript}" cargo run --features dev`;
   if (process.env.E2E_BUILD === 'cargo') return cargo;
 
-  const bin = path.join(workspace, 'target', 'debug', 'oxicloud');
+  const bin = path.join(workspace, 'target', 'debug', 'enoiko');
   if (!fs.existsSync(bin)) return cargo;
 
   const binAge = fs.statSync(bin).mtimeMs;
