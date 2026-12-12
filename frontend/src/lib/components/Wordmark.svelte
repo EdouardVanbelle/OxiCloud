@@ -58,6 +58,12 @@
 	.wordmark {
 		display: block;
 		width: auto;
+		/* Shrink to fit rather than overflow. The sidebar is resizable down to
+		   200px, where the lockup at its chosen size wants more width than
+		   there is; without this the wordmark ran under the container's
+		   padding and off the edge. `preserveAspectRatio` keeps it
+		   undistorted, so a narrow rail simply shows a smaller lockup. */
+		max-width: 100%;
 		/* Letters are `currentColor`; inheriting it here means a caller
 		   changes the wordmark's colour the same way it changes text. */
 		color: inherit;

@@ -34,7 +34,7 @@
 	<div class="logo">
 		<BrandGlyph disc />
 	</div>
-	<div class="app-name"><Wordmark height="3rem" /></div>
+	<div class="app-name"><Wordmark height="3.2rem" /></div>
 {/snippet}
 
 {#if href}
