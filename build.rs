@@ -180,7 +180,7 @@ fn git_status() {
         .unwrap_or_else(|| format!("{}-unknown", env!("CARGO_PKG_VERSION")));
 
     // Strip the leading `v` so downstream displays read like
-    // `curl --version` (`OxiCloud 0.9.2` not `OxiCloud v0.9.2`).
+    // `curl --version` (`Enoiko 0.9.2` not `Enoiko v0.9.2`).
     // The presence/absence of the `v` in git tags is honoured by
     // stripping it here — the tag format stays owner-of-repo's choice.
     let clean_version = version.strip_prefix('v').unwrap_or(&version);
@@ -246,7 +246,7 @@ fn git_status() {
         clean_version.ends_with("-unknown") && git_hash == "unknown" && git_branch == "unknown";
     if !all_unknown {
         println!(
-            "cargo:warning=OxiCloud v{clean_version} (tag={tag} hash={git_hash} branch={git_branch})"
+            "cargo:warning=Enoiko v{clean_version} (tag={tag} hash={git_hash} branch={git_branch})"
         );
     }
 }

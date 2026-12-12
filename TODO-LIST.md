@@ -1,6 +1,6 @@
-# OxiCloud TODO List
+# Enoiko TODO List
 
-This document contains the task list for the development of OxiCloud, a minimalist and efficient cloud storage system similar to NextCloud but optimized for performance.
+This document contains the task list for the development of Enoiko, a minimalist and efficient cloud storage system similar to NextCloud but optimized for performance.
 
 ## Phase 1: Basic File Functionalities
 
@@ -411,13 +411,13 @@ This document contains the task list for the development of OxiCloud, a minimali
   - [ ] Add API versioning
   - [x] Implement intelligent rate limiting
 - [x] Message bus (pub/sub over WebSocket + AsyncAPI) — one persistent WS per browser, typed topics (`folder:*`, `collab:*`, `user:*:authz`, `notification:*`), server publishes bus events + revocations to interested subscribers; JSON-RPC 2.0 control plane, binary sub-protocol for CRDT / Yjs frames, AsyncAPI 3.0 spec with generated TS DTOs on the FE.
-- [x] CLI for low-level operations — `oxicloud` binary carries admin subcommands (`opaque …`, `migrate …`, …) so operators can run maintenance without a running server.
+- [x] CLI for low-level operations — `enoiko` binary carries admin subcommands (`opaque …`, `migrate …`, …) so operators can run maintenance without a running server.
 - [ ] Develop webhook system
   - [ ] Add configurable triggers
   - [ ] Implement retries and reliability
   - [ ] Develop delivery verification
-- [x] OIDC login (OxiCloud as OIDC client) — sign in via external IdP, OIDC back-channel logout (IdP → OxiCloud) with JTI replay protection, RP-initiated logout propagation (OxiCloud → IdP end_session_endpoint) so the upstream session dies with ours.
-- [ ] Implement OAuth for third parties (OxiCloud as authorization server)
+- [x] OIDC login (Enoiko as OIDC client) — sign in via external IdP, OIDC back-channel logout (IdP → Enoiko) with JTI replay protection, RP-initiated logout propagation (Enoiko → IdP end_session_endpoint) so the upstream session dies with ours.
+- [ ] Implement OAuth for third parties (Enoiko as authorization server)
   - [ ] Add standard authentication flows
   - [ ] Develop granular permission management
   - [ ] Implement access revocation

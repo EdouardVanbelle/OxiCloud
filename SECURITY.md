@@ -5,7 +5,7 @@
 Please report security issues through **GitHub Security Advisories** — the
 private-disclosure channel integrated with this repository:
 
-  <https://github.com/EdouardVanbelle/OxiCloud/security/advisories/new>
+  <https://github.com/Enoiko/enoiko/security/advisories/new>
 
 If GitHub isn't a viable channel for you (organisational policy, no GH
 account, etc.), email a maintainer directly at
@@ -38,7 +38,7 @@ real issue.
 
 ## Response expectations
 
-OxiCloud is maintained by a small volunteer team. Realistic timelines:
+Enoiko is maintained by a small volunteer team. Realistic timelines:
 
 - **Acknowledgement:** within 5 business days
 - **Initial triage and severity assessment:** within 14 days
@@ -75,7 +75,7 @@ advisory or resend the email — reports occasionally get missed.
 - Findings that require attacker-controlled physical or root access to
   the server host
 - Vulnerabilities in third-party dependencies that don't have a
-  reachable path from OxiCloud code (report those upstream)
+  reachable path from Enoiko code (report those upstream)
 
 ## Safe-harbor
 
@@ -90,7 +90,7 @@ under this policy — that means:
 - Giving us reasonable time to fix before publishing
 
 Testing against your own self-hosted instance is always fine. Testing
-against a third-party OxiCloud deployment requires explicit permission
+against a third-party Enoiko deployment requires explicit permission
 from that deployment's operator.
 
 ## Credit
