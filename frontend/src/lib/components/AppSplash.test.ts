@@ -73,7 +73,7 @@ describe('AppSplash', () => {
 			'r="54"',
 			'pathLength="100"',
 			'transform="rotate(-90 60 60)"',
-			'translate(60 60) scale(0.62) translate(-60 -60)'
+			'translate(60 56.6) scale(0.62) translate(-60 -60)'
 		]) {
 			expect(html.includes(decl), `app.html's splash mark must carry ${decl}`).toBe(true);
 			expect(mark.includes(decl), `LoaderMark must carry ${decl}`).toBe(true);
@@ -82,7 +82,7 @@ describe('AppSplash', () => {
 		// site. Same 64px either way, or the mark changes size at the handover.
 		expect(html, "app.html's splash mark must be 64px").toContain('width="64"');
 		expect(component, 'AppSplash must render the mark at 64px').toContain('size={64}');
-		for (const decl of ['stroke-width: 7', 'stroke-dasharray: 12 88']) {
+		for (const decl of ['stroke-width: 3', 'stroke-dasharray: 12 88']) {
 			expect(html.includes(decl), `app.html's splash mark must declare \`${decl}\``).toBe(true);
 			expect(mark.includes(decl), `LoaderMark must declare \`${decl}\``).toBe(true);
 		}

@@ -74,7 +74,7 @@
 	     the orbit. -->
 	<path
 		class="loader-mark__glyph"
-		transform="translate(60 60) scale(0.62) translate(-60 -60)"
+		transform="translate(60 56.6) scale(0.62) translate(-60 -60)"
 		d={BRAND_MARK_PATH}
 	/>
 </svg>
@@ -87,13 +87,13 @@
 	.loader-mark__track {
 		fill: none;
 		stroke: var(--color-border);
-		stroke-width: 7;
+		stroke-width: 3;
 	}
 
 	.loader-mark__dash {
 		fill: none;
 		stroke: var(--color-accent);
-		stroke-width: 7;
+		stroke-width: 3;
 		stroke-linecap: round;
 		/* `pathLength="100"` on the elements above puts dash lengths and
 		   offsets in hundredths of the path, so nothing has to measure the
