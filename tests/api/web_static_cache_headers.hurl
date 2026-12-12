@@ -5,7 +5,7 @@
 # Scope note, because it explains what is missing here rather than
 # what is covered: this scenario only asserts things that hold with
 # NO BUILT FRONTEND. The api-test runner has none — `static-dist/` is
-# gitignored, CI's `build` job uploads only `target/release/oxicloud`,
+# gitignored, CI's `build` job uploads only `target/release/enoiko`,
 # and that binary is built `--features plugins`, not `bundled-assets`.
 # So the SPA shell is absent in CI and every shell-dependent
 # assertion (an unmatched client route answering 200 + text/html +

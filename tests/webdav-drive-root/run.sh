@@ -70,7 +70,7 @@ wipe_storage "$OXICLOUD_STORAGE_PATH"
 # ── 3. Start Enoiko server with the drive-root-variant config ───────────────
 
 BUILD_TARGET="${BUILD_TARGET:-debug}"
-OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/oxicloud"
+OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/enoiko"
 
 if [[ ! -x "$OXICLOUD_BIN" ]]; then
   log "Building Enoiko server ($BUILD_TARGET)..."

@@ -77,7 +77,7 @@ BUILD_TARGET="${BUILD_TARGET:-release}"
 # Respect CARGO_TARGET_DIR for self-hosted runners that bind-mount target/
 # outside the workspace (avoids actions/checkout EBUSY on the mount point).
 TARGET_DIR="${CARGO_TARGET_DIR:-$REPO_ROOT/target}"
-OXICLOUD_BIN="$TARGET_DIR/$BUILD_TARGET/oxicloud"
+OXICLOUD_BIN="$TARGET_DIR/$BUILD_TARGET/enoiko"
 SEED_BIN="$TARGET_DIR/$BUILD_TARGET/load-seed"
 
 # Build both bins in one invocation. `load_seed_bin` is an empty marker

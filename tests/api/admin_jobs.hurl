@@ -422,7 +422,7 @@ jsonpath "$.error" contains "changed, always, never"
 # `mime_prefix` is a prefix nothing can match, the same bound
 # `content_rescan_job.hurl` uses: this asserts the value was ACCEPTED,
 # and a real walk over the shared test corpus would be pure cost.
-POST {{base_url}}/api/admin/jobs/content_rescan/trigger?rederive=never&dry_run=true&mime_prefix=application/x-enoiko-nothing
+POST {{base_url}}/api/admin/jobs/content_rescan/trigger?rederive=never&dry_run=true&mime_prefix=application/x-oxicloud-nothing
 Authorization: Bearer {{admin_token}}
 
 HTTP *

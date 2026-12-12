@@ -59,7 +59,7 @@ jsonpath "$" isCollection
 # Step 2 — Trigger, DETACHED. 202 + `detached: true`, not the
 #          200 outcome envelope every inline job returns.
 # ─────────────────────────────────────────────────────────────
-POST {{base_url}}/api/admin/jobs/content_rescan/trigger?dry_run=true&mime_prefix=application/x-enoiko-nothing
+POST {{base_url}}/api/admin/jobs/content_rescan/trigger?dry_run=true&mime_prefix=application/x-oxicloud-nothing
 Authorization: Bearer {{admin_token}}
 
 HTTP 202

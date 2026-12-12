@@ -24,7 +24,11 @@
  * whole SPA relies on being clean.
  */
 
-const DB_NAME = 'enoiko-dpop';
+// NOT renamed with the product. The DPoP keypair lives here, and a
+// session is bound to that key's `jkt`: a new database name means a
+// new keypair, so every bound session's proof fails and the user is
+// signed out. Same reasoning as the `oxicloud_*` cookies.
+const DB_NAME = 'oxicloud-dpop';
 const DB_VERSION = 1;
 const STORE = 'keypair';
 const KEY = 'current';
@@ -115,7 +119,7 @@ export async function ensureKeypair(): Promise<CryptoKeyPair> {
 		return fresh;
 	};
 	if (typeof navigator !== 'undefined' && navigator.locks?.request) {
-		return navigator.locks.request('enoiko-dpop-keypair', doEnsure);
+		return navigator.locks.request('oxicloud-dpop-keypair', doEnsure);
 	}
 	return doEnsure();
 }

@@ -95,7 +95,7 @@ source "$COMMON/wipe-storage.sh"
 wipe_storage "$OXICLOUD_STORAGE_PATH"
 
 BUILD_TARGET="${BUILD_TARGET:-debug}"
-OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/oxicloud"
+OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/enoiko"
 
 # Use the binary if it's already there — CI downloads a pre-built
 # release artifact and would waste ~5 min recompiling from scratch

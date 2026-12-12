@@ -66,7 +66,7 @@ export async function startStack(): Promise<Stack> {
         // recompile only changed crates. (CI uses the default `builder` stage.)
         .withBuildkit()
         .withBuildArgs({ VITE_E2E: '1', BUILDER: 'builder-cache', BIN_DIR: '/app/bin' })
-        .build('enoiko-e2e:latest', {
+        .build('oxicloud-e2e:latest', {
           deleteOnExit: false,
         });
 

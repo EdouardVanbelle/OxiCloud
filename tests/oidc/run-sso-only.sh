@@ -160,7 +160,7 @@ fi
 
 # ── 4. Build Enoiko once ─────────────────────────────────────────────────
 BUILD_TARGET="${BUILD_TARGET:-debug}"
-OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/oxicloud"
+OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/enoiko"
 
 if [[ ! -x "$OXICLOUD_BIN" ]]; then
   log "Building Enoiko server ($BUILD_TARGET)..."

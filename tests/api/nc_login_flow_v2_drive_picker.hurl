@@ -202,7 +202,7 @@ header "Set-Cookie" contains "HttpOnly"
 # that failed closed to the empty set, so every paired client
 # authenticated and was then refused on every request. Neither
 # that nor an empty string may ever appear here again.
-jsonpath "$.suggested_scopes" matches "^oxicloud:"
+jsonpath "$.suggested_scopes" matches "^enoiko:"
 jsonpath "$.suggested_scopes" not contains "all"
 # The deadline the consent screen shows. The email path can
 # easily outlive the flow, and an expired one cannot be
@@ -240,7 +240,7 @@ Content-Type: application/json
 X-CSRF-Token: {{csrf_token}}
 {
   "drive_id": "{{shared_folder_id}}",
-  "scopes": "oxicloud:files:rw,oxicloud:calendar:rw,oxicloud:contacts:rw,oxicloud:sharing:ro"
+  "scopes": "enoiko:files:rw,enoiko:calendar:rw,enoiko:contacts:rw,enoiko:sharing:ro"
 }
 
 HTTP 200
@@ -252,7 +252,7 @@ jsonpath "$.login_name" matches "^{{username}}~[0-9a-f-]{36}$"
 jsonpath "$.login_name" contains "{{shared_folder_id}}"
 # Scopes echoed AFTER the ceiling applied, so a narrowed request
 # cannot leave the UI claiming the wider set.
-jsonpath "$.scopes" contains "oxicloud:files:rw"
+jsonpath "$.scopes" contains "enoiko:files:rw"
 # No secret in this response: the client gets it through its own
 # poll, server to server. Putting it here too would duplicate a
 # show-once value into a browser response for a client that
@@ -321,7 +321,7 @@ HTTP 404
 # Regression: `create_nc` wrote the literal `"all"` into
 # `app_passwords.scopes`. Once the credential-scope work made
 # that column load-bearing, `"all"` failed to parse — no
-# `oxicloud:` prefix, not one of the three legacy aliases — and
+# `enoiko:` prefix, not one of the three legacy aliases — and
 # `ScopeSet::from_credential` fails CLOSED, so the set resolved
 # to empty and this PROPFIND returned 403. Every NextCloud
 # client paired through a browser got a credential that could
@@ -525,7 +525,7 @@ HTTP 200
 jsonpath "$.browser_matches" == true
 jsonpath "$.expires_in_secs" > 0
 # The refusal did not narrow what a later pairing may be granted.
-jsonpath "$.suggested_scopes" matches "^oxicloud:"
+jsonpath "$.suggested_scopes" matches "^enoiko:"
 
 
 POST {{base_url}}/api/auth/pending-flow/{{retry_flow_token}}/grant

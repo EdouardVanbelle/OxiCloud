@@ -57,14 +57,14 @@ admin_id: jsonpath "$.user.full.user.id"
 POST {{base_url}}/api/auth/app-passwords
 Authorization: Bearer {{admin_token}}
 Content-Type: application/json
-{ "label": "credential_scopes narrowed", "scopes": "oxicloud:files:rw,oxicloud:security:rw" }
+{ "label": "credential_scopes narrowed", "scopes": "enoiko:files:rw,enoiko:security:rw" }
 
 HTTP 200
 [Captures]
 narrowed_id: jsonpath "$.id"
 [Asserts]
 # Narrowed, and the narrowing is visible to the client.
-jsonpath "$.scopes" == "oxicloud:files:rw"
+jsonpath "$.scopes" == "enoiko:files:rw"
 jsonpath "$.scopes" not contains "security"
 
 
@@ -77,7 +77,7 @@ jsonpath "$.scopes" not contains "security"
 POST {{base_url}}/api/auth/app-passwords
 Authorization: Bearer {{admin_token}}
 Content-Type: application/json
-{ "label": "credential_scopes files only", "scopes": "oxicloud:files:rw" }
+{ "label": "credential_scopes files only", "scopes": "enoiko:files:rw" }
 
 HTTP 200
 [Captures]
@@ -85,7 +85,7 @@ files_only_id: jsonpath "$.id"
 files_only_pw: jsonpath "$.password"
 files_only_user: jsonpath "$.username"
 [Asserts]
-jsonpath "$.scopes" == "oxicloud:files:rw"
+jsonpath "$.scopes" == "enoiko:files:rw"
 
 
 # ─────────────────────────────────────────────────────────────
@@ -164,7 +164,7 @@ legacy_user: jsonpath "$.username"
 [Asserts]
 # Resolved to areas, and REPORTED as areas — a client sending the old
 # vocabulary is told the new one, which is how it learns to migrate.
-jsonpath "$.scopes" == "oxicloud:files:rw,oxicloud:calendar:rw"
+jsonpath "$.scopes" == "enoiko:files:rw,enoiko:calendar:rw"
 
 
 # ─────────────────────────────────────────────────────────────
@@ -221,7 +221,7 @@ HTTP 400
 POST {{base_url}}/api/auth/app-passwords
 Authorization: Bearer {{admin_token}}
 Content-Type: application/json
-{ "label": "credential_scopes reserved area", "scopes": "oxicloud:mail:rw" }
+{ "label": "credential_scopes reserved area", "scopes": "enoiko:mail:rw" }
 
 HTTP 400
 
@@ -235,7 +235,7 @@ HTTP 400
 POST {{base_url}}/api/auth/app-passwords
 Authorization: Bearer {{admin_token}}
 Content-Type: application/json
-{ "label": "credential_scopes files read-only", "scopes": "oxicloud:files:ro" }
+{ "label": "credential_scopes files read-only", "scopes": "enoiko:files:ro" }
 
 HTTP 200
 [Captures]
@@ -246,7 +246,7 @@ ro_user: jsonpath "$.username"
 # `:ro` survives the round trip. If the mint widened it to `:rw` — the
 # default for an UNQUALIFIED area — every refusal below would become a
 # 200 and the access dimension would be untested.
-jsonpath "$.scopes" == "oxicloud:files:ro"
+jsonpath "$.scopes" == "enoiko:files:ro"
 
 
 # ─────────────────────────────────────────────────────────────
@@ -366,13 +366,13 @@ HTTP 403
 POST {{base_url}}/api/auth/app-passwords
 Authorization: Bearer {{admin_token}}
 Content-Type: application/json
-{ "label": "credential_scopes admin dropped", "scopes": "oxicloud:files:rw,oxicloud:admin:rw" }
+{ "label": "credential_scopes admin dropped", "scopes": "enoiko:files:rw,enoiko:admin:rw" }
 
 HTTP 200
 [Captures]
 dropped_id: jsonpath "$.id"
 [Asserts]
-jsonpath "$.scopes" == "oxicloud:files:rw"
+jsonpath "$.scopes" == "enoiko:files:rw"
 jsonpath "$.scopes" not contains "admin"
 
 
@@ -409,7 +409,7 @@ default_user: jsonpath "$.username"
 # `sharing` is present at `:ro` and the three sync areas at `:rw`.
 # The `:ro` is deliberate — every OCS route declaring `sharing` is a
 # GET, so least privilege stops at read.
-jsonpath "$.scopes" == "oxicloud:files:rw,oxicloud:calendar:rw,oxicloud:contacts:rw,oxicloud:sharing:ro"
+jsonpath "$.scopes" == "enoiko:files:rw,enoiko:calendar:rw,enoiko:contacts:rw,enoiko:sharing:ro"
 
 
 # ─────────────────────────────────────────────────────────────
@@ -455,7 +455,7 @@ POST {{base_url}}/api/auth/device/authorize
 Content-Type: application/json
 {
   "client_name": "credential_scopes narrow device",
-  "scope":       "oxicloud:files:ro"
+  "scope":       "enoiko:files:ro"
 }
 
 HTTP 200
@@ -480,7 +480,7 @@ GET {{base_url}}/api/auth/device/verify?code={{dev_user_code}}
 
 HTTP 200
 [Asserts]
-jsonpath "$.scopes" == "oxicloud:files:ro"
+jsonpath "$.scopes" == "enoiko:files:ro"
 
 
 # ─────────────────────────────────────────────────────────────
@@ -514,7 +514,7 @@ HTTP 200
 [Captures]
 dev_token: jsonpath "$.access_token"
 [Asserts]
-jsonpath "$.scope" == "oxicloud:files:ro"
+jsonpath "$.scope" == "enoiko:files:ro"
 
 
 # ─────────────────────────────────────────────────────────────

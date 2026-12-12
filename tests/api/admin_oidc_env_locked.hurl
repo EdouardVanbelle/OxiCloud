@@ -52,7 +52,7 @@ Content-Type: application/json
 {
   "enabled": true,
   "issuer_url": "http://127.0.0.1:9101",
-  "client_id": "enoiko-251",
+  "client_id": "oxicloud-251",
   "client_secret": "secret-251"
 }
 HTTP 200

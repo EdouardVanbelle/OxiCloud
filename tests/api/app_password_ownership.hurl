@@ -107,7 +107,7 @@ HTTP 200
 ap_id:     jsonpath "$.id"
 ap_secret: jsonpath "$.password"
 [Asserts]
-jsonpath "$.scopes" == "oxicloud:files:rw,oxicloud:calendar:rw,oxicloud:contacts:rw,oxicloud:sharing:ro"
+jsonpath "$.scopes" == "enoiko:files:rw,enoiko:calendar:rw,enoiko:contacts:rw,enoiko:sharing:ro"
 
 
 # ─────────────────────────────────────────────────────────────
@@ -155,7 +155,7 @@ HTTP 404
 PATCH {{base_url}}/api/auth/app-passwords/{{ap_id}}
 Authorization: Bearer {{stranger_token}}
 Content-Type: application/json
-{ "scopes": "oxicloud:files:ro" }
+{ "scopes": "enoiko:files:ro" }
 
 HTTP 404
 
@@ -208,7 +208,7 @@ jsonpath "$.app_passwords" count == 1
 jsonpath "$.app_passwords[0].status" == "active"
 jsonpath "$.app_passwords[0].origin" == "user"
 jsonpath "$.app_passwords[0].expires_at" == null
-jsonpath "$.app_passwords[0].scopes" == "oxicloud:files:rw,oxicloud:calendar:rw,oxicloud:contacts:rw,oxicloud:sharing:ro"
+jsonpath "$.app_passwords[0].scopes" == "enoiko:files:rw,enoiko:calendar:rw,enoiko:contacts:rw,enoiko:sharing:ro"
 
 
 # ─────────────────────────────────────────────────────────────
@@ -273,11 +273,11 @@ HTTP 200
 PATCH {{base_url}}/api/auth/app-passwords/{{ap_id}}
 Authorization: Bearer {{owner_token}}
 Content-Type: application/json
-{ "scopes": "oxicloud:files:ro" }
+{ "scopes": "enoiko:files:ro" }
 
 HTTP 200
 [Asserts]
-jsonpath "$.scopes" == "oxicloud:files:ro"
+jsonpath "$.scopes" == "enoiko:files:ro"
 
 
 # Reading still works at `files:ro` …
@@ -319,11 +319,11 @@ HTTP 403
 PATCH {{base_url}}/api/auth/app-passwords/{{ap_id}}
 Authorization: Bearer {{owner_token}}
 Content-Type: application/json
-{ "scopes": "oxicloud:security:rw,oxicloud:files:rw" }
+{ "scopes": "enoiko:security:rw,enoiko:files:rw" }
 
 HTTP 200
 [Asserts]
-jsonpath "$.scopes" == "oxicloud:files:rw"
+jsonpath "$.scopes" == "enoiko:files:rw"
 
 
 # ─────────────────────────────────────────────────────────────
@@ -386,7 +386,7 @@ ap_secret2: jsonpath "$.password"
 [Asserts]
 jsonpath "$.id" == "{{ap_id}}"
 jsonpath "$.label" == "owner device"
-jsonpath "$.scopes" == "oxicloud:files:rw"
+jsonpath "$.scopes" == "enoiko:files:rw"
 
 
 GET {{base_url}}/api/folders
@@ -518,7 +518,7 @@ HTTP 200
 jsonpath "$.app_passwords" count == 1
 jsonpath "$.app_passwords[0].id" == "{{pw_change_id}}"
 jsonpath "$.app_passwords[0].status" == "disabled"
-jsonpath "$.app_passwords[0].scopes" == "oxicloud:files:rw,oxicloud:calendar:rw,oxicloud:contacts:rw,oxicloud:sharing:ro"
+jsonpath "$.app_passwords[0].scopes" == "enoiko:files:rw,enoiko:calendar:rw,enoiko:contacts:rw,enoiko:sharing:ro"
 
 
 # Re-enabling restores the SAME secret, which is the point of

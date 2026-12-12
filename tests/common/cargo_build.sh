@@ -32,7 +32,7 @@
 # runs by hand builds `--features plugins`, so an `api-test` →
 # `just dev` → Playwright loop paid a full rebuild at every hop. The
 # Playwright config made it worse by design: it refuses to reuse
-# `target/debug/oxicloud` unless `hasPluginsFeature()` passes, so it
+# `target/debug/enoiko` unless `hasPluginsFeature()` passes, so it
 # rebuilt after EVERY api-test run.
 #
 # Debug builds converge on `dev` (plugins + dev_tools + test_utils, see
