@@ -18,7 +18,7 @@
 //! vocabulary entry, which is why eight areas are enough to describe any
 //! credential.
 
-use crate::application::ports::scope_ports::{Access, CredentialKind, Scope};
+use crate::application::ports::scope_ports::{Access, CredentialKind, SCOPE_PREFIX, Scope};
 use serde::Serialize;
 use utoipa::ToSchema;
 
@@ -127,7 +127,7 @@ fn grantable_for(kind: CredentialKind) -> Vec<GrantableScopeDto> {
         .map(|(scope, access)| GrantableScopeDto {
             area: scope.into(),
             max_access: access.into(),
-            token: format!("oxicloud:{}:{}", scope.name(), access.as_str()),
+            token: format!("{SCOPE_PREFIX}{}:{}", scope.name(), access.as_str()),
         })
         .collect()
 }
@@ -203,6 +203,6 @@ mod tests {
         use crate::application::ports::scope_ports::ScopeSet;
 
         assert!(ScopeSet::parse("all").is_err());
-        assert!(ScopeSet::parse("oxicloud:all:rw").is_err());
+        assert!(ScopeSet::parse("enoiko:all:rw").is_err());
     }
 }

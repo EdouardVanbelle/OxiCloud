@@ -22,6 +22,24 @@
 
 use crate::domain::entities::user::{CallerKind, UserRole};
 
+/// Namespace every scope token carries, e.g. `enoiko:files:rw`.
+///
+/// The namespace exists so a scope can never be confused with an OAuth
+/// protocol scope such as `openid` or `profile`, which share the same
+/// claim.
+pub const SCOPE_PREFIX: &str = "enoiko:";
+
+/// The namespace used before the Enoiko rename, still ACCEPTED on parse.
+///
+/// Dropping it is a breaking change for credentials, not a cleanup. Scope
+/// strings are persisted in `auth.app_passwords.scopes` and
+/// `auth.device_codes.scopes`, and ride in already-issued JWTs; an
+/// unparseable value fails CLOSED to an empty set, which is a 403 on every
+/// scoped operation. The migration that rewrites the stored rows cannot
+/// reach a token already in a client's hands, so this stays until those
+/// credentials have aged out — at a major, with a release note.
+pub const LEGACY_SCOPE_PREFIX: &str = "oxicloud:";
+
 /// What the compiled table is keyed by. NOT a route: on three of the four
 /// surfaces a route is not the unit of authorization, because each has a
 /// single `any` handler and the operation is chosen by dispatch inside it
@@ -922,7 +940,7 @@ impl ScopeSet {
                     event = "authz.scope_legacy_vocabulary",
                     reason = "protocol_token_aliased",
                     token = token,
-                    resolved = %format!("oxicloud:{}:{}", scope.name(), access.as_str()),
+                    resolved = %format!("{SCOPE_PREFIX}{}:{}", scope.name(), access.as_str()),
                     "👮🏻‍♂️ deprecated protocol scope accepted — update the \
                      caller to the area vocabulary; this alias goes away \
                      at the next major",
@@ -931,12 +949,19 @@ impl ScopeSet {
                 continue;
             }
 
-            let rest =
-                token
-                    .strip_prefix("oxicloud:")
-                    .ok_or_else(|| ScopeParseError::Unprefixed {
-                        token: token.to_owned(),
-                    })?;
+            // Accepts BOTH namespaces, and will keep having to. Scopes are
+            // persisted in `auth.app_passwords.scopes` and
+            // `auth.device_codes.scopes` and are carried in already-issued
+            // JWTs, so `oxicloud:` values outlive both the rename and the
+            // migration that rewrites the stored ones — a credential minted
+            // minutes before an upgrade must not start failing closed.
+            // `Unprefixed` means NEITHER namespace, which still fails.
+            let rest = token
+                .strip_prefix(SCOPE_PREFIX)
+                .or_else(|| token.strip_prefix(LEGACY_SCOPE_PREFIX))
+                .ok_or_else(|| ScopeParseError::Unprefixed {
+                    token: token.to_owned(),
+                })?;
 
             // `area` or `area:access`. Splitting from the RIGHT would be
             // wrong: an area name never contains a colon, but a future
@@ -968,7 +993,7 @@ impl ScopeSet {
     #[must_use]
     pub fn to_wire(self) -> String {
         self.iter()
-            .map(|(s, a)| format!("oxicloud:{}:{}", s.name(), a.as_str()))
+            .map(|(s, a)| format!("{SCOPE_PREFIX}{}:{}", s.name(), a.as_str()))
             .collect::<Vec<_>>()
             .join(",")
     }
@@ -1084,9 +1109,9 @@ mod parse_tests {
             .with(Scope::Calendar, Access::ReadOnly);
 
         for raw in [
-            "oxicloud:files:rw oxicloud:calendar:ro",
-            "oxicloud:files:rw,oxicloud:calendar:ro",
-            "oxicloud:files:rw, oxicloud:calendar:ro",
+            "enoiko:files:rw enoiko:calendar:ro",
+            "enoiko:files:rw,enoiko:calendar:ro",
+            "enoiko:files:rw, enoiko:calendar:ro",
         ] {
             assert_eq!(ScopeSet::parse(raw).expect(raw), want, "{raw}");
         }
@@ -1098,7 +1123,7 @@ mod parse_tests {
     /// retroactively break every sync client in the field.
     #[test]
     fn an_unqualified_area_is_read_write() {
-        let set = ScopeSet::parse("oxicloud:files").expect("parses");
+        let set = ScopeSet::parse("enoiko:files").expect("parses");
         assert!(set.allows(Scope::Files, Access::ReadWrite));
     }
 
@@ -1122,20 +1147,20 @@ mod parse_tests {
         ));
         // Even alongside a token that WOULD have parsed.
         assert!(matches!(
-            ScopeSet::parse("oxicloud:files:rw profile"),
+            ScopeSet::parse("enoiko:files:rw profile"),
             Err(ScopeParseError::Unprefixed { .. })
         ));
 
         assert!(matches!(
-            ScopeSet::parse("oxicloud:mail"),
+            ScopeSet::parse("enoiko:mail"),
             Err(ScopeParseError::Reserved { .. })
         ));
         assert!(matches!(
-            ScopeSet::parse("oxicloud:nonsense"),
+            ScopeSet::parse("enoiko:nonsense"),
             Err(ScopeParseError::UnknownArea { .. })
         ));
         assert!(matches!(
-            ScopeSet::parse("oxicloud:files:readonly"),
+            ScopeSet::parse("enoiko:files:readonly"),
             Err(ScopeParseError::UnknownAccess { .. })
         ));
     }
@@ -1144,11 +1169,40 @@ mod parse_tests {
     /// would mean `files:rw`, and a reader should not have to know that.
     #[test]
     fn the_wire_form_round_trips_fully_qualified() {
-        let set = ScopeSet::parse("oxicloud:files,oxicloud:calendar:ro").expect("parses");
+        let set = ScopeSet::parse("enoiko:files,enoiko:calendar:ro").expect("parses");
         let wire = set.to_wire();
-        assert!(wire.contains("oxicloud:files:rw"), "{wire}");
-        assert!(wire.contains("oxicloud:calendar:ro"), "{wire}");
+        assert!(wire.contains("enoiko:files:rw"), "{wire}");
+        assert!(wire.contains("enoiko:calendar:ro"), "{wire}");
         assert_eq!(ScopeSet::parse(&wire).expect("re-parses"), set);
+    }
+
+    /// The pre-rename namespace still parses, and means the same thing.
+    ///
+    /// This is the pin that keeps existing credentials working, so it is
+    /// worth more than it looks. Scope strings are persisted in
+    /// `auth.app_passwords.scopes` and `auth.device_codes.scopes` and ride
+    /// in already-issued JWTs, and an unparseable value fails CLOSED to an
+    /// empty set — a 403 on every scoped operation, for every app password
+    /// and device code in existence. The migration rewrites stored rows but
+    /// cannot reach a token already in a client's hands.
+    ///
+    /// Asserting EQUALITY with the new namespace is the load-bearing half:
+    /// a parser that accepted the old prefix but mapped it to a different
+    /// area set would pass a mere `is_ok()` check.
+    #[test]
+    fn the_pre_rename_namespace_is_still_accepted_and_identical() {
+        let legacy = ScopeSet::parse("oxicloud:files,oxicloud:calendar:ro").expect("legacy");
+        let current = ScopeSet::parse("enoiko:files,enoiko:calendar:ro").expect("current");
+        assert_eq!(legacy, current, "the two namespaces must mean the same");
+
+        // Mixed in one string too: a client re-sending a stored scope list
+        // beside a freshly-minted one is an ordinary upgrade-window state.
+        let mixed = ScopeSet::parse("oxicloud:files,enoiko:calendar:ro").expect("mixed");
+        assert_eq!(mixed, current);
+
+        // But a token in NEITHER namespace still fails — the fallback
+        // widens what is accepted, it does not stop rejecting.
+        assert!(ScopeSet::parse("files:rw").is_err());
     }
 
     /// `effective = (requested ?? default) ∩ ceiling` — both halves
@@ -1158,9 +1212,7 @@ mod parse_tests {
     fn a_greedy_request_is_narrowed_to_the_ceiling() {
         // Everything, asked for by an app password.
         let got = CredentialKind::AppPassword
-            .effective(Some(
-                "oxicloud:files:rw oxicloud:security:rw oxicloud:admin:rw",
-            ))
+            .effective(Some("enoiko:files:rw enoiko:security:rw enoiko:admin:rw"))
             .expect("parses");
 
         assert!(got.allows(Scope::Files, Access::ReadWrite));
@@ -1222,12 +1274,12 @@ mod parse_tests {
     #[test]
     fn the_device_flow_ceiling_admits_account_and_the_app_password_one_does_not() {
         let device = CredentialKind::DeviceFlow
-            .effective(Some("oxicloud:account:ro"))
+            .effective(Some("enoiko:account:ro"))
             .expect("parses");
         assert!(device.allows(Scope::Account, Access::ReadOnly));
 
         let app = CredentialKind::AppPassword
-            .effective(Some("oxicloud:account:ro"))
+            .effective(Some("enoiko:account:ro"))
             .expect("parses");
         assert!(!app.allows(Scope::Account, Access::ReadOnly));
     }
@@ -1322,7 +1374,7 @@ mod parse_tests {
     /// The ordinary case: a stored wire string resolves to its set.
     #[test]
     fn a_stored_scope_resolves_to_its_set() {
-        let got = ScopeSet::from_credential(Some("oxicloud:files:ro"));
+        let got = ScopeSet::from_credential(Some("enoiko:files:ro"));
         assert!(got.allows(Scope::Files, Access::ReadOnly));
         assert!(!got.allows(Scope::Files, Access::ReadWrite));
         assert!(!got.allows(Scope::Calendar, Access::ReadOnly));
@@ -1355,7 +1407,7 @@ mod parse_tests {
     fn narrowing_does_not_excuse_a_malformed_request() {
         assert!(
             CredentialKind::AppPassword
-                .effective(Some("oxicloud:security:nonsense"))
+                .effective(Some("enoiko:security:nonsense"))
                 .is_err()
         );
     }
