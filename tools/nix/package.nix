@@ -1,11 +1,11 @@
 {pkgs ? import <nixpkgs> {}}:
 pkgs.rustPlatform.buildRustPackage rec {
-  pname = "oxicloud";
+  pname = "enoiko";
   version = "v.0.5.5";
 
   src = pkgs.fetchFromGitHub {
     owner = "DioCrafts";
-    repo = "OxiCloud";
+    repo = "Enoiko";
     rev = "v0.5.5";
     hash = "sha256-Nn8qgLdiw7w4PZIMCiI+UHZGNW64fjWZ5mErTJifRZU=";
   };
@@ -68,7 +68,7 @@ pkgs.rustPlatform.buildRustPackage rec {
 
     # main server
     if [ -f target/release/ ]; then
-      cp -a target/release/oxicloud $out/bin/oxicloud
+      cp -a target/release/enoiko $out/bin/enoiko
       cp -a target/release/generate-openapi $out/bin/generate-openapi
     fi
 
@@ -78,7 +78,7 @@ pkgs.rustPlatform.buildRustPackage rec {
 
   meta = with pkgs.lib; {
     description = "Lightweight Rust-powered self-hosted cloud (Nextcloud alternative)";
-    homepage = "https://github.com/DioCrafts/OxiCloud";
+    homepage = "https://github.com/DioCrafts/Enoiko";
     license = licenses.mit;
     platforms = platforms.linux;
   };

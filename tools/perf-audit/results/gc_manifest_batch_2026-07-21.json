@@ -5,7 +5,7 @@
   "baseline_source": "src/infrastructure/services/dedup_service.rs::garbage_collect_with_grace phase 1",
   "environment": {
     "postgres_image": "postgres:18.2-alpine3.23",
-    "container": "oxicloud-postgres-1",
+    "container": "enoiko-postgres-1",
     "database_isolation": "random throw-away database, dropped by runner trap",
     "harness_profile": "release",
     "transport_note": "SQLx used the container private IP because the sandbox could not reach the published host port. Statement-count reduction is transport-independent; medians are specific to this host path.",

@@ -749,7 +749,7 @@ async fn main() {
         mark_missing(&mut mixed, 17);
         let real_rows = vec![fixture(1, 2, 2, false), tiny_missing, shared, unique, mixed];
         let path = std::env::temp_dir().join(format!(
-            "oxicloud-integrity-real-fs-{}-{}",
+            "enoiko-integrity-real-fs-{}-{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)

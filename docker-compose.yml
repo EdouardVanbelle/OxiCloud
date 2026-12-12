@@ -21,9 +21,16 @@ services:
       # `docs/config/deployment.md § Postgres credentials and ports`.
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-      POSTGRES_DB: ${POSTGRES_DB:-oxicloud}
-    # No `ports:` mapping. The `oxicloud` service reaches `postgres` over
-    # the internal `oxicloud` bridge network by hostname, which is enough
+      # ⚠️ UPGRADING FROM OXICLOUD: this default changed from `oxicloud`
+      # to `enoiko` with the fork. Your existing volume still holds a
+      # database called `oxicloud`, and (per the note above) POSTGRES_DB has
+      # no effect on an initialised volume — so the server would start
+      # looking for a database that does not exist. Set
+      # `POSTGRES_DB=oxicloud` in your .env to keep using it, or rename the
+      # database yourself. A fresh deployment needs nothing.
+      POSTGRES_DB: ${POSTGRES_DB:-enoiko}
+    # No `ports:` mapping. The `enoiko` service reaches `postgres` over
+    # the internal `enoiko` bridge network by hostname, which is enough
     # for every production use case; mapping 5432 to the host binds on
     # 0.0.0.0 and makes a weak default password externally reachable.
     # Dev / debugging access (local `psql`, Prometheus postgres_exporter,
@@ -32,7 +39,7 @@ services:
     # Compose convention. See
     # `docs/config/deployment.md § Postgres credentials and ports`.
     networks:
-      - oxicloud
+      - enoiko
     volumes:
       - pg_data:/var/lib/postgresql/
     healthcheck:
@@ -41,8 +48,8 @@ services:
       timeout: 5s
       retries: 5
 
-  oxicloud:
-    image: diocrafts/oxicloud:latest
+  enoiko:
+    image: diocrafts/enoiko:latest
     restart: always
     environment:
       # Return freed heap pages to the OS promptly. mimalloc retains them by
@@ -66,7 +73,7 @@ services:
     ports:
       - "8086:8086"
     networks:
-      - oxicloud
+      - enoiko
     depends_on:
       postgres:
         condition: service_healthy
@@ -82,7 +89,7 @@ services:
       retries: 3
 
 networks:
-  oxicloud:
+  enoiko:
     driver: bridge
 
 volumes:

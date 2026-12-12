@@ -3,20 +3,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ include "oxicloud.fullname" . }}-wopi
+  name: {{ include "enoiko.fullname" . }}-wopi
   labels:
-    {{- include "oxicloud.labels" . | nindent 4 }}
+    {{- include "enoiko.labels" . | nindent 4 }}
     app.kubernetes.io/component: wopi
 spec:
   replicas: 1
   selector:
     matchLabels:
-      {{- include "oxicloud.selectorLabels" . | nindent 6 }}
+      {{- include "enoiko.selectorLabels" . | nindent 6 }}
       app.kubernetes.io/component: wopi
   template:
     metadata:
       labels:
-        {{- include "oxicloud.selectorLabels" . | nindent 8 }}
+        {{- include "enoiko.selectorLabels" . | nindent 8 }}
         app.kubernetes.io/component: wopi
     spec:
       containers:
@@ -44,7 +44,7 @@ spec:
             - name: password
               valueFrom:
                 secretKeyRef:
-                  name: {{ if .Values.secrets.existingSecret }}{{ .Values.secrets.existingSecret }}{{ else }}{{ include "oxicloud.fullname" . }}-secret{{ end }}
+                  name: {{ if .Values.secrets.existingSecret }}{{ .Values.secrets.existingSecret }}{{ else }}{{ include "enoiko.fullname" . }}-secret{{ end }}
                   key: WOPI_ADMIN_PASSWORD
           readinessProbe:
             httpGet:

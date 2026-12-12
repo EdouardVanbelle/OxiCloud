@@ -3,7 +3,7 @@
 # disposable and is dropped on success, failure, or interruption.
 set -euo pipefail
 
-container="${OXICLOUD_POSTGRES_CONTAINER:-oxicloud-postgres-1}"
+container="${OXICLOUD_POSTGRES_CONTAINER:-enoiko-postgres-1}"
 database="oxicloud_perf_integrity_${$}_${RANDOM}"
 repo_root="$(cd "$(dirname "$0")/../.." && pwd)"
 host="${OXICLOUD_POSTGRES_HOST:-$(

@@ -3,7 +3,7 @@
 # Each process runs one validated phase-1 sample; order alternates per repetition.
 set -euo pipefail
 
-container="${OXICLOUD_POSTGRES_CONTAINER:-oxicloud-postgres-1}"
+container="${OXICLOUD_POSTGRES_CONTAINER:-enoiko-postgres-1}"
 pg_host="${OXICLOUD_POSTGRES_HOST:-127.0.0.1}"
 repo_root="$(cd "$(dirname "$0")/../.." && pwd)"
 binary="$repo_root/tools/perf-audit/target/release/gc_manifest_batch"

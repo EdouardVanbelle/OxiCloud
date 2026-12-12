@@ -5,7 +5,7 @@
 //! summary SQL -> summary DTO -> count SQL -> Serde JSON.
 //!
 //! The harness uses the exact production column sets and response fields but
-//! deliberately stays independent of the OxiCloud crate. That keeps it small
+//! deliberately stays independent of the Enoiko crate. That keeps it small
 //! enough for fresh-process max-RSS gates while disclosing that router/JWT and
 //! socket-level HTTP framing are common work and are not modeled. It also omits
 //! the old handler's intermediate `serde_json::Value` materialization, making

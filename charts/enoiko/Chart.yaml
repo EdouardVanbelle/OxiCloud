@@ -1,6 +1,14 @@
 ---
 apiVersion: v2
-name: oxicloud
+# ⚠️ UPGRADING FROM THE OXICLOUD CHART: the chart name changed, and
+# `enoiko.fullname` derives from it, which names the StatefulSet — and a
+# StatefulSet's PVCs are named `storage-data-<statefulset>-0`. So a release
+# that was called `oxicloud` becomes `oxicloud-enoiko`, Kubernetes sees new
+# PVC names, and it provisions EMPTY volumes while your data sits in the old
+# ones. Set `fullnameOverride` to your current fullname (`helm get manifest
+# <release> | grep "name:"` will tell you) before upgrading. A fresh install
+# needs nothing.
+name: enoiko
 description: |
   Ultra-fast, secure & lightweight self-hosted cloud storage — your files, photos, calendars & contacts, all in one place. Built in Rust.
 type: application

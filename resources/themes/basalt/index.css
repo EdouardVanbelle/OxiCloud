@@ -45,7 +45,7 @@
     --color-dark-footer: var(--color-bg-subtle);
     --color-scrim-control: light-dark(#ffffffeb, #1b1e22eb);
 
-    /* OxiCloud orange: dark ink on fills, separate accessible ink for links.
+    /* Enoiko orange: dark ink on fills, separate accessible ink for links.
      * Gradient consumers require an image, not a bare colour value. */
     --color-accent: #ff5e3a;
     --color-accent-hover: #f4512d;

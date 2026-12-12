@@ -39,7 +39,7 @@ impl Fixture {
     fn create() -> Result<Self, Box<dyn Error>> {
         let nonce = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
         let dir = env::temp_dir().join(format!(
-            "oxicloud-cached-range-ab-{}-{nonce}",
+            "enoiko-cached-range-ab-{}-{nonce}",
             std::process::id()
         ));
         fs::create_dir(&dir)?;

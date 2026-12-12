@@ -16,8 +16,8 @@
 #                        (required for the `push` event)
 #   DISPATCH_VERSION     workflow_dispatch only, e.g. v0.5.3 or 0.5.3
 #   RELEASE_TAG          release event only,      e.g. v0.8.7
-#   REGISTRY_IMAGE       Docker Hub image   (e.g. diocrafts/oxicloud)
-#   GHCR_REGISTRY_IMAGE  GHCR image         (e.g. ghcr.io/atalayalabs/oxicloud)
+#   REGISTRY_IMAGE       Docker Hub image   (e.g. diocrafts/enoiko)
+#   GHCR_REGISTRY_IMAGE  GHCR image         (e.g. ghcr.io/atalayalabs/enoiko)
 #   SKIP_DOCKERHUB       optional. When "true", omits Docker Hub tags
 #                        from the output — used by forks whose
 #                        DOCKERHUB_TOKEN secret isn't configured. The
@@ -139,7 +139,7 @@ fi
 # env vars with the lowercased forms. Without this, the verify step
 # would read the workflow-declared mixed-case value from
 # `${{ github.repository_owner }}` (e.g. `ghcr.io/EdouardVanbelle/
-# oxicloud`) and `docker pull` would reject it — despite the tags
+# enoiko`) and `docker pull` would reject it — despite the tags
 # themselves being lowercased in the actual push. Step-level env
 # additions take precedence over workflow-level for subsequent steps.
 if [ -n "${GITHUB_ENV:-}" ]; then

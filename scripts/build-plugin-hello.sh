@@ -4,7 +4,7 @@
 #
 # The generated artifacts ARE committed — like the vendored BLAKE3 module — so
 # regular builds and `cargo test --features plugins` never need the wasm
-# toolchain. Re-run this only when wasm/oxicloud-plugin-hello/ changes, and
+# toolchain. Re-run this only when wasm/enoiko-plugin-hello/ changes, and
 # commit the regenerated files. CI rebuilds them and fails on any diff.
 #
 # Requirements (one-time):
@@ -15,7 +15,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-CRATE=wasm/oxicloud-plugin-hello
+CRATE=wasm/enoiko-plugin-hello
 OUT=tests/fixtures/plugins
 # Pin the wasm build to the crate-local target dir. The devenv sets a global
 # CARGO_TARGET_DIR (outside the repo) which would otherwise relocate the
@@ -31,7 +31,7 @@ ARTIFACT="$CRATE/target/wasm32-unknown-unknown/release/oxicloud_plugin_hello.was
 #   * `CARGO_INCREMENTAL=0` forces a from-scratch compilation — incremental
 #     artifacts are not bit-reproducible across cache states.
 # The Rust version itself is pinned via
-# `wasm/oxicloud-plugin-hello/rust-toolchain.toml`; keep it in sync with
+# `wasm/enoiko-plugin-hello/rust-toolchain.toml`; keep it in sync with
 # the CI action tag in `.github/workflows/ci.yml` (`plugins` job).
 export CARGO_INCREMENTAL=0
 export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$PWD/$CRATE=."

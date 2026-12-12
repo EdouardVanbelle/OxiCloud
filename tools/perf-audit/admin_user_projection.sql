@@ -35,7 +35,7 @@ CREATE TEMP TABLE perf_admin_users (
 -- JSON preference bag per row.  This is the documented maximum avatar size and
 -- intentionally models the expensive end of the admin endpoint.
 WITH payload AS (
-    SELECT string_agg(md5(i::text || ':oxicloud-perf'), '') AS random_hex
+    SELECT string_agg(md5(i::text || ':enoiko-perf'), '') AS random_hex
     FROM generate_series(1, 16384) AS i
 )
 INSERT INTO perf_admin_users

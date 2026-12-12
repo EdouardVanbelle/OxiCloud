@@ -1,6 +1,6 @@
 //! Independent A/B for `DedupService::verify_integrity` phase 1.
 //!
-//! This deliberately does not import the OxiCloud crate. It models the exact
+//! This deliberately does not import the Enoiko crate. It models the exact
 //! manifest validation/messages and a backend whose `blob_size` operation has
 //! either local-filesystem scheduling latency or remote request latency.
 

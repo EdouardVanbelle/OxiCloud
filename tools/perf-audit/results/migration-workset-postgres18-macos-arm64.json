@@ -9,7 +9,7 @@
   ],
   "environment": {
     "clientPlatform": "macOS 26.5.2 arm64, Apple M4 Pro",
-    "postgres": "18.2-alpine3.23 in oxicloud-postgres-1",
+    "postgres": "18.2-alpine3.23 in enoiko-postgres-1",
     "transport": "SQLx over the container private IP because the published localhost port refused connections",
     "profile": "release",
     "processIsolation": "one fresh client process per sample; connection and COUNT warm-up precede the timer"

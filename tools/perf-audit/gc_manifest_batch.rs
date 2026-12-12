@@ -526,7 +526,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
 async fn create_schema(pool: &PgPool) -> Result<(), sqlx::Error> {
     // The runner uses a dedicated throw-away database, so owning the canonical
-    // `storage` schema here cannot collide with a live OxiCloud instance.
+    // `storage` schema here cannot collide with a live Enoiko instance.
     sqlx::query("DROP SCHEMA IF EXISTS storage CASCADE")
         .execute(pool)
         .await?;

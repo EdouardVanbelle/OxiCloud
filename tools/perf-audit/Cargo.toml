@@ -1,5 +1,5 @@
 [package]
-name = "oxicloud-perf-audit"
+name = "enoiko-perf-audit"
 version = "0.0.0"
 edition = "2024"
 publish = false
@@ -44,7 +44,7 @@ tokio = { version = "1.52.3", features = ["fs", "macros", "rt-multi-thread", "sy
 uuid = { version = "1", features = ["serde", "v4"] }
 
 # This audit utility is intentionally independent of the repository package:
-# compiling it must not build or link the OxiCloud server just to issue SQL.
+# compiling it must not build or link the Enoiko server just to issue SQL.
 [workspace]
 
 [profile.release]

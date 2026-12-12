@@ -1,6 +1,6 @@
 #!/bin/bash
 # scripts/restore.sh — restore a pg_dump custom-format snapshot into a
-# fresh oxicloud DB.
+# fresh enoiko DB.
 #
 # Drops + recreates the whole DB before restoring so migrations added
 # AFTER the dump was taken don't block --clean's DROPs. Symptom of
@@ -35,32 +35,32 @@ DUMP="${1:?usage: $0 <dump-file>}"
 [[ -f "$DUMP" ]] || { echo "[restore] ERROR: dump file not found: $DUMP" >&2; exit 1; }
 
 # Admin connection — connect to the `postgres` maintenance DB so we can
-# drop `oxicloud` itself (can't drop the DB you're connected to). Both
+# drop `enoiko` itself (can't drop the DB you're connected to). Both
 # connection strings share credentials from the sandbox setup.
 ADMIN="postgres://postgres:postgres@localhost:5432/postgres"
-TARGET="postgres://postgres:postgres@localhost:5432/oxicloud"
+TARGET="postgres://postgres:postgres@localhost:5432/enoiko"
 
-# 1. Terminate every connection to `oxicloud` so DROP DATABASE can
-#    proceed. OxiCloud running against 5432? rust-analyzer with
+# 1. Terminate every connection to `enoiko` so DROP DATABASE can
+#    proceed. Enoiko running against 5432? rust-analyzer with
 #    sqlx-cli open? Any lingering psql session? All of them block
 #    `DROP DATABASE` with "database is being accessed by other users".
 #    pg_terminate_backend kicks them cleanly (they'll reconnect if
 #    they retry).
-echo "[restore] Terminating connections to oxicloud..."
+echo "[restore] Terminating connections to enoiko..."
 psql "$ADMIN" -c "
   SELECT pg_terminate_backend(pid)
     FROM pg_stat_activity
-   WHERE datname = 'oxicloud'
+   WHERE datname = 'enoiko'
      AND pid <> pg_backend_pid();
 " >/dev/null
 
 # 2. Drop + recreate. IF EXISTS on DROP so a fresh workstation without
-#    an existing `oxicloud` database doesn't error on the first-ever
+#    an existing `enoiko` database doesn't error on the first-ever
 #    invocation.
-echo "[restore] Dropping + recreating oxicloud database..."
+echo "[restore] Dropping + recreating enoiko database..."
 psql "$ADMIN" <<'SQL'
-DROP DATABASE IF EXISTS oxicloud;
-CREATE DATABASE oxicloud OWNER postgres;
+DROP DATABASE IF EXISTS enoiko;
+CREATE DATABASE enoiko OWNER postgres;
 SQL
 
 # 3. Restore. `--clean --if-exists` no longer needed (fresh DB from
