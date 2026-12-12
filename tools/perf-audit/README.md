@@ -1,4 +1,4 @@
-# OxiCloud performance audit
+# Enoiko performance audit
 
 This directory is the reproducible evidence log for the 2026-07-21--22
 performance audit. It deliberately lives outside every `benches/` directory; the audit did
@@ -66,7 +66,7 @@ Run the general harness from the repository root:
       --queue-counts 64,256,1024,10000,50000 \
       --progress-cases 1:100,10:500,100:5000,1000:10000,10000:5000 \
       --hash-counts 1000,10000,10001,25000 \
-      --output /tmp/oxicloud-frontend-upload.json
+      --output /tmp/enoiko-frontend-upload.json
 
 The accepted progress implementation maintains the aggregate sum with
 `new_fraction - old_fraction`; restart-to-zero and finalization are covered by
@@ -449,7 +449,7 @@ Generate a deterministic fixture:
     ffmpeg -y -hide_banner -loglevel error -f lavfi \
       -i testsrc2=size=640x360:rate=30 -t 8 -c:v libvpx-vp9 \
       -b:v 2M -deadline realtime -cpu-used 8 -an \
-      /tmp/oxicloud-thumbnail-perf.webm
+      /tmp/enoiko-thumbnail-perf.webm
 
 Any future candidate using this gate must run in fresh browser contexts,
 alternate A/B order, and reject a supposedly no-download path if it emits any

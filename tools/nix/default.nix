@@ -4,11 +4,11 @@
   withManuals ? false, # building the manuals is expensive
 }: let
   lib = pkgs.lib;
-  oxicloud = pkgs.callPackage ./package.nix {};
+  enoiko = pkgs.callPackage ./package.nix {};
 in {
   shell = pkgs.mkShell {
     packages = [
-      oxicloud
+      enoiko
       # Alpine Rust
       pkgs.postgresql
       pkgs.cargo

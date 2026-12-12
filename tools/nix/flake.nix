@@ -1,5 +1,5 @@
 {
-  description = "OxiCloud Nix flake with module";
+  description = "Enoiko Nix flake with module";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
@@ -17,12 +17,12 @@
       );
   in {
     packages = forAllSystems (pkgs: {
-      oxicloud = pkgs.callPackage ./package.nix {};
+      enoiko = pkgs.callPackage ./package.nix {};
     });
 
-    nixosModules.oxicloud = import ./module.nix;
+    nixosModules.enoiko = import ./module.nix;
 
     # optional default
-    defaultPackage.x86_64-linux = self.packages.x86_64-linux.oxicloud;
+    defaultPackage.x86_64-linux = self.packages.x86_64-linux.enoiko;
   };
 }

@@ -22,8 +22,8 @@ if [ ! -f "$SCRIPT" ]; then
     exit 2
 fi
 
-REGISTRY_IMAGE=diocrafts/oxicloud
-GHCR_REGISTRY_IMAGE=ghcr.io/atalayalabs/oxicloud
+REGISTRY_IMAGE=diocrafts/enoiko
+GHCR_REGISTRY_IMAGE=ghcr.io/atalayalabs/enoiko
 
 pass=0
 fail=0
@@ -85,58 +85,58 @@ expect "push to main → :main only, no :latest" \
 "version=main
 channel=main
 tags:
-  diocrafts/oxicloud:main
-  ghcr.io/atalayalabs/oxicloud:main" \
+  diocrafts/enoiko:main
+  ghcr.io/atalayalabs/enoiko:main" \
     EVENT_NAME=push GITHUB_REF=refs/heads/main
 
 expect "push of version tag → :<v> + :latest" \
 "version=0.8.7
 channel=release
 tags:
-  diocrafts/oxicloud:0.8.7
-  diocrafts/oxicloud:latest
-  ghcr.io/atalayalabs/oxicloud:0.8.7
-  ghcr.io/atalayalabs/oxicloud:latest" \
+  diocrafts/enoiko:0.8.7
+  diocrafts/enoiko:latest
+  ghcr.io/atalayalabs/enoiko:0.8.7
+  ghcr.io/atalayalabs/enoiko:latest" \
     EVENT_NAME=push GITHUB_REF=refs/tags/v0.8.7
 
 expect "release event → :<v> + :latest" \
 "version=0.9.0
 channel=release
 tags:
-  diocrafts/oxicloud:0.9.0
-  diocrafts/oxicloud:latest
-  ghcr.io/atalayalabs/oxicloud:0.9.0
-  ghcr.io/atalayalabs/oxicloud:latest" \
+  diocrafts/enoiko:0.9.0
+  diocrafts/enoiko:latest
+  ghcr.io/atalayalabs/enoiko:0.9.0
+  ghcr.io/atalayalabs/enoiko:latest" \
     EVENT_NAME=release RELEASE_TAG=v0.9.0
 
 expect "workflow_dispatch with 'v' prefix" \
 "version=1.0.0
 channel=release
 tags:
-  diocrafts/oxicloud:1.0.0
-  diocrafts/oxicloud:latest
-  ghcr.io/atalayalabs/oxicloud:1.0.0
-  ghcr.io/atalayalabs/oxicloud:latest" \
+  diocrafts/enoiko:1.0.0
+  diocrafts/enoiko:latest
+  ghcr.io/atalayalabs/enoiko:1.0.0
+  ghcr.io/atalayalabs/enoiko:latest" \
     EVENT_NAME=workflow_dispatch DISPATCH_VERSION=v1.0.0
 
 expect "workflow_dispatch without 'v' prefix (permissive)" \
 "version=1.0.0
 channel=release
 tags:
-  diocrafts/oxicloud:1.0.0
-  diocrafts/oxicloud:latest
-  ghcr.io/atalayalabs/oxicloud:1.0.0
-  ghcr.io/atalayalabs/oxicloud:latest" \
+  diocrafts/enoiko:1.0.0
+  diocrafts/enoiko:latest
+  ghcr.io/atalayalabs/enoiko:1.0.0
+  ghcr.io/atalayalabs/enoiko:latest" \
     EVENT_NAME=workflow_dispatch DISPATCH_VERSION=1.0.0
 
 expect "release with pre-release version" \
 "version=0.9.0-rc1
 channel=release
 tags:
-  diocrafts/oxicloud:0.9.0-rc1
-  diocrafts/oxicloud:latest
-  ghcr.io/atalayalabs/oxicloud:0.9.0-rc1
-  ghcr.io/atalayalabs/oxicloud:latest" \
+  diocrafts/enoiko:0.9.0-rc1
+  diocrafts/enoiko:latest
+  ghcr.io/atalayalabs/enoiko:0.9.0-rc1
+  ghcr.io/atalayalabs/enoiko:latest" \
     EVENT_NAME=release RELEASE_TAG=v0.9.0-rc1
 
 # ── SKIP_DOCKERHUB path (forks without DOCKERHUB_TOKEN) ─────────
@@ -145,31 +145,31 @@ expect "push to main + SKIP_DOCKERHUB → GHCR only" \
 "version=main
 channel=main
 tags:
-  ghcr.io/atalayalabs/oxicloud:main" \
+  ghcr.io/atalayalabs/enoiko:main" \
     EVENT_NAME=push GITHUB_REF=refs/heads/main SKIP_DOCKERHUB=true
 
 expect "release + SKIP_DOCKERHUB → GHCR :<v> + :latest only" \
 "version=0.9.0
 channel=release
 tags:
-  ghcr.io/atalayalabs/oxicloud:0.9.0
-  ghcr.io/atalayalabs/oxicloud:latest" \
+  ghcr.io/atalayalabs/enoiko:0.9.0
+  ghcr.io/atalayalabs/enoiko:latest" \
     EVENT_NAME=release RELEASE_TAG=v0.9.0 SKIP_DOCKERHUB=true
 
 expect "dispatch + SKIP_DOCKERHUB → GHCR :<v> + :latest only" \
 "version=1.0.0
 channel=release
 tags:
-  ghcr.io/atalayalabs/oxicloud:1.0.0
-  ghcr.io/atalayalabs/oxicloud:latest" \
+  ghcr.io/atalayalabs/enoiko:1.0.0
+  ghcr.io/atalayalabs/enoiko:latest" \
     EVENT_NAME=workflow_dispatch DISPATCH_VERSION=v1.0.0 SKIP_DOCKERHUB=true
 
 expect "explicit SKIP_DOCKERHUB=false behaves like default (both registries)" \
 "version=main
 channel=main
 tags:
-  diocrafts/oxicloud:main
-  ghcr.io/atalayalabs/oxicloud:main" \
+  diocrafts/enoiko:main
+  ghcr.io/atalayalabs/enoiko:main" \
     EVENT_NAME=push GITHUB_REF=refs/heads/main SKIP_DOCKERHUB=false
 
 # ── Case-safety — GHCR / DH reject mixed-case names ─────────────
@@ -185,29 +185,29 @@ tags:
 _orig_ghcr="$GHCR_REGISTRY_IMAGE"
 _orig_dh="$REGISTRY_IMAGE"
 
-GHCR_REGISTRY_IMAGE=ghcr.io/EdouardVanbelle/OxiCloud \
-REGISTRY_IMAGE=ghcr.io/EdouardVanbelle/OxiCloud \
+GHCR_REGISTRY_IMAGE=ghcr.io/EdouardVanbelle/Enoiko \
+REGISTRY_IMAGE=ghcr.io/EdouardVanbelle/Enoiko \
 expect "mixed-case owner and image lowercased in tags" \
 "version=main
 channel=main
 tags:
-  ghcr.io/edouardvanbelle/oxicloud:main" \
+  ghcr.io/edouardvanbelle/enoiko:main" \
     EVENT_NAME=push GITHUB_REF=refs/heads/main \
-    REGISTRY_IMAGE=DioCrafts/OxiCloud \
-    GHCR_REGISTRY_IMAGE=ghcr.io/EdouardVanbelle/OxiCloud \
+    REGISTRY_IMAGE=DioCrafts/Enoiko \
+    GHCR_REGISTRY_IMAGE=ghcr.io/EdouardVanbelle/Enoiko \
     SKIP_DOCKERHUB=true
 
 expect "release with mixed-case DH namespace lowercased" \
 "version=0.8.7
 channel=release
 tags:
-  diocrafts/oxicloud:0.8.7
-  diocrafts/oxicloud:latest
-  ghcr.io/edouardvanbelle/oxicloud:0.8.7
-  ghcr.io/edouardvanbelle/oxicloud:latest" \
+  diocrafts/enoiko:0.8.7
+  diocrafts/enoiko:latest
+  ghcr.io/edouardvanbelle/enoiko:0.8.7
+  ghcr.io/edouardvanbelle/enoiko:latest" \
     EVENT_NAME=release RELEASE_TAG=v0.8.7 \
-    REGISTRY_IMAGE=DioCrafts/OxiCloud \
-    GHCR_REGISTRY_IMAGE=ghcr.io/EdouardVanbelle/OxiCloud
+    REGISTRY_IMAGE=DioCrafts/Enoiko \
+    GHCR_REGISTRY_IMAGE=ghcr.io/EdouardVanbelle/Enoiko
 
 REGISTRY_IMAGE="$_orig_dh"
 GHCR_REGISTRY_IMAGE="$_orig_ghcr"

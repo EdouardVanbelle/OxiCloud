@@ -2,14 +2,14 @@
 replicaCount: 1
 
 image:
-  repository: diocrafts/oxicloud
+  repository: diocrafts/enoiko
   pullPolicy: IfNotPresent
   tag: "0.9.1"
 
-# cf : https://github.com/AtalayaLabs/OxiCloud/blob/main/example.env
+# cf : https://github.com/AtalayaLabs/Enoiko/blob/main/example.env
 envs:
   - name: OXICLOUD_DB_CONNECTION_STRING
-    value: "postgres://postgres:postgres@postgres/oxicloud"
+    value: "postgres://postgres:postgres@postgres/enoiko"
   - name: OXICLOUD_STORAGE_PATH
     value: /app/storage
   - name: OXICLOUD_STATIC_PATH
@@ -72,6 +72,6 @@ ingress:
         - path: /
           pathType: ImplementationSpecific
   tls: []
-  #  - secretName: oxicloud-tls
+  #  - secretName: enoiko-tls
   #    hosts:
   #      - cloud.example.com

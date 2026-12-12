@@ -47,7 +47,7 @@ fn paths(count: usize) -> Vec<PathBuf> {
         .map(|i| {
             let prefix = format!("{:02x}", i & 255);
             let hash = format!("{prefix}{:062x}", i);
-            Path::new("/tmp/oxicloud/.blobs")
+            Path::new("/tmp/enoiko/.blobs")
                 .join(prefix)
                 .join(format!("{hash}.blob"))
         })
@@ -163,14 +163,14 @@ fn main() {
         || {
             for _ in 0..empty_repetitions {
                 let _ = black_box(current_empty_prep(
-                    Path::new("/tmp/oxicloud/.blobs"),
+                    Path::new("/tmp/enoiko/.blobs"),
                     &empty,
                 ));
             }
         },
         || {
             for _ in 0..empty_repetitions {
-                let _ = black_box(fast_empty_prep(Path::new("/tmp/oxicloud/.blobs"), &empty));
+                let _ = black_box(fast_empty_prep(Path::new("/tmp/enoiko/.blobs"), &empty));
             }
         },
     );
@@ -187,11 +187,11 @@ fn main() {
     let mixed_case = vec![format!("af{}", "0".repeat(62)), format!("aF{}", "0".repeat(62))];
     let mixed_paths: Vec<PathBuf> = mixed_case
         .iter()
-        .map(|hash| Path::new("/tmp/oxicloud/.blobs").join(&hash[..2]).join(hash))
+        .map(|hash| Path::new("/tmp/enoiko/.blobs").join(&hash[..2]).join(hash))
         .collect();
     let mut current_mixed = current_dirs(&mixed_paths);
     let mut candidate_mixed = prefix_dirs(
-        Path::new("/tmp/oxicloud/.blobs"),
+        Path::new("/tmp/enoiko/.blobs"),
         &mixed_case,
         &mixed_paths,
     );
@@ -214,7 +214,7 @@ fn main() {
         );
         let current_dir_check = current_dirs(&source);
         let mut candidate_dir_check =
-            prefix_dirs(Path::new("/tmp/oxicloud/.blobs"), &hashes, &source);
+            prefix_dirs(Path::new("/tmp/enoiko/.blobs"), &hashes, &source);
         candidate_dir_check.sort_unstable();
         assert_eq!(current_dir_check, candidate_dir_check);
 
@@ -250,7 +250,7 @@ fn main() {
             || {
                 for _ in 0..repetitions {
                     black_box(prefix_dirs(
-                        Path::new("/tmp/oxicloud/.blobs"),
+                        Path::new("/tmp/enoiko/.blobs"),
                         &hashes,
                         &source,
                     ));

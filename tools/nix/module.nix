@@ -2,12 +2,12 @@
   config,
   lib,
   pkgs,
-  oxicloud ? callPackage ./package.nix {},
+  enoiko ? callPackage ./package.nix {},
   ...
 }: let
-  cfg = config.services.oxicloud;
+  cfg = config.services.enoiko;
 
-  generatedEnv = pkgs.writeText "oxicloud-generated.env" ''
+  generatedEnv = pkgs.writeText "enoiko-generated.env" ''
     OXICLOUD_STORAGE_PATH=${cfg.storagePath}
     OXICLOUD_STATIC_PATH=${cfg.staticPath}
     OXICLOUD_SERVER_PORT=${builtins.toString cfg.port}
@@ -42,19 +42,19 @@
     OXICLOUD_WOPI_SECRET=${builtins.readFile cfg.wopi.secret.file}
   '';
 in {
-  options.services.oxicloud = {
-    enable = lib.mkEnableOption "OxiCloud";
+  options.services.enoiko = {
+    enable = lib.mkEnableOption "Enoiko";
 
     envFile = lib.mkOption {
       type = lib.types.path;
-      default = "/etc/oxicloud/oxicloud.env";
+      default = "/etc/enoiko/enoiko.env";
       description = "Environment file containing secrets (DATABASE_URL, etc.)";
     };
 
     dataDir = lib.mkOption {
       type = lib.types.path;
-      default = "/var/lib/oxicloud";
-      description = "Directory for OxiCloud data";
+      default = "/var/lib/enoiko";
+      description = "Directory for Enoiko data";
     };
 
     storagePath = lib.mkOption {
@@ -90,13 +90,13 @@ in {
     database = {
       user = lib.mkOption {
         type = lib.types.str;
-        default = "oxicloud";
+        default = "enoiko";
         description = "Name of the Postgresql database (if not database url)";
       };
 
       password.file = lib.mkOption {
         type = lib.types.str;
-        default = "oxicloud";
+        default = "enoiko";
         description = "Path to the database password (if not database url)";
       };
 
@@ -134,7 +134,7 @@ in {
 
       jwtSecret.file = lib.mkOption {
         type = lib.types.str;
-        default = "/etc/oxicloud/jwt.secret";
+        default = "/etc/enoiko/jwt.secret";
         description = "JWT signing secret";
       };
 
@@ -198,7 +198,7 @@ in {
 
       clientSecret.file = lib.mkOption {
         type = lib.types.str;
-        default = "/etc/oxicloud/oidc.secret";
+        default = "/etc/enoiko/oidc.secret";
         description = "Client secret";
       };
 
@@ -259,7 +259,7 @@ in {
 
       secret.file = lib.mkOption {
         type = lib.types.str;
-        default = "/etc/oxicloud/wopi.secret";
+        default = "/etc/enoiko/wopi.secret";
         description = "(JWT secret) WOPI token signing key";
       };
 
@@ -278,29 +278,29 @@ in {
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = oxicloud;
-      description = "oxicloud nix package";
+      default = enoiko;
+      description = "enoiko nix package";
     };
 
     user = lib.mkOption {
       type = lib.types.str;
-      default = "oxicloud";
-      description = "User to run OxiCloud service";
+      default = "enoiko";
+      description = "User to run Enoiko service";
     };
 
     group = lib.mkOption {
       type = lib.types.str;
       default = "services";
-      description = "Group to run OxiCloud service";
+      description = "Group to run Enoiko service";
     };
   };
 
   config = lib.mkIf cfg.enable {
-    systemd.services.oxicloud-env = {
-      description = "Prepare OxiCloud environment file";
+    systemd.services.enoiko-env = {
+      description = "Prepare Enoiko environment file";
 
       wantedBy = ["multi-user.target"];
-      before = ["oxicloud.service"];
+      before = ["enoiko.service"];
 
       serviceConfig.Type = "oneshot";
 
@@ -323,29 +323,29 @@ in {
       "d ${cfg.dataDir} 0700 ${cfg.user} ${cfg.group} -"
       "d ${cfg.storagePath} 0700 ${cfg.user} ${cfg.group} -"
       "d ${cfg.staticPath} 0750 ${cfg.user} ${cfg.group} -"
-      "d /etc/oxicloud 0750 root root -"
-      "f ${cfg.auth.jwtSecret.file} 0600 oxicloud services -"
-      "f ${cfg.envFile} 0600 oxicloud services -"
-      "f ${cfg.oauth2.clientSecret.file} 0600 oxicloud services -"
-      "f ${cfg.wopi.secret.file} 0600 oxicloud services -"
+      "d /etc/enoiko 0750 root root -"
+      "f ${cfg.auth.jwtSecret.file} 0600 enoiko services -"
+      "f ${cfg.envFile} 0600 enoiko services -"
+      "f ${cfg.oauth2.clientSecret.file} 0600 enoiko services -"
+      "f ${cfg.wopi.secret.file} 0600 enoiko services -"
     ];
 
     # Create user/group only if using defaults
-    users.users = lib.mkIf (cfg.user == "oxicloud") {
-      oxicloud = {
+    users.users = lib.mkIf (cfg.user == "enoiko") {
+      enoiko = {
         isSystemUser = true;
         group = cfg.group;
-        description = "OxiCloud service user";
+        description = "Enoiko service user";
       };
     };
 
-    users.groups = lib.mkIf (cfg.group == "oxicloud") {
-      oxicloud = {};
+    users.groups = lib.mkIf (cfg.group == "enoiko") {
+      enoiko = {};
     };
 
-    systemd.services.oxicloud = {
-      description = "OxiCloud server";
-      after = ["network.target" "postgresql.service" "oxicloud-env.service"];
+    systemd.services.enoiko = {
+      description = "Enoiko server";
+      after = ["network.target" "postgresql.service" "enoiko-env.service"];
       wantedBy = ["multi-user.target"];
 
       serviceConfig = {
@@ -356,7 +356,7 @@ in {
           "-${generatedEnv}"
           "-${cfg.envFile}"
         ];
-        ExecStart = "${cfg.package}/bin/oxicloud";
+        ExecStart = "${cfg.package}/bin/enoiko";
         Restart = "always";
         WorkingDirectory = cfg.dataDir;
         ReadWritePaths = [cfg.dataDir];

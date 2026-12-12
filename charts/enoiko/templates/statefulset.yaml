@@ -1,26 +1,26 @@
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: {{ include "oxicloud.fullname" . }}
+  name: {{ include "enoiko.fullname" . }}
   labels:
-    {{- include "oxicloud.labels" . | nindent 4 }}
+    {{- include "enoiko.labels" . | nindent 4 }}
 spec:
-  serviceName: {{ include "oxicloud.fullname" . }}-headless
+  serviceName: {{ include "enoiko.fullname" . }}-headless
   replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
-      {{- include "oxicloud.selectorLabels" . | nindent 6 }}
+      {{- include "enoiko.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       labels:
-        {{- include "oxicloud.selectorLabels" . | nindent 8 }}
+        {{- include "enoiko.selectorLabels" . | nindent 8 }}
     spec:
       {{- if and .Values.persistence.enabled .Values.persistence.fsGroup }}
       securityContext:
         fsGroup: {{ .Values.persistence.fsGroup }}
       {{- end }}
       containers:
-        - name: oxicloud-app
+        - name: enoiko-app
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
@@ -29,7 +29,7 @@ spec:
               protocol: TCP
           envFrom:
             - configMapRef:
-                name: {{ include "oxicloud.fullname" . }}-config
+                name: {{ include "enoiko.fullname" . }}-config
           {{- if .Values.envs }}
           env:
             {{- toYaml .Values.envs | nindent 12 }}

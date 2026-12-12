@@ -1246,7 +1246,7 @@
     "securitySchemes": {
       "bearerAuth": {
         "bearerFormat": "JWT",
-        "description": "OxiCloud JWT — same access_token minted by `POST /api/auth/login` (or the OPAQUE handshake). Programmatic clients set `Authorization: Bearer <jwt>` on the WS upgrade request. DPoP-bound tokens are refused on this path (the WS handshake cannot carry a DPoP proof); browsers use `ticketAuth` instead.",
+        "description": "Enoiko JWT — same access_token minted by `POST /api/auth/login` (or the OPAQUE handshake). Programmatic clients set `Authorization: Bearer <jwt>` on the WS upgrade request. DPoP-bound tokens are refused on this path (the WS handshake cannot carry a DPoP proof); browsers use `ticketAuth` instead.",
         "scheme": "bearer",
         "type": "http"
       },
@@ -1265,7 +1265,7 @@
       "name": "MIT",
       "url": "https://opensource.org/licenses/MIT"
     },
-    "title": "OxiCloud message bus",
+    "title": "Enoiko message bus",
     "version": "0.10.1"
   },
   "operations": {
@@ -1518,7 +1518,7 @@
           "subProtocol": "oxi.ticket.{ticket}"
         }
       },
-      "description": "OxiCloud message bus WebSocket endpoint. Text frames are JSON-RPC 2.0 (control plane + `rt.event` notifications). Binary frames are the Yjs sync protocol for the collab editor — layout `[1 byte kind][16 bytes file_id BE][payload]`, see the `Collab` channel below and `docs/plan/markdown-collab.md`.",
+      "description": "Enoiko message bus WebSocket endpoint. Text frames are JSON-RPC 2.0 (control plane + `rt.event` notifications). Binary frames are the Yjs sync protocol for the collab editor — layout `[1 byte kind][16 bytes file_id BE][payload]`, see the `Collab` channel below and `docs/plan/markdown-collab.md`.",
       "host": "{host}",
       "pathname": "/api/rt/ws",
       "protocol": "wss",

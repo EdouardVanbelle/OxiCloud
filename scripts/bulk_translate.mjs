@@ -117,7 +117,7 @@ async function translate(text, targetLang) {
     for (let attempt = 0; attempt < RETRIES; attempt++) {
         try {
             const res = await fetch(url, {
-                headers: { 'User-Agent': 'oxicloud-i18n-fill' }
+                headers: { 'User-Agent': 'enoiko-i18n-fill' }
             });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const json = await res.json();
@@ -134,7 +134,7 @@ async function translate(text, targetLang) {
 
 // Heuristic: a translation looks suspicious if it equals the source text
 // AND the source has at least one letter. Single-word brand terms
-// ("OxiCloud") are excluded — those legitimately stay identical.
+// ("Enoiko") are excluded — those legitimately stay identical.
 function looksUntranslated(src, translated) {
     if (typeof src !== 'string' || typeof translated !== 'string') return false;
     if (src !== translated) return false;

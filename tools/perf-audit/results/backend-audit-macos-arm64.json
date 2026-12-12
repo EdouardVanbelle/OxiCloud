@@ -12,7 +12,7 @@
     "arch": "arm64",
     "cpu": "Apple M4 Pro",
     "rustc": "1.93.0",
-    "postgres": "oxicloud-postgres-1 local Docker container"
+    "postgres": "enoiko-postgres-1 local Docker container"
   },
   "adminUserProjection": {
     "timingScope": "psql query execution, row transfer, and client decoding; excludes HTTP/Serde and the service-layer authorization check",

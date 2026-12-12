@@ -10,7 +10,7 @@ const repo = join(dirname(fileURLToPath(import.meta.url)), '..');
 const gradient = 'linear-gradient(135deg, #ff5e3a 0%, #ff8a5c 100%)';
 
 function fixture(run) {
-    const root = mkdtempSync(join(tmpdir(), 'oxicloud-theme-tools-'));
+    const root = mkdtempSync(join(tmpdir(), 'enoiko-theme-tools-'));
     const write = (name, contents) => {
         mkdirSync(dirname(join(root, name)), { recursive: true });
         writeFileSync(join(root, name), contents);

@@ -3,7 +3,7 @@
 #
 # The generated artifacts ARE committed — like the other vendored modules
 # (pdf.js) — so regular frontend/backend builds never need the wasm
-# toolchain. Re-run this script only when wasm/oxicloud-hash/ changes
+# toolchain. Re-run this script only when wasm/enoiko-hash/ changes
 # (e.g. bumping the blake3 crate, or adding FastCDC for the delta-sync
 # client) and commit the regenerated files.
 #
@@ -17,7 +17,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-CRATE=wasm/oxicloud-hash
+CRATE=wasm/enoiko-hash
 OUT=static/js/vendors/hash-wasm
 
 if ! ( rustup target list --installed | grep -q wasm32-unknown-unknown )

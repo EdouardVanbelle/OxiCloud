@@ -3,9 +3,9 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ include "oxicloud.fullname" . }}-wopi
+  name: {{ include "enoiko.fullname" . }}-wopi
   labels:
-    {{- include "oxicloud.labels" . | nindent 4 }}
+    {{- include "enoiko.labels" . | nindent 4 }}
     app.kubernetes.io/component: wopi
 spec:
   type: ClusterIP
@@ -15,6 +15,6 @@ spec:
       protocol: TCP
       name: wopi
   selector:
-    {{- include "oxicloud.selectorLabels" . | nindent 4 }}
+    {{- include "enoiko.selectorLabels" . | nindent 4 }}
     app.kubernetes.io/component: wopi
 {{- end }}

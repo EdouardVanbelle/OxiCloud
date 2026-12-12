@@ -3,7 +3,7 @@
 # local PostgreSQL container. The trap drops the database even on interruption.
 set -euo pipefail
 
-container="${OXICLOUD_POSTGRES_CONTAINER:-oxicloud-postgres-1}"
+container="${OXICLOUD_POSTGRES_CONTAINER:-enoiko-postgres-1}"
 db="oxicloud_perf_gc_${$}_${RANDOM}"
 repo_root="$(cd "$(dirname "$0")/../.." && pwd)"
 pg_host="${OXICLOUD_POSTGRES_HOST:-127.0.0.1}"

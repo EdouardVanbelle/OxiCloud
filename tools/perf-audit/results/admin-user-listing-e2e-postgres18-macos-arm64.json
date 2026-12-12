@@ -7,7 +7,7 @@
     "arch": "arm64",
     "cpu": "Apple M4 Pro",
     "postgresImage": "postgres:18.2-alpine3.23",
-    "container": "oxicloud-postgres-1",
+    "container": "enoiko-postgres-1",
     "client": "release Rust/sqlx harness over the local container bridge"
   },
   "scope": {
