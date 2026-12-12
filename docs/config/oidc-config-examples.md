@@ -34,9 +34,9 @@ services:
       OXICLOUD_OIDC_ISSUER_URL: "https://authentik.example.com/application/o/oxicloud"
       OXICLOUD_OIDC_CLIENT_ID: "your-authentik-client-id"
       OXICLOUD_OIDC_CLIENT_SECRET: "your-authentik-client-secret"
-      OXICLOUD_OIDC_REDIRECT_URI: "https://oxicloud.example.com/api/auth/oidc/callback"
+      OXICLOUD_OIDC_REDIRECT_URI: "https://enoiko.example.com/api/auth/oidc/callback"
       OXICLOUD_OIDC_SCOPES: "openid profile email"
-      OXICLOUD_OIDC_FRONTEND_URL: "https://oxicloud.example.com"
+      OXICLOUD_OIDC_FRONTEND_URL: "https://enoiko.example.com"
 ```
 
 ## Authelia
@@ -51,7 +51,7 @@ identity_providers:
         description: Enoiko
         public: false
         redirect_uris:
-          - https://oxicloud.example.com/api/auth/oidc/callback
+          - https://enoiko.example.com/api/auth/oidc/callback
         scopes: [openid, profile, email, groups]
 ```
 
@@ -69,7 +69,7 @@ services:
 ## Keycloak
 
 1. Create a confidential client named `enoiko`
-2. Set the valid redirect URI to `https://oxicloud.example.com/api/auth/oidc/callback`
+2. Set the valid redirect URI to `https://enoiko.example.com/api/auth/oidc/callback`
 3. Copy the generated client secret
 
 ```yaml

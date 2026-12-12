@@ -161,18 +161,18 @@ in.
 
 Move the binary to a system location and create a systemd unit. The
 example below runs as a dedicated `enoiko` user, loads config from
-`/etc/oxicloud/oxicloud.env`, and stores data under `/var/lib/oxicloud`.
+`/etc/enoiko/enoiko.env`, and stores data under `/var/lib/enoiko`.
 
 ```
-sudo useradd --system --home /var/lib/oxicloud --create-home --shell /usr/sbin/nologin enoiko
+sudo useradd --system --home /var/lib/enoiko --create-home --shell /usr/sbin/nologin enoiko
 sudo install -m 0755 enoiko /usr/local/bin/oxicloud
-sudo mkdir -p /etc/oxicloud
-sudo cp example.env /etc/oxicloud/oxicloud.env
-sudo chown -R oxicloud:enoiko /etc/oxicloud
-sudo chmod 0640 /etc/oxicloud/oxicloud.env
+sudo mkdir -p /etc/enoiko
+sudo cp example.env /etc/enoiko/enoiko.env
+sudo chown -R oxicloud:enoiko /etc/enoiko
+sudo chmod 0640 /etc/enoiko/enoiko.env
 ```
 
-Create `/etc/systemd/system/oxicloud.service`:
+Create `/etc/systemd/system/enoiko.service`:
 
 ```
 [Unit]
@@ -184,8 +184,8 @@ Wants=network-online.target
 Type=simple
 User=enoiko
 Group=enoiko
-WorkingDirectory=/var/lib/oxicloud
-ExecStart=/usr/local/bin/oxicloud --config /etc/oxicloud/oxicloud.env
+WorkingDirectory=/var/lib/enoiko
+ExecStart=/usr/local/bin/oxicloud --config /etc/enoiko/enoiko.env
 Restart=on-failure
 RestartSec=5
 
@@ -193,7 +193,7 @@ RestartSec=5
 NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/var/lib/oxicloud
+ReadWritePaths=/var/lib/enoiko
 PrivateTmp=true
 
 [Install]

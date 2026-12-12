@@ -132,7 +132,7 @@ Two ways to fix:
       PGID: 568          # TrueNAS Scale app GID
       # … your OXICLOUD_* vars
     volumes:
-      - /mnt/pool/oxicloud-data:/app/storage
+      - /mnt/pool/enoiko-data:/app/storage
 ```
 
 **Option 2 — Use the Docker `user:` directive**. The container starts as the specified UID (not root), the entrypoint sees that and skips both the UID rewrite and the chown — you take responsibility for ensuring the host-side volume is already correctly owned.
@@ -142,7 +142,7 @@ Two ways to fix:
     image: diocrafts/oxicloud:latest
     user: 568:568
     volumes:
-      - /mnt/pool/oxicloud-data:/app/storage   # must be chowned 568:568 on the host first
+      - /mnt/pool/enoiko-data:/app/storage   # must be chowned 568:568 on the host first
 ```
 
 `PUID`/`PGID` is the more forgiving path and the one to use unless you have a specific reason to run the container unprivileged from PID 1. The two mechanisms are compatible: if both are set, the Docker `user:` directive wins (the entrypoint runs as that user, skips the UID rewrite).
@@ -178,8 +178,8 @@ If your platform supports it (standard Linux hosts, Kubernetes with user-namespa
 ### Install
 
 ```bash
-helm upgrade --install enoiko charts/oxicloud \
-  -f charts/oxicloud/values.yaml
+helm upgrade --install enoiko charts/enoiko \
+  -f charts/enoiko/values.yaml
 ```
 
 ### Verify
@@ -471,11 +471,11 @@ Build a bundle on the host once, mount it over the one inside the container:
 ```bash
 # Append your CA to a copy of the system bundle
 cat /etc/ssl/certs/ca-certificates.crt my-internal-root.crt \
-  > /etc/oxicloud/ca-bundle.crt
+  > /etc/enoiko/ca-bundle.crt
 
 # Mount it over the container's bundle
 docker run -d --name enoiko \
-  -v /etc/oxicloud/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro \
+  -v /etc/enoiko/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro \
   atalayalabs/oxicloud:latest
 ```
 
@@ -488,13 +488,13 @@ services:
   oxicloud:
     image: atalayalabs/oxicloud:latest
     volumes:
-      - /etc/oxicloud/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro
+      - /etc/enoiko/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro
     # …rest of the service config
 ```
 
 #### Kubernetes (Helm chart)
 
-Mount your CA bundle as a `Secret` or `ConfigMap` into the pod's trust path. The Helm chart (`charts/oxicloud`) exposes `extraVolumes` / `extraVolumeMounts` for this:
+Mount your CA bundle as a `Secret` or `ConfigMap` into the pod's trust path. The Helm chart (`charts/enoiko`) exposes `extraVolumes` / `extraVolumeMounts` for this:
 
 ```yaml
 extraVolumes:
@@ -609,7 +609,7 @@ Fetch it once, then on a schedule:
 docker compose exec enoiko enoiko geoip update
 
 # Monthly, from the HOST's crontab — the container has no cron:
-0 4 3 * *  cd /srv/oxicloud && docker compose exec -T enoiko enoiko geoip update
+0 4 3 * *  cd /srv/enoiko && docker compose exec -T enoiko enoiko geoip update
 ```
 
 `-T` matters in cron: without a TTY, `exec` fails on a non-interactive
@@ -665,7 +665,7 @@ run asks the sharper question "is a newer release out?".
 
 ```sh
 enoiko geoip update                 # honours OXICLOUD_GEOIP_DATABASE_PATH
-enoiko geoip update --path /var/lib/oxicloud/geoip/dbip-country-lite.mmdb
+enoiko geoip update --path /var/lib/enoiko/geoip/dbip-country-lite.mmdb
 enoiko geoip update --url https://mirror.internal/dbip-country-lite.mmdb.gz
 ```
 

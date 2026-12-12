@@ -82,7 +82,7 @@ BLOB_HASH="cde1ca663a2e62e0dadb41c3194e11ecb7d971d84c7451db17063b55c09e8066"
 
 FIXTURE_A="$REPO_ROOT/tests/fixtures/dedup-test.jpg"
 FIXTURE_B="$REPO_ROOT/tests/fixtures/dedup-test-2.jpg"
-FIXTURE_OTHER="$REPO_ROOT/tests/fixtures/oxicloud-logo.jpg"
+FIXTURE_OTHER="$REPO_ROOT/tests/fixtures/enoiko-logo.jpg"
 
 [[ -f "$FIXTURE_A" ]]     || { echo "Missing fixture: $FIXTURE_A" >&2; exit 1; }
 [[ -f "$FIXTURE_B" ]]     || { echo "Missing fixture: $FIXTURE_B" >&2; exit 1; }

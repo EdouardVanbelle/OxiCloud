@@ -3,13 +3,13 @@
 Enoiko is configured through `OXICLOUD_*` environment variables ([env.md](./env.md)). A TOML file is a second way to supply the same settings, for operators who would rather keep one annotated, structured, version-controlled file than a flat list of exports.
 
 ```bash
-enoiko --config /etc/oxicloud/oxicloud.toml
-OXICLOUD_CONFIG=/etc/oxicloud/oxicloud.toml enoiko
+enoiko --config /etc/enoiko/enoiko.toml
+OXICLOUD_CONFIG=/etc/enoiko/enoiko.toml enoiko
 ```
 
 Both forms accept either a TOML file (recognised by the `.toml` extension) or a `.env` file, as before. `OXICLOUD_CONFIG` is also honoured by the `opaque`, `migrate` and `storage` subcommands, which cannot parse the flag.
 
-A copy-ready starting point ships as [`enoiko.example.toml`](/oxicloud.example.toml).
+A copy-ready starting point ships as [`enoiko.example.toml`](/enoiko.example.toml).
 
 ## The mapping
 
@@ -49,7 +49,7 @@ Storage entries carry an operator-chosen label, which the table name supplies ve
 ```toml
 [storage.entries.local_main]
 backend = "local"
-root_dir = "/var/lib/oxicloud/blobs"
+root_dir = "/var/lib/enoiko/blobs"
 ```
 
 sets `OXICLOUD_STORAGE_local_main_BACKEND` and `OXICLOUD_STORAGE_local_main_ROOT_DIR`. The keys allowed inside an entry are `backend`, `root_dir`, `encryption_key`, `s3_*` and `azure_*`.
@@ -59,7 +59,7 @@ sets `OXICLOUD_STORAGE_local_main_BACKEND` and `OXICLOUD_STORAGE_local_main_ROOT
 The difference that matters in practice: a key that does not name a real setting fails the start, with the variable it would have been.
 
 ```
-failed to load config /etc/oxicloud/oxicloud.toml: `auth.jwt_secrets` is not a setting (it would be `OXICLOUD_JWT_SECRETS`)
+failed to load config /etc/enoiko/enoiko.toml: `auth.jwt_secrets` is not a setting (it would be `OXICLOUD_JWT_SECRETS`)
 ```
 
 An environment variable with the same typo is simply never read — the server boots, quietly using the default, and the mistake surfaces much later as behaviour nobody can explain.
@@ -73,7 +73,7 @@ compiled defaults  <  config file  <  environment
 The file is read before anything reads a setting, and it fills in only what the environment does not already carry. A variable set for the process therefore wins — which is what `-e` on a container, a systemd `Environment=` line or a one-off `OXICLOUD_…=… enoiko` is for. The boot line says how many settings yielded that way:
 
 ```
-loaded 34 settings from /etc/oxicloud/oxicloud.toml (2 overridden by the environment)
+loaded 34 settings from /etc/enoiko/enoiko.toml (2 overridden by the environment)
 ```
 
 Without `--config` / `OXICLOUD_CONFIG` the dev-convenience probe for `./.env` still runs, with the same precedence.

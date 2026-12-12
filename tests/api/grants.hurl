@@ -408,7 +408,7 @@ POST {{base_url}}/api/files/upload
 Authorization: Bearer {{alice_token}}
 [MultipartFormData]
 folder_id: {{perm_folder_id}}
-file: file,fixtures/oxicloud-logo.jpg; image/jpeg
+file: file,fixtures/enoiko-logo.jpg; image/jpeg
 
 HTTP 201
 [Captures]

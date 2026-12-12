@@ -144,7 +144,7 @@ does itself organically:
   server-to-server and less user-driven.
 
 **CLI subcommand shape (optional, ships later if needed)** — lives
-under `enoiko-cli federation …` (see `src/bin/oxicloud-cli.rs` for
+under `enoiko-cli federation …` (see `src/bin/enoiko-cli.rs` for
 the domain/action pattern; add `federation` module alongside
 `opaque`). Two subcommands worth having if operators want proactive
 control:

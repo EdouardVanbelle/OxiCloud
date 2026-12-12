@@ -74,8 +74,8 @@ cargo run --release
 * Please pay attention to pvc name change if you are using this charte with an already existing installation, you'll have to migrate the data.
 
 ```bash
-helm upgrade --install enoiko charts/oxicloud \
-  -f charts/oxicloud/values.yaml
+helm upgrade --install enoiko charts/enoiko \
+  -f charts/enoiko/values.yaml
 ```
 
 Verify:

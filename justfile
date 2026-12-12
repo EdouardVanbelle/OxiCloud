@@ -61,7 +61,7 @@ docker-build tag="oxicloud:dev":
 
 # Same incremental image but keeps the `data-testid` hooks (VITE_E2E=1) so the
 # resulting image can back the Playwright e2e flow. Mirrors the build args the
-# Testcontainers fixture passes (tests/e2e/fixtures/oxicloud-stack.ts).
+# Testcontainers fixture passes (tests/e2e/fixtures/enoiko-stack.ts).
 docker-build-e2e tag="oxicloud-e2e:latest":
     DOCKER_BUILDKIT=1 docker build \
         --build-arg BUILDER=builder-cache \

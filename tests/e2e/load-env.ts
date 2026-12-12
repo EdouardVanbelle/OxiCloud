@@ -4,7 +4,7 @@ import * as fs from 'fs';
  * Parse a `KEY=VALUE` env file, skipping blank lines and comments.
  *
  * Shared by `playwright.config.ts` (legacy webServer flow) and
- * `fixtures/oxicloud-stack.ts` (Testcontainers flow) so the test server
+ * `fixtures/enoiko-stack.ts` (Testcontainers flow) so the test server
  * env is defined in exactly one place (`tests/common/server.env`).
  */
 export function loadEnv(filePath: string): Record<string, string> {

@@ -1,7 +1,7 @@
 # Enoiko configuration file.
 #
-#   enoiko --config /etc/oxicloud/oxicloud.toml
-#   OXICLOUD_CONFIG=/etc/oxicloud/oxicloud.toml enoiko
+#   enoiko --config /etc/enoiko/enoiko.toml
+#   OXICLOUD_CONFIG=/etc/enoiko/enoiko.toml enoiko
 #
 # Every key is an environment variable with the `OXICLOUD_` prefix dropped, so
 # `docs/config/env.md` documents this file too: `server_port` here is
@@ -13,12 +13,12 @@
 
 [server]
 # Optional operator-managed theme folders (read-only).
-# themes_path = "/srv/oxicloud/themes"
+# themes_path = "/srv/enoiko/themes"
 # force_default_theme = false
 # Resolve a session IP to a country (off unless set). You supply the file —
 # `enoiko geoip update` fetches DB-IP Lite, or point at a MaxMind GeoLite2
 # you already refresh yourself. An unopenable path fails the boot.
-# geoip_database_path = "/var/lib/oxicloud/dbip-country-lite.mmdb"
+# geoip_database_path = "/var/lib/enoiko/dbip-country-lite.mmdb"
 # Days before the admin panel advises an update (default 35, 0 silences it).
 # Raise it if your source publishes less often than monthly.
 # geoip_stale_after_days = 35
@@ -62,14 +62,14 @@ redirect_uri = "https://cloud.example.org/api/auth/oidc/callback"
 admin_groups = ["admin"]
 
 [storage]
-storage_path = "/var/lib/oxicloud/storage"
+storage_path = "/var/lib/enoiko/storage"
 max_upload_size = 10737418240
 
 # Multi-entry storage. The table name is your own label for the entry and is
 # kept verbatim: this is OXICLOUD_STORAGE_local_main_BACKEND.
 [storage.entries.local_main]
 backend = "local"
-root_dir = "/var/lib/oxicloud/blobs"
+root_dir = "/var/lib/enoiko/blobs"
 
 [features]
 enable_search = true

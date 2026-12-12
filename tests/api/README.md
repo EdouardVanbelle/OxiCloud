@@ -72,7 +72,7 @@ hurl --variables-file tests/api/test.env --test --report-html /tmp/hurl-report t
 | 15 | Rename `test2` → `test2-renamed` – assert new name, `parent_id` unchanged |
 | 16 | Rename `hello.txt` → `hello-renamed.txt` – assert new name, `folder_id` unchanged |
 | 17 | Rename `hello-renamed.txt` to `"."` – assert HTTP 400, `error_type == "InvalidInput"` |
-| 18 | Upload `fixtures/oxicloud-logo.jpg` into home folder – capture `logo_id`, assert `mime_type == image/jpeg` |
+| 18 | Upload `fixtures/enoiko-logo.jpg` into home folder – capture `logo_id`, assert `mime_type == image/jpeg` |
 | 19 | List files in home folder – assert count=1, `category == Image` |
 | 20 | `GET /api/files/{logo_id}/thumbnail/icon` → HTTP 200 |
 | 21 | `GET /api/files/{logo_id}/thumbnail/preview` → HTTP 200 |

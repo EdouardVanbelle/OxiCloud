@@ -76,7 +76,7 @@ services:
     environment:
       OXICLOUD_THEMES_PATH: /app/resources/themes
     volumes:
-      - /srv/oxicloud/themes:/app/resources/themes:ro
+      - /srv/enoiko/themes:/app/resources/themes:ro
 ```
 
 The mount replaces the image's catalogue; an empty directory leaves only `default`.
