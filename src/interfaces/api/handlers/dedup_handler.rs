@@ -746,7 +746,7 @@ mod tests {
     /// as hashing the entire content at once.
     #[tokio::test]
     async fn hash_on_write_matches_full_hash() {
-        let content = b"Hello, OxiCloud dedup streaming upload!";
+        let content = b"Hello, Enoiko dedup streaming upload!";
 
         // 1. Full-content hash (reference)
         let full_hash = blake3::hash(content).to_hex().to_string();

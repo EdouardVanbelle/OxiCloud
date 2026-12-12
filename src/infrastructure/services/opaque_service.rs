@@ -46,7 +46,7 @@ use rand_core::OsRng;
 use crate::common::config::OpaqueConfig;
 use crate::common::errors::{DomainError, ErrorKind};
 
-/// OxiCloud's OPAQUE ciphersuite binding. See the module-level table for
+/// Enoiko's OPAQUE ciphersuite binding. See the module-level table for
 /// the slot choices and the invariants around changing them.
 ///
 /// Zero-sized — this type exists only to name the ciphersuite for the
@@ -92,7 +92,7 @@ impl OpaqueService {
                 ErrorKind::InternalError,
                 "opaque",
                 "OXICLOUD_AUTH_OPAQUE_SERVER_SETUP is required when OPAQUE is enabled — \
-                 generate one with `oxicloud-cli opaque setup` and persist it in the env",
+                 generate one with `enoiko-cli opaque setup` and persist it in the env",
             )
         })?;
         let setup = decode_server_setup(setup_b64)?;

@@ -336,7 +336,7 @@ impl AppServiceFactory {
                     tracing::info!(
                         "Storage: no active_backend_name set in DB — defaulting to first entry \
                          `{}` (declared first in OXICLOUD_STORAGE_ENTRIES). Set explicitly via \
-                         the admin storage tab or `oxicloud storage select <name>` to pin.",
+                         the admin storage tab or `enoiko storage select <name>` to pin.",
                         first.name,
                     );
                     first
@@ -3056,8 +3056,8 @@ impl AppServiceFactory {
             // NOT fatal when the file is absent, and that is a correction.
             // It used to panic, which deadlocked the deployment the feature
             // targets: a container cannot start without the database, and
-            // `oxicloud geoip update` cannot run without the container —
-            // `service "oxicloud" is not running`. `OXICLOUD_STARTUP_JOBS`
+            // `enoiko geoip update` cannot run without the container —
+            // `service "enoiko" is not running`. `OXICLOUD_STARTUP_JOBS`
             // could not rescue it either, because this runs before any job.
             //
             // `open_or_defer` logs the absence loudly and the staleness
@@ -3622,7 +3622,7 @@ impl AppServiceFactory {
                 tracing::warn!(
                     "SYSTEM NOT INITIALIZED — password login is off, so /api/setup is closed. \
                      Bootstrap the first admin by signing in via OIDC with a group listed in \
-                     OXICLOUD_OIDC_ADMIN_GROUPS, or run `oxicloud user promote-to-owner` \
+                     OXICLOUD_OIDC_ADMIN_GROUPS, or run `enoiko user promote-to-owner` \
                      for an existing user."
                 );
             } else if !initialized {
@@ -4925,7 +4925,7 @@ struct EmailSenderBundle {
 fn build_email_sender(cfg: &crate::common::config::SmtpConfig) -> EmailSenderBundle {
     if cfg.mock {
         tracing::warn!(
-            target: "oxicloud",
+            target: "enoiko",
             event = "smtp.mock_enabled",
             "OXICLOUD_SMTP_MOCK=true — outbound mail is being captured in-process. \
              Test harness only; never set this in production.",
@@ -4950,7 +4950,7 @@ fn build_email_sender(cfg: &crate::common::config::SmtpConfig) -> EmailSenderBun
     match crate::infrastructure::services::smtp_email_sender::SmtpEmailSender::new(cfg) {
         Ok(sender) => {
             tracing::info!(
-                target: "oxicloud",
+                target: "enoiko",
                 event = "smtp.configured",
                 host = %cfg.host,
                 port = cfg.port,
@@ -4966,7 +4966,7 @@ fn build_email_sender(cfg: &crate::common::config::SmtpConfig) -> EmailSenderBun
         }
         Err(e) => {
             tracing::warn!(
-                target: "oxicloud",
+                target: "enoiko",
                 event = "smtp.config_invalid",
                 error = %e,
                 "SMTP configuration is invalid; magic-link endpoints will return 503",

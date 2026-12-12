@@ -110,7 +110,7 @@ pub struct MagicLinkInviteService {
     /// a translation error.
     locale_registry: Arc<crate::common::locale::LocaleRegistry>,
     magic_link_cfg: MagicLinkConfig,
-    /// Public base URL of this OxiCloud instance — used to build the
+    /// Public base URL of this Enoiko instance — used to build the
     /// `/magic/v1/{token}` invitation link. Sourced from
     /// `AppConfig::base_url()` at DI time.
     public_base_url: String,
@@ -283,7 +283,7 @@ impl MagicLinkInviteService {
     /// grant rows.
     ///
     /// `inviter` is interpolated into the subject line ("Alice shared
-    /// with you on OxiCloud") and body ("Alice <alice@x.com> shared a
+    /// with you on Enoiko") and body ("Alice <alice@x.com> shared a
     /// folder with you. Open it by..."). Two forms are computed via
     /// [`User::display_full`] — the short form goes into the subject
     /// (keeps inbox-row width sane), the email-decorated form goes

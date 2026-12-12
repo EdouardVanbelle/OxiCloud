@@ -39,7 +39,7 @@ mod tests {
             end_time: Utc.with_ymd_and_hms(2025, 6, 15, 11, 0, 0).unwrap(),
             all_day: false,
             rrule: None,
-            ical_uid: "uid-evt-001@oxicloud".to_string(),
+            ical_uid: "uid-evt-001@enoiko".to_string(),
             recurrence_id: None,
             // Post-phase-4 the emitter serves stored ical_data
             // verbatim (folded per UID) instead of regenerating
@@ -48,9 +48,9 @@ mod tests {
             // create_event_from_ical stores per row.
             ical_data: "BEGIN:VCALENDAR\r\n\
                 VERSION:2.0\r\n\
-                PRODID:-//OxiCloud test//EN\r\n\
+                PRODID:-//Enoiko test//EN\r\n\
                 BEGIN:VEVENT\r\n\
-                UID:uid-evt-001@oxicloud\r\n\
+                UID:uid-evt-001@enoiko\r\n\
                 DTSTAMP:20250601T090000Z\r\n\
                 DTSTART:20250615T100000Z\r\n\
                 DTEND:20250615T110000Z\r\n\

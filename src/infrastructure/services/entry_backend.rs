@@ -269,7 +269,7 @@ pub enum ActiveEntry<'a> {
 ///   from the current env (deploy drift — someone removed an entry
 ///   from `.env` or renamed it). The error message names the missing
 ///   entry, lists the available ones, and points at the
-///   `oxicloud --select-storage <name>` repair flag. Boot must abort
+///   `enoiko --select-storage <name>` repair flag. Boot must abort
 ///   on this — silently falling back to a different entry would move
 ///   the app's live backend without operator consent.
 pub async fn resolve_active_entry<'a>(
@@ -303,7 +303,7 @@ pub async fn resolve_active_entry<'a>(
                     "auth.admin_settings.storage.active_backend_name = `{name}`, but no entry \
                      with that name is declared in OXICLOUD_STORAGE_ENTRIES. Available: [{available}]. \
                      Either add `{name}` back to your .env, or repair the DB pointer with:\n    \
-                     oxicloud storage select <one-of-the-available-names>"
+                     enoiko storage select <one-of-the-available-names>"
                 ))
             }
         },

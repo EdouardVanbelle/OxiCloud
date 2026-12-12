@@ -23,7 +23,7 @@ pub async fn handle_status(State(state): State<Arc<AppState>>) -> Response {
             "needsDbUpgrade": false,
             "version": format!("{}.{}.{}.1", major, minor, patch),
             "versionstring": version_string,
-            "productname": "OxiCloud",
+            "productname": "Enoiko",
             "edition": ""
         });
         bytes::Bytes::from(serde_json::to_vec(&v).expect("status.php body serializes"))

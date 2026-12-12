@@ -83,7 +83,7 @@ impl NextcloudObjectIdRepository {
         Ok(map)
     }
 
-    /// Get the OxiCloud object ID from a Nextcloud numeric ID.
+    /// Get the Enoiko object ID from a Nextcloud numeric ID.
     pub async fn get_object_id(&self, nc_id: i64, object_type: &str) -> Result<String> {
         let row = sqlx::query(
             r#"

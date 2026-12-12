@@ -700,7 +700,7 @@ async fn run_backend_roundtrip(
     // + timestamp guarantees a fresh key on every test so we never
     // collide with a real blob or stale test remnant.
     let payload = format!(
-        "oxicloud-roundtrip-test-{}-{}",
+        "enoiko-roundtrip-test-{}-{}",
         uuid::Uuid::new_v4(),
         chrono::Utc::now().timestamp_nanos_opt().unwrap_or(0),
     );

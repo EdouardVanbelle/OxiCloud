@@ -724,7 +724,7 @@ pub struct MagicLinkRedemption {
 /// Why an OIDC flow was initiated — dispatched on at callback time.
 ///
 /// `Login` (default) → normal login: JIT-provision or match existing
-/// user, mint OxiCloud session.
+/// user, mint Enoiko session.
 ///
 /// `Link { user_id }` → self-service identity link
 /// (`POST /api/auth/oidc/link/start`). The callback runs safety checks
@@ -1736,7 +1736,7 @@ impl AuthApplicationService {
     /// claim ownership instead.
     ///
     /// The *upgrade* path is deliberately different — there, ops name the
-    /// owner explicitly via `oxicloud user promote-to-owner`, because the
+    /// owner explicitly via `enoiko user promote-to-owner`, because the
     /// earliest admin of a long-lived install may not be the current
     /// maintainer. That guess would be wrong often enough to matter; here
     /// there is nothing to guess.
@@ -3154,7 +3154,7 @@ impl AuthApplicationService {
     /// Returns the count of session rows actually flipped from
     /// `revoked=false` to `revoked=true` — 0 is a fine outcome (already
     /// logged out or unknown user; both are indistinguishable from the
-    /// IdP's viewpoint and both mean "OxiCloud has no live session for
+    /// IdP's viewpoint and both mean "Enoiko has no live session for
     /// that identity").
     pub async fn backchannel_logout(&self, logout_token: &str) -> Result<u64, DomainError> {
         let oidc = {
@@ -3694,7 +3694,7 @@ impl AuthApplicationService {
         // don't see a spurious "unmigrated" blip.
         //
         // Recovery for the rare SPA-failure case: the operator runs
-        // `oxicloud-cli opaque reset --user <id>` to null the
+        // `enoiko-cli opaque reset --user <id>` to null the
         // envelope; the user's next login goes through legacy path
         // (since `hasOpaque: false` after the CLI reset) and silent-
         // migration mints a fresh envelope under the new password.
@@ -4017,7 +4017,7 @@ impl AuthApplicationService {
         // — see `UpdateProfileDto::touches_idp_managed_fields`). Local-
         // only fields (ui_preferences, notify_on_share, preferred_locale,
         // claim-once username) stay editable — those are personal
-        // OxiCloud preferences, not identity data pushed by the IdP.
+        // Enoiko preferences, not identity data pushed by the IdP.
         if user.is_oidc_user() && dto.touches_idp_managed_fields() {
             tracing::info!(
                 target: "audit",
@@ -5898,7 +5898,7 @@ impl AuthApplicationService {
                 reason = "email_mismatch",
                 oxicloud_email_normalized = %normalize_email_for_link(user.email()),
                 idp_email_normalized = %normalize_email_for_link(idp_email),
-                "🔗 link refused — IdP email doesn't match OxiCloud user email",
+                "🔗 link refused — IdP email doesn't match Enoiko user email",
             );
             return Ok(OidcCallbackResult::LinkRefused {
                 reason: "email_mismatch",
@@ -5962,7 +5962,7 @@ impl AuthApplicationService {
                 user_id = %user_id,
                 other_user_id = %other.id(),
                 reason = "already_linked_elsewhere",
-                "🔗 link refused — this OIDC identity is already linked to a different OxiCloud user",
+                "🔗 link refused — this OIDC identity is already linked to a different Enoiko user",
             );
             return Ok(OidcCallbackResult::LinkRefused {
                 reason: "already_linked_elsewhere",
@@ -7004,7 +7004,7 @@ mod phase4_gate_integration_tests {
     /// guard, and would still pass if `idx_users_single_owner` were
     /// dropped tomorrow.
     ///
-    /// That matters because the API is not the only writer. `oxicloud
+    /// That matters because the API is not the only writer. `enoiko
     /// user promote-to-owner` issues `UPDATE auth.users SET role =
     /// 'owner'` from a separate process, and its "is there already an
     /// owner?" check is a read followed by a write — two operators

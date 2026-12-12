@@ -2,7 +2,7 @@
 //! unit tests.
 //!
 //! The `.wasm` fixtures are built and committed by `scripts/build-plugin-hello.sh`
-//! from `wasm/oxicloud-plugin-hello/`. Run with `cargo test --features plugins`.
+//! from `wasm/enoiko-plugin-hello/`. Run with `cargo test --features plugins`.
 
 use std::time::{Duration, Instant};
 

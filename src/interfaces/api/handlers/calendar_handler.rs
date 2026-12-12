@@ -316,7 +316,7 @@ fn build_event_ical(
     let mut lines = vec![
         "BEGIN:VCALENDAR".to_string(),
         "VERSION:2.0".to_string(),
-        "PRODID:-//OxiCloud//NONSGML Calendar//EN".to_string(),
+        "PRODID:-//Enoiko//NONSGML Calendar//EN".to_string(),
         "CALSCALE:GREGORIAN".to_string(),
         "BEGIN:VEVENT".to_string(),
     ];
@@ -516,7 +516,7 @@ fn merge_event_ical(
     let merged = rewrite_vevent_block(block, uid, body, keep_existing_times, timezone)?;
 
     let mut out = String::from(
-        "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OxiCloud//NONSGML Calendar//EN\r\n",
+        "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Enoiko//NONSGML Calendar//EN\r\n",
     );
     for timezone in &components.vtimezones {
         out.push_str(timezone);
@@ -806,7 +806,7 @@ pub async fn create_event(
 ) -> Result<Response, AppError> {
     let body = normalized_request(body);
     validate_event(&body)?;
-    let uid = format!("{}@oxicloud", Uuid::new_v4());
+    let uid = format!("{}@enoiko", Uuid::new_v4());
     let dto = CreateEventICalDto {
         calendar_id,
         ical_data: build_event_ical(&uid, None, &body, body.timezone.as_deref()),
@@ -869,13 +869,13 @@ pub async fn update_event(
     let existing_timezone = ical_dtstart_timezone(&existing.ical_data);
     let effective_timezone = existing_timezone.as_deref().or(body.timezone.as_deref());
     // Rows created by this SPA before TZIDs were stored are UTC with an
-    // `@oxicloud` UID. Their first edit rewrites the same instant in the
+    // `@enoiko` UID. Their first edit rewrites the same instant in the
     // browser zone, so they stop drifting without a data migration;
     // CalDAV-created UTC rows keep their UTC semantics.
     let add_timezone = existing_timezone.is_none()
         && !existing.all_day
         && body.timezone.is_some()
-        && existing.ical_uid.ends_with("@oxicloud");
+        && existing.ical_uid.ends_with("@enoiko");
     // Keep the stored value form when the timing did not change: a
     // TZID-based CalDAV event must not be flattened to UTC by a rename.
     let keep_existing_times = existing.start_time == body.start_time
@@ -983,8 +983,8 @@ mod tests {
     /// CalDAV clients see a summary-only event.
     #[test]
     fn generated_ical_carries_every_field() {
-        let ics = build_event_ical("abc@oxicloud", None, &body(), None);
-        assert!(ics.contains("UID:abc@oxicloud\r\n"));
+        let ics = build_event_ical("abc@enoiko", None, &body(), None);
+        assert!(ics.contains("UID:abc@enoiko\r\n"));
         assert!(ics.contains("SUMMARY:Team sync\r\n"));
         assert!(ics.contains("DESCRIPTION:Weekly\r\n"));
         assert!(ics.contains("LOCATION:Room 1\r\n"));
@@ -1009,7 +1009,7 @@ mod tests {
     fn all_day_uses_date_values() {
         let mut event = body();
         event.all_day = true;
-        let ics = build_event_ical("abc@oxicloud", None, &event, None);
+        let ics = build_event_ical("abc@enoiko", None, &event, None);
         assert!(ics.contains("DTSTART;VALUE=DATE:20261105\r\n"));
         assert!(ics.contains("DTEND;VALUE=DATE:20261105\r\n"));
     }
@@ -1018,7 +1018,7 @@ mod tests {
     fn timed_event_uses_tzid_when_timezone_present() {
         let mut event = body();
         event.timezone = Some("Europe/Paris".to_string());
-        let ics = build_event_ical("abc@oxicloud", None, &event, event.timezone.as_deref());
+        let ics = build_event_ical("abc@enoiko", None, &event, event.timezone.as_deref());
         // 2026-11-05 09:00Z is 10:00 CET.
         assert!(ics.contains("DTSTART;TZID=Europe/Paris:20261105T100000\r\n"));
         assert!(ics.contains("DTEND;TZID=Europe/Paris:20261105T110000\r\n"));
@@ -1036,7 +1036,7 @@ mod tests {
         event.end_time = DateTime::parse_from_rfc3339("2026-07-05T10:00:00Z")
             .unwrap()
             .with_timezone(&Utc);
-        let ics = build_event_ical("abc@oxicloud", None, &event, event.timezone.as_deref());
+        let ics = build_event_ical("abc@enoiko", None, &event, event.timezone.as_deref());
         // July is CEST (UTC+2), unlike the November case above.
         assert!(ics.contains("DTSTART;TZID=Europe/Paris:20260705T110000\r\n"));
         assert!(ics.contains("DTEND;TZID=Europe/Paris:20260705T120000\r\n"));
@@ -1079,7 +1079,7 @@ mod tests {
     fn changed_times_keep_the_series_timezone() {
         let merged = merge_event_ical(
             stored_rich_event(),
-            "abc@oxicloud",
+            "abc@enoiko",
             &body(),
             false,
             Some("Europe/Paris"),
@@ -1097,7 +1097,7 @@ mod tests {
         let rid = DateTime::parse_from_rfc3339("2026-11-12T09:00:00Z")
             .unwrap()
             .with_timezone(&Utc);
-        let ics = build_event_ical("abc@oxicloud", Some(rid), &body(), None);
+        let ics = build_event_ical("abc@enoiko", Some(rid), &body(), None);
         assert!(ics.contains("RECURRENCE-ID:20261112T090000Z\r\n"));
     }
 
@@ -1110,7 +1110,7 @@ mod tests {
             .with_timezone(&Utc);
         let mut event = body();
         event.all_day = true;
-        let ics = build_event_ical("abc@oxicloud", Some(rid), &event, None);
+        let ics = build_event_ical("abc@enoiko", Some(rid), &event, None);
         assert!(ics.contains("RECURRENCE-ID;VALUE=DATE:20261112\r\n"));
         assert!(!ics.contains("RECURRENCE-ID:20261112T000000Z"));
     }
@@ -1118,9 +1118,9 @@ mod tests {
     fn stored_rich_event() -> &'static str {
         "BEGIN:VCALENDAR\r\n\
          VERSION:2.0\r\n\
-         PRODID:-//OxiCloud//NONSGML Calendar//EN\r\n\
+         PRODID:-//Enoiko//NONSGML Calendar//EN\r\n\
          BEGIN:VEVENT\r\n\
-         UID:abc@oxicloud\r\n\
+         UID:abc@enoiko\r\n\
          DTSTAMP:20261101T120000Z\r\n\
          DTSTART;TZID=Europe/Paris:20261105T100000\r\n\
          DTEND;TZID=Europe/Paris:20261105T110000\r\n\
@@ -1147,7 +1147,7 @@ mod tests {
     #[test]
     fn update_keeps_unmanaged_properties_and_value_form() {
         let merged =
-            merge_event_ical(stored_rich_event(), "abc@oxicloud", &body(), true, None).unwrap();
+            merge_event_ical(stored_rich_event(), "abc@enoiko", &body(), true, None).unwrap();
 
         assert!(merged.contains("DTSTART;TZID=Europe/Paris:20261105T100000\r\n"));
         assert!(merged.contains("DTEND;TZID=Europe/Paris:20261105T110000\r\n"));
@@ -1168,7 +1168,7 @@ mod tests {
     #[test]
     fn update_with_new_times_replaces_tzid_value() {
         let merged =
-            merge_event_ical(stored_rich_event(), "abc@oxicloud", &body(), false, None).unwrap();
+            merge_event_ical(stored_rich_event(), "abc@enoiko", &body(), false, None).unwrap();
 
         assert!(merged.contains("DTSTART:20261105T090000Z\r\n"));
         assert!(merged.contains("DTEND:20261105T100000Z\r\n"));
@@ -1184,7 +1184,7 @@ mod tests {
         let mut changed = body();
         changed.rrule = None;
         let merged =
-            merge_event_ical(stored_rich_event(), "abc@oxicloud", &changed, true, None).unwrap();
+            merge_event_ical(stored_rich_event(), "abc@enoiko", &changed, true, None).unwrap();
 
         assert!(!merged.contains("RRULE:"));
         assert!(!merged.contains("EXDATE"));
@@ -1249,7 +1249,7 @@ mod tests {
     fn long_content_lines_are_folded() {
         let mut long = body();
         long.summary = "x".repeat(200);
-        let ics = build_event_ical("abc@oxicloud", None, &long, None);
+        let ics = build_event_ical("abc@enoiko", None, &long, None);
         assert!(ics.contains("\r\n "), "expected a folded continuation");
         for physical in ics.split("\r\n") {
             assert!(physical.len() <= 75, "line too long: {physical:?}");

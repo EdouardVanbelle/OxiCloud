@@ -34,7 +34,7 @@ use crate::application::dtos::grant_dto::{ResourceContentDto, ResourceTypeDto};
 ///   `storage.files.media_sort_date` column, so uploads without EXIF
 ///   fall back to when their content last changed rather than sinking
 ///   to NULL.
-/// - `CreatedAt` — "when did this file ARRIVE in OxiCloud". Pure
+/// - `CreatedAt` — "when did this file ARRIVE in Enoiko". Pure
 ///   `storage.files.created_at`; EXIF capture date ignored. Useful
 ///   for the operator-style "recently uploaded" view.
 /// - `ModifiedAt` (`modified_at` on the wire) — "when did this file's
@@ -96,7 +96,7 @@ pub enum PhotoKind {
 /// present. The repo pre-filters the `accessible` CTE down to the
 /// matching drive, which naturally yields the empty page for a
 /// drive the caller cannot see — same anti-enum shape as every
-/// other OxiCloud listing on an invisible resource (no 403/404
+/// other Enoiko listing on an invisible resource (no 403/404
 /// disclosure difference between "drive exists but you can't see
 /// it" and "drive doesn't exist").
 #[derive(Debug, Clone, Copy, Default)]

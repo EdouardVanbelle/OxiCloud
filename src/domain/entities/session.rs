@@ -198,7 +198,7 @@ impl Session {
     /// Optional even for OIDC sessions — only present when the IdP emits
     /// sid (Keycloak requires "Backchannel Logout Session Required" on the
     /// client). Without it, Back-Channel Logout falls back to sub-based
-    /// revocation which is coarser (all of the user's OxiCloud sessions).
+    /// revocation which is coarser (all of the user's Enoiko sessions).
     pub fn with_oidc_sid(mut self, sid: String) -> Self {
         self.oidc_sid = Some(sid);
         self

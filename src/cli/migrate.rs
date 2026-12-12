@@ -32,7 +32,7 @@
 //!   1. The pre-2026-09 write-side normalization was DEAD CODE
 //!      (invariants at `File::new` / `Folder::new_folder` entity
 //!      constructors that the create path bypassed), so every
-//!      OxiCloud version shipped before that date accumulated NFD
+//!      Enoiko version shipped before that date accumulated NFD
 //!      content and has a real remediation need. Many self-hosters
 //!      won't upgrade for months.
 //!   2. Prior versions of THIS migrate command referenced the D7-

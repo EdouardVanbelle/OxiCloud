@@ -90,7 +90,7 @@ pub struct GrantableScopeDto {
     /// The fully-qualified token, e.g. `oxicloud:files:rw`.
     ///
     /// Included so a client can build a scope string without reimplementing
-    /// the `oxicloud:` prefix rule — the namespace exists so OxiCloud areas
+    /// the `oxicloud:` prefix rule — the namespace exists so Enoiko areas
     /// cannot collide with OIDC's reserved names, and a client that guesses
     /// at it gets a value the parser rejects.
     pub token: String,

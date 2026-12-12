@@ -83,7 +83,7 @@ async fn ready(State(state): State<Arc<AppState>>) -> impl IntoResponse {
 /// Returns the application version from Cargo.toml (compile-time constant)
 async fn get_version() -> AxumJson<serde_json::Value> {
     AxumJson(json!({
-        "name": "OxiCloud",
+        "name": "Enoiko",
         "version": env!("OXICLOUD_VERSION")
     }))
 }
@@ -822,7 +822,7 @@ pub fn create_api_routes(app_state: &Arc<AppState>) -> GatedRouter<Arc<AppState>
         tracing::info!("Music routes initialized");
     }
 
-    // REST browse API for CardDAV contacts, groups, and OxiCloud users.
+    // REST browse API for CardDAV contacts, groups, and Enoiko users.
     // Write operations and protocol sync remain on the /carddav endpoint.
     //
     // Gated on `features.enable_contacts` the same way `/api/photos` is
@@ -858,13 +858,13 @@ pub fn create_api_routes(app_state: &Arc<AppState>) -> GatedRouter<Arc<AppState>
         // shared, `create_contact` / `create_group` already demand
         // `Permission::Create` on the book, and `list_address_books`
         // deliberately handles an external caller (it hides the system
-        // "OxiCloud Users" book from them). Gating the nest would make
+        // "Enoiko Users" book from them). Gating the nest would make
         // that branch dead code and cut guests off from books shared
         // with them.
         let contacts_router = GatedRouter::new()
             // Creating an address book is internal-only. LISTING stays
             // open: `list_address_books` deliberately handles an external
-            // caller, hiding the system "OxiCloud Users" book from them,
+            // caller, hiding the system "Enoiko Users" book from them,
             // and gating the path would make that branch dead code and
             // cut guests off from books shared with them.
             .route(

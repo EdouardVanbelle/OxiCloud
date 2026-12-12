@@ -98,10 +98,10 @@ pub trait DriveRepository: Send + Sync + 'static {
     ///
     /// `granted_by` is recorded on the role_grant row + on the root
     /// folder's `created_by` / `updated_by` columns for audit
-    /// traceability — the OxiCloud admin who provisioned the drive.
+    /// traceability — the Enoiko admin who provisioned the drive.
     ///
     /// **AuthZ contract**: this method performs no authorization. The
-    /// service layer MUST verify the caller has the OxiCloud `admin`
+    /// service layer MUST verify the caller has the Enoiko `admin`
     /// system role (D3a). If `owner_subject` is `Group`, the service
     /// MUST also have verified the group has ≥1 user member —
     /// otherwise the drive is created with no effective Owner-user

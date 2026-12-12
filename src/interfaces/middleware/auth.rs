@@ -951,7 +951,7 @@ fn is_dav_path(path: &str) -> bool {
 fn dav_basic_auth_challenge(message: &'static str) -> Response {
     Response::builder()
         .status(StatusCode::UNAUTHORIZED)
-        .header(header::WWW_AUTHENTICATE, r#"Basic realm="OxiCloud""#)
+        .header(header::WWW_AUTHENTICATE, r#"Basic realm="Enoiko""#)
         .header(header::CONTENT_TYPE, "text/plain; charset=utf-8")
         .body(axum::body::Body::from(message))
         .unwrap()
@@ -1081,7 +1081,7 @@ mod tests {
             resp.headers()
                 .get(header::WWW_AUTHENTICATE)
                 .and_then(|v| v.to_str().ok()),
-            Some(r#"Basic realm="OxiCloud""#),
+            Some(r#"Basic realm="Enoiko""#),
         );
     }
 

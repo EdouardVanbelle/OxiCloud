@@ -97,7 +97,7 @@ impl NextcloudFileIdService {
         })
     }
 
-    /// Get the OxiCloud file UUID from a Nextcloud numeric ID.
+    /// Get the Enoiko file UUID from a Nextcloud numeric ID.
     pub async fn get_oxicloud_id(&self, nc_file_id: i64) -> Result<String> {
         self.repo()?.get_object_id(nc_file_id, "file").await
     }

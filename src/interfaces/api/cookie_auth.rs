@@ -104,8 +104,8 @@ fn resolve_cookie_secure() -> bool {
 /// A cookie `Path` attribute for `path`, carrying the deployment base
 /// path. Cookie paths are browser-facing, so unlike server-side route
 /// matching (which sees nest-stripped URIs) they must carry the prefix.
-/// `cookie_path("/")` under base `/oxicloud` is `/oxicloud` (which
-/// path-matches `/oxicloud` and everything below it per RFC 6265, but
+/// `cookie_path("/")` under base `/enoiko` is `/enoiko` (which
+/// path-matches `/enoiko` and everything below it per RFC 6265, but
 /// not `/oxicloudfoo`), so root-scoped cookies stay scoped to the app.
 fn cookie_path(path: &str) -> String {
     cookie_path_with_base(crate::common::config::server_base_path(), path)
@@ -367,21 +367,18 @@ mod tests {
     }
 
     /// RFC 6265 path-matching drives these shapes: under a base path the
-    /// root-scoped cookies must scope to the app (`/oxicloud`, matching
-    /// `/oxicloud` and `/oxicloud/…` but not `/oxicloudfoo`), and the
+    /// root-scoped cookies must scope to the app (`/enoiko`, matching
+    /// `/enoiko` and `/enoiko/…` but not `/oxicloudfoo`), and the
     /// narrow ones must keep their narrowing.
     #[test]
     fn cookie_paths_carry_the_base_path() {
         assert_eq!(cookie_path_with_base("", "/"), "/");
         assert_eq!(cookie_path_with_base("", "/api/auth"), "/api/auth");
-        assert_eq!(cookie_path_with_base("/oxicloud", "/"), "/oxicloud");
+        assert_eq!(cookie_path_with_base("/enoiko", "/"), "/enoiko");
         assert_eq!(
-            cookie_path_with_base("/oxicloud", "/api/auth"),
-            "/oxicloud/api/auth"
+            cookie_path_with_base("/enoiko", "/api/auth"),
+            "/enoiko/api/auth"
         );
-        assert_eq!(
-            cookie_path_with_base("/oxicloud", "/magic"),
-            "/oxicloud/magic"
-        );
+        assert_eq!(cookie_path_with_base("/enoiko", "/magic"), "/enoiko/magic");
     }
 }

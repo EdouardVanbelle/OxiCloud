@@ -4,7 +4,7 @@
 //! Uses a `moka` TTL cache so that:
 //! * Failed-attempt counters automatically expire after the lockout window.
 //! * No database writes are needed, this is **in-memory** and therefore
-//!   per-instance.  If OxiCloud is deployed behind a load balancer with
+//!   per-instance.  If Enoiko is deployed behind a load balancer with
 //!   multiple replicas, a sticky-session or shared Redis store would be
 //!   needed for cross-instance coordination (out of scope for v1).
 //!

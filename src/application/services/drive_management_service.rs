@@ -75,7 +75,7 @@ impl DriveManagementService {
 
     /// `POST /api/drives` — create a shared drive owned by a group.
     ///
-    /// **AuthZ (D3a)**: OxiCloud-admin only. The plan (`drive.md §6`)
+    /// **AuthZ (D3a)**: Enoiko-admin only. The plan (`drive.md §6`)
     /// reads "admin or group owner triggers" — D3a starts with the
     /// admin-only path; group-owner triggering can extend the gate
     /// later without changing the wire shape or the service method
@@ -105,11 +105,11 @@ impl DriveManagementService {
                 caller_id = %caller_id,
                 owner_type = owner_subject.type_str(),
                 owner_id = %owner_subject.id(),
-                "👮🏻‍♂️ refused shared-drive create: caller is not an OxiCloud admin",
+                "👮🏻‍♂️ refused shared-drive create: caller is not an Enoiko admin",
             );
             return Err(DomainError::access_denied(
                 "Drive",
-                "Only OxiCloud administrators can create shared drives.",
+                "Only Enoiko administrators can create shared drives.",
             ));
         }
 
@@ -482,7 +482,7 @@ impl DriveManagementService {
         Ok(())
     }
 
-    /// `PATCH /api/drives/{id}/policies`. OxiCloud-admin only.
+    /// `PATCH /api/drives/{id}/policies`. Enoiko-admin only.
     ///
     /// The drive's `policies` JSONB bag is a compliance surface — same
     /// category as `drives.quota_bytes` and `users.storage_quota_bytes`
@@ -556,7 +556,7 @@ impl DriveManagementService {
         Ok(merged)
     }
 
-    /// `PATCH /api/drives/{id}/quota`. OxiCloud-admin only.
+    /// `PATCH /api/drives/{id}/quota`. Enoiko-admin only.
     ///
     /// `quota_bytes = None` (or ≤ 0 from the wire, normalised to None
     /// here) means unlimited — matches the DB convention where a NULL

@@ -104,7 +104,7 @@ const OXCPT_MAGIC: &[u8; 5] = b"OXCPT";
 
 /// v1 header version bytes (big-endian u16 = 0x0001). Future formats
 /// bump this in-place — the [`OXCPT_MAGIC`] stays the discriminator
-/// against legacy / non-OxiCloud files.
+/// against legacy / non-Enoiko files.
 const V1_VERSION_BYTES: [u8; 2] = [0x00, 0x01];
 
 /// On-blob `<key_fp>` field size — 8 bytes = 64-bit truncation of

@@ -95,23 +95,23 @@ impl EmailNotificationSink {
     /// them and a phone notification is legible without opening anything.
     fn subject(alert: &FindingAlert) -> String {
         match (alert.class, alert.transition) {
-            (AlertClass::Test, _) => "[OxiCloud] notification test".to_string(),
+            (AlertClass::Test, _) => "[Enoiko] notification test".to_string(),
             // No severity and no count in the lead: a stopped run has no
             // severity of its own (it is graded `anomaly` so the existing
             // threshold can gate it, which is a mechanism, not a
             // description), and "(1)" would read as one finding.
             (AlertClass::RunHealth { .. }, Transition::Appeared) => {
-                format!("[OxiCloud] stopped: {} in {}", alert.kind, alert.job)
+                format!("[Enoiko] stopped: {} in {}", alert.kind, alert.job)
             }
             (AlertClass::RunHealth { .. }, Transition::Cleared) => {
-                format!("[OxiCloud] recovered: {} in {}", alert.kind, alert.job)
+                format!("[Enoiko] recovered: {} in {}", alert.kind, alert.job)
             }
             (AlertClass::Finding, Transition::Appeared) => format!(
-                "[OxiCloud] {}: {} ({}) in {}",
+                "[Enoiko] {}: {} ({}) in {}",
                 alert.severity, alert.kind, alert.count, alert.job
             ),
             (AlertClass::Finding, Transition::Cleared) => {
-                format!("[OxiCloud] resolved: {} in {}", alert.kind, alert.job)
+                format!("[Enoiko] resolved: {} in {}", alert.kind, alert.job)
             }
         }
     }
@@ -146,7 +146,7 @@ impl EmailNotificationSink {
             }
             body.push_str(
                 "\nThe affected items are listed under Admin → Jobs in the \
-                 OxiCloud web panel. This message is a notification only — \
+                 Enoiko web panel. This message is a notification only — \
                  nothing has been repaired or deleted on account of it.\n",
             );
         }
@@ -394,7 +394,7 @@ mod tests {
         let s = EmailNotificationSink::subject(&appeared());
         assert_eq!(
             s,
-            "[OxiCloud] data_loss: blob_unreadable (3) in blobs_consistency"
+            "[Enoiko] data_loss: blob_unreadable (3) in blobs_consistency"
         );
     }
 
@@ -418,8 +418,8 @@ mod tests {
         let alert = FindingNotifier::test_alert();
         let subject = EmailNotificationSink::subject(&alert);
         let body = EmailNotificationSink::body(&alert);
-        assert_eq!(subject, "[OxiCloud] notification test");
-        assert!(body.contains("test message from OxiCloud"), "{body}");
+        assert_eq!(subject, "[Enoiko] notification test");
+        assert!(body.contains("test message from Enoiko"), "{body}");
         assert!(
             !body.contains("Severity:") && !body.contains("Run:"),
             "a test has no findings to describe: {body}"

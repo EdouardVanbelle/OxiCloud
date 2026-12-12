@@ -55,7 +55,7 @@ impl<T, E: std::fmt::Display> XmlResultExt<T> for Result<T, E> {
 
 const HEADER_DAV: HeaderName = HeaderName::from_static("dav");
 
-/// Resolve the internal OxiCloud path from a NextCloud DAV subpath
+/// Resolve the internal Enoiko path from a NextCloud DAV subpath
 /// and the storage chroot the request is confined to.
 ///
 /// `chroot` is the storage path the request is "jailed" inside —

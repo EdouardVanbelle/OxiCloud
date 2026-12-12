@@ -118,7 +118,7 @@ pub trait SessionRepository: Send + Sync + 'static {
     /// Revokes all sessions in a token family (theft response)
     async fn revoke_session_family(&self, family_id: Uuid) -> SessionRepositoryResult<u64>;
 
-    /// Revokes every OxiCloud session whose OIDC sid claim matches.
+    /// Revokes every Enoiko session whose OIDC sid claim matches.
     ///
     /// Used by the Back-Channel Logout handler when the IdP sends a
     /// logout_token with a `sid` — this is the per-device path and

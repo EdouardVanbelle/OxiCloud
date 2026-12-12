@@ -612,7 +612,7 @@ impl BlobStorageBackend for AzureBlobBackend {
                             format!(
                                 "Azure enumeration accumulated {} non-blob entrie(s) without \
                                  filling a page, so no resume cursor can be produced. Container \
-                                 '{}' likely holds a large foreign namespace — give OxiCloud a \
+                                 '{}' likely holds a large foreign namespace — give Enoiko a \
                                  dedicated container.",
                                 unknowns.len(),
                                 self.container_name,

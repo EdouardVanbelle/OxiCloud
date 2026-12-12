@@ -110,7 +110,7 @@ pub struct Drive {
     /// "no quota" (rare; reserved for admin overrides). The default
     /// initial quota for a fresh personal drive is taken from the
     /// owner's `auth.users.storage_quota_bytes` at creation time.
-    /// **Mutation is OxiCloud-admin only** (docs/plan/drive.md §7) —
+    /// **Mutation is Enoiko-admin only** (docs/plan/drive.md §7) —
     /// not in the drive `owner` role bundle.
     pub quota_bytes: Option<i64>,
     /// Running total of bytes consumed. Maintained incrementally by
@@ -179,7 +179,7 @@ pub struct DrivePolicies {
     /// move endpoints. Lands paired with D6's cross-drive move work.
     pub forbid_cross_drive_move: bool,
     /// Locks the Owner-role membership set: no owner can be added,
-    /// removed, or demoted by another owner — only OxiCloud admin can
+    /// removed, or demoted by another owner — only Enoiko admin can
     /// change the Owner roster. Editor / Viewer mutations by remaining
     /// owners are unaffected. Personal drives are already
     /// single-owner-immutable via `refuse_if_personal`, so this policy
@@ -566,7 +566,7 @@ impl DrivePolicies {
 
     /// D5 `forbid_owner_role_change` gate: refuses Owner-role mutations
     /// (adding a new Owner, demoting an existing Owner, or removing
-    /// one) when the caller isn't OxiCloud admin and the policy is on.
+    /// one) when the caller isn't Enoiko admin and the policy is on.
     /// Membership of non-Owner roles is unaffected.
     ///
     /// Enforced at `DriveManagementService::set_member_role` (refuses
@@ -602,7 +602,7 @@ impl DrivePolicies {
         );
         Err(DomainError::operation_not_supported(
             "Drive",
-            "This drive's Owner membership is locked — only OxiCloud admin can change owners.",
+            "This drive's Owner membership is locked — only Enoiko admin can change owners.",
         ))
     }
 

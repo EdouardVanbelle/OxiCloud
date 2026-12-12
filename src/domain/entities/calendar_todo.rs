@@ -58,7 +58,7 @@ pub struct CalendarTodo {
 
     /// Short summary/title of the todo. OPTIONAL on a VTODO (RFC 5545
     /// §3.6.2 mandates only UID + DTSTAMP), unlike VEVENT where
-    /// OxiCloud requires SUMMARY.
+    /// Enoiko requires SUMMARY.
     summary: Option<String>,
 
     /// Detailed description of the todo (optional)
@@ -293,7 +293,7 @@ impl CalendarTodo {
             // row is a self-describing VCALENDAR (VERSION + PRODID +
             // the body's VTIMEZONEs + the single VTODO).
             let wrapped = format!(
-                "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OxiCloud//NONSGML Calendar//EN\r\n{vtimezones}{block}END:VCALENDAR\r\n",
+                "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Enoiko//NONSGML Calendar//EN\r\n{vtimezones}{block}END:VCALENDAR\r\n",
             );
             out.push(Self::from_ical(calendar_id, wrapped)?);
         }

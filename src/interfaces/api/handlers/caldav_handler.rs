@@ -1,7 +1,7 @@
 /**
  * CalDAV Handler Module
  *
- * This module implements the CalDAV protocol (RFC 4791) endpoints for OxiCloud.
+ * This module implements the CalDAV protocol (RFC 4791) endpoints for Enoiko.
  * It provides calendar access and management through standard CalDAV methods,
  * allowing clients like Thunderbird, Apple Calendar, and GNOME Calendar to sync.
  *
@@ -373,7 +373,7 @@ fn build_streaming_calendar_ics(
         let mut head = String::with_capacity(128);
         let _ = write!(
             head,
-            "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OxiCloud//NONSGML Calendar//EN\r\nX-WR-CALNAME:{}\r\n",
+            "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Enoiko//NONSGML Calendar//EN\r\nX-WR-CALNAME:{}\r\n",
             calendar_name
         );
         yield Bytes::from(head);
@@ -767,7 +767,7 @@ async fn handle_propfind(
                 // Path segment IS a UUID but the calendar isn't
                 // accessible to the caller — could be another
                 // owner's calendar or genuinely missing. Return
-                // 404 (anti-enum, matches every other OxiCloud
+                // 404 (anti-enum, matches every other Enoiko
                 // surface post-D7). The pre-Round-3 fall-through
                 // silently listed the caller's OWN calendars,
                 // which was misleading (the URL claimed one calendar,

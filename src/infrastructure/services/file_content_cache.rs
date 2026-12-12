@@ -554,7 +554,7 @@ mod tests {
     /// Before/after benchmark for the cache-stampede fix.
     ///
     /// Run with:
-    ///   cargo test --release -p oxicloud bench_stampede -- --ignored --nocapture
+    ///   cargo test --release -p enoiko bench_stampede -- --ignored --nocapture
     ///
     /// Models a viral hot blob: `K` clients request the same uncached key at
     /// once, and each load contends on a bounded resource (the rayon transcode

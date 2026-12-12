@@ -29,7 +29,7 @@ use maxminddb::{Mmap, Reader, path};
 /// How long a loaded database is trusted before its file is re-checked.
 ///
 /// The data changes monthly, so this is generous by design: the point is to
-/// notice `oxicloud geoip update` without the operator having to signal, not
+/// notice `enoiko geoip update` without the operator having to signal, not
 /// to react quickly. One `stat` per window against a monthly file.
 const STALENESS_CHECK: Duration = Duration::from_secs(300);
 
@@ -44,7 +44,7 @@ const PROBES: [&str; 3] = ["8.8.8.8", "1.1.1.1", "9.9.9.9"];
 
 /// What identifies the file we have open, so a replacement is noticed.
 ///
-/// The inode is the reliable signal: `oxicloud geoip update` swaps the file
+/// The inode is the reliable signal: `enoiko geoip update` swaps the file
 /// with `rename`, which always changes it, whereas an mtime survives
 /// `cp -p` and rounds on coarse-timestamp filesystems.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -122,8 +122,8 @@ impl IpGeoLocationService {
     /// countries could not tell that from "no match for this address". True,
     /// but it produced a deadlock in exactly the deployment the feature is
     /// aimed at: a container cannot start without the database, and
-    /// `oxicloud geoip update` cannot run without the container. Ed hit it
-    /// on his own server — `service "oxicloud" is not running`. Nor could
+    /// `enoiko geoip update` cannot run without the container. Ed hit it
+    /// on his own server — `service "enoiko" is not running`. Nor could
     /// `OXICLOUD_JOBS_STARTUP` rescue it, since DI panicked before any job
     /// ran.
     ///
@@ -155,7 +155,7 @@ impl IpGeoLocationService {
                     target: "oxicloud::geoip",
                     path = %path.display(),
                     error = %e,
-                    "IP geolocation is configured but no database is loaded — addresses will                      show without a country. Run `oxicloud geoip update` (or list                      `geoip_update` in OXICLOUD_STARTUP_JOBS); it is picked up within minutes,                      no restart needed",
+                    "IP geolocation is configured but no database is loaded — addresses will                      show without a country. Run `enoiko geoip update` (or list                      `geoip_update` in OXICLOUD_STARTUP_JOBS); it is picked up within minutes,                      no restart needed",
                 );
                 Self {
                     path,
@@ -223,7 +223,7 @@ impl IpGeoLocationService {
             .map_err(|e| format!("cannot stat geoip database at {}: {e}", path.display()))?;
 
         // SAFETY: the mapping is only valid while the file's bytes are not
-        // rewritten underneath it. `oxicloud geoip update` never writes in
+        // rewritten underneath it. `enoiko geoip update` never writes in
         // place — it builds a `.tmp` beside the target and `rename`s over
         // it, which gives this process its own inode for as long as it holds
         // the mapping. An operator who edits the file in place instead can
@@ -466,7 +466,7 @@ mod tests {
         assert_eq!(svc.country("::1"), None);
         assert_eq!(svc.country("2001:db8::1"), None);
 
-        assert_eq!(svc.database_type(), "OxiCloud-Test-Country");
+        assert_eq!(svc.database_type(), "Enoiko-Test-Country");
     }
 
     /// A configured path with no file is NOT fatal, and the database is
@@ -474,7 +474,7 @@ mod tests {
     ///
     /// This is the regression Ed hit in production: boot panicked, so his
     /// container could not start, so `docker compose exec … geoip update`
-    /// reported `service "oxicloud" is not running`. A deadlock that no test
+    /// reported `service "enoiko" is not running`. A deadlock that no test
     /// covered because every test handed the service a file that existed.
     #[test]
     fn a_missing_database_defers_instead_of_failing() {
@@ -501,7 +501,7 @@ mod tests {
             svc.is_loaded(),
             "the operator-facing read must notice the file without a lookup"
         );
-        assert_eq!(svc.database_type(), "OxiCloud-Test-Country");
+        assert_eq!(svc.database_type(), "Enoiko-Test-Country");
         assert!(svc.build_epoch() > 0);
 
         assert_eq!(
@@ -539,7 +539,7 @@ mod tests {
     ///
     /// Skipped unless `GEOIP_TEST_DATABASE` points at one, because the
     /// file is ~8 MB, licensed by its vendor, and therefore not something to
-    /// commit. Run it after `oxicloud geoip update`:
+    /// commit. Run it after `enoiko geoip update`:
     ///
     /// ```sh
     /// GEOIP_TEST_DATABASE=/path/to/dbip-country-lite.mmdb \

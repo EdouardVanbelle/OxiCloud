@@ -50,7 +50,7 @@ pub struct DriveDto {
     /// no polymorphic "create at drive root" surface needed.
     pub root_folder_id: Uuid,
     /// Storage cap in bytes. `None` means "no quota" (admin override /
-    /// future system drives). Mutation is OxiCloud-admin only — drive
+    /// future system drives). Mutation is Enoiko-admin only — drive
     /// owners cannot self-grant capacity.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub quota_bytes: Option<i64>,

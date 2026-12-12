@@ -80,7 +80,7 @@ fn parse_data_uri(uri: &str) -> Option<(String, Vec<u8>)> {
     // We require the explicit `;base64` flag — Nextcloud's standard
     // image storage format. Plain (url-encoded) data URIs are
     // technically valid per RFC 2397 but in practice we never see
-    // them from any OxiCloud write path.
+    // them from any Enoiko write path.
     let header_part = header_part.strip_suffix(";base64")?;
     let mime = if header_part.is_empty() {
         "application/octet-stream".to_string()
@@ -174,7 +174,7 @@ pub async fn handle_avatar(
         }
 
         if let Some((mime, bytes)) = parse_data_uri(image_uri) {
-            // WebP is OxiCloud's storage format of choice (smaller files,
+            // WebP is Enoiko's storage format of choice (smaller files,
             // better quality at a given size) but NextCloud clients have
             // patchy WebP support — older Qt-based desktop builds, some
             // mobile image stacks. Transcode to PNG before serving on the

@@ -409,13 +409,13 @@ pub struct OidcIdClaims {
     pub locale: Option<String>,
     /// OIDC session identifier. Populated only when the IdP emits `sid`
     /// on the id_token (Keycloak: "Backchannel Logout Session Required"
-    /// on the client). When present, we persist it on the OxiCloud
+    /// on the client). When present, we persist it on the Enoiko
     /// session so Back-Channel Logout can revoke that specific device.
     pub sid: Option<String>,
 }
 
 /// OIDC Back-Channel Logout 1.0 identifiers extracted from a validated
-/// logout_token. The BCL handler uses these to resolve which OxiCloud
+/// logout_token. The BCL handler uses these to resolve which Enoiko
 /// session(s) to revoke: `sid` for per-device (preferred), else `sub` for
 /// all of the user's sessions.
 #[derive(Debug, Clone)]

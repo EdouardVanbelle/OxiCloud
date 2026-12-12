@@ -1,5 +1,5 @@
 //! Fetching the IP→country database: the logic behind both
-//! `oxicloud geoip update` and the optional `geoip_update` job.
+//! `enoiko geoip update` and the optional `geoip_update` job.
 //!
 //! **One code path, two doors.** The CLI is for an operator acting now or
 //! in an air-gapped deployment; the job is for a server told to keep itself
@@ -202,7 +202,7 @@ pub async fn run(
 /// Streams `url` into `dest`, unpacking gzip when the URL names it.
 async fn download(url: &str, dest: &Path) -> Result<u64, String> {
     let response = reqwest::Client::builder()
-        .user_agent(concat!("OxiCloud/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("Enoiko/", env!("CARGO_PKG_VERSION")))
         .build()
         .map_err(|e| format!("cannot build an HTTP client: {e}"))?
         .get(url)
@@ -470,8 +470,8 @@ mod tests {
         // collides with any other database's `.tmp` in the same directory and
         // leaves a stray file that no longer looks related to its target.
         assert_eq!(
-            with_suffix(Path::new("/var/lib/oxicloud/dbip.mmdb"), "tmp"),
-            PathBuf::from("/var/lib/oxicloud/dbip.mmdb.tmp")
+            with_suffix(Path::new("/var/lib/enoiko/dbip.mmdb"), "tmp"),
+            PathBuf::from("/var/lib/enoiko/dbip.mmdb.tmp")
         );
     }
 

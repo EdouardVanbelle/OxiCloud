@@ -101,7 +101,7 @@ pub struct ApiErrorBody {
 ///
 /// `error` here is a **lowercase_snake OAuth error code** (e.g.
 /// `invalid_request`, `invalid_token`, `unsupported_token_type`), NOT
-/// the OxiCloud machine `error_type` discriminator used elsewhere.
+/// the Enoiko machine `error_type` discriminator used elsewhere.
 /// Specifically distinct from `ApiErrorBody.error_type`: an IdP sees
 /// `invalid_request` and knows it must retry/resign; our SPA sees
 /// `error_type: InvalidInput` and shows a localised message. Different

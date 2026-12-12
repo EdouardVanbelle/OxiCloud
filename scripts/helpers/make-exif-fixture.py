@@ -37,7 +37,7 @@ RATIONAL = 5
 TYPE_SIZE = {ASCII: 1, SHORT: 2, LONG: 4, RATIONAL: 8}
 
 # --- The values the fixture asserts on -------------------------------------
-MAKE = "OxiCloud"
+MAKE = "Enoiko"
 MODEL = "TestCam A1"
 ORIENTATION = 6  # rotate 90° CW — a value no default would produce
 DATE_TIME_ORIGINAL = "2019:07:14 10:30:00"

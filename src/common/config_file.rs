@@ -1,6 +1,6 @@
 //! TOML configuration file → environment variables.
 //!
-//! Every setting OxiCloud reads is an `OXICLOUD_*` environment variable, in
+//! Every setting Enoiko reads is an `OXICLOUD_*` environment variable, in
 //! `AppConfig::from_env()` and in the handful of readers that run before it
 //! (`common::runtime`) or alongside it (`cookie_auth`, `trusted_proxy`). A
 //! config file therefore does not replace that surface — it fills it: the
@@ -490,7 +490,7 @@ mod tests {
             r#"
             [server]
             server_port = 8085
-            static_path = "/srv/oxicloud/static"
+            static_path = "/srv/enoiko/static"
 
             [auth]
             auth_methods = ["password", "oidc"]
@@ -499,7 +499,7 @@ mod tests {
         )
         .unwrap();
         assert_eq!(vars["OXICLOUD_SERVER_PORT"], "8085");
-        assert_eq!(vars["OXICLOUD_STATIC_PATH"], "/srv/oxicloud/static");
+        assert_eq!(vars["OXICLOUD_STATIC_PATH"], "/srv/enoiko/static");
         assert_eq!(vars["OXICLOUD_AUTH_METHODS"], "password,oidc");
         assert_eq!(vars["OXICLOUD_REQUIRE_VERIFIED_EMAIL"], "true");
     }
@@ -542,7 +542,7 @@ mod tests {
             r#"
             [storage.entries.local_main]
             backend = "local"
-            root_dir = "/srv/oxicloud/blobs"
+            root_dir = "/srv/enoiko/blobs"
 
             [storage.entries.s3_cold]
             backend = "s3"
@@ -553,7 +553,7 @@ mod tests {
         assert_eq!(vars["OXICLOUD_STORAGE_local_main_BACKEND"], "local");
         assert_eq!(
             vars["OXICLOUD_STORAGE_local_main_ROOT_DIR"],
-            "/srv/oxicloud/blobs"
+            "/srv/enoiko/blobs"
         );
         assert_eq!(vars["OXICLOUD_STORAGE_s3_cold_S3_BUCKET"], "cold");
         assert!(flatten("[storage.entries.a]\nnope = 1\n").is_err());
@@ -585,8 +585,8 @@ mod tests {
 
     #[test]
     fn toml_paths_are_recognised_by_extension() {
-        assert!(is_toml_path(Path::new("/etc/oxicloud/config.TOML")));
-        assert!(!is_toml_path(Path::new("/etc/oxicloud/prod.env")));
+        assert!(is_toml_path(Path::new("/etc/enoiko/config.TOML")));
+        assert!(!is_toml_path(Path::new("/etc/enoiko/prod.env")));
     }
 
     /// Every section in [`SECTIONS`] owns at least one setting, and every
@@ -612,13 +612,13 @@ mod tests {
     ///
     /// It lives in `docs/public/` because that is the only directory VitePress
     /// serves at the site root — `docs/config/toml.md` links it as
-    /// `/oxicloud.example.toml`, and a `.toml` anywhere else under `docs/` is
+    /// `/enoiko.example.toml`, and a `.toml` anywhere else under `docs/` is
     /// not copied into the built site at all. This test is also what keeps the
     /// file from going missing: it was deleted once, and nothing noticed until
     /// the suite was run.
     #[test]
     fn shipped_example_is_valid() {
-        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("docs/public/oxicloud.example.toml");
+        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("docs/public/enoiko.example.toml");
         let document = std::fs::read_to_string(&path).expect("example config is shipped");
         let vars = flatten(&document).expect("example config parses against the schema");
         assert_eq!(vars["OXICLOUD_SERVER_PORT"], "8086");

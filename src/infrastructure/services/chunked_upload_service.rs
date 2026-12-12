@@ -49,7 +49,7 @@ const SESSION_EXPIRATION: Duration = Duration::from_secs(24 * 60 * 60);
 /// loop can be safely co-located with unrelated writers (PUT spool
 /// tempfiles, the NC chunked subtree, anything else a sysadmin places
 /// under the same `OXICLOUD_CHUNK_DIR`). The orphan-cleanup scan
-/// filters by this prefix, so non-OxiCloud directories sharing the
+/// filters by this prefix, so non-Enoiko directories sharing the
 /// root are never touched.
 const SESSION_DIR_PREFIX: &str = "oxi-chunk-";
 
@@ -304,7 +304,7 @@ impl ChunkedUploadService {
     /// `temp_base_dir` whose name does NOT start with
     /// `SESSION_DIR_PREFIX` but whose contents include `session.json`.
     /// That signature can only come from a chunked upload created by
-    /// a pre-prefix OxiCloud build — admins don't normally drop
+    /// a pre-prefix Enoiko build — admins don't normally drop
     /// session.json files into the chunk dir.
     ///
     /// Idempotent: on a fresh boot all dirs are already prefixed, the

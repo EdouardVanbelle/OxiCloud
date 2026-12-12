@@ -636,7 +636,7 @@ fn map_repo_err(e: SubjectGroupRepositoryError) -> DomainError {
 // How to run:
 //   bash tests/common/spawn-db.sh
 //   cargo test --features integration_tests \
-//       -p oxicloud --lib subject_group_service::integration_tests
+//       -p enoiko --lib subject_group_service::integration_tests
 // ────────────────────────────────────────────────────────────────────────────
 #[cfg(feature = "integration_tests")]
 #[allow(dead_code)]

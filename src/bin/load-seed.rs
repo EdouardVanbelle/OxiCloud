@@ -1,4 +1,4 @@
-//! `load-seed` — bulk-seeds OxiCloud's test database for K6 load scenarios.
+//! `load-seed` — bulk-seeds Enoiko's test database for K6 load scenarios.
 //!
 //! Inserts users, a deep folder tree, files (all sharing one dedup'd blob),
 //! nested subject groups, and ReBAC grants directly via sqlx — bypassing the
@@ -106,7 +106,7 @@ impl Args {
 }
 
 fn print_help() {
-    println!("load-seed — bulk-seed OxiCloud for k6 load tests");
+    println!("load-seed — bulk-seed Enoiko for k6 load tests");
     println!();
     println!("Reads DATABASE_URL from env. Inserts users, folders, files, groups, grants.");
     println!("Writes a JSON manifest the k6 scenarios consume.");

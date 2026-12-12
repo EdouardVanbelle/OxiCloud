@@ -540,7 +540,7 @@ mod tests {
     fn service() -> AdminSettingsService {
         let pool = Arc::new(
             sqlx::postgres::PgPoolOptions::new()
-                .connect_lazy("postgres://oxicloud@127.0.0.1:1/oxicloud")
+                .connect_lazy("postgres://enoiko@127.0.0.1:1/enoiko")
                 .expect("lazy pool"),
         );
         let auth = Arc::new(AuthApplicationService::new(

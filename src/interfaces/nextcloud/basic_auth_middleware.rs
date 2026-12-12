@@ -54,7 +54,7 @@ impl IntoResponse for NextcloudAuthError {
         match self {
             NextcloudAuthError::Unauthorized => (
                 StatusCode::UNAUTHORIZED,
-                [(header::WWW_AUTHENTICATE, "Basic realm=\"OxiCloud\"")],
+                [(header::WWW_AUTHENTICATE, "Basic realm=\"Enoiko\"")],
                 "Unauthorized",
             )
                 .into_response(),

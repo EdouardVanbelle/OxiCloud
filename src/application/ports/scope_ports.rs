@@ -458,7 +458,7 @@ pub enum ScopeParseError {
     Empty,
     /// No `oxicloud:` prefix. These values live in the OAuth scope
     /// namespace, where unprefixed names are reserved — so an unprefixed
-    /// token is not an OxiCloud resource at all.
+    /// token is not an Enoiko resource at all.
     Unprefixed { token: String },
     /// Prefixed, but the area is not one of ours.
     UnknownArea { name: String },
@@ -478,11 +478,11 @@ impl std::fmt::Display for ScopeParseError {
             ),
             Self::Unprefixed { token } => write!(
                 f,
-                "`{token}` has no `oxicloud:` prefix — OxiCloud scopes are \
+                "`{token}` has no `oxicloud:` prefix — Enoiko scopes are \
                  namespaced so they cannot collide with OIDC's reserved names"
             ),
             Self::UnknownArea { name } => {
-                write!(f, "`{name}` is not an OxiCloud area")
+                write!(f, "`{name}` is not an Enoiko area")
             }
             Self::Reserved { name } => write!(
                 f,
@@ -719,7 +719,7 @@ impl Scope {
     ///
     /// **This does not weaken the namespacing argument.** That argument
     /// is about names we do NOT own: `profile` is reserved by OIDC and
-    /// would match an OxiCloud area with the opposite meaning, so it
+    /// would match an Enoiko area with the opposite meaning, so it
     /// must keep failing. These three we own outright, so aliasing
     /// exactly them costs nothing — unknown and reserved names still
     /// reject.
@@ -1298,7 +1298,7 @@ mod parse_tests {
     /// for names we do not.
     ///
     /// This is the whole reason the prefix exists: `profile` is reserved
-    /// by OIDC and would match an OxiCloud area with the OPPOSITE
+    /// by OIDC and would match an Enoiko area with the OPPOSITE
     /// meaning — read-only identity claims there, write access to user
     /// data here. It must keep failing, and so must an invented
     /// access on a legacy token, which was never valid.
