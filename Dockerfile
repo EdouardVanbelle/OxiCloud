@@ -40,12 +40,20 @@ WORKDIR /app
 COPY Cargo.toml Cargo.lock ./
 # build.rs runs during the dependency build; it only injects git metadata.
 COPY build.rs ./
-# Create a minimal project to download and cache dependencies
+# Create a minimal project to download and cache dependencies.
+#
+# `src/lib.rs` is REQUIRED here even though nothing in this stage uses the
+# library. Cargo.toml declares `[lib]` explicitly (the lib is named
+# `oxicloud` while the package is `enoiko`), and an explicit declaration is
+# a promise the file exists — cargo fails with "couldn't read `src/lib.rs`"
+# rather than auto-discovering its absence the way it did when the section
+# was implicit. Empty is fine: the dummy `main.rs` does not call into it.
 RUN mkdir -p src/bin && \
     echo 'fn main() { println!("Dummy build for caching dependencies"); }' > src/main.rs && \
+    : > src/lib.rs && \
     echo 'fn main() {}' > src/bin/opaque-hurl-helper.rs && \
     cargo build --release --bin enoiko && \
-    rm -rf src static-dist target/release/deps/enoiko* target/release/build/enoiko-*
+    rm -rf src static-dist target/release/deps/enoiko* target/release/deps/liboxicloud* target/release/build/enoiko-*
 
 # ─── Stage 3: Build the application ──────────────────────────────────────────
 FROM base AS builder
