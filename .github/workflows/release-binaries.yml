@@ -54,7 +54,7 @@ jobs:
     # owner opts in via `vars.ENABLE_BINARY_RELEASE=true` under Settings
     # → Secrets and variables → Actions → Variables.
     if: |
-      github.repository == 'AtalayaLabs/OxiCloud' ||
+      github.repository == 'AtalayaLabs/Enoiko' ||
       vars.ENABLE_BINARY_RELEASE == 'true'
     runs-on: ubuntu-latest
     steps:
@@ -94,9 +94,9 @@ jobs:
   #     2026-08-29. Apple is phasing out Intel Macs from GitHub's hosted
   #     runners; the `macos-13` tier is scheduled for deprecation and
   #     queues stretched past 1 h during v0.9.0-rc1 build. Intel Mac
-  #     users have three fallbacks: (1) `cargo install oxicloud
+  #     users have three fallbacks: (1) `cargo install enoiko
   #     --locked --features bundled-assets` from source, (2) `docker
-  #     pull --platform linux/amd64 ghcr.io/atalayalabs/oxicloud`,
+  #     pull --platform linux/amd64 ghcr.io/${{ github.repository_owner }}/enoiko`,
   #     (3) any of the two Linux musl tarballs via a Linux VM. The
   #     Intel-Mac install base is small and shrinking (Apple Silicon
   #     >90% of new sales) so first-class shipping isn't worth the
@@ -182,7 +182,7 @@ jobs:
           RUSTFLAGS: ${{ matrix.rustflags }}
           # Git metadata injection — build.rs reads these env vars to
           # stamp GIT_HASH / GIT_BRANCH into the binary. Without them
-          # `oxicloud --version` reports "unknown".
+          # `enoiko --version` reports "unknown".
           GITHUB_SHA: ${{ github.sha }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
           # Version injection — top-priority input in build.rs, ahead of
@@ -193,11 +193,11 @@ jobs:
           RAW_REF: ${{ github.event.inputs.version || github.ref_name }}
         run: |
           export OXICLOUD_VERSION="${RAW_REF#v}"
-          echo "Building oxicloud ${OXICLOUD_VERSION} for ${{ matrix.triple }}"
+          echo "Building enoiko ${OXICLOUD_VERSION} for ${{ matrix.triple }}"
           cargo build --release --features bundled-assets --bin enoiko --target ${{ matrix.triple }}
 
       # Assemble the tarball layout documented in
-      # docs/plan/bundled-binary.md § 4: oxicloud + example.env +
+      # docs/plan/bundled-binary.md § 4: enoiko + example.env +
       # LICENSE + install/theme guides + resources/themes, under a per-version-per-
       # triple directory so `tar xzf` lands cleanly.
       - name: Package tarball
@@ -208,9 +208,9 @@ jobs:
           # verbatim if neither strip matches.
           RAW_REF="${{ github.event.inputs.version || github.ref_name }}"
           VERSION="${RAW_REF#v}"
-          DIST="oxicloud-${VERSION}-${{ matrix.triple }}"
+          DIST="enoiko-${VERSION}-${{ matrix.triple }}"
           mkdir -p "dist/${DIST}"
-          cp "target/${{ matrix.triple }}/release/oxicloud" "dist/${DIST}/oxicloud"
+          cp "target/${{ matrix.triple }}/release/enoiko" "dist/${DIST}/enoiko"
           cp example.env  "dist/${DIST}/example.env"
           cp LICENSE      "dist/${DIST}/LICENSE"
           mkdir -p "dist/${DIST}/resources"
@@ -224,15 +224,15 @@ jobs:
             cp docs/install/binary.md "dist/${DIST}/README-install.md"
           else
             cat > "dist/${DIST}/README-install.md" <<'MD'
-          # OxiCloud — Installation
+          # Enoiko — Installation
 
-          Full documentation: https://github.com/AtalayaLabs/OxiCloud/tree/main/docs
+          Full documentation: https://github.com/AtalayaLabs/Enoiko/tree/main/docs
 
           Quickstart:
             1. Set DATABASE_URL to a PostgreSQL 13+ instance
                (with pg_trgm + ltree extensions).
             2. Copy example.env → .env, edit as needed.
-            3. Run ./oxicloud.
+            3. Run ./enoiko.
 
           Optional: install ffmpeg for server-side video thumbnails
           (or set OXICLOUD_ENABLE_VIDEO_THUMBNAILS=false to disable).

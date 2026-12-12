@@ -52,7 +52,7 @@ jobs:
               - 'wasm/**'
               - 'scripts/build-wasm.sh'
             plugins:
-              - 'wasm/oxicloud-plugin-hello/**'
+              - 'wasm/enoiko-plugin-hello/**'
               - 'scripts/build-plugin-hello.sh'
               - 'tests/fixtures/plugins/**'
               - 'src/infrastructure/services/plugins/**'
@@ -549,7 +549,7 @@ jobs:
       - run: cargo clippy --all-targets --all-features -- -D warnings
 
   # Mirrors the `wasm-check` justfile recipe. The wasm crate is a
-  # standalone workspace under `wasm/oxicloud-hash/` and is NOT
+  # standalone workspace under `wasm/enoiko-hash/` and is NOT
   # built by the server's `cargo build` — these checks have to run
   # explicitly from inside the sub-workspace. clippy + tests run
   # against the HOST target (no wasm32 target needed in CI) which
@@ -562,7 +562,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: wasm/oxicloud-hash
+        working-directory: wasm/enoiko-hash
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -573,7 +573,7 @@ jobs:
           # Saves from PRs too, unlike the backend jobs (see rust-clippy):
           # this job only runs when its path filter matches, which is rare
           # on main, so a main-only cache would almost never exist.
-          workspaces: wasm/oxicloud-hash
+          workspaces: wasm/enoiko-hash
       - run: cargo fmt --all --check
       - run: cargo clippy --all-features --release -- -D warnings
 
@@ -587,7 +587,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: wasm/oxicloud-hash
+        working-directory: wasm/enoiko-hash
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -596,11 +596,11 @@ jobs:
           # Saves from PRs too, unlike the backend jobs (see rust-clippy):
           # this job only runs when its path filter matches, which is rare
           # on main, so a main-only cache would almost never exist.
-          workspaces: wasm/oxicloud-hash
+          workspaces: wasm/enoiko-hash
       - run: cargo test --release
 
   # Plugin runtime (Extism). Rebuilds the committed .wasm fixtures from
-  # wasm/oxicloud-plugin-hello/ and fails if they drift from what is
+  # wasm/enoiko-plugin-hello/ and fails if they drift from what is
   # committed (staleness guard), then runs the plugin-runtime tests with
   # the `plugins` feature. The wasm32 target is needed only to rebuild the
   # fixtures; the host tests themselves do not need it.
@@ -611,7 +611,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Pinned to match wasm/oxicloud-plugin-hello/rust-toolchain.toml.
+      # Pinned to match wasm/enoiko-plugin-hello/rust-toolchain.toml.
       # Reproducibility of the committed .wasm fixtures depends on both
       # sides using the same rustc — even a patch bump shifts codegen.
       # Bump both together.
@@ -633,7 +633,7 @@ jobs:
       # bit-reproducible cross-host wasm output. The proper fixes
       # (containerised builds, or dropping the committed fixtures and
       # rebuilding from source everywhere) are deferred; the frontend
-      # wasm crate (`wasm/oxicloud-hash`) will hit the same wall when
+      # wasm crate (`wasm/enoiko-hash`) will hit the same wall when
       # we add a similar check for it, so we'll tackle both together.
       # For now: CI rebuilds the fixtures fresh above and uses those
       # for the plugin runtime tests below. The versions committed at
@@ -839,7 +839,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'pull_request'
         with:
-          name: oxicloud-release
+          name: enoiko-release
           path: target/ci/enoiko
           retention-days: 1
 
@@ -864,7 +864,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: oxicloud-release
+          name: enoiko-release
           path: target/release/
 
       - name: Set execute bit on pre-built binary
@@ -944,7 +944,7 @@ jobs:
   bundled-binary-test:
     # `--features bundled-assets` end-to-end integration test.
     #
-    # Builds oxicloud with the SPA baked in via rust-embed, boots it
+    # Builds enoiko with the SPA baked in via rust-embed, boots it
     # against a nonexistent OXICLOUD_STATIC_PATH so the embed path is
     # forced, and asserts SPA + locales + immutable-cache headers +
     # CSP all serve correctly from the embedded corpus. Guards against
@@ -1024,7 +1024,7 @@ jobs:
     # 1. The `litmus` apt package may not be present on 26.04 (newly-
     #    released LTS, packaging catches up slowly). On Jammy
     #    `apt-get install -y litmus` is a known-good `litmus 0.13-1`.
-    # 2. This job consumes the pre-built `oxicloud` binary from the
+    # 2. This job consumes the pre-built `enoiko` binary from the
     #    `build` job (also pinned to 22.04). Running the binary on
     #    the OS it was built on avoids glibc backward-compat surprises.
     # 3. Keeps the four binary-consuming jobs (build + api-test +
@@ -1036,7 +1036,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: oxicloud-release
+          name: enoiko-release
           path: target/release/
 
       - name: Set execute bit on pre-built binary
@@ -1056,7 +1056,7 @@ jobs:
     # same library Thunderbird / DAVx⁵ / Radicale / xandikos / davical
     # test against. Complements the raw-HTTP Hurl coverage in
     # api-test by proving a real client library round-trips through
-    # OxiCloud's CalDAV/CardDAV surface.
+    # Enoiko's CalDAV/CardDAV surface.
     #
     # Runs AFTER litmus so both DAV-family compliance surfaces
     # (RFC 4918 WebDAV via litmus, RFC 4791 CalDAV + RFC 6352
@@ -1069,7 +1069,7 @@ jobs:
     if: github.event_name == 'pull_request'
     # Pinned to 22.04 alongside build / api-test / litmus / front-test
     # — the five binary-consuming jobs are now one coherent Jammy
-    # cohort. The pre-built `oxicloud` binary targets glibc 2.35; the
+    # cohort. The pre-built `enoiko` binary targets glibc 2.35; the
     # Jammy-specific apt deps (`jq`, `python3`, `python3-venv`) ship
     # at known-good versions; python-caldav wheels are stable across
     # the Jammy stdlib.
@@ -1080,7 +1080,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: oxicloud-release
+          name: enoiko-release
           path: target/release/
 
       - name: Set execute bit on pre-built binary
@@ -1129,7 +1129,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: oxicloud-release
+          name: enoiko-release
           path: target/release/
 
       - name: Set execute bit on pre-built binary
@@ -1157,7 +1157,7 @@ jobs:
   front-test:
     name: Frontend end-to-end tests (via Playwright)
     # Depends on `build` alone, NOT on `api-test`: it consumes nothing but
-    # the `oxicloud-release` artifact. Chaining it behind api-test made
+    # the `enoiko-release` artifact. Chaining it behind api-test made
     # Build -> Hurl -> Playwright the critical path (~15 + ~18 + ~20 min);
     # running the two suites side by side takes ~20 min off every PR's
     # wall-clock. The price is that a PR whose API tests fail still pays
@@ -1170,7 +1170,7 @@ jobs:
     #    deps for Ubuntu 26.04 — `npx playwright install --with-deps` on
     #    the current `ubuntu-latest` runner fails with:
     #      ERROR: Playwright does not support chromium on ubuntu26.04-x64
-    # 2. This job consumes the pre-built `oxicloud` binary from the `build`
+    # 2. This job consumes the pre-built `enoiko` binary from the `build`
     #    job (line 622, also pinned to 22.04 for its own glibc reasons).
     #    Running the binary on the same OS it was built on avoids any
     #    future glibc backward-compat surprises.
@@ -1183,7 +1183,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: oxicloud-release
+          name: enoiko-release
           path: target/release/
 
       - name: Set execute bit on pre-built binary
