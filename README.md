@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://AtalayaLabs.github.io/OxiCloud/">Documentation</a>
+  <a href="https://enoiko.github.io/enoiko/">Documentation</a>
   ·
   <a href="#quick-start">Quick Start</a>
   ·
@@ -24,7 +24,7 @@
   <a href="https://github.com/enoiko/enoiko/releases"><img src="https://img.shields.io/github/release/enoiko/enoiko.svg?style=for-the-badge" alt="Latest release" /></a>
   <a href="https://github.com/enoiko/enoiko/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/enoiko/enoiko/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI" /></a>
   <a href="https://github.com/enoiko/enoiko/stargazers"><img src="https://img.shields.io/github/stars/enoiko/enoiko?style=for-the-badge&logo=github" alt="GitHub stars" /></a>
-  <a href="https://hub.docker.com/r/AtalayaLabs/oxicloud"><img src="https://img.shields.io/docker/image-size/AtalayaLabs/oxicloud?style=for-the-badge&logo=docker" alt="Docker image size" /></a>
+  <a href="https://hub.docker.com/r/enoiko/enoiko"><img src="https://img.shields.io/docker/image-size/enoiko/enoiko?style=for-the-badge&logo=docker" alt="Docker image size" /></a>
   <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-1.93%2B-orange?style=for-the-badge&logo=rust" alt="Rust 1.93+" /></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT license" /></a>
 </p>
@@ -94,10 +94,6 @@ cargo run
 
 Deployment details: [deployment guide](docs/config/deployment.md) · [example.env](example.env)
 
-## One-Click Deploy
-
-<a href="https://repocloud.io/details/OxiCloud/"><img src="https://d16t0pc4846x52.cloudfront.net/deploylobe.svg" alt="Deploy on RepoCloud" height="42"></a>
-<a href="https://railway.com/deploy/oxicloud"><img src="https://railway.com/button.svg" alt="Deploy on Railway" height="42"></a>
 
 ## What You Get
 
@@ -195,7 +191,7 @@ Integration docs: [OIDC setup](docs/config/oidc.md) · [OIDC architecture](docs/
 
 ## Documentation
 
-- Docs site: [AtalayaLabs.github.io/OxiCloud](https://AtalayaLabs.github.io/OxiCloud/)
+- Docs site: [enoiko.github.io/enoiko](https://enoiko.github.io/enoiko/)
 - Deployment: [docs/config/deployment.md](docs/config/deployment.md)
 - Batch operations: [docs/guide/batch-operations.md](docs/guide/batch-operations.md)
 - Search: [docs/guide/search.md](docs/guide/search.md)
