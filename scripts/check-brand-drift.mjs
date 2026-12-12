@@ -23,7 +23,7 @@ const LOCK = {
     // `scripts/helpers/make-brand-assets.py` composes it from
     // `brand/enoiko-mark.svg`, so this hash locks the OUTPUT and the
     // master together: edit either without regenerating, and this fails.
-    logoHash: '2412e40096d76012', // sha256(frontend/static/logo/logo-plain.svg)[:16]
+    logoHash: 'a9fa592639dd1d07', // sha256(frontend/static/logo/logo-plain.svg)[:16]
     gradient: 'linear-gradient(135deg, #ff5e3a 0%, #ff8a5c 100%)' // --color-logo-gradient
 };
 

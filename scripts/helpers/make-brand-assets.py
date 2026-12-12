@@ -142,7 +142,18 @@ def build_svgs() -> None:
         doc(
             "0 0 500 500",
             f'<circle cx="250" cy="250" r="200" fill="{GROUND}"/>'
-            + embed("enoiko-mark.svg", 135, 135, 230, 230),
+            # 320, not 230: the mark's art spans 88% of its own box, so an
+            # embed of 320 puts ~282 units of art inside a 400-unit disc —
+            # just within the inscribed square (400/√2 ≈ 283), so the nodes
+            # reach the edge without the diagonal poking out. At 230 it sat
+            # at 57% of the disc and read as a small mark on a big white
+            # circle.
+            # Nudged 14 units UP from geometric centre. The house is
+            # bottom-heavy — a pointed apex against a wide base and two
+            # lower nodes — so centring it by its bounding box leaves it
+            # sitting low in the disc. Optical centring is what the eye
+            # reads as centred.
+            + embed("enoiko-mark.svg", 90, 76, 320, 320),
             "Enoiko",
         ),
     )
@@ -309,8 +320,10 @@ def build_rasters() -> None:
 # The consumer keeps the wrapper's attributes (id, size, aria) in the table
 # below rather than in its own file, so every inline copy's shape is visible
 # in one place instead of drifting five ways.
-MARK_START = "<!-- brand:mark:start -->"
-MARK_END = "<!-- brand:mark:end -->"
+def markers(kind: str) -> tuple[str, str]:
+    """A file may host more than one region — `app.html` holds both the
+    splash glyph and the no-JavaScript wordmark."""
+    return f"<!-- brand:{kind}:start -->", f"<!-- brand:{kind}:end -->"
 
 INLINE_SITES: list[tuple[str, str, str, bool]] = [
     # The splash paints before any JS runs, so an <img> would be a second
@@ -334,9 +347,12 @@ INLINE_SITES: list[tuple[str, str, str, bool]] = [
 ]
 
 
-def inline_mark(path: str, master_name: str, attrs: str, inner_only: bool = False) -> None:
+def inline_mark(
+    path: str, master_name: str, attrs: str, inner_only: bool = False, kind: str = "mark"
+) -> None:
     file = ROOT / path
     text = file.read_text(encoding="utf-8")
+    MARK_START, MARK_END = markers(kind)
     start, end = text.find(MARK_START), text.find(MARK_END)
     if start == -1 or end == -1:
         raise SystemExit(
@@ -344,6 +360,8 @@ def inline_mark(path: str, master_name: str, attrs: str, inner_only: bool = Fals
             "  Wrap the inline <svg> in them once; this keeps it in step after that."
         )
     view_box, inner = master(master_name)
+    if "wordmark" in master_name:
+        inner = inner.replace('fill="#2b3a4a"', 'fill="currentColor"')
     svg = (
         inner
         if inner_only
@@ -427,6 +445,15 @@ def build_inlines() -> None:
     print("\nInlined copies:")
     for path, master_name, attrs, inner_only in INLINE_SITES:
         inline_mark(path, master_name, attrs, inner_only)
+    # The no-JavaScript fallback cannot import `Wordmark.svelte` any more
+    # than the splash can import `BrandGlyph.svelte` — that page renders
+    # with no bundle at all, which is the entire point of it.
+    inline_mark(
+        "frontend/src/app.html",
+        "enoiko-wordmark.svg",
+        'class="noscript-wordmark" role="img" aria-label="Enoiko"',
+        kind="wordmark",
+    )
 
 
 def main() -> int:
