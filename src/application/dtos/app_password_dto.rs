@@ -38,7 +38,7 @@ pub struct CreateAppPasswordRequestDto {
 /// fetches, and they are SCOPELESS — keyed by `{user}`, serving initials
 /// for any name, so they enumerate nothing.
 fn default_scopes() -> String {
-    "oxicloud:files:rw,oxicloud:calendar:rw,oxicloud:contacts:rw,oxicloud:sharing:ro".to_string()
+    "enoiko:files:rw,enoiko:calendar:rw,enoiko:contacts:rw,enoiko:sharing:ro".to_string()
 }
 
 // ============================================================================
