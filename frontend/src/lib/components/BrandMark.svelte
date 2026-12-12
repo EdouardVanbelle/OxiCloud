@@ -32,9 +32,9 @@
 
 {#snippet mark()}
 	<div class="logo">
-		<BrandGlyph />
+		<BrandGlyph disc />
 	</div>
-	<div class="app-name"><Wordmark height="1.1rem" /></div>
+	<div class="app-name"><Wordmark height="3rem" /></div>
 {/snippet}
 
 {#if href}

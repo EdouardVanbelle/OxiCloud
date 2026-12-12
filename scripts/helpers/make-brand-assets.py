@@ -185,6 +185,29 @@ def build_svgs() -> None:
         ),
     )
 
+    # The SVG favicon the browser actually uses. `rel="icon"
+    # type="image/svg+xml"` outranks `favicon.ico` everywhere that supports
+    # it, so without this the tab showed `logo-plain.svg` — the disc form —
+    # and the carefully simplified .ico was never displayed.
+    #
+    # Copied from the master WITH its `prefers-color-scheme` rule intact:
+    # unlike an .ico, an SVG favicon is re-rendered live, so the outline can
+    # follow the browser's theme. That is the one place the adaptive master
+    # pays off.
+    shutil.copyfile(BRAND / "favicon.svg", LOGO_DIR / "favicon.svg")
+    print("  frontend/static/logo/favicon.svg  (copy of brand/favicon.svg)")
+
+    # Safari's pinned-tab icon is MASKED to a single colour, so it must be a
+    # monochrome silhouette on transparency — handing it the full-colour
+    # mark gives an unpredictable flattening. Everything becomes solid
+    # black; Safari recolours it from the link's `color` attribute.
+    view_box, inner = master("favicon.svg")
+    mono = re.sub(r'fill="#[0-9a-fA-F]{6}"', 'fill="#000"', inner)
+    mono = re.sub(r'stroke:#[0-9a-fA-F]{6}', 'stroke:#000', mono)
+    mono = DARK_SCHEME_BLOCK.sub("", mono)
+    mono = mono.replace('class="w"', 'class="w" stroke="#000"')
+    write(LOGO_DIR / "favicon-mask.svg", doc(view_box, mono, "Enoiko"))
+
     # The docs site shows the same disc as the SPA. A copy rather than a
     # symlink: VitePress publishes `public/` verbatim and a symlink would
     # not survive the static deploy.
@@ -325,18 +348,18 @@ def markers(kind: str) -> tuple[str, str]:
     splash glyph and the no-JavaScript wordmark."""
     return f"<!-- brand:{kind}:start -->", f"<!-- brand:{kind}:end -->"
 
-INLINE_SITES: list[tuple[str, str, str, bool]] = [
+INLINE_SITES: list[tuple[str, str, str, bool, str]] = [
     # The splash paints before any JS runs, so an <img> would be a second
     # request on the critical path — the whole point of inlining it.
     # INNER ONLY: the splash's <svg> also carries the animated orbit, which
     # is loader chrome and hand-written in both this file and
     # `LoaderMark.svelte`. Only the glyph comes from the master.
-    ("frontend/src/app.html", "enoiko-mark.svg", "", True),
+    ("frontend/src/app.html", "enoiko-mark.svg", "", True, "glyph"),
     # Askama-rendered magic-link pages. Served from routes that do not mount
     # the SPA's static tree, so a relative <img src> would 404; all four
     # were byte-identical copies of the same stale glyph.
     *(
-        (f"templates/magic_link/{name}.html", "enoiko-mark.svg", 'class="brand-mark"', False)
+        (f"templates/magic_link/{name}.html", "enoiko-mark.svg", 'class="brand-mark"', False, "mark")
         for name in (
             "page_generic_error",
             "page_expired_or_used",
@@ -360,6 +383,15 @@ def inline_mark(
             "  Wrap the inline <svg> in them once; this keeps it in step after that."
         )
     view_box, inner = master(master_name)
+    if kind == "glyph":
+        outline = re.search(r'<path[^>]*\bd="([^"]+)"', inner)
+        if not outline:
+            raise SystemExit(f"{master_name}: no outline path to inline")
+        inner = (
+            '<path id="app-splash__glyph" '
+            'transform="translate(60 56.6) scale(0.62) translate(-60 -60)" '
+            f'd="{outline.group(1)}"/>'
+        )
     if "wordmark" in master_name:
         inner = inner.replace('fill="#2b3a4a"', 'fill="currentColor"')
     svg = (
@@ -378,6 +410,24 @@ def inline_mark(
         text[: start + len(MARK_START)] + svg + text[end:], encoding="utf-8"
     )
     print(f"  {path}")
+
+
+def disc_exports() -> str:
+    """The mark on its ground disc — the same composition as `logo-plain.svg`.
+
+    The sidebar wants the disc form, and building it in the component would
+    mean the geometry (320 of 500, nudged 14 up) living in two places that
+    could drift. Exporting it from the single composition keeps the inline
+    copy and the file byte-identical in shape.
+    """
+    inner = f'<circle cx="250" cy="250" r="200" fill="{GROUND}"/>' + embed(
+        "enoiko-mark.svg", 90, 76, 320, 320
+    )
+    return (
+        "\n/** The mark on its ground disc — same geometry as logo-plain.svg. */\n"
+        'export const BRAND_DISC_VIEWBOX = "0 0 500 500";\n'
+        f"export const BRAND_DISC_INNER = {inner!r};\n"
+    )
 
 
 def wordmark_exports() -> str:
@@ -435,6 +485,7 @@ def build_ts_module() -> None:
         f"export const BRAND_MARK_INNER = {inner!r};\n".replace("\\'", "'")
         + "\n/** The outline alone, for a single-path consumer such as the loader. */\n"
         f"export const BRAND_MARK_PATH = {outline.group(1)!r};\n".replace("'", '"')
+        + disc_exports()
         + wordmark_exports(),
         encoding="utf-8",
     )
@@ -443,8 +494,8 @@ def build_ts_module() -> None:
 
 def build_inlines() -> None:
     print("\nInlined copies:")
-    for path, master_name, attrs, inner_only in INLINE_SITES:
-        inline_mark(path, master_name, attrs, inner_only)
+    for path, master_name, attrs, inner_only, kind in INLINE_SITES:
+        inline_mark(path, master_name, attrs, inner_only, kind=kind)
     # The no-JavaScript fallback cannot import `Wordmark.svelte` any more
     # than the splash can import `BrandGlyph.svelte` — that page renders
     # with no bundle at all, which is the entire point of it.
