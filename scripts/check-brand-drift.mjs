@@ -45,8 +45,12 @@ const gradient = gradMatch ? gradMatch[1].trim().replace(/\s+/g, ' ') : '(token 
 // and with the master — so editing a master without running
 // `just brand-assets` fails here rather than shipping four stale glyphs,
 // which is exactly how the previous mark came to differ across sites.
+// `app.html` hosts two regions with different content: `brand:glyph` is the
+// boot splash, which draws the OUTLINE PATH alone so it matches
+// `LoaderMark.svelte` exactly — the two render back to back and any
+// difference reads as a flash — and `brand:wordmark` is the no-JavaScript
+// brand line. Only the full-mark sites are compared against the mark master.
 const INLINE_SITES = [
-    'frontend/src/app.html',
     'templates/magic_link/page_generic_error.html',
     'templates/magic_link/page_expired_or_used.html',
     'templates/magic_link/page_cross_browser_confirm.html',
@@ -75,6 +79,22 @@ const glyphBody = (svg) =>
 const masterBody = glyphBody(readFileSync(join(repo, 'brand/enoiko-mark.svg'), 'utf8').replace(/<title>[\s\S]*?<\/title>/i, ''));
 
 let failed = false;
+
+// The splash carries only the outline, so compare that one `d` against the
+// master's — the full-mark comparison below would always disagree.
+{
+    const html = readFileSync(join(repo, 'frontend/src/app.html'), 'utf8');
+    const region = html.match(/<!-- brand:glyph:start -->([\s\S]*?)<!-- brand:glyph:end -->/);
+    const masterD = masterBody.match(/<path[^>]*\bd="([^"]+)"/);
+    const splashD = region && region[1].match(/<path[^>]*\bd="([^"]+)"/);
+    if (!region || !splashD) {
+        console.error('\u2716 app.html: brand:glyph region missing or has no path — run `just brand-assets`');
+        failed = true;
+    } else if (splashD[1] !== masterD[1]) {
+        console.error('\u2716 app.html: the boot splash draws a different outline than brand/enoiko-mark.svg.\n    Run `just brand-assets`.');
+        failed = true;
+    }
+}
 
 for (const site of INLINE_SITES) {
     const text = readFileSync(join(repo, site), 'utf8');

@@ -14,7 +14,12 @@
 	 * parameter. Keeping the single unsafe-looking construct in one reviewed
 	 * component is worth more than six `eslint-disable` comments nobody reads.
 	 */
-	import { BRAND_MARK_VIEWBOX, BRAND_MARK_INNER } from '$lib/icons/brandMark';
+	import {
+		BRAND_MARK_VIEWBOX,
+		BRAND_MARK_INNER,
+		BRAND_DISC_VIEWBOX,
+		BRAND_DISC_INNER
+	} from '$lib/icons/brandMark';
 
 	interface Props {
 		/** Extra classes for the caller's layout. */
@@ -25,19 +30,29 @@
 		 * that already names the product.
 		 */
 		label?: string;
+		/**
+		 * Draw the mark on its ground disc — the app-icon form, identical in
+		 * geometry to `logo-plain.svg`. Use it where the mark sits on a
+		 * coloured surface and needs its own ground; the bare mark is for
+		 * light backgrounds.
+		 */
+		disc?: boolean;
 	}
 
-	let { class: className = '', label }: Props = $props();
+	let { class: className = '', label, disc = false }: Props = $props();
+
+	const viewBox = $derived(disc ? BRAND_DISC_VIEWBOX : BRAND_MARK_VIEWBOX);
+	const inner = $derived(disc ? BRAND_DISC_INNER : BRAND_MARK_INNER);
 </script>
 
 {#if label}
-	<svg class={className} viewBox={BRAND_MARK_VIEWBOX} role="img" aria-label={label}>
+	<svg class={className} {viewBox} role="img" aria-label={label}>
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -- build-time constant; see above -->
-		{@html BRAND_MARK_INNER}
+		{@html inner}
 	</svg>
 {:else}
-	<svg class={className} viewBox={BRAND_MARK_VIEWBOX} aria-hidden="true">
+	<svg class={className} {viewBox} aria-hidden="true">
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -- build-time constant; see above -->
-		{@html BRAND_MARK_INNER}
+		{@html inner}
 	</svg>
 {/if}

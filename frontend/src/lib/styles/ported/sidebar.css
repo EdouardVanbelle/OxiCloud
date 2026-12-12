@@ -248,16 +248,15 @@
 .logo {
     width: 40px;
     height: 40px;
-    background: var(--color-sidebar-logo-gradient);
-    border-radius: var(--radius-2xl);
+    /* No background, radius or shadow. Those framed the OLD mark, which was
+       a white silhouette and needed a coloured tile to sit on. This mark
+       carries its own colours, so a tile behind it is just an orange box
+       around a drawing. */
     display: flex;
     align-items: center;
     justify-content: center;
     margin-right: var(--space-3);
-    box-shadow: 0 3px 10px var(--color-sidebar-shadow);
-    transition:
-        transform 0.2s,
-        box-shadow 0.2s;
+    transition: transform 0.2s;
 
     [dir="rtl"] & {
         margin-left: var(--space-3);
@@ -267,22 +266,25 @@
 
 .logo:hover {
     transform: scale(1.05);
-    box-shadow: 0 4px 14px var(--color-sidebar-shadow-lg);
 }
 
 .logo svg {
-    /* 25px (not 22) so the cloud keeps its rendered scale after the viewBox
-       grew 280→320 to stop clipping its left bulge: 25/320 ≈ 22/280. */
-    width: 25px;
-    height: 25px;
-    fill: var(--color-sidebar-text-active);
+    /* Fills the 40px box now that nothing frames it — the old 25px left
+       room for a coloured tile that no longer exists. */
+    width: 100%;
+    height: 100%;
+    /* No `fill`: the mark carries its own colours, and forcing one flattens
+       the nodes and the outline into a single silhouette. That override
+       existed for the old white-on-gradient cloud. */
 }
 
 .app-name {
-    font-size: 19px;
-    font-weight: var(--weight-bold);
+    /* Holds the wordmark SVG, not text: `font-size`, `font-weight` and
+       `letter-spacing` had no effect once the name stopped being type.
+       `color` still matters — the letters are `currentColor`. */
+    display: flex;
+    align-items: center;
     color: var(--color-sidebar-text-active);
-    letter-spacing: 0.3px;
 }
 
 .nav-menu {

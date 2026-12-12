@@ -13,10 +13,10 @@
 		     .ico fallback covers old browsers + Windows taskbar shortcuts.
 		     Apple touch icon: iOS home-screen. Safari mask icon: pinned
 		     tabs. Manifest wires the PWA install flow. -->
-		<link rel="icon" type="image/svg+xml" href="%sveltekit.assets%/logo/logo-plain.svg" />
+		<link rel="icon" type="image/svg+xml" href="%sveltekit.assets%/logo/favicon.svg" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.ico" sizes="32x32" />
 		<link rel="apple-touch-icon" href="%sveltekit.assets%/logo/apple-touch-icon.png" />
-		<link rel="mask-icon" href="%sveltekit.assets%/logo/logo-plain.svg" color="#ff5e3a" />
+		<link rel="mask-icon" href="%sveltekit.assets%/logo/favicon-mask.svg" color="#ff5e3a" />
 		<link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
 		<meta name="color-scheme" content="light dark" />
 		<meta name="theme-color" content="#0f172a" />
@@ -263,28 +263,13 @@
 					pathLength="100"
 					transform="rotate(-90 60 60)"
 				/>
-				<g id="app-splash__glyph" transform="translate(60 56.6) scale(0.62) translate(-60 -60)">
-					<!-- brand:mark:start -->
-					<path
-						d="M20 56 L60 20 L100 56 L100 102 L20 102 Z"
-						fill="none"
-						stroke="#2b3a4a"
-						stroke-width="7"
-						stroke-linejoin="round"
-					/>
-					<g stroke="#2b3a4a" stroke-width="3">
-						<line x1="60" y1="68" x2="20" y2="56" />
-						<line x1="60" y1="68" x2="100" y2="56" />
-						<line x1="60" y1="68" x2="60" y2="20" />
-					</g>
-					<circle cx="60" cy="20" r="12" fill="#ff5e3a" />
-					<circle cx="20" cy="56" r="12" fill="#ff5e3a" />
-					<circle cx="100" cy="56" r="12" fill="#ff5e3a" />
-					<circle cx="20" cy="102" r="12" fill="#ff5e3a" />
-					<circle cx="100" cy="102" r="12" fill="#ff5e3a" />
-					<circle cx="60" cy="68" r="15" fill="#ff2d55" />
-					<!-- brand:mark:end -->
-				</g>
+				<!-- brand:glyph:start -->
+				<path
+					id="app-splash__glyph"
+					transform="translate(60 56.6) scale(0.62) translate(-60 -60)"
+					d="M20 56 L60 20 L100 56 L100 102 L20 102 Z"
+				/>
+				<!-- brand:glyph:end -->
 			</svg>
 		</div>
 		<!--
