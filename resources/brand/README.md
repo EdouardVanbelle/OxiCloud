@@ -11,5 +11,11 @@ Pitch: **Your data, inside your walls.**
 | `favicon.svg` | Browser icon, switches stroke colour in dark mode |
 | `index.html` | Preview page of all assets |
 
-Colours: Hearth teal `#0F6B5C`, Ember `#E39A2D`, Ink `#16211E`, Ground `#F4F5F2`.
+Colours: Hearth rust `#ff5e3a`, Ember `#ff2d55`, Ink `#2b3a4a`, Ground `#f8f9fa`.
+
+These are the OxiCloud palette, reused rather than invented: `#ff5e3a` is
+`--color-accent` in `resources/themes/tokens.css` and `#ff2d55` is the second
+stop of `--color-accent-gradient`. The set originally shipped as teal
+`#0F6B5C` + amber `#E39A2D` — cool against warm — and that contrast is the
+one thing the remap cannot keep, since the palette has a single accent hue.
 Wordmark: Space Grotesk 600 (SIL OFL), outlined.
