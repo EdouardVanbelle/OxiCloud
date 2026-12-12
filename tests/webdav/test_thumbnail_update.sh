@@ -93,7 +93,7 @@ thumbnail_sha256() {
 EMPTY_SHA="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
 FIXTURE_V1="$REPO_ROOT/tests/fixtures/dedup-test.jpg"
-FIXTURE_V2="$REPO_ROOT/tests/fixtures/oxicloud-logo.jpg"
+FIXTURE_V2="$REPO_ROOT/tests/fixtures/enoiko-logo.jpg"
 
 [[ -f "$FIXTURE_V1" ]] || { echo "Missing fixture: $FIXTURE_V1" >&2; exit 1; }
 [[ -f "$FIXTURE_V2" ]] || { echo "Missing fixture: $FIXTURE_V2" >&2; exit 1; }

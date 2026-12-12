@@ -295,7 +295,7 @@ Each declared name `<N>` then reads its own set of per-entry variables:
 OXICLOUD_STORAGE_ENTRIES=local_main,s3_prod
 
 OXICLOUD_STORAGE_local_main_BACKEND=local
-OXICLOUD_STORAGE_local_main_ROOT_DIR=/srv/oxicloud
+OXICLOUD_STORAGE_local_main_ROOT_DIR=/srv/enoiko
 
 OXICLOUD_STORAGE_s3_prod_BACKEND=s3
 OXICLOUD_STORAGE_s3_prod_S3_BUCKET=my-enoiko-bucket

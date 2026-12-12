@@ -16,7 +16,7 @@ import type MarkdownIt from "markdown-it";
 //
 // Same repo the `editLink` already points at + the main branch —
 // keep in sync if the canonical repo ever moves.
-const GITHUB_REPO = "DioCrafts/OxiCloud";
+const GITHUB_REPO = "Enoiko/enoiko";
 const GITHUB_BRANCH = "main";
 
 function rewriteSourceTreeLinks(md: MarkdownIt): void {
@@ -49,13 +49,13 @@ function rewriteSourceTreeLinks(md: MarkdownIt): void {
 }
 
 export default defineConfig({
-  title: "OxiCloud",
+  title: "Enoiko",
   description: "Self-hosted cloud storage, calendar & contacts — blazingly fast",
 
-  base: "/OxiCloud/",
+  base: "/enoiko/",
 
   sitemap: {
-    hostname: "https://diocrafts.github.io/OxiCloud",
+    hostname: "https://enoiko.github.io/enoiko",
     lastmodDateOnly: false,
   },
 
@@ -104,7 +104,7 @@ export default defineConfig({
     // pages — every link into `docs/public/` looks dead to it. List
     // each such asset explicitly (targeted, not a wildcard) so a
     // real typo in another markdown link still fails the build.
-    /^\/oxicloud\.example\.toml$/,
+    /^\/enoiko\.example\.toml$/,
   ],
 
   locales: {
@@ -115,7 +115,7 @@ export default defineConfig({
   },
 
   head: [
-    ["link", { rel: "icon", href: "/OxiCloud/logo.svg" }],
+    ["link", { rel: "icon", href: "/enoiko/logo.svg" }],
   ],
 
   themeConfig: {
@@ -126,7 +126,7 @@ export default defineConfig({
     },
 
     editLink: {
-      pattern: "https://github.com/DioCrafts/OxiCloud/tree/main/docs/:path",
+      pattern: "https://github.com/Enoiko/enoiko/tree/main/docs/:path",
       text: "Edit this page on GitHub",
     },
 
@@ -154,7 +154,7 @@ export default defineConfig({
         {
           text: "Introduction",
           items: [
-            { text: "What is OxiCloud?", link: "/guide/" },
+            { text: "What is Enoiko?", link: "/guide/" },
             { text: "Quick Start", link: "/guide/installation" },
           ],
         },
@@ -225,7 +225,7 @@ export default defineConfig({
     },
 
     socialLinks: [
-      { icon: "github", link: "https://github.com/DioCrafts/OxiCloud" },
+      { icon: "github", link: "https://github.com/Enoiko/enoiko" },
     ],
 
     footer: {

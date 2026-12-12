@@ -132,8 +132,8 @@ automatic and not separately configurable.
 Defaults are fine:
 
 ```bash
-OXICLOUD_STORAGE_PATH=/var/lib/oxicloud
-# OXICLOUD_CHUNK_DIR unset → /var/lib/oxicloud/.uploads
+OXICLOUD_STORAGE_PATH=/var/lib/enoiko
+# OXICLOUD_CHUNK_DIR unset → /var/lib/enoiko/.uploads
 ```
 
 ### Container with constrained memory

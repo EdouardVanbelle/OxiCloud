@@ -1,7 +1,7 @@
 # Enoiko configuration file.
 #
-#   enoiko --config /etc/oxicloud/oxicloud.toml
-#   OXICLOUD_CONFIG=/etc/oxicloud/oxicloud.toml enoiko
+#   enoiko --config /etc/enoiko/enoiko.toml
+#   OXICLOUD_CONFIG=/etc/enoiko/enoiko.toml enoiko
 #
 # Every key is an environment variable with the `OXICLOUD_` prefix dropped, so
 # `docs/config/env.md` documents this file too: `server_port` here is
@@ -52,14 +52,14 @@ redirect_uri = "https://cloud.example.org/api/auth/oidc/callback"
 admin_groups = ["admin"]
 
 [storage]
-storage_path = "/var/lib/oxicloud/storage"
+storage_path = "/var/lib/enoiko/storage"
 max_upload_size = 10737418240
 
 # Multi-entry storage. The table name is your own label for the entry and is
 # kept verbatim: this is OXICLOUD_STORAGE_local_main_BACKEND.
 [storage.entries.local_main]
 backend = "local"
-root_dir = "/var/lib/oxicloud/blobs"
+root_dir = "/var/lib/enoiko/blobs"
 
 [features]
 enable_search = true

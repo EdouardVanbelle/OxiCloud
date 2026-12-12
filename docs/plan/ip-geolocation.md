@@ -62,7 +62,7 @@ Still open, and none of it blocking:
 ## The shape
 
 ```
-OXICLOUD_GEOIP_DATABASE_PATH=/var/lib/oxicloud/dbip-country-lite.mmdb
+OXICLOUD_GEOIP_DATABASE_PATH=/var/lib/enoiko/dbip-country-lite.mmdb
 ```
 
 Absent → the feature is off and nothing in the UI mentions location.

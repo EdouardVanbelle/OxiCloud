@@ -71,7 +71,7 @@ POST {{base_url}}/api/files/upload
 Authorization: Bearer {{alice_token}}
 [MultipartFormData]
 folder_id: {{home_folder_id}}
-file: file,fixtures/oxicloud-logo.jpg; image/jpeg
+file: file,fixtures/enoiko-logo.jpg; image/jpeg
 
 HTTP 201
 [Captures]
@@ -351,7 +351,7 @@ POST {{base_url}}/api/files/upload
 Authorization: Bearer {{alice_token}}
 [MultipartFormData]
 folder_id: {{root_folder_id}}
-file: file,fixtures/oxicloud-logo.jpg; image/jpeg
+file: file,fixtures/enoiko-logo.jpg; image/jpeg
 
 HTTP 201
 [Captures]
@@ -594,7 +594,7 @@ POST {{base_url}}/api/files/upload
 Authorization: Bearer {{alice_token_again}}
 [MultipartFormData]
 folder_id: {{dedup_folder_id}}
-file: file,fixtures/oxicloud-logo.jpg; image/jpeg
+file: file,fixtures/enoiko-logo.jpg; image/jpeg
 
 HTTP 201
 [Captures]

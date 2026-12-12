@@ -81,7 +81,7 @@ client component can render all of them:
 
 ```bash
 curl -H "Authorization: Bearer $TOKEN" \
-  "https://oxicloud.example.com/api/search?query=report&type=pdf,docx&limit=20"
+  "https://enoiko.example.com/api/search?query=report&type=pdf,docx&limit=20"
 ```
 
 ## Suggestions

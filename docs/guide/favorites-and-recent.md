@@ -82,15 +82,15 @@ CREATE TABLE IF NOT EXISTS auth.user_recent_files (
 ```bash
 # Add a file to favorites
 curl -X POST -H "Authorization: Bearer $TOKEN" \
-  "https://oxicloud.example.com/api/favorites/file/abc-123"
+  "https://enoiko.example.com/api/favorites/file/abc-123"
 
 # List recent items
 curl -H "Authorization: Bearer $TOKEN" \
-  "https://oxicloud.example.com/api/recent/?limit=10"
+  "https://enoiko.example.com/api/recent/?limit=10"
 
 # Clear recent history
 curl -X DELETE -H "Authorization: Bearer $TOKEN" \
-  "https://oxicloud.example.com/api/recent/clear"
+  "https://enoiko.example.com/api/recent/clear"
 ```
 
 ## Related Pages

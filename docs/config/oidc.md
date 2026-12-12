@@ -27,9 +27,9 @@ OXICLOUD_OIDC_ENABLED=true
 OXICLOUD_OIDC_ISSUER_URL="https://authentik.example.com/application/o/oxicloud/"
 OXICLOUD_OIDC_CLIENT_ID="your-client-id"
 OXICLOUD_OIDC_CLIENT_SECRET="your-client-secret"
-OXICLOUD_OIDC_REDIRECT_URI="https://oxicloud.example.com/api/auth/oidc/callback"
+OXICLOUD_OIDC_REDIRECT_URI="https://enoiko.example.com/api/auth/oidc/callback"
 OXICLOUD_OIDC_SCOPES="openid profile email"
-OXICLOUD_OIDC_FRONTEND_URL="https://oxicloud.example.com"
+OXICLOUD_OIDC_FRONTEND_URL="https://enoiko.example.com"
 OXICLOUD_OIDC_AUTO_PROVISION=true
 OXICLOUD_OIDC_ADMIN_GROUPS="enoiko-admins"
 OXICLOUD_OIDC_PROVIDER_NAME="Authentik"
@@ -121,8 +121,8 @@ services:
       OXICLOUD_OIDC_ISSUER_URL: "https://keycloak.example.com/realms/your-realm"
       OXICLOUD_OIDC_CLIENT_ID: "enoiko"
       OXICLOUD_OIDC_CLIENT_SECRET: "your-client-secret"
-      OXICLOUD_OIDC_REDIRECT_URI: "https://oxicloud.example.com/api/auth/oidc/callback"
-      OXICLOUD_OIDC_FRONTEND_URL: "https://oxicloud.example.com"
+      OXICLOUD_OIDC_REDIRECT_URI: "https://enoiko.example.com/api/auth/oidc/callback"
+      OXICLOUD_OIDC_FRONTEND_URL: "https://enoiko.example.com"
       OXICLOUD_OIDC_PROVIDER_NAME: "Keycloak"
 ```
 

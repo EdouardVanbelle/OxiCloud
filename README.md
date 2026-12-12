@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/oxicloud-logo.png" alt="Enoiko logo" width="360" />
+  <img src="images/enoiko-logo.png" alt="Enoiko logo" width="360" />
 </p>
 
 <p align="center">
@@ -177,7 +177,7 @@ Enoiko follows a clean, hexagonal architecture so protocol handlers, business lo
 - Database: PostgreSQL
 - Configuration: environment variables
 - Default deployment: Docker Compose
-- Additional packaging: [Helm chart](charts/oxicloud) and [Nix module](tools/nix/module.nix)
+- Additional packaging: [Helm chart](charts/enoiko) and [Nix module](tools/nix/module.nix)
 
 Architecture docs: [internal architecture](docs/architecture/index.md) · [caching architecture](docs/architecture/caching.md) · [database transactions](docs/architecture/database-transactions.md) · [storage safety](docs/architecture/file-system-safety.md)
 

@@ -51,7 +51,7 @@ From `Cargo.toml` + `src/bin/`:
 | Binary | Path | Purpose | Ship to end users? |
 |---|---|---|---|
 | `enoiko` | `src/main.rs` (implicit) | Server | **YES** |
-| `enoiko-cli` | `src/bin/oxicloud-cli.rs` | Operator toolbox (`opaque setup/reset`) | **MERGED** — absorbed into `enoiko` per Deliverable 1b |
+| `enoiko-cli` | `src/bin/enoiko-cli.rs` | Operator toolbox (`opaque setup/reset`) | **MERGED** — absorbed into `enoiko` per Deliverable 1b |
 | `migrate-nfc-filenames` | `src/bin/migrate-nfc-filenames.rs` | One-off filename migration (historical, June 2026 fix) | **MERGED** — absorbed into `enoiko migrate nfc-filenames` per Deliverable 1a→1b |
 | `generate-openapi` | `src/bin/generate-openapi.rs` | Regenerate `resources/gen/openapi.json` | NO — dev tool, gate behind `dev_tools` feature |
 | `opaque-hurl-helper` | `src/bin/opaque-hurl-helper.rs` | Hurl test companion (OPRF client) | NO — gate behind `test_utils` feature |
@@ -120,7 +120,7 @@ before the write-time fix (`normalize_storage_name()` at
 `src/infrastructure/repositories/pg/file_blob_read_repository.rs:1062`).
 New installs never need it; only pre-June 2026 databases do.
 
-`enoiko-cli`'s header docstring (`src/bin/oxicloud-cli.rs:20-23`)
+`enoiko-cli`'s header docstring (`src/bin/enoiko-cli.rs:20-23`)
 already documents the growth pattern for absorbing tools like this:
 
 > *"each new domain gets its own module below (e.g. `mod opaque`)
@@ -136,7 +136,7 @@ tree before the main-binary merge.
 
 Edits:
 
-- **New `mod migrate` in `src/bin/oxicloud-cli.rs`** — moves the ~149
+- **New `mod migrate` in `src/bin/enoiko-cli.rs`** — moves the ~149
   non-boilerplate lines from `migrate-nfc-filenames.rs::main()` into
   a `run_nfc_filenames(dry_run: bool) -> ExitCode` function.
   `env::args()` parsing goes away; clap handles it.
@@ -215,10 +215,10 @@ Edits:
   empty args).
 - **`src/cli/mod.rs`** — NEW module. Contains the `Domain` enum + the
   `opaque` and `migrate` submodules moved from
-  `src/bin/oxicloud-cli.rs`. Each subcommand module keeps its
+  `src/bin/enoiko-cli.rs`. Each subcommand module keeps its
   self-contained shape per the growth pattern documented in the
   old `enoiko-cli.rs` header.
-- **Delete `src/bin/oxicloud-cli.rs`** entirely.
+- **Delete `src/bin/enoiko-cli.rs`** entirely.
 - **Delete the `[[bin]] name = "enoiko-cli"` block** in `Cargo.toml`.
 - **`Dockerfile`** — drop all 4 references to `enoiko-cli` (build
   target lines + COPY steps). Simplified build command becomes
@@ -588,7 +588,7 @@ Deliberate exclusions:
   user-facing surface for this env var, closing the discoverability
   gap flagged in memory `bug_env_docs_video_thumbnails_missing`)
 - **Systemd unit example** — inline copy-paste block, references
-  `/etc/oxicloud/oxicloud.env` for env vars
+  `/etc/enoiko/enoiko.env` for env vars
 - **First-run** — direct to `/setup` for admin account creation
 - **Verification** — `sha256sum -c ../SHA256SUMS` for tarball integrity
 - **Upgrading** — replace binary in place, restart service; migrations
@@ -727,13 +727,13 @@ No CI change; the tarballs already follow this shape from Deliverable 4.
   fall through to the existing server-init path (backwards-compat
   implicit-server mode).
 - `src/cli/mod.rs` — NEW. Root of the operator-tools tree; contains
-  `Domain` enum + submodules moved from `src/bin/oxicloud-cli.rs`.
+  `Domain` enum + submodules moved from `src/bin/enoiko-cli.rs`.
 - `src/cli/opaque.rs` — NEW. `opaque setup` + `opaque reset` moved
   from the old `enoiko-cli.rs`.
 - `src/cli/migrate.rs` — NEW. `migrate nfc-filenames` — the ~149
   non-boilerplate lines from the old `migrate-nfc-filenames.rs`,
   wrapped as a clap subcommand.
-- `src/bin/oxicloud-cli.rs` — DELETE (contents absorbed into `src/cli/`).
+- `src/bin/enoiko-cli.rs` — DELETE (contents absorbed into `src/cli/`).
 - `src/bin/migrate-nfc-filenames.rs` — DELETE (contents absorbed
   into `src/cli/migrate.rs`).
 - `src/interfaces/web/mod.rs` — 400-line file, owns the static-serving
@@ -852,9 +852,9 @@ No CI change; the tarballs already follow this shape from Deliverable 4.
    Move logic to `mod migrate` submodule. Delete standalone bin.
    Verify `enoiko-cli migrate nfc-filenames --dry-run` works.
 3. **Merge enoiko-cli into enoiko** (Deliverable 1b). Move
-   `src/bin/oxicloud-cli.rs` contents into new `src/cli/` module,
+   `src/bin/enoiko-cli.rs` contents into new `src/cli/` module,
    wire clap into `main.rs` with implicit-server default. Delete
-   `src/bin/oxicloud-cli.rs`. Verify `enoiko` (no args) still
+   `src/bin/enoiko-cli.rs`. Verify `enoiko` (no args) still
    starts the server; `enoiko opaque setup` + `enoiko migrate
    nfc-filenames --dry-run` work.
 4. **Add `bundled-assets` feature** (Deliverable 2). `rust-embed` +

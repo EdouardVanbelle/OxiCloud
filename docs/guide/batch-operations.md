@@ -103,14 +103,14 @@ curl -X POST \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"file_ids":["id-1","id-2","id-3"],"target_folder_id":"folder-abc"}' \
-  "https://oxicloud.example.com/api/batch/files/move"
+  "https://enoiko.example.com/api/batch/files/move"
 
 # Delete multiple folders recursively
 curl -X POST \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"folder_ids":["old-1","old-2"],"recursive":true}' \
-  "https://oxicloud.example.com/api/batch/folders/delete"
+  "https://enoiko.example.com/api/batch/folders/delete"
 ```
 
 ## Related Pages
