@@ -43,7 +43,7 @@ jobs:
             v="$(git describe --tags --always --dirty=-dirty 2>/dev/null | sed 's/^v//' || echo "unknown")"
           fi
           echo "value=${v}" >> "$GITHUB_OUTPUT"
-          echo "OxiCloud version: ${v}"
+          echo "Enoiko version: ${v}"
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -52,7 +52,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: test/oxicloud
+          images: test/enoiko
           tags: |
             type=ref,event=branch
             type=ref,event=pr
@@ -78,12 +78,12 @@ jobs:
           context: .
           push: false
           load: true
-          tags: test/oxicloud:test
+          tags: test/enoiko:test
           cache-from: type=gha
           cache-to: type=gha,mode=max
           # Pipe GitHub Actions env into the build container so build.rs
           # can stamp GIT_HASH/GIT_BRANCH into the binary. Without this,
-          # `oxicloud --version` reports "unknown" because Docker builds
+          # `enoiko --version` reports "unknown" because Docker builds
           # have no .git/ in the context and the workflow's env isn't
           # automatically visible to RUN steps.
           build-args: |
@@ -95,39 +95,39 @@ jobs:
       - name: Verify image starts correctly
         run: |
           # Start the container in background
-          docker run -d --name oxicloud-test \
+          docker run -d --name enoiko-test \
             -e DATABASE_URL="postgres://test:test@localhost/test" \
             -p 8080:8080 \
-            test/oxicloud:test || true
+            test/enoiko:test || true
 
           # Give it a moment to start (or fail)
           sleep 3
 
           # Check that the container exists and show logs
           echo "=== Container status ==="
-          docker ps -a --filter name=oxicloud-test
+          docker ps -a --filter name=enoiko-test
           echo "=== Container logs ==="
-          docker logs oxicloud-test 2>&1 || true
+          docker logs enoiko-test 2>&1 || true
 
           # Cleanup
-          docker rm -f oxicloud-test || true
+          docker rm -f enoiko-test || true
 
       - name: Verify image structure
         run: |
           echo "=== Image size ==="
-          docker image ls test/oxicloud:test
+          docker image ls test/enoiko:test
 
           echo "=== Binary exists and is executable ==="
-          docker run --rm --entrypoint sh test/oxicloud:test -c "test -x /usr/local/bin/enoiko && echo 'OK: binary is executable'"
+          docker run --rm --entrypoint sh test/enoiko:test -c "test -x /usr/local/bin/enoiko && echo 'OK: binary is executable'"
 
           echo "=== Static files present ==="
-          docker run --rm --entrypoint sh test/oxicloud:test -c "ls /app/static/index.html && echo 'OK: static files present'"
+          docker run --rm --entrypoint sh test/enoiko:test -c "ls /app/static/index.html && echo 'OK: static files present'"
 
           echo "✅ Docker build and test completed successfully"
 
       - name: Verify baked-in version + OCI label
         # Two-sided check: the string embedded in the binary at
-        # compile time (`env!("OXICLOUD_VERSION")` → `oxicloud
+        # compile time (`env!("OXICLOUD_VERSION")` → `enoiko
         # --version` output) must match the `org.opencontainers.image.version`
         # label the Dockerfile stamps from the same build-arg. If
         # both agree AND match the runner-computed version, the
@@ -137,20 +137,20 @@ jobs:
           expected="${{ steps.version.outputs.value }}"
           echo "expected version: ${expected}"
 
-          echo "=== oxicloud --version (from inside the image) ==="
+          echo "=== enoiko --version (from inside the image) ==="
           # `--entrypoint` bypasses entrypoint.sh (which is the normal
           # server-boot flow doing chown + su-exec) and runs the
           # binary directly — same pattern the "Binary exists" check
           # above uses.
-          reported=$(docker run --rm --entrypoint /usr/local/bin/enoiko test/oxicloud:test --version)
+          reported=$(docker run --rm --entrypoint /usr/local/bin/enoiko test/enoiko:test --version)
           echo "${reported}"
 
           echo "=== org.opencontainers.image.version label ==="
-          label=$(docker image inspect test/oxicloud:test \
+          label=$(docker image inspect test/enoiko:test \
             --format '{{ index .Config.Labels "org.opencontainers.image.version" }}')
           echo "${label}"
 
-          # The binary self-reports as `OxiCloud v<version> (branch=... commit=...)`.
+          # The binary self-reports as `Enoiko v<version> (branch=... commit=...)`.
           # Substring-match the expected version against the reported string —
           # tolerant of formatting drift on either side while still catching
           # a version mismatch.

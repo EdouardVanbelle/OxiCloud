@@ -31,7 +31,7 @@ jobs:
     # manually via `workflow_dispatch` if they want, and the guard is bypassed
     # for that path (event != schedule). Additional fork repositories are
     # opted-in explicitly below.
-    if: github.event_name != 'schedule' || github.repository == 'AtalayaLabs/OxiCloud' || github.repository == 'EdouardVanbelle/OxiCloud'
+    if: github.event_name != 'schedule' || github.repository == 'AtalayaLabs/Enoiko' || github.repository == 'EdouardVanbelle/Enoiko'
     # tunning on Ed's nuc to ensure stable environment
     # treating regressions here as merge-blocking. ubuntu-latest is too noisy
     # for trustworthy p95/p99 deltas.
@@ -78,10 +78,10 @@ jobs:
       - name: Install k6
         uses: grafana/setup-k6-action@v1
 
-      - name: Build OxiCloud + load-seed (release)
+      - name: Build Enoiko + load-seed (release)
         # Single cargo invocation: load_seed_bin is an empty marker feature
-        # that gates the load-seed bin without changing oxicloud's dep
-        # graph, so cargo compiles oxicloud exactly once.
+        # that gates the load-seed bin without changing enoiko's dep
+        # graph, so cargo compiles enoiko exactly once.
         run: cargo build --release --features load_seed_bin --bin enoiko --bin load-seed
 
       - name: Run full load suite
@@ -121,7 +121,7 @@ jobs:
         # already in the artifact, and the workflow's exit code marks the run
         # as failed regardless. Forks that want issue notifications can enable
         # issues on their repo and remove this condition.
-        if: steps.load.outcome == 'failure' && github.repository == 'AtalayaLabs/OxiCloud'
+        if: steps.load.outcome == 'failure' && github.repository == 'AtalayaLabs/Enoiko'
         uses: peter-evans/create-issue-from-file@v5
         with:
           # `github.sha` resolves to the workflow's ref, not the tested ref,
