@@ -303,7 +303,7 @@ Authorization: Bearer {{token}}
 HTTP 200
 [Asserts]
 header "Content-Length" == "32"
-body == "Hello from Enoiko Hurl tests.\n"
+body == "Hello from Enoiko's Hurl tests.\n"
 
 
 GET {{base_url}}/api/files/{{file_id}}?metadata=true
