@@ -47,7 +47,7 @@
 					/>
 				</svg>
 			</div>
-			<h2 id="about-modal-title" class="about-modal__title">OxiCloud</h2>
+			<h2 id="about-modal-title" class="about-modal__title">Enoiko</h2>
 			<div class="about-modal__version">{appVersion || 'v…'}</div>
 			<p class="about-modal__desc">
 				{t(
@@ -64,7 +64,7 @@
 			<div class="about-modal__links">
 				<a
 					class="about-modal__link"
-					href="https://github.com/AtalayaLabs/OxiCloud/"
+					href="https://github.com/AtalayaLabs/Enoiko/"
 					target="_blank"
 					rel="noopener"
 					data-testid="appshell-about-github-link"
@@ -73,7 +73,7 @@
 				</a>
 				<a
 					class="about-modal__link"
-					href="https://github.com/AtalayaLabs/OxiCloud/blob/main/LICENSE"
+					href="https://github.com/AtalayaLabs/Enoiko/blob/main/LICENSE"
 					target="_blank"
 					rel="noopener"
 					data-testid="appshell-about-license-link"

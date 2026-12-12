@@ -64,7 +64,7 @@
 	}
 </script>
 
-<svelte:head><title>{view.title} · OxiCloud</title></svelte:head>
+<svelte:head><title>{view.title} · Enoiko</title></svelte:head>
 
 <main class="nc-status">
 	<Icon name="exclamation-circle" class="nc-status__icon nc-status__icon--err" />

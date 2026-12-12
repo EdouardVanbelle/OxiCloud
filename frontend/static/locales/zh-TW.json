@@ -15,52 +15,52 @@
         "cross_browser_continue": "繼續並登入",
         "resend_confirmation_title": "請檢查您的收件匣",
         "resend_confirmation_body": "如果登入連結屬於活躍帳戶,新連結剛剛已發送。請檢查您的收件匣。",
-        "return_link": "返回 OxiCloud"
+        "return_link": "返回 Enoiko"
       },
       "email": {
         "invitation": {
-          "subject": "{{inviter}} 在 OxiCloud 上與您分享了一個{{kind}}",
-          "body": "{{inviter_full}} 在 OxiCloud 上與您分享了一個{{kind}}。\n\n點擊下方連結開啟:\n{{link}}\n\n該連結僅可使用一次,並將在 {{ttl_hours}} 小時後過期。\n如果您未預期收到此邀請,可以忽略此訊息。\n\n— OxiCloud"
+          "subject": "{{inviter}} 在 Enoiko 上與您分享了一個{{kind}}",
+          "body": "{{inviter_full}} 在 Enoiko 上與您分享了一個{{kind}}。\n\n點擊下方連結開啟:\n{{link}}\n\n該連結僅可使用一次,並將在 {{ttl_hours}} 小時後過期。\n如果您未預期收到此邀請,可以忽略此訊息。\n\n— Enoiko"
         },
         "login": {
-          "subject": "登入 OxiCloud",
-          "body": "您好,\n\n使用下方連結登入 OxiCloud。該連結僅可使用一次,並將在 {{ttl_minutes}} 分鐘後過期。請在請求時使用的同一裝置上開啟。\n\n{{link}}\n\n如果您未請求此登入連結,可以忽略此訊息 — 無需進一步操作。\n\n— OxiCloud"
+          "subject": "登入 Enoiko",
+          "body": "您好,\n\n使用下方連結登入 Enoiko。該連結僅可使用一次,並將在 {{ttl_minutes}} 分鐘後過期。請在請求時使用的同一裝置上開啟。\n\n{{link}}\n\n如果您未請求此登入連結,可以忽略此訊息 — 無需進一步操作。\n\n— Enoiko"
         },
         "kind_file": "檔案",
         "kind_folder": "資料夾",
         "english_fallback_divider": "--- 以下為英文版本 ---",
         "login_coaching": {
           "oidc": {
-            "subject": "透過 SSO 登入 OxiCloud",
-            "body": "您好 {{username}}，\n\n有人嘗試使用密碼登入您的 OxiCloud 帳戶，但您的帳戶已連結至單一登入 (SSO)，必須透過您的身分提供者進行驗證——而不是密碼。\n\n請開啟 OxiCloud 並點選「使用 SSO 登入」：\n{{login_url}}\n\n如果不是您本人嘗試登入，可以放心忽略此郵件。未發生任何登入，您的帳戶也沒有任何變更。\n\n— OxiCloud"
+            "subject": "透過 SSO 登入 Enoiko",
+            "body": "您好 {{username}}，\n\n有人嘗試使用密碼登入您的 Enoiko 帳戶，但您的帳戶已連結至單一登入 (SSO)，必須透過您的身分提供者進行驗證——而不是密碼。\n\n請開啟 Enoiko 並點選「使用 SSO 登入」：\n{{login_url}}\n\n如果不是您本人嘗試登入，可以放心忽略此郵件。未發生任何登入，您的帳戶也沒有任何變更。\n\n— Enoiko"
           }
         },
         "coaching": {
           "oidc": {
-            "subject": "透過 SSO 登入 OxiCloud",
-            "body": "您好 {{username}}，\n\n有人為您的 OxiCloud 帳戶要求了登入連結，但您的帳戶已連結至單一登入 (SSO)，必須透過您的身分提供者進行驗證——而不是郵件連結。\n\n請開啟 OxiCloud 並點選「使用 SSO 登入」：\n{{login_url}}\n\n如果不是您本人要求，可以放心忽略此郵件。未發生任何登入，您的帳戶也沒有任何變更。\n\n— OxiCloud"
+            "subject": "透過 SSO 登入 Enoiko",
+            "body": "您好 {{username}}，\n\n有人為您的 Enoiko 帳戶要求了登入連結，但您的帳戶已連結至單一登入 (SSO)，必須透過您的身分提供者進行驗證——而不是郵件連結。\n\n請開啟 Enoiko 並點選「使用 SSO 登入」：\n{{login_url}}\n\n如果不是您本人要求，可以放心忽略此郵件。未發生任何登入，您的帳戶也沒有任何變更。\n\n— Enoiko"
           },
           "password": {
-            "subject": "使用您的密碼登入 OxiCloud",
-            "body": "您好 {{username}}，\n\n有人為您的 OxiCloud 帳戶要求了登入連結，但您的帳戶已設定密碼，且本部署在存在密碼時不允許透過郵件連結登入。請改用密碼登入。\n\n請開啟 OxiCloud：\n{{login_url}}\n\n如果您忘記密碼，請使用登入頁面上的「忘記密碼？」連結。\n\n如果不是您本人要求,可以放心忽略此郵件。未發生任何登入，您的帳戶也沒有任何變更。\n\n— OxiCloud"
+            "subject": "使用您的密碼登入 Enoiko",
+            "body": "您好 {{username}}，\n\n有人為您的 Enoiko 帳戶要求了登入連結，但您的帳戶已設定密碼，且本部署在存在密碼時不允許透過郵件連結登入。請改用密碼登入。\n\n請開啟 Enoiko：\n{{login_url}}\n\n如果您忘記密碼，請使用登入頁面上的「忘記密碼？」連結。\n\n如果不是您本人要求,可以放心忽略此郵件。未發生任何登入，您的帳戶也沒有任何變更。\n\n— Enoiko"
           },
           "generic": {
-            "subject": "OxiCloud 登入連結未發送",
-            "body": "您好 {{username}}，\n\n有人為您的 OxiCloud 帳戶要求了登入連結，但無法送達。請開啟 OxiCloud 並使用為您帳戶設定的方式登入。\n\n{{login_url}}\n\n如果不是您本人要求，可以放心忽略此郵件。\n\n— OxiCloud"
+            "subject": "Enoiko 登入連結未發送",
+            "body": "您好 {{username}}，\n\n有人為您的 Enoiko 帳戶要求了登入連結，但無法送達。請開啟 Enoiko 並使用為您帳戶設定的方式登入。\n\n{{login_url}}\n\n如果不是您本人要求，可以放心忽略此郵件。\n\n— Enoiko"
           }
         }
       }
     },
     "notification": {
       "share": {
-        "subject": "{{inviter}} 在 OxiCloud 上與您分享了一個{{kind}}",
-        "body": "{{inviter_full}} 在 OxiCloud 上與您分享了一個{{kind}}。\n\n開啟 OxiCloud 檢視您的新分享:\n{{login_link}}\n\n您可能還有來自 {{inviter}} 的其他新分享 — 登入以檢視所有與您分享的項目。\n\n— OxiCloud\n\n您收到此訊息是因為您擁有 OxiCloud 帳戶且分享通知偏好已開啟。您可以在個人資料中關閉它(當有人與我分享時透過電子郵件通知我)。"
+        "subject": "{{inviter}} 在 Enoiko 上與您分享了一個{{kind}}",
+        "body": "{{inviter_full}} 在 Enoiko 上與您分享了一個{{kind}}。\n\n開啟 Enoiko 檢視您的新分享:\n{{login_link}}\n\n您可能還有來自 {{inviter}} 的其他新分享 — 登入以檢視所有與您分享的項目。\n\n— Enoiko\n\n您收到此訊息是因為您擁有 Enoiko 帳戶且分享通知偏好已開啟。您可以在個人資料中關閉它(當有人與我分享時透過電子郵件通知我)。"
       }
     },
     "security": {
       "password_changed": {
-        "subject": "您的 OxiCloud 密碼已變更",
-        "body": "您好，\n\n您的 OxiCloud 密碼剛剛於 {{timestamp}} (UTC) 從 IP 位址 {{ip}} 被變更。\n\n如果是您本人操作,無需採取任何行動 — 可以忽略此訊息。\n\n如果不是您本人操作,請立即聯絡您的管理員。可能有人取得了您帳號的存取權限。\n\n— OxiCloud"
+        "subject": "您的 Enoiko 密碼已變更",
+        "body": "您好，\n\n您的 Enoiko 密碼剛剛於 {{timestamp}} (UTC) 從 IP 位址 {{ip}} 被變更。\n\n如果是您本人操作,無需採取任何行動 — 可以忽略此訊息。\n\n如果不是您本人操作,請立即聯絡您的管理員。可能有人取得了您帳號的存取權限。\n\n— Enoiko"
       }
     }
   },
@@ -71,7 +71,7 @@
     "readonly_body": "上傳、重新命名、刪除和分享暫時被拒絕。讀取和下載正常運作。"
   },
   "app": {
-    "title": "OxiCloud",
+    "title": "Enoiko",
     "description": "極簡雲端儲存系統"
   },
   "nav": {
@@ -284,7 +284,7 @@
   },
   "user_menu": {
     "appearance": "外觀",
-    "about": "關於 OxiCloud",
+    "about": "關於 Enoiko",
     "about_description": "基於 Rust 和整潔架構構建的雲端儲存平臺。快速、安全、私密。",
     "admin_panel": "管理面板",
     "profile": "我的資料",
@@ -932,7 +932,7 @@
   },
   "admin": {
     "page_title": "管理面板",
-    "back_to_app": "返回 OxiCloud",
+    "back_to_app": "返回 Enoiko",
     "loading": "載入中…",
     "access_denied": "拒絕訪問",
     "access_denied_desc": "需要管理員許可權。",
@@ -1093,7 +1093,7 @@
     "smtp_disabled": "已停用（未設定主機）",
     "smtp_enabled": "已啟用",
     "smtp_enabled_label": "狀態",
-    "smtp_intro": "SMTP 僅透過環境變數（OXICLOUD_SMTP_*）設定。下方數值是從運行中的伺服器讀取的 — 如需修改,請編輯環境變數並重新啟動 OxiCloud。",
+    "smtp_intro": "SMTP 僅透過環境變數（OXICLOUD_SMTP_*）設定。下方數值是從運行中的伺服器讀取的 — 如需修改,請編輯環境變數並重新啟動 Enoiko。",
     "smtp_not_configured": "此伺服器未設定 SMTP。",
     "smtp_send_failed": "傳送失敗。",
     "smtp_send_test": "傳送測試郵件",
@@ -1546,7 +1546,7 @@
     "storage_write_lock_acquired_at": "時間:",
     "storage_write_lock_expires_at": "自動過期時間:",
     "storage_write_lock_release": "釋放鎖",
-    "storage_write_lock_free_hint": "在執行外部備份 (restic、borg、檔案系統快照) 或任何直接讀取儲存後端的帶外維護之前啟用。OxiCloud 將拒絕使用者寫入,並暫停自身的後端寫入任務,直到您釋放鎖。",
+    "storage_write_lock_free_hint": "在執行外部備份 (restic、borg、檔案系統快照) 或任何直接讀取儲存後端的帶外維護之前啟用。Enoiko 將拒絕使用者寫入,並暫停自身的後端寫入任務,直到您釋放鎖。",
     "storage_write_lock_label_label": "原因",
     "storage_write_lock_label_hint": "僅供維運人員,終端使用者不可見",
     "storage_write_lock_label_placeholder": "例如:每晚 restic 備份到 NAS",
@@ -1578,12 +1578,12 @@
     "notification_sink_missing_body": "任務故障發現無處可送 — 出錯時無人收到通知。請至少設定一個接收端。",
     "notification_sink_missing_howto": "同時設定 OXICLOUD_JOBS_NOTIFY_EMAIL_TO (以逗號分隔的地址) 與 OXICLOUD_SMTP_HOST,或設定 OXICLOUD_WEBHOOK_URL,然後重新啟動。",
     "storage_cache_recommended_body": "使用遠端後端時,強烈建議啟用本機快取 (建議快取至 SSD / NVMe)。",
-    "oxicloud_version": "OxiCloud 版本",
+    "oxicloud_version": "Enoiko 版本",
     "storage_cache_recommended_title": "啟用本機 blob 快取",
     "storage_cache_recommended_howto": "設定 OXICLOUD_STORAGE_CACHE_ENABLED=true 以啟用。",
     "opaque_migration_recommended_title": "啟用 migrate 模式的 OPAQUE",
     "opaque_migration_recommended_body": "強烈建議啟用 migrate 模式的 OPAQUE，為密碼永不傳送到伺服器的方式做準備。這是邁向端對端加密的關鍵一步。",
-    "opaque_migration_recommended_howto": "用 `oxicloud opaque setup` 產生金鑰，儲存到 OXICLOUD_AUTH_OPAQUE_SERVER_SETUP，然後設定 OXICLOUD_AUTH_OPAQUE_MODE=migrate。現有使用者會在下次登入時自動移轉，對他們沒有任何影響。",
+    "opaque_migration_recommended_howto": "用 `enoiko opaque setup` 產生金鑰，儲存到 OXICLOUD_AUTH_OPAQUE_SERVER_SETUP，然後設定 OXICLOUD_AUTH_OPAQUE_MODE=migrate。現有使用者會在下次登入時自動移轉，對他們沒有任何影響。",
     "section_cache": "儲存快取",
     "cache_memory": "記憶體 (moka)",
     "cache_memory_files": "記憶體 (moka) · 檔案快取",
@@ -1645,7 +1645,7 @@
   },
   "profile": {
     "page_title": "個人資料",
-    "back_to_app": "返回 OxiCloud",
+    "back_to_app": "返回 Enoiko",
     "loading": "載入中…",
     "not_authenticated": "未認證",
     "not_authenticated_desc": "請登入以檢視您的個人資料。",
@@ -2084,7 +2084,7 @@
     "change_access": "變更",
     "choose_drive": "使用哪個雲端硬碟？",
     "confirm_other_browser": "此請求是在另一部裝置或瀏覽器上發起的。是我發起的。",
-    "continue_to_app": "繼續前往 OxiCloud",
+    "continue_to_app": "繼續前往 Enoiko",
     "flow_expired": "此請求已過期。請從您的 Nextcloud 用戶端重新開始。",
     "grant_btn": "授予存取權",
     "grant_expired_inline": "此請求已過期。請從您的用戶端重新開始。",
@@ -2221,7 +2221,7 @@
     "not_found_body": "此雲端硬碟不存在或您無權存取。",
     "not_found_title": "找不到雲端硬碟",
     "policies": "規則",
-    "policies_help": "OxiCloud 管理員為此雲端硬碟設定的規則。只有管理員可以變更;您看到的是目前狀態。",
+    "policies_help": "Enoiko 管理員為此雲端硬碟設定的規則。只有管理員可以變更;您看到的是目前狀態。",
     "quota": "配額",
     "rename": "重新命名雲端硬碟",
     "role": {
@@ -2254,7 +2254,7 @@
     "back": "後退"
   },
   "about": {
-    "description": "OxiCloud — 快速、自架的文件儲存和同步伺服器。"
+    "description": "Enoiko — 快速、自架的文件儲存和同步伺服器。"
   },
   "cmdk": {
     "no_results": "沒有符合的命令",
@@ -2285,7 +2285,7 @@
     }
   },
   "sidebar": {
-    "oxicloud_version": "OxiCloud"
+    "oxicloud_version": "Enoiko"
   },
   "error": {
     "not_found": {

@@ -199,7 +199,7 @@ export class SharedWorkerBridge implements MessageBusClient {
 		// defaulted to `info` and would reject them before fan-out.
 		//
 		// Trade-off vs. the earlier `info` default: slightly more
-		// port traffic when no tab wants debug. For OxiCloud's log
+		// port traffic when no tab wants debug. For Enoiko's log
 		// volume this is negligible; a proper `set-log-level`
 		// propagation wire belongs in a follow-up if the trade ever
 		// becomes measurable.

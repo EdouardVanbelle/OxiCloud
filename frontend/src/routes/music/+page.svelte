@@ -52,8 +52,8 @@
 	}
 
 	$effect(() => {
-		window.addEventListener('oxicloud:track-duration', onTrackDuration);
-		return () => window.removeEventListener('oxicloud:track-duration', onTrackDuration);
+		window.addEventListener('enoiko:track-duration', onTrackDuration);
+		return () => window.removeEventListener('enoiko:track-duration', onTrackDuration);
 	});
 
 	function fmtTime(s: number | null | undefined): string {
@@ -374,7 +374,7 @@
 	onMount(loadPlaylists);
 </script>
 
-<svelte:head><title>{t('nav.music', 'Music')} · OxiCloud</title></svelte:head>
+<svelte:head><title>{t('nav.music', 'Music')} · Enoiko</title></svelte:head>
 
 <div class="music-container active">
 	{#if error}

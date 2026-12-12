@@ -234,7 +234,7 @@
 		// the SPA merely hides, and add the hide/show pins to
 		// `AppShell.test.ts` next to the contacts ones. Gate on
 		// `calendars`, NOT `caldav` — that is the sync protocol.
-		// https://github.com/AtalayaLabs/OxiCloud/pull/853
+		// https://github.com/AtalayaLabs/Enoiko/pull/853
 		if (serverConfig.features.trash) {
 			groups.push({
 				label: null,
@@ -698,7 +698,7 @@
 		// source listing updates itself off the message bus, since the
 		// move/copy services publish and `/files` subscribes to its
 		// folder topic (`useFolderTopic`). The favorites drop needs its
-		// `oxicloud:favorite-changed` event only because a star is local
+		// `enoiko:favorite-changed` event only because a star is local
 		// UI state no server event carries.
 		//
 		// Consequence worth knowing: with the message bus disabled, the
@@ -1215,11 +1215,11 @@
 				class="nav-item nav-item--back"
 				href={resolve('/files')}
 				data-testid="appshell-nav-admin-back-link"
-				title={sidebarCollapsed ? t('nav.back_to_app', 'Back to OxiCloud') : undefined}
+				title={sidebarCollapsed ? t('nav.back_to_app', 'Back to Enoiko') : undefined}
 				onclick={() => (sidebarOpen = false)}
 			>
 				<Icon name="arrow-left" />
-				<span>{t('nav.back_to_app', 'Back to OxiCloud')}</span>
+				<span>{t('nav.back_to_app', 'Back to Enoiko')}</span>
 			</a>
 		{/if}
 		<!--
@@ -1277,14 +1277,14 @@
 
 	{#if page.url.pathname.startsWith('/admin') && serverConfig.loaded && serverConfig.version}
 		<!-- Admin context: swap the user's personal-quota widget for
-		     the OxiCloud version. Storage usage of the admin's own
+		     the Enoiko version. Storage usage of the admin's own
 		     account is the least useful signal while auditing the
 		     whole system; build provenance is the most useful. Same
 		     container class + spacing so the sidebar footer footprint
 		     doesn't jump between routes. -->
 		<div class="storage-container storage-container--version">
 			<div class="storage-title">
-				<Icon name="tag" /> <span>{t('sidebar.oxicloud_version', 'OxiCloud')}</span>
+				<Icon name="tag" /> <span>{t('sidebar.oxicloud_version', 'Enoiko')}</span>
 			</div>
 			<div class="storage-version-value">v{serverConfig.version}</div>
 		</div>
@@ -1716,7 +1716,7 @@
 				)}
 				progressLine={t(
 					'admin.opaque_migration_recommended_howto',
-					'Generate a key with `oxicloud opaque setup`, persist it in OXICLOUD_AUTH_OPAQUE_SERVER_SETUP, then set OXICLOUD_AUTH_OPAQUE_MODE=migrate. Existing users move across as they next log in — nothing changes for them.'
+					'Generate a key with `enoiko opaque setup`, persist it in OXICLOUD_AUTH_OPAQUE_SERVER_SETUP, then set OXICLOUD_AUTH_OPAQUE_MODE=migrate. Existing users move across as they next log in — nothing changes for them.'
 				)}
 				role="status"
 				testid="admin-opaque-advisory"
@@ -1739,7 +1739,7 @@
 				)}
 				progressLine={t(
 					'admin.geoip_database_stale_howto',
-					'Run `oxicloud geoip update` — it verifies the download before swapping it in, keeps the previous file as .old, and the running server picks it up within minutes with no restart.'
+					'Run `enoiko geoip update` — it verifies the download before swapping it in, keeps the previous file as .old, and the running server picks it up within minutes with no restart.'
 				)}
 				role="status"
 				testid="admin-geoip-advisory"

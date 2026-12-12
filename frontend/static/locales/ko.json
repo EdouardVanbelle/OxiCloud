@@ -15,52 +15,52 @@
         "cross_browser_continue": "계속하고 로그인",
         "resend_confirmation_title": "받은편지함을 확인하세요",
         "resend_confirmation_body": "로그인 링크가 활성 계정의 것이었다면 새 링크가 방금 전송되었습니다. 받은편지함을 확인하세요.",
-        "return_link": "OxiCloud로 돌아가기"
+        "return_link": "Enoiko로 돌아가기"
       },
       "email": {
         "invitation": {
-          "subject": "{{inviter}}님이 OxiCloud에서 {{kind}}을(를) 공유했습니다",
-          "body": "{{inviter_full}}님이 OxiCloud에서 {{kind}}을(를) 공유했습니다.\n\n아래 링크를 클릭하여 여세요:\n{{link}}\n\n링크는 한 번만 사용 가능하며 {{ttl_hours}}시간 후에 만료됩니다.\n이 초대를 예상하지 못했다면 이 메시지를 무시하셔도 됩니다.\n\n— OxiCloud"
+          "subject": "{{inviter}}님이 Enoiko에서 {{kind}}을(를) 공유했습니다",
+          "body": "{{inviter_full}}님이 Enoiko에서 {{kind}}을(를) 공유했습니다.\n\n아래 링크를 클릭하여 여세요:\n{{link}}\n\n링크는 한 번만 사용 가능하며 {{ttl_hours}}시간 후에 만료됩니다.\n이 초대를 예상하지 못했다면 이 메시지를 무시하셔도 됩니다.\n\n— Enoiko"
         },
         "login": {
-          "subject": "OxiCloud 로그인",
-          "body": "안녕하세요,\n\n아래 링크를 사용하여 OxiCloud에 로그인하세요. 링크는 한 번만 사용 가능하며 {{ttl_minutes}}분 후에 만료됩니다. 요청한 것과 동일한 기기에서 여세요.\n\n{{link}}\n\n이 로그인 링크를 요청하지 않으셨다면 이 메시지를 무시하셔도 됩니다 — 추가 조치가 필요하지 않습니다.\n\n— OxiCloud"
+          "subject": "Enoiko 로그인",
+          "body": "안녕하세요,\n\n아래 링크를 사용하여 Enoiko에 로그인하세요. 링크는 한 번만 사용 가능하며 {{ttl_minutes}}분 후에 만료됩니다. 요청한 것과 동일한 기기에서 여세요.\n\n{{link}}\n\n이 로그인 링크를 요청하지 않으셨다면 이 메시지를 무시하셔도 됩니다 — 추가 조치가 필요하지 않습니다.\n\n— Enoiko"
         },
         "kind_file": "파일",
         "kind_folder": "폴더",
         "english_fallback_divider": "--- 영어 버전은 아래 ---",
         "login_coaching": {
           "oidc": {
-            "subject": "SSO로 OxiCloud에 로그인",
-            "body": "{{username}}님께,\n\n누군가 비밀번호로 귀하의 OxiCloud 계정에 로그인을 시도했지만, 귀하의 계정은 통합 로그인(SSO)에 연결되어 있어 비밀번호가 아닌 ID 공급자를 통해 인증해야 합니다.\n\nOxiCloud를 열고 \"SSO로 로그인\"을 클릭하세요:\n{{login_url}}\n\n로그인을 시도하지 않으셨다면 이 메시지를 무시하셔도 됩니다. 로그인이 이루어지지 않았으며 계정에는 아무 변화가 없습니다.\n\n— OxiCloud"
+            "subject": "SSO로 Enoiko에 로그인",
+            "body": "{{username}}님께,\n\n누군가 비밀번호로 귀하의 Enoiko 계정에 로그인을 시도했지만, 귀하의 계정은 통합 로그인(SSO)에 연결되어 있어 비밀번호가 아닌 ID 공급자를 통해 인증해야 합니다.\n\nEnoiko를 열고 \"SSO로 로그인\"을 클릭하세요:\n{{login_url}}\n\n로그인을 시도하지 않으셨다면 이 메시지를 무시하셔도 됩니다. 로그인이 이루어지지 않았으며 계정에는 아무 변화가 없습니다.\n\n— Enoiko"
           }
         },
         "coaching": {
           "oidc": {
-            "subject": "SSO로 OxiCloud에 로그인",
-            "body": "{{username}}님께,\n\n누군가 귀하의 OxiCloud 계정으로 로그인 링크를 요청했지만, 귀하의 계정은 통합 로그인(SSO)에 연결되어 있어 이메일 링크가 아닌 ID 공급자를 통해 인증해야 합니다.\n\nOxiCloud를 열고 \"SSO로 로그인\"을 클릭하세요:\n{{login_url}}\n\n요청하지 않으셨다면 이 메시지를 무시하셔도 됩니다. 로그인이 이루어지지 않았으며 계정에는 아무 변화가 없습니다.\n\n— OxiCloud"
+            "subject": "SSO로 Enoiko에 로그인",
+            "body": "{{username}}님께,\n\n누군가 귀하의 Enoiko 계정으로 로그인 링크를 요청했지만, 귀하의 계정은 통합 로그인(SSO)에 연결되어 있어 이메일 링크가 아닌 ID 공급자를 통해 인증해야 합니다.\n\nEnoiko를 열고 \"SSO로 로그인\"을 클릭하세요:\n{{login_url}}\n\n요청하지 않으셨다면 이 메시지를 무시하셔도 됩니다. 로그인이 이루어지지 않았으며 계정에는 아무 변화가 없습니다.\n\n— Enoiko"
           },
           "password": {
-            "subject": "비밀번호를 사용하여 OxiCloud에 로그인하세요",
-            "body": "{{username}}님께,\n\n누군가 귀하의 OxiCloud 계정으로 로그인 링크를 요청했지만, 귀하의 계정에는 비밀번호가 설정되어 있으며 이 배포는 비밀번호가 있는 경우 이메일 링크 로그인을 허용하지 않습니다. 비밀번호로 로그인해 주세요.\n\nOxiCloud 열기:\n{{login_url}}\n\n비밀번호가 기억나지 않으시면 로그인 페이지의 \"비밀번호를 잊으셨나요?\" 링크를 사용하세요.\n\n요청하지 않으셨다면 이 메시지를 무시하셔도 됩니다. 로그인이 이루어지지 않았으며 계정에는 아무 변화가 없습니다.\n\n— OxiCloud"
+            "subject": "비밀번호를 사용하여 Enoiko에 로그인하세요",
+            "body": "{{username}}님께,\n\n누군가 귀하의 Enoiko 계정으로 로그인 링크를 요청했지만, 귀하의 계정에는 비밀번호가 설정되어 있으며 이 배포는 비밀번호가 있는 경우 이메일 링크 로그인을 허용하지 않습니다. 비밀번호로 로그인해 주세요.\n\nEnoiko 열기:\n{{login_url}}\n\n비밀번호가 기억나지 않으시면 로그인 페이지의 \"비밀번호를 잊으셨나요?\" 링크를 사용하세요.\n\n요청하지 않으셨다면 이 메시지를 무시하셔도 됩니다. 로그인이 이루어지지 않았으며 계정에는 아무 변화가 없습니다.\n\n— Enoiko"
           },
           "generic": {
-            "subject": "OxiCloud 로그인 링크가 전송되지 않았습니다",
-            "body": "{{username}}님께,\n\n누군가 귀하의 OxiCloud 계정으로 로그인 링크를 요청했지만 전송할 수 없었습니다. OxiCloud를 열고 계정에 설정된 방식으로 로그인하세요.\n\n{{login_url}}\n\n요청하지 않으셨다면 이 메시지를 무시하셔도 됩니다.\n\n— OxiCloud"
+            "subject": "Enoiko 로그인 링크가 전송되지 않았습니다",
+            "body": "{{username}}님께,\n\n누군가 귀하의 Enoiko 계정으로 로그인 링크를 요청했지만 전송할 수 없었습니다. Enoiko를 열고 계정에 설정된 방식으로 로그인하세요.\n\n{{login_url}}\n\n요청하지 않으셨다면 이 메시지를 무시하셔도 됩니다.\n\n— Enoiko"
           }
         }
       }
     },
     "notification": {
       "share": {
-        "subject": "{{inviter}}님이 OxiCloud에서 {{kind}}을(를) 공유했습니다",
-        "body": "{{inviter_full}}님이 OxiCloud에서 {{kind}}을(를) 공유했습니다.\n\n새 공유 항목을 확인하려면 OxiCloud를 여세요:\n{{login_link}}\n\n{{inviter}}님이 추가로 공유한 항목이 있을 수 있습니다 — 로그인하여 공유받은 모든 항목을 확인하세요.\n\n— OxiCloud\n\nOxiCloud 계정이 있고 공유 알림 기본 설정이 켜져 있어 이 메시지를 받았습니다. 프로필에서 끌 수 있습니다(다른 사람이 나에게 공유할 때 이메일로 알림 받기)."
+        "subject": "{{inviter}}님이 Enoiko에서 {{kind}}을(를) 공유했습니다",
+        "body": "{{inviter_full}}님이 Enoiko에서 {{kind}}을(를) 공유했습니다.\n\n새 공유 항목을 확인하려면 Enoiko를 여세요:\n{{login_link}}\n\n{{inviter}}님이 추가로 공유한 항목이 있을 수 있습니다 — 로그인하여 공유받은 모든 항목을 확인하세요.\n\n— Enoiko\n\nEnoiko 계정이 있고 공유 알림 기본 설정이 켜져 있어 이 메시지를 받았습니다. 프로필에서 끌 수 있습니다(다른 사람이 나에게 공유할 때 이메일로 알림 받기)."
       }
     },
     "security": {
       "password_changed": {
-        "subject": "OxiCloud 비밀번호가 변경되었습니다",
-        "body": "안녕하세요,\n\n귀하의 OxiCloud 비밀번호가 방금 {{timestamp}} (UTC)에 IP 주소 {{ip}}에서 변경되었습니다.\n\n본인이 변경한 것이라면 별도의 조치가 필요하지 않습니다 — 이 메시지를 무시하셔도 됩니다.\n\n본인이 변경한 것이 아니라면 즉시 관리자에게 연락하십시오. 누군가 귀하의 계정에 접근했을 수 있습니다.\n\n— OxiCloud"
+        "subject": "Enoiko 비밀번호가 변경되었습니다",
+        "body": "안녕하세요,\n\n귀하의 Enoiko 비밀번호가 방금 {{timestamp}} (UTC)에 IP 주소 {{ip}}에서 변경되었습니다.\n\n본인이 변경한 것이라면 별도의 조치가 필요하지 않습니다 — 이 메시지를 무시하셔도 됩니다.\n\n본인이 변경한 것이 아니라면 즉시 관리자에게 연락하십시오. 누군가 귀하의 계정에 접근했을 수 있습니다.\n\n— Enoiko"
       }
     }
   },
@@ -71,7 +71,7 @@
     "readonly_body": "업로드, 이름 변경, 삭제 및 공유가 일시적으로 거부됩니다. 읽기 및 다운로드는 정상적으로 작동합니다."
   },
   "app": {
-    "title": "OxiCloud",
+    "title": "Enoiko",
     "description": "미니멀리스트 클라우드 스토리지 시스템"
   },
   "nav": {
@@ -90,7 +90,7 @@
     "primary": "기본",
     "toggle": "탐색 메뉴 전환",
     "admin_sections": "관리 섹션",
-    "back_to_app": "OxiCloud로 돌아가기",
+    "back_to_app": "Enoiko로 돌아가기",
     "account": "계정",
     "section_library": "라이브러리",
     "section_sharing": "공유",
@@ -284,7 +284,7 @@
   },
   "user_menu": {
     "appearance": "외관",
-    "about": "OxiCloud 정보",
+    "about": "Enoiko 정보",
     "about_description": "Rust와 Clean Architecture로 구축된 클라우드 스토리지 플랫폼. 빠르고, 안전하고, 프라이빗합니다.",
     "admin_panel": "관리자 패널",
     "profile": "내 프로필",
@@ -952,7 +952,7 @@
   },
   "admin": {
     "page_title": "관리자 패널",
-    "back_to_app": "OxiCloud로 돌아가기",
+    "back_to_app": "Enoiko로 돌아가기",
     "loading": "로딩 중…",
     "access_denied": "접근 거부",
     "access_denied_desc": "관리자 권한이 필요합니다.",
@@ -1113,7 +1113,7 @@
     "smtp_disabled": "비활성화됨 (호스트 미설정)",
     "smtp_enabled": "활성화됨",
     "smtp_enabled_label": "상태",
-    "smtp_intro": "SMTP는 환경 변수(OXICLOUD_SMTP_*)로만 구성됩니다. 아래 값들은 실행 중인 서버에서 읽어옵니다 — 변경하려면 환경을 수정하고 OxiCloud를 다시 시작하세요.",
+    "smtp_intro": "SMTP는 환경 변수(OXICLOUD_SMTP_*)로만 구성됩니다. 아래 값들은 실행 중인 서버에서 읽어옵니다 — 변경하려면 환경을 수정하고 Enoiko를 다시 시작하세요.",
     "smtp_not_configured": "이 서버에는 SMTP가 구성되어 있지 않습니다.",
     "smtp_send_failed": "전송 실패.",
     "smtp_send_test": "테스트 이메일 보내기",
@@ -1566,7 +1566,7 @@
     "storage_write_lock_acquired_at": "시각:",
     "storage_write_lock_expires_at": "자동 해제 시각:",
     "storage_write_lock_release": "잠금 해제",
-    "storage_write_lock_free_hint": "외부 백업(restic, borg, 파일 시스템 스냅샷)이나 백엔드를 직접 읽는 외부 유지보수 전에 활성화하세요. OxiCloud는 사용자 쓰기를 거부하고 자체 백엔드 쓰기 작업도 해제 시점까지 중단합니다.",
+    "storage_write_lock_free_hint": "외부 백업(restic, borg, 파일 시스템 스냅샷)이나 백엔드를 직접 읽는 외부 유지보수 전에 활성화하세요. Enoiko는 사용자 쓰기를 거부하고 자체 백엔드 쓰기 작업도 해제 시점까지 중단합니다.",
     "storage_write_lock_label_label": "사유",
     "storage_write_lock_label_hint": "운영자 전용, 최종 사용자에게 표시되지 않음",
     "storage_write_lock_label_placeholder": "예: 야간 restic NAS 백업",
@@ -1598,12 +1598,12 @@
     "notification_sink_missing_body": "작업 오류 발견 사항을 보낼 곳이 없습니다 — 문제가 생겨도 아무도 알지 못합니다. 하나 이상 설정하세요.",
     "notification_sink_missing_howto": "OXICLOUD_JOBS_NOTIFY_EMAIL_TO(쉼표로 구분된 주소)와 OXICLOUD_SMTP_HOST를 모두 설정하거나, OXICLOUD_WEBHOOK_URL을 설정한 뒤 재시작하세요.",
     "storage_cache_recommended_body": "원격 백엔드를 사용할 때는 로컬 캐시 활성화를 강력히 권장합니다(SSD / NVMe에 캐시 권장).",
-    "oxicloud_version": "OxiCloud 버전",
+    "oxicloud_version": "Enoiko 버전",
     "storage_cache_recommended_title": "로컬 blob 캐시 활성화",
     "storage_cache_recommended_howto": "활성화하려면 OXICLOUD_STORAGE_CACHE_ENABLED=true로 설정하세요.",
     "opaque_migration_recommended_title": "OPAQUE를 migrate 모드로 활성화",
     "opaque_migration_recommended_body": "OPAQUE를 migrate 모드로 활성화하는 것을 강력히 권장합니다. 비밀번호를 서버로 전혀 보내지 않는 방식으로 전환할 준비가 되며, 종단 간 암호화를 향한 핵심 단계입니다.",
-    "opaque_migration_recommended_howto": "`oxicloud opaque setup`으로 키를 생성해 OXICLOUD_AUTH_OPAQUE_SERVER_SETUP에 저장한 뒤 OXICLOUD_AUTH_OPAQUE_MODE=migrate를 설정하세요. 기존 사용자는 다음 로그인 시 자동으로 전환되며 달라지는 점은 없습니다.",
+    "opaque_migration_recommended_howto": "`enoiko opaque setup`으로 키를 생성해 OXICLOUD_AUTH_OPAQUE_SERVER_SETUP에 저장한 뒤 OXICLOUD_AUTH_OPAQUE_MODE=migrate를 설정하세요. 기존 사용자는 다음 로그인 시 자동으로 전환되며 달라지는 점은 없습니다.",
     "section_cache": "스토리지 캐시",
     "cache_memory": "메모리 (moka)",
     "cache_memory_files": "메모리 (moka) · 파일 캐시",
@@ -1665,7 +1665,7 @@
   },
   "profile": {
     "page_title": "프로필",
-    "back_to_app": "OxiCloud로 돌아가기",
+    "back_to_app": "Enoiko로 돌아가기",
     "loading": "로딩 중…",
     "not_authenticated": "인증되지 않음",
     "not_authenticated_desc": "프로필을 보려면 로그인하세요.",
@@ -2084,7 +2084,7 @@
     "change_access": "변경",
     "choose_drive": "어느 드라이브인가요?",
     "confirm_other_browser": "이 요청은 다른 기기나 브라우저에서 시작되었습니다. 제가 시작했습니다.",
-    "continue_to_app": "OxiCloud로 계속",
+    "continue_to_app": "Enoiko로 계속",
     "flow_expired": "이 요청은 만료되었습니다. Nextcloud 클라이언트에서 다시 시작하세요.",
     "grant_btn": "접근 허용",
     "grant_expired_inline": "이 요청은 만료되었습니다. 클라이언트에서 다시 시작하세요.",
@@ -2177,7 +2177,7 @@
     "back": "뒤로"
   },
   "about": {
-    "description": "OxiCloud — 빠르고 셀프 호스팅 가능한 파일 저장 및 동기화 서버입니다."
+    "description": "Enoiko — 빠르고 셀프 호스팅 가능한 파일 저장 및 동기화 서버입니다."
   },
   "cmdk": {
     "no_results": "일치하는 명령이 없습니다",
@@ -2249,7 +2249,7 @@
     "not_found_body": "이 드라이브는 존재하지 않거나 접근 권한이 없습니다.",
     "not_found_title": "드라이브를 찾을 수 없음",
     "policies": "정책",
-    "policies_help": "OxiCloud 관리자가 이 드라이브에 설정한 규칙입니다. 관리자만 변경할 수 있으며, 현재 상태가 표시됩니다.",
+    "policies_help": "Enoiko 관리자가 이 드라이브에 설정한 규칙입니다. 관리자만 변경할 수 있으며, 현재 상태가 표시됩니다.",
     "quota": "할당량",
     "rename": "드라이브 이름 변경",
     "role": {
@@ -2285,7 +2285,7 @@
     }
   },
   "sidebar": {
-    "oxicloud_version": "OxiCloud"
+    "oxicloud_version": "Enoiko"
   },
   "error": {
     "not_found": {

@@ -247,7 +247,7 @@
 
 		// SSO-only auto-redirect: mirror what the server-side /login
 		// middleware does for direct HTTP loads. Full-page navigation
-		// (`window.location`) so we hit the OxiCloud backend fresh — that
+		// (`window.location`) so we hit the Enoiko backend fresh — that
 		// endpoint 307s to the IdP with a fresh state + PKCE challenge.
 		// `goto()` would keep us in the SPA and never leave. Hits the
 		// FIRST configured provider; a multi-provider deployment with

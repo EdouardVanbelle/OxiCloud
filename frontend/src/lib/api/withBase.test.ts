@@ -18,7 +18,7 @@ vi.mock('$lib/auth/dpop-proof', () => ({
 }));
 vi.mock('$lib/api/csrf', () => ({ getCsrfHeaders: () => ({}) }));
 
-vi.mock('$app/paths', () => ({ base: '/oxicloud' }));
+vi.mock('$app/paths', () => ({ base: '/enoiko' }));
 
 import { apiFetch, withBase } from './client';
 import { renamePerson } from './generated/openapi/sdk.gen';
@@ -29,17 +29,15 @@ beforeEach(() => {
 	network.mockResolvedValue(Response.json({}));
 });
 
-describe('withBase under base=/oxicloud', () => {
+describe('withBase under base=/enoiko', () => {
 	it('prefixes root-relative paths', () => {
-		expect(withBase('/api/files/123')).toBe('/oxicloud/api/files/123');
-		expect(withBase('/login?source=session_expired')).toBe(
-			'/oxicloud/login?source=session_expired'
-		);
+		expect(withBase('/api/files/123')).toBe('/enoiko/api/files/123');
+		expect(withBase('/login?source=session_expired')).toBe('/enoiko/login?source=session_expired');
 	});
 
 	it('never double-prefixes', () => {
-		expect(withBase('/oxicloud/api/files/123')).toBe('/oxicloud/api/files/123');
-		expect(withBase('/oxicloud')).toBe('/oxicloud');
+		expect(withBase('/enoiko/api/files/123')).toBe('/enoiko/api/files/123');
+		expect(withBase('/enoiko')).toBe('/enoiko');
 	});
 
 	it('leaves absolute URLs untouched', () => {
@@ -49,32 +47,32 @@ describe('withBase under base=/oxicloud', () => {
 	it('does not treat a lookalike prefix as already prefixed', () => {
 		// `/oxicloudfoo` is a DIFFERENT root-relative path, not the base —
 		// it must still be prefixed.
-		expect(withBase('/oxicloudfoo/api')).toBe('/oxicloud/oxicloudfoo/api');
+		expect(withBase('/oxicloudfoo/api')).toBe('/enoiko/oxicloudfoo/api');
 	});
 });
 
-describe('requests under base=/oxicloud', () => {
+describe('requests under base=/enoiko', () => {
 	it('prefixes endpoint requests and session refresh without doubling the base', async () => {
 		network.mockResolvedValueOnce(new Response(null, { status: 401 }));
-		await apiFetch('/oxicloud/api/people');
+		await apiFetch('/enoiko/api/people');
 		expect(
 			network.mock.calls.map(([input]) =>
 				typeof input === 'string'
 					? input
 					: new URL(input instanceof URL ? input.href : input.url).pathname
 			)
-		).toEqual(['/oxicloud/api/people', '/oxicloud/api/auth/refresh', '/oxicloud/api/people']);
+		).toEqual(['/enoiko/api/people', '/enoiko/api/auth/refresh', '/enoiko/api/people']);
 	});
 	it('prefixes generated SDK operations', async () => {
 		await renamePerson({ path: { id: 'person' }, body: { name: 'Alice' } });
 		const [input, init] = network.mock.calls[0];
-		expect(new Request(input, init).url).toBe(`${location.origin}/oxicloud/api/people/person`);
+		expect(new Request(input, init).url).toBe(`${location.origin}/enoiko/api/people/person`);
 	});
 	it('prefixes static assets once and rejects prefixed API paths', async () => {
 		await fetchAsset('/locales/en.json');
-		expect(network).toHaveBeenLastCalledWith('/oxicloud/locales/en.json', undefined);
-		await fetchAsset('/oxicloud/locales/en.json');
-		expect(network).toHaveBeenLastCalledWith('/oxicloud/locales/en.json', undefined);
-		expect(() => fetchAsset('/oxicloud/api/files')).toThrow('API requests must use');
+		expect(network).toHaveBeenLastCalledWith('/enoiko/locales/en.json', undefined);
+		await fetchAsset('/enoiko/locales/en.json');
+		expect(network).toHaveBeenLastCalledWith('/enoiko/locales/en.json', undefined);
+		expect(() => fetchAsset('/enoiko/api/files')).toThrow('API requests must use');
 	});
 });

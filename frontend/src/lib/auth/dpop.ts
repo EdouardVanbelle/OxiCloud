@@ -24,7 +24,7 @@
  * whole SPA relies on being clean.
  */
 
-const DB_NAME = 'oxicloud-dpop';
+const DB_NAME = 'enoiko-dpop';
 const DB_VERSION = 1;
 const STORE = 'keypair';
 const KEY = 'current';
@@ -115,7 +115,7 @@ export async function ensureKeypair(): Promise<CryptoKeyPair> {
 		return fresh;
 	};
 	if (typeof navigator !== 'undefined' && navigator.locks?.request) {
-		return navigator.locks.request('oxicloud-dpop-keypair', doEnsure);
+		return navigator.locks.request('enoiko-dpop-keypair', doEnsure);
 	}
 	return doEnsure();
 }

@@ -209,7 +209,7 @@
 </div>
 
 <button class="user-menu-item" data-testid="appshell-user-menu-about-item" onclick={onabout}>
-	<Icon name="info-circle" /> <span>{t('user_menu.about', 'About OxiCloud')}</span>
+	<Icon name="info-circle" /> <span>{t('user_menu.about', 'About Enoiko')}</span>
 </button>
 
 <div class="user-menu-divider"></div>

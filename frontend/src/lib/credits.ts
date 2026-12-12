@@ -1,5 +1,5 @@
 /**
- * Third-party assets OxiCloud ships, and the licences that oblige us to say
+ * Third-party assets Enoiko ships, and the licences that oblige us to say
  * so.
  *
  * **This file is the record, not a copy of one.** AGENTS.md requires a
@@ -63,7 +63,7 @@ export const CREDITS: readonly Credit[] = [
 /**
  * Files under `static/vendors/` that are OURS, so no credit is owed.
  *
- * `hash-wasm/` is built from `wasm/oxicloud-hash` in this repository — the
+ * `hash-wasm/` is built from `wasm/enoiko-hash` in this repository — the
  * name misleads, which is exactly why it is written down.
  */
 export const OWN_VENDOR_PATHS: readonly string[] = ['hash-wasm'];

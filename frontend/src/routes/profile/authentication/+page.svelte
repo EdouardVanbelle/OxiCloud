@@ -242,7 +242,7 @@
 			case 'email_mismatch':
 				return t(
 					'profile.sso_link_error_email_mismatch',
-					"The email from your SSO provider doesn't match your OxiCloud account email."
+					"The email from your SSO provider doesn't match your Enoiko account email."
 				);
 			case 'email_not_provided':
 				return t(
@@ -252,7 +252,7 @@
 			case 'already_linked_elsewhere':
 				return t(
 					'profile.sso_link_error_already_linked_elsewhere',
-					'This SSO identity is already linked to a different OxiCloud account.'
+					'This SSO identity is already linked to a different Enoiko account.'
 				);
 			case 'already_linked':
 				return t(
@@ -322,7 +322,7 @@
 	}
 </script>
 
-<svelte:head><title>{t('nav.profile', 'Profile')} · OxiCloud</title></svelte:head>
+<svelte:head><title>{t('nav.profile', 'Profile')} · Enoiko</title></svelte:head>
 
 <ContentSection title={t('profile.section_authentication', 'Authentication')}>
 	{#if mandatoryMode}

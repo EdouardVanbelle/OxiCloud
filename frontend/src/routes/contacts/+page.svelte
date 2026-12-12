@@ -456,7 +456,7 @@
 	});
 </script>
 
-<svelte:head><title>{t('nav.contacts', 'Contacts')} · OxiCloud</title></svelte:head>
+<svelte:head><title>{t('nav.contacts', 'Contacts')} · Enoiko</title></svelte:head>
 
 <div class="contacts" class:contacts--detail={mobileDetail}>
 	<div class="page-sticky-header">
@@ -620,7 +620,7 @@
 							: mode === 'directory'
 								? t(
 										'contacts.no_directory_hint',
-										'Internal users of this OxiCloud instance appear here.'
+										'Internal users of this Enoiko instance appear here.'
 									)
 								: t('contacts.no_contacts_hint', 'Contacts synced through CardDAV appear here.')}
 					/>

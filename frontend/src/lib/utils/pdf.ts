@@ -3,7 +3,7 @@
  *
  * `navigator.pdfViewerEnabled` is the spec'd signal for "a PDF in an
  * `<iframe>`/`<embed>`/`<object>` will render here". It is NOT a guess about
- * the platform: measured on the same OxiCloud build, it reports `true` in
+ * the platform: measured on the same Enoiko build, it reports `true` in
  * desktop Chrome and `false` in Chrome on Android, which is exactly the split
  * behind issue #780 — the PDF preview worked on the desktop and showed a
  * broken-document icon on the phone.

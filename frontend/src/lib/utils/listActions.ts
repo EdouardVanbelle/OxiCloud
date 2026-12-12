@@ -46,7 +46,7 @@ export function parentFolderIdOf(item: Item): string | null {
  */
 export type RowFlagsChange = { id: string; is_favorite?: boolean; is_shared?: boolean };
 
-const ROW_FLAGS_CHANGED = 'oxicloud:row-flags-changed';
+const ROW_FLAGS_CHANGED = 'enoiko:row-flags-changed';
 
 /**
  * Announce that an item's `is_favorite` / `is_shared` changed, for every other

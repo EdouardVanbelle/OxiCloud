@@ -102,7 +102,7 @@ export async function changePassword(currentPw: string, newPw: string): Promise<
 	// null intermediate. `opaque_migrated_at` stays intact, admin
 	// dashboards don't see a spurious "unmigrated" blip. Non-fatal
 	// on failure — silent-migration on next legacy login (post
-	// `oxicloud-cli opaque reset` recovery) is the fallback.
+	// `enoiko-cli opaque reset` recovery) is the fallback.
 	//
 	// Dynamic import keeps the ~200 KiB `@serenity-kit/opaque` WASM
 	// bundle out of the profile route's initial chunk — the module

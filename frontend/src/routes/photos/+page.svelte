@@ -601,7 +601,7 @@
 	const MODES: GroupMode[] = ['day', 'month', 'year'];
 </script>
 
-<svelte:head><title>{t('nav.photos', 'Photos')} · OxiCloud</title></svelte:head>
+<svelte:head><title>{t('nav.photos', 'Photos')} · Enoiko</title></svelte:head>
 
 <div class="page-sticky-header">
 	<div class="actions-bar">

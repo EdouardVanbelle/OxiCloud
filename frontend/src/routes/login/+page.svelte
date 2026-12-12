@@ -543,7 +543,7 @@
 		// take effect on the UI without a rebuild. Without this check
 		// a short password used to land in the FE as a generic error
 		// AFTER the server had already claimed system-initialization
-		// (see AtalayaLabs/OxiCloud#677). The server rollback fixes
+		// (see AtalayaLabs/Enoiko#677). The server rollback fixes
 		// the lock-out; this check makes the failure feedback instant.
 		const minLen = serverConfig.auth.min_password_length;
 		if (setupPassword.length < minLen) {
@@ -764,7 +764,7 @@
 </script>
 
 <svelte:head>
-	<title>{t('app.title', 'OxiCloud')}</title>
+	<title>{t('app.title', 'Enoiko')}</title>
 </svelte:head>
 
 {#if willRedirect}

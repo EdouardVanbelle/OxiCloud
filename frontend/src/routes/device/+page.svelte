@@ -145,7 +145,7 @@
 	});
 </script>
 
-<svelte:head><title>{t('device.title', 'Device verification')} · OxiCloud</title></svelte:head>
+<svelte:head><title>{t('device.title', 'Device verification')} · Enoiko</title></svelte:head>
 
 <main class="device">
 	<div class="device__card">

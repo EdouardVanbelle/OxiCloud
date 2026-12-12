@@ -6,7 +6,7 @@
 	let aboutOpen = $state(false);
 </script>
 
-<svelte:head><title>{t('nav.account', 'Account')} · OxiCloud</title></svelte:head>
+<svelte:head><title>{t('nav.account', 'Account')} · Enoiko</title></svelte:head>
 
 <div class="account-page">
 	<h1 class="page-title">{t('nav.account', 'Account')}</h1>

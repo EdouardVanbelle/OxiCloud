@@ -21,7 +21,7 @@
 	 */
 </script>
 
-<svelte:head><title>{t('music.player', 'Player')} · OxiCloud</title></svelte:head>
+<svelte:head><title>{t('music.player', 'Player')} · Enoiko</title></svelte:head>
 
 <div class="player-page">
 	<header class="player-page__header">

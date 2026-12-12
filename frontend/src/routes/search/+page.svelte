@@ -560,7 +560,7 @@
 	// still owns the list area because it prevents the default first.
 </script>
 
-<svelte:head><title>{t('search.title', 'Search')} · OxiCloud</title></svelte:head>
+<svelte:head><title>{t('search.title', 'Search')} · Enoiko</title></svelte:head>
 
 {#if !query}
 	<EmptyState title={t('search.prompt', 'Type a query in the search bar above.')} />

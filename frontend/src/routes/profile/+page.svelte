@@ -204,7 +204,7 @@
 	});
 </script>
 
-<svelte:head><title>{t('nav.profile', 'Profile')} · OxiCloud</title></svelte:head>
+<svelte:head><title>{t('nav.profile', 'Profile')} · Enoiko</title></svelte:head>
 
 <ContentSection title={t('profile.section_account', 'Account')}>
 	{#if session.user}

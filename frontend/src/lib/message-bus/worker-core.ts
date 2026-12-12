@@ -883,7 +883,7 @@ export class WorkerCore {
 		}
 		// Multi-port: structured clone per port. `postMessage` consumes
 		// the transferable list on the first send, so N-port fan-out
-		// has to copy. OxiCloud's Yjs frames are 20–200 B — the cost
+		// has to copy. Enoiko's Yjs frames are 20–200 B — the cost
 		// is negligible.
 		for (const port of set) {
 			this.#send(port, { kind: 'binary', fileId, bytes: bytes.slice(0) });

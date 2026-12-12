@@ -46,7 +46,7 @@
 
 	/** Theme-aware syntax highlight style.
 	 *
-	 *  Every `color` reads from OxiCloud's design-system tokens
+	 *  Every `color` reads from Enoiko's design-system tokens
 	 *  defined in `lib/styles/base/variables.css` (`--syntax-*`).
 	 *  Those tokens are `light-dark(...)` values, so the editor's
 	 *  colours flip automatically with the surrounding

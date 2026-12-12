@@ -1,4 +1,4 @@
-# OxiCloud — a private, self-hosted file store. Nothing here is meant to be
+# Enoiko — a private, self-hosted file store. Nothing here is meant to be
 # indexed, so this is a blanket disallow rather than a path list.
 #
 # Blanket for two reasons:
@@ -14,7 +14,7 @@
 # This is only half the control, and the weaker half: `Disallow` asks polite
 # crawlers not to FETCH, but a URL linked from somewhere else can still be
 # listed from that link alone. The response header `X-Robots-Tag: noindex,
-# nofollow` is what prevents INDEXING even when a page is fetched; OxiCloud
+# nofollow` is what prevents INDEXING even when a page is fetched; Enoiko
 # sends it on every web response by default (see
 # `src/interfaces/web/mod.rs::create_web_routes`).
 #
@@ -23,7 +23,7 @@
 # human is unaffected by anything in this file.
 #
 # Operators who DO want something indexed (a public landing page in front of
-# an OxiCloud instance, say) should override this file and the header at their
+# an Enoiko instance, say) should override this file and the header at their
 # reverse proxy rather than editing it here.
 
 User-agent: *

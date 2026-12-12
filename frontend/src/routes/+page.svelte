@@ -34,4 +34,4 @@
 	OIDC callback overlay use, so the whole boot is now one unbroken
 	screen. The label names what is being waited on rather than the widget.
 -->
-<AppSplash label="Loading OxiCloud" />
+<AppSplash label="Loading Enoiko" />

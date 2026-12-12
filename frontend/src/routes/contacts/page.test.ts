@@ -38,7 +38,7 @@ const book: AddressBook = {
 const systemBook: AddressBook = {
 	...book,
 	id: 'system',
-	name: 'OxiCloud Users',
+	name: 'Enoiko Users',
 	owner_id: 'system',
 	is_readonly: true,
 	is_system: true
@@ -48,7 +48,7 @@ function contact(overrides: Partial<Contact> = {}): Contact {
 	return {
 		id: 'c1',
 		address_book_id: book.id,
-		uid: 'c1@oxicloud',
+		uid: 'c1@enoiko',
 		full_name: 'Ada Lovelace',
 		first_name: 'Ada',
 		last_name: 'Lovelace',
@@ -112,9 +112,9 @@ it('separates the system directory from the real address books', async () => {
 	await waitFor(() => expect(listContacts).toHaveBeenCalled());
 
 	const picker = screen.getByTestId('contacts-book-select');
-	expect(within(picker).queryByText('OxiCloud Users')).toBeNull();
+	expect(within(picker).queryByText('Enoiko Users')).toBeNull();
 	await fireEvent.click(picker);
-	expect(screen.queryByRole('option', { name: /OxiCloud Users/ })).toBeNull();
+	expect(screen.queryByRole('option', { name: /Enoiko Users/ })).toBeNull();
 	expect(screen.getByRole('option', { name: /Team/ })).toBeTruthy();
 	expect((screen.getByTestId('contacts-new') as HTMLButtonElement).disabled).toBe(false);
 
@@ -156,7 +156,7 @@ it('searches server-side after the debounce', async () => {
 it('creates a new contact and selects it', async () => {
 	const created = contact({
 		id: 'c2',
-		uid: 'c2@oxicloud',
+		uid: 'c2@enoiko',
 		full_name: 'Grace Hopper',
 		first_name: 'Grace',
 		last_name: 'Hopper',
@@ -218,7 +218,7 @@ it('edits a contact and swaps the updated row into the list', async () => {
 it('opens a clicked contact read-only until Edit is selected', async () => {
 	m(listContacts).mockResolvedValue([
 		contact(),
-		contact({ id: 'c2', uid: 'c2@oxicloud', full_name: 'Grace Hopper', first_name: 'Grace' })
+		contact({ id: 'c2', uid: 'c2@enoiko', full_name: 'Grace Hopper', first_name: 'Grace' })
 	]);
 	render(ContactsPage);
 

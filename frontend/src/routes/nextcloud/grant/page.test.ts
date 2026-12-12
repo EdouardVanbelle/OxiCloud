@@ -53,7 +53,7 @@ const SHARED = { id: 'shared-uuid', name: 'Team', is_home: false };
 function options(patch: Record<string, unknown> = {}) {
 	return {
 		drives: [HOME, SHARED],
-		suggested_scopes: 'oxicloud:files:rw,oxicloud:sharing:ro',
+		suggested_scopes: 'enoiko:files:rw,enoiko:sharing:ro',
 		client_name: 'Nextcloud desktop (macOS)',
 		client_user_agent: 'mirall/35.0.3',
 		browser_matches: true,
@@ -69,13 +69,13 @@ beforeEach(() => {
 		...serverConfig.auth,
 		credential_scopes: {
 			app_password: [
-				{ area: 'files', max_access: 'rw', token: 'oxicloud:files:rw' },
-				{ area: 'sharing', max_access: 'ro', token: 'oxicloud:sharing:ro' }
+				{ area: 'files', max_access: 'rw', token: 'enoiko:files:rw' },
+				{ area: 'sharing', max_access: 'ro', token: 'enoiko:sharing:ro' }
 			]
 		}
 	};
 	pendingFlowOptions.mockResolvedValue(options());
-	grantPendingFlow.mockResolvedValue({ login_name: 'admin', scopes: 'oxicloud:files:rw' });
+	grantPendingFlow.mockResolvedValue({ login_name: 'admin', scopes: 'enoiko:files:rw' });
 	denyPendingFlow.mockResolvedValue(undefined);
 });
 

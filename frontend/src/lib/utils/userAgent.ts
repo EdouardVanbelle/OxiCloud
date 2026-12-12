@@ -3,7 +3,7 @@
  * "Chrome on Mac" for admin/session UIs. Not a general-purpose UA
  * parser — pragmatic regex-based buckets covering the browsers +
  * operating systems that make up ~99% of real-world traffic, plus the
- * OxiCloud-specific device-auth prefix.
+ * Enoiko-specific device-auth prefix.
  *
  * Order of detection matters:
  *   * Edge / Opera / Firefox before Chrome (they all include `Chrome/…`)

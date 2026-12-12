@@ -13,7 +13,7 @@
 	{#if isNotFound}
 		<!--
 			The cloud is the SAME path as `routes/device/+page.svelte` — the
-			product's own mark, so this reads as OxiCloud rather than as a
+			product's own mark, so this reads as Enoiko rather than as a
 			mascot drawn for the occasion. Replaces the three-div
 			border-radius cloud of the mockup: one path is fewer elements,
 			scales without the circles drifting apart, and stays identical to

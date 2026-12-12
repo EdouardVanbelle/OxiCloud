@@ -175,7 +175,7 @@ export function parseScopes(raw: string | null | undefined): ParsedScope[] {
 		let area: string | undefined;
 		let access: ScopeAccessDto = 'rw';
 
-		if (parts.length === 3 && parts[0] === 'oxicloud') {
+		if (parts.length === 3 && parts[0] === 'enoiko') {
 			area = parts[1];
 			access = parts[2] === 'ro' ? 'ro' : 'rw';
 		} else if (parts.length === 1 && legacy[parts[0]]) {
@@ -202,7 +202,7 @@ export function parseScopes(raw: string | null | undefined): ParsedScope[] {
 
 /** Build a scope string the server will accept. */
 export function toScopeString(scopes: ParsedScope[]): string {
-	return scopes.map(({ area, access }) => `oxicloud:${area}:${access}`).join(',');
+	return scopes.map(({ area, access }) => `enoiko:${area}:${access}`).join(',');
 }
 
 /** Areas sharing one access level, for a compact summary. */
