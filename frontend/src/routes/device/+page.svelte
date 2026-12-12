@@ -153,9 +153,9 @@
 	<div class="device__card">
 		<div class="auth-logo">
 			<div class="auth-logo-icon">
-				<BrandGlyph />
+				<BrandGlyph disc />
 			</div>
-			<div class="auth-logo-text"><Wordmark /></div>
+			<div class="auth-logo-text"><Wordmark height="3.8rem" /></div>
 		</div>
 		<h1>{t('device.title', 'Device verification')}</h1>
 

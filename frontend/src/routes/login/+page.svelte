@@ -812,9 +812,9 @@
 		<div class="auth-panel">
 			<div class="auth-logo">
 				<div class="auth-logo-icon">
-					<BrandGlyph />
+					<BrandGlyph disc />
 				</div>
-				<div class="auth-logo-text"><Wordmark /></div>
+				<div class="auth-logo-text"><Wordmark height="3.8rem" /></div>
 			</div>
 
 			<!-- Form paints immediately alongside the logo — the onMount

@@ -56,27 +56,32 @@
 }
 
 .auth-logo-icon {
-    width: 52px;
-    height: 52px;
-    background: var(--color-accent-gradient);
-    border-radius: 14px;
+    /* No gradient tile, no radius, no glow. Those framed the OLD mark, a
+       white silhouette that needed a coloured ground; this mark brings its
+       own disc. Same change as the sidebar's `.logo`. */
+    width: 56px;
+    height: 56px;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-right: var(--space-3);
-    /* Tighter glow (negative spread) reads more premium than a wide halo. */
-    box-shadow: 0 4px 14px -4px var(--color-accent-shadow);
 }
 
 .auth-logo-icon svg {
-    width: 30px;
-    height: 30px;
-    fill: var(--color-on-accent);
+    /* Fills the box now that nothing frames it. No `fill` override: the
+       mark carries its own colours, and forcing one flattens it. */
+    width: 100%;
+    height: 100%;
 }
 
 .auth-logo-text {
-    font-size: var(--text-2xl);
-    font-weight: var(--weight-bold);
+    /* Holds the wordmark SVG, not type: `font-size` and `font-weight` stopped
+       meaning anything when the name became a drawing. `color` stays — the
+       letters are `currentColor`. `min-width: 0` lets it shrink on a narrow
+       viewport instead of pushing the lockup past the card's edge. */
+    display: flex;
+    align-items: center;
+    min-width: 0;
     color: var(--color-text);
 }
 
@@ -622,12 +627,6 @@
    ============================================================ */
 
 /* — Brand wordmark: the ownable "Oxi" accent lockup (DESIGN-SYSTEM §3) — */
-.brand-oxi {
-    background: var(--color-accent-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
 
 /* — CTA hierarchy: exactly one primary per screen. The secondary action
      (magic-link, etc.) is a quiet tinted/ghost button, never a 2nd gradient. — */

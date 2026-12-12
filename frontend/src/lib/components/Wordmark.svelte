@@ -38,7 +38,7 @@
 		class?: string;
 	}
 
-	let { height = '1.75rem', class: className = '' }: Props = $props();
+	let { height = '3.8rem', class: className = '' }: Props = $props();
 </script>
 
 <!-- `role="img"` + the label, because the outlines carry no text node: a
