@@ -82,7 +82,7 @@ jobs:
         # Single cargo invocation: load_seed_bin is an empty marker feature
         # that gates the load-seed bin without changing oxicloud's dep
         # graph, so cargo compiles oxicloud exactly once.
-        run: cargo build --release --features load_seed_bin --bin oxicloud --bin load-seed
+        run: cargo build --release --features load_seed_bin --bin enoiko --bin load-seed
 
       - name: Run full load suite
         id: load

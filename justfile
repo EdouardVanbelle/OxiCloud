@@ -3,7 +3,7 @@ default:
 
 # Dev build. Carries `--features dev` (= plugins + dev_tools + test_utils, see
 # Cargo.toml) so the binary it produces is the one the e2e suite can reuse:
-# `playwright.coverage.config.ts` boots `target/debug/oxicloud` when it is
+# `playwright.coverage.config.ts` boots `target/debug/enoiko` when it is
 # fresh AND plugins-linked, and otherwise falls back to
 # `cargo run --features dev` — a 5-minute rebuild on every
 # e2e run. One flag here spends ~0 extra seconds (you were going to pay the
@@ -14,7 +14,7 @@ default:
 # feature they must still switch on with OXICLOUD_ENABLE_PLUGINS=true. The
 # flag belongs on the dev entry point, not in the crate's default.
 #
-# ⚠ Every recipe that WRITES `target/debug/oxicloud` carries the same flag —
+# ⚠ Every recipe that WRITES `target/debug/enoiko` carries the same flag —
 # `run`, `run-debug`, `dev`, `test-caldav` — and that is the whole point.
 # Cargo caches dependency units per feature set, so both sets coexist and
 # switching is a one-time cost, not a rebuild each way. The binary PATH is
@@ -33,7 +33,7 @@ default:
 # what made every `just fe-*` recipe (which runs the generators) rebuild
 # Rust after a `just build`.
 build:
-    cargo build --features dev --bin oxicloud
+    cargo build --features dev --bin enoiko
 
 release:
     # Build the SvelteKit SPA into static-dist/ (build.rs no longer bundles),
@@ -377,11 +377,11 @@ check-migrations base='main':
 
 
 wasm-check:
-    cd wasm/oxicloud-hash; cargo fmt --all
-    cd wasm/oxicloud-hash; cargo clippy --all-features --release -- -D warnings
+    cd wasm/enoiko-hash; cargo fmt --all
+    cd wasm/enoiko-hash; cargo clippy --all-features --release -- -D warnings
 
 wasm-test:
-    cd wasm/oxicloud-hash; cargo test --release
+    cd wasm/enoiko-hash; cargo test --release
 
 # Run the host plugin-runtime tests (compiles the Extism/wasmtime runtime).
 # Every test with "plugin" in its path — the `plugins::` module plus the
@@ -390,7 +390,7 @@ wasm-test:
 test-plugins:
     cargo test --features dev {{test_targets}} plugin
 
-# Rebuild the committed plugin .wasm fixtures from wasm/oxicloud-plugin-hello/.
+# Rebuild the committed plugin .wasm fixtures from wasm/enoiko-plugin-hello/.
 # Requires the wasm32 target (devenv provides it; else `rustup target add
 # wasm32-unknown-unknown`). Commit the regenerated files; CI fails on drift.
 plugin-build:
@@ -403,8 +403,8 @@ plugin-example-zip:
 
 # fmt + clippy the example plugin crate (standalone workspace, wasm32 target).
 plugin-check:
-    cd wasm/oxicloud-plugin-hello; cargo fmt --all
-    cd wasm/oxicloud-plugin-hello; cargo clippy --target wasm32-unknown-unknown --release -- -D warnings
+    cd wasm/enoiko-plugin-hello; cargo fmt --all
+    cd wasm/enoiko-plugin-hello; cargo clippy --target wasm32-unknown-unknown --release -- -D warnings
 
 # audit security (condition: cargo install cargo-audit)
 audit:
@@ -801,7 +801,7 @@ test-caldav:
         echo "XXX python3 not found — skipping CalDAV client-driven tests"
         exit 0
     fi
-    cargo build --features dev --bin oxicloud
+    cargo build --features dev --bin enoiko
     ./tests/caldav/run-pycaldav.sh
 
 # Sync-convergence suite: the real Nextcloud desktop sync engine
@@ -810,7 +810,7 @@ test-caldav:
 # local and server trees must end byte-identical. Same fresh-binary rule
 # as test-caldav. Extra args go to pytest, e.g. `just test-nextcloudcmd -k churn`.
 test-nextcloudcmd *ARGS:
-    cargo build --features dev --bin oxicloud
+    cargo build --features dev --bin enoiko
     ./tests/nextcloudcmd/run.sh {{ARGS}}
 
 # Manual, human-run: launches OxiCloud with OIDC as the ONLY login method

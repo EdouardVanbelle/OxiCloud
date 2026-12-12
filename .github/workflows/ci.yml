@@ -833,14 +833,14 @@ jobs:
       # `--profile ci` (Cargo.toml): `release` without LTO and with 16
       # codegen units — same code and opt-level, far less build time. The
       # artifact keeps its name and single-file layout, so consumers still
-      # download it to `target/release/oxicloud` and run with
+      # download it to `target/release/enoiko` and run with
       # `BUILD_TARGET=release`.
       - run: cargo build --profile ci --features plugins
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'pull_request'
         with:
           name: oxicloud-release
-          path: target/ci/oxicloud
+          path: target/ci/enoiko
           retention-days: 1
 
   api-test:
@@ -868,7 +868,7 @@ jobs:
           path: target/release/
 
       - name: Set execute bit on pre-built binary
-        run: chmod +x target/release/oxicloud
+        run: chmod +x target/release/enoiko
 
       - name: Install Hurl, b3sum, and xq
         env:
@@ -1040,7 +1040,7 @@ jobs:
           path: target/release/
 
       - name: Set execute bit on pre-built binary
-        run: chmod +x target/release/oxicloud
+        run: chmod +x target/release/enoiko
 
       - name: Install litmus and jq
         run: sudo apt-get update -q && sudo apt-get install -y litmus jq
@@ -1084,7 +1084,7 @@ jobs:
           path: target/release/
 
       - name: Set execute bit on pre-built binary
-        run: chmod +x target/release/oxicloud
+        run: chmod +x target/release/enoiko
 
       - name: Install jq + python3 venv
         # jq for the /api/setup + /api/auth/login parsing inside
@@ -1133,7 +1133,7 @@ jobs:
           path: target/release/
 
       - name: Set execute bit on pre-built binary
-        run: chmod +x target/release/oxicloud
+        run: chmod +x target/release/enoiko
 
       - name: Install jq + python3 venv
         run: sudo apt-get update -q && sudo apt-get install -y jq python3 python3-venv
@@ -1187,7 +1187,7 @@ jobs:
           path: target/release/
 
       - name: Set execute bit on pre-built binary
-        run: chmod +x target/release/oxicloud
+        run: chmod +x target/release/enoiko
 
       - uses: actions/setup-node@v4
         with:

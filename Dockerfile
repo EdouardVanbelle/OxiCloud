@@ -44,8 +44,8 @@ COPY build.rs ./
 RUN mkdir -p src/bin && \
     echo 'fn main() { println!("Dummy build for caching dependencies"); }' > src/main.rs && \
     echo 'fn main() {}' > src/bin/opaque-hurl-helper.rs && \
-    cargo build --release --bin oxicloud && \
-    rm -rf src static-dist target/release/deps/oxicloud* target/release/build/oxicloud-*
+    cargo build --release --bin enoiko && \
+    rm -rf src static-dist target/release/deps/enoiko* target/release/build/enoiko-*
 
 # ─── Stage 3: Build the application ──────────────────────────────────────────
 FROM base AS builder
@@ -63,9 +63,9 @@ COPY migrations migrations
 COPY templates templates
 COPY resources/themes resources/themes
 # Build with all optimizations (DATABASE_URL only needed at compile-time for sqlx)
-ARG DATABASE_URL="postgres://postgres:postgres@localhost/oxicloud"
+ARG DATABASE_URL="postgres://postgres:postgres@localhost/enoiko"
 # Git metadata pipe-through. build.rs reads these env vars to stamp
-# GIT_HASH / GIT_BRANCH into the binary (consumed by `oxicloud
+# GIT_HASH / GIT_BRANCH into the binary (consumed by `enoiko
 # --version`). Without this pipe-through Docker builds always fall
 # back to "unknown" — there's no .git/ in the build context, and the
 # workflow's GitHub Actions env (GITHUB_SHA / GITHUB_REF_NAME /
@@ -94,7 +94,7 @@ RUN DATABASE_URL="${DATABASE_URL}" \
     GITHUB_REF_NAME="${GITHUB_REF_NAME}" \
     GITHUB_HEAD_REF="${GITHUB_HEAD_REF}" \
     OXICLOUD_VERSION="${OXICLOUD_VERSION}" \
-    cargo build --release --bin oxicloud
+    cargo build --release --bin enoiko
 # The SPA is built by the Vite frontend stage; bring it in for the runtime copy
 # below (build.rs has no asset pipeline — it only injects git metadata).
 COPY --from=frontend /static-dist ./static-dist
@@ -119,7 +119,7 @@ COPY migrations migrations
 COPY templates templates
 COPY resources/themes resources/themes
 COPY --from=frontend /static-dist ./static-dist
-ARG DATABASE_URL="postgres://postgres:postgres@localhost/oxicloud"
+ARG DATABASE_URL="postgres://postgres:postgres@localhost/enoiko"
 ARG TARGETARCH
 # Git metadata pipe-through (see builder stage above for why this
 # matters and what callers must pass).
@@ -131,7 +131,7 @@ ARG GITHUB_HEAD_REF=""
 ARG OXICLOUD_VERSION=""
 RUN --mount=type=cache,id=cargo-registry,target=/usr/local/cargo/registry,sharing=shared \
     --mount=type=cache,id=cargo-git,target=/usr/local/cargo/git,sharing=shared \
-    --mount=type=cache,id=oxicloud-target-${TARGETARCH},target=/app/target,sharing=locked \
+    --mount=type=cache,id=enoiko-target-${TARGETARCH},target=/app/target,sharing=locked \
     DATABASE_URL="${DATABASE_URL}" \
     GITHUB_SHA="${GITHUB_SHA}" \
     GITHUB_REF_NAME="${GITHUB_REF_NAME}" \
@@ -139,7 +139,7 @@ RUN --mount=type=cache,id=cargo-registry,target=/usr/local/cargo/registry,sharin
     OXICLOUD_VERSION="${OXICLOUD_VERSION}" \
     cargo build --release && \
     mkdir -p /app/bin && \
-    cp target/release/oxicloud /app/bin/oxicloud
+    cp target/release/enoiko /app/bin/enoiko
 
 # ─── Stage 3c: Select the builder & normalise the binary path ─────────────────
 # FROM expands the global ${BUILDER} arg to alias the chosen builder stage
@@ -149,14 +149,14 @@ RUN --mount=type=cache,id=cargo-registry,target=/usr/local/cargo/registry,sharin
 # builder ran. `static-dist` already lives at /app/static-dist in both
 # builders, so it needs no normalisation.
 #
-# Single `oxicloud` binary since v0.9.0 — the operator toolbox
+# Single `enoiko` binary since v0.9.0 — the operator toolbox
 # (`opaque setup`, `migrate nfc-filenames`, …) now lives under
-# `oxicloud <subcommand>` rather than in standalone `oxicloud-cli` /
+# `enoiko <subcommand>` rather than in standalone `enoiko-cli` /
 # `migrate-nfc-filenames` bins. See docs/plan/bundled-binary.md § 1b.
 FROM ${BUILDER} AS app
 ARG BIN_DIR
 RUN mkdir -p /app/release && \
-    cp "${BIN_DIR}/oxicloud" /app/release/
+    cp "${BIN_DIR}/enoiko" /app/release/
 
 # ─── Stage 4: Minimal runtime image ──────────────────────────────────────────
 FROM alpine:3.24.0
@@ -173,12 +173,12 @@ ARG OXICLOUD_VERSION=""
 # OCI image metadata. `org.opencontainers.image.version` is what
 # `docker inspect` and registry UIs (GHCR, Docker Hub) read to
 # display the image's version; matches the string the binary
-# self-reports via `oxicloud --version` and the value stamped into
+# self-reports via `enoiko --version` and the value stamped into
 # the OpenAPI / AsyncAPI spec `info.version` fields.
-LABEL org.opencontainers.image.title="OxiCloud" \
+LABEL org.opencontainers.image.title="Enoiko" \
       org.opencontainers.image.description="Ultra-fast, secure & lightweight self-hosted cloud storage built in Rust" \
-      org.opencontainers.image.url="https://github.com/DioCrafts/OxiCloud" \
-      org.opencontainers.image.source="https://github.com/DioCrafts/OxiCloud" \
+      org.opencontainers.image.url="https://github.com/enoiko/enoiko" \
+      org.opencontainers.image.source="https://github.com/enoiko/enoiko" \
       org.opencontainers.image.vendor="DioCrafts" \
       org.opencontainers.image.version="${OXICLOUD_VERSION}" \
       org.opencontainers.image.licenses="MIT"
@@ -190,31 +190,31 @@ LABEL org.opencontainers.image.title="OxiCloud" \
 # No libpq: the pure-Rust sqlx postgres driver never links it.
 RUN apk --no-cache upgrade && \
     apk add --no-cache libgcc ca-certificates tzdata su-exec ffmpeg && \
-    addgroup -g 1001 -S oxicloud && \
-    adduser -u 1001 -S oxicloud -G oxicloud
+    addgroup -g 1001 -S enoiko && \
+    adduser -u 1001 -S enoiko -G enoiko
 
 # Copy the compiled binary and entrypoint (--chmod avoids extra RUN chmod layers).
 #
-# Single `oxicloud` binary — since v0.9.0 the operator toolbox lives
-# under `oxicloud <subcommand>` rather than as standalone helper bins:
+# Single `enoiko` binary — since v0.9.0 the operator toolbox lives
+# under `enoiko <subcommand>` rather than as standalone helper bins:
 #
-#   docker run --rm <image> oxicloud opaque setup           # print OPAQUE ServerSetup
-#   docker exec <container> oxicloud migrate nfc-filenames --dry-run
+#   docker run --rm <image> enoiko opaque setup           # print OPAQUE ServerSetup
+#   docker exec <container> enoiko migrate nfc-filenames --dry-run
 #     # NFC-normalize storage.files.name (pre-June-2026 dbs; safe on new installs)
 #
-# Bare `oxicloud` (Docker CMD default) still starts the server — backwards
+# Bare `enoiko` (Docker CMD default) still starts the server — backwards
 # compat preserved. See docs/plan/bundled-binary.md § 1b.
-COPY --from=app --chmod=755 /app/release/oxicloud /usr/local/bin/
+COPY --from=app --chmod=755 /app/release/enoiko /usr/local/bin/
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN sed -i 's/\r//' /usr/local/bin/entrypoint.sh && \
     chmod 755 /usr/local/bin/entrypoint.sh
 
 # Copy the built SPA (produced by the Vite frontend stage)
-COPY --from=app --chown=oxicloud:oxicloud /app/static-dist /app/static
+COPY --from=app --chown=oxicloud:enoiko /app/static-dist /app/static
 # Themes remain operator-editable files, independent of the binary.
-COPY --from=app --chown=oxicloud:oxicloud /app/resources/themes /app/resources/themes
+COPY --from=app --chown=oxicloud:enoiko /app/resources/themes /app/resources/themes
 # Create storage directory with proper permissions
-RUN mkdir -p /app/storage && chown -R oxicloud:oxicloud /app/storage
+RUN mkdir -p /app/storage && chown -R oxicloud:enoiko /app/storage
 
 # Allocator tuning — make RSS track the live working set.
 # mimalloc retains freed pages by default, so process RSS clamps at the peak
@@ -235,8 +235,8 @@ EXPOSE 8086
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD wget -qO- http://localhost:8086/health || exit 1
 
-# Entrypoint fixes volume permissions then drops to oxicloud user.
+# Entrypoint fixes volume permissions then drops to enoiko user.
 # The container starts as root so it can chown mounted volumes,
 # then su-exec drops privileges before running the application.
 ENTRYPOINT ["entrypoint.sh"]
-CMD ["oxicloud"]
+CMD ["enoiko"]

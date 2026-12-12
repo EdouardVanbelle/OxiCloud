@@ -104,9 +104,9 @@ fi
 # --release, and the `debug-embed` feature in rust-embed makes debug
 # and release behave identically here (both compile-time embed).
 log "Building oxicloud with --features bundled-assets..."
-(cd "$REPO_ROOT" && cargo build --features bundled-assets --bin oxicloud 2>&1 | tail -n 5) \
+(cd "$REPO_ROOT" && cargo build --features bundled-assets --bin enoiko 2>&1 | tail -n 5) \
   || die "cargo build --features bundled-assets failed"
-OXICLOUD_BIN="$REPO_ROOT/target/debug/oxicloud"
+OXICLOUD_BIN="$REPO_ROOT/target/debug/enoiko"
 [[ -x "$OXICLOUD_BIN" ]] || die "Binary missing after build: $OXICLOUD_BIN"
 
 # ── 3. Start test Postgres ───────────────────────────────────────────
