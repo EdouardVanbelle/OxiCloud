@@ -49,6 +49,20 @@ jobs:
           path: docs/.vitepress/dist
 
   deploy:
+    # Publish from `main` and nowhere else.
+    #
+    # The `push` trigger above is already limited to `main`, so this only
+    # bites on `workflow_dispatch` — which can be run against ANY branch.
+    # The `github-pages` environment is supposed to stop that, but its
+    # "Protected branches only" policy filters nothing while no branch
+    # protection rule exists, and GitHub says so in the settings UI: "all
+    # branches are still allowed to deploy".
+    #
+    # So this does not duplicate the environment policy, it covers the case
+    # the policy silently does not. `build` still runs on a dispatch from
+    # any branch, which is useful — it proves the docs compile — and only
+    # the publish is withheld.
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
