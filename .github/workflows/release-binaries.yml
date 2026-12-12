@@ -54,7 +54,7 @@ jobs:
     # owner opts in via `vars.ENABLE_BINARY_RELEASE=true` under Settings
     # → Secrets and variables → Actions → Variables.
     if: |
-      github.repository == 'enoiko/enoiko' ||
+      github.repository == 'Enoiko/enoiko' ||
       vars.ENABLE_BINARY_RELEASE == 'true'
     runs-on: ubuntu-latest
     steps:
