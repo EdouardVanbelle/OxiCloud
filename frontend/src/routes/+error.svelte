@@ -6,6 +6,18 @@
 	// 404 gets the shy cloud; every other status keeps the same layout with a
 	// straight face. A 500 illustrated by a bashful mascot reads as flippant
 	// when someone's upload has just failed.
+	//
+	// THE CLOUD IS DELIBERATELY STILL HERE after the Enoiko rebrand, and it
+	// is the only place in the SPA that still draws the OxiCloud mark. It is
+	// not the logo — it is an illustration with its own blinking-eyes
+	// animation, and the whole page is built around the metaphor: the title
+	// is "Head in the clouds" and the alt text "A small cloud that has
+	// drifted too far", both translated into all 16 locales.
+	//
+	// So replacing it is a content decision, not a rename: new art, new
+	// English copy, and fifteen translations to re-do. Ed's call is to keep
+	// it for now. Do NOT swap in `BrandGlyph` — that would leave a house
+	// under a heading about clouds.
 	const isNotFound = $derived(page.status === 404);
 </script>
 
