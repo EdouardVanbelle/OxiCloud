@@ -19,7 +19,11 @@ const sha16 = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
 // ── Locked baseline ─────────────────────────────────────────────────────────
 // Update INTENTIONALLY when the brand changes (and only then).
 const LOCK = {
-    logoHash: '7fbd2016e9caeac1', // sha256(frontend/static/logo/logo-plain.svg)[:16]
+    // Updated for the Enoiko rebrand. `logo-plain.svg` is GENERATED now —
+    // `scripts/helpers/make-brand-assets.py` composes it from
+    // `brand/enoiko-mark.svg`, so this hash locks the OUTPUT and the
+    // master together: edit either without regenerating, and this fails.
+    logoHash: '2412e40096d76012', // sha256(frontend/static/logo/logo-plain.svg)[:16]
     gradient: 'linear-gradient(135deg, #ff5e3a 0%, #ff8a5c 100%)' // --color-logo-gradient
 };
 

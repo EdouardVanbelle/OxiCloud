@@ -108,6 +108,20 @@ test: require-warnings-deny
 # Mocks are generated under `cfg(test)`, so `test` already runs them.
 test-mocks: test
 
+# Regenerate every derived brand asset from the masters in `brand/`.
+#
+# `brand/` is the source of truth: hand-authored SVG masters, nothing else.
+# This produces what builds and browsers actually load — the SPA logo set,
+# favicon.ico, the docs site logo, the README PNG. Run it after touching a
+# master, and commit the outputs with it.
+#
+# Needs Chrome or Chromium, NOT ImageMagick: MSVG silently drops the mark's
+# stroked outline. `--svg-only` skips the rasters if you have neither.
+# `check-brand-drift` locks the result, so an unregenerated master fails CI.
+brand-assets *args:
+    python3 scripts/helpers/make-brand-assets.py {{args}}
+    node scripts/check-brand-drift.mjs
+
 # Run one benchmark by name, or every registered bench when no name
 # is passed. `name` is the `bench_*` basename under `benches/` (omit
 # the `.rs`); `args` are forwarded verbatim to the bench binary,

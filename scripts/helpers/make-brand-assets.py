@@ -1,0 +1,307 @@
+#!/usr/bin/env python3
+"""Regenerate every derived brand asset from the masters in `brand/`.
+
+`brand/` holds the hand-authored SVG masters and nothing else. Everything a
+build or a browser actually loads — the SPA's logo set, the favicon, the
+docs site's logo, the README's PNG — is OUTPUT, produced here. Before this
+existed the "master" was `frontend/static/logo/logo-plain.svg`, a served
+asset that other assets were derived from by hand, which is why the mark
+drifted across eleven sites.
+
+Run it with `just brand-assets`, or directly:
+
+    python3 scripts/helpers/make-brand-assets.py
+
+Needs ImageMagick (`magick`) for the rasters; the SVG outputs are pure
+string composition and need nothing. With `--svg-only` it skips the raster
+step, which is what you want if magick is missing or you only touched a
+master's geometry.
+
+WHY `<g transform>` AND NOT A NESTED `<svg>`. A nested viewport
+(`<svg x y width height viewBox>`) is the tidier construct and browsers
+honour it — but ImageMagick renders SVG with its own MSVG engine, which
+ignores the nested viewport and drops the art at its natural size in the
+corner. The rasters below are what actually ship, so the compositions use a
+transform computed from the master's own viewBox instead: same result,
+rendered the same way by every engine. Caught by looking at the output
+rather than trusting it.
+"""
+
+from __future__ import annotations
+
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+BRAND = ROOT / "brand"
+LOGO_DIR = ROOT / "frontend" / "static" / "logo"
+
+# Ground, from the palette the masters already use. Declared once so a
+# palette change in `brand/` does not leave the generated backgrounds behind.
+GROUND = "#f8f9fa"
+
+SVG_OPEN = re.compile(r"<svg\b[^>]*>", re.I)
+TITLE = re.compile(r"<title>.*?</title>", re.I | re.S)
+
+
+def master(name: str) -> tuple[str, str]:
+    """Return (viewBox, inner markup) for a master, title stripped.
+
+    The title is dropped because every composition supplies its own — a
+    nested `<title>` would be read as the parent's accessible name by some
+    screen readers and ignored by others.
+    """
+    text = (BRAND / name).read_text(encoding="utf-8")
+    open_tag = SVG_OPEN.search(text)
+    if not open_tag:
+        raise SystemExit(f"{name}: no <svg> element")
+    view_box = re.search(r'viewBox="([^"]+)"', open_tag.group(0))
+    if not view_box:
+        raise SystemExit(f"{name}: master has no viewBox, cannot be embedded")
+    inner = text[open_tag.end() :].rsplit("</svg>", 1)[0]
+    return view_box.group(1), TITLE.sub("", inner).strip()
+
+
+def doc(view_box: str, body: str, title: str) -> str:
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view_box}" '
+        f'role="img" aria-label="{title}"><title>{title}</title>'
+        f"{body}</svg>\n"
+    )
+
+
+def embed(name: str, x: float, y: float, w: float, h: float) -> str:
+    """Place a master into the box (x, y, w, h), centred, aspect preserved.
+
+    This is `preserveAspectRatio="xMidYMid meet"` written out by hand,
+    because the nested viewport that would express it is not rendered by
+    ImageMagick. The scale comes from the master's own viewBox, so a master
+    whose geometry changes still lands correctly.
+    """
+    view_box, inner = master(name)
+    min_x, min_y, vw, vh = (float(t) for t in view_box.replace(",", " ").split())
+    scale = min(w / vw, h / vh)
+    dx = x + (w - vw * scale) / 2 - min_x * scale
+    dy = y + (h - vh * scale) / 2 - min_y * scale
+    return f'<g transform="translate({dx:g} {dy:g}) scale({scale:g})">{inner}</g>'
+
+
+DARK_SCHEME_BLOCK = re.compile(
+    r"@media\s*\(prefers-color-scheme\s*:\s*dark\)\s*\{(?:[^{}]|\{[^{}]*\})*\}",
+    re.I,
+)
+
+
+def pin_light(markup: str) -> str:
+    """Drop `prefers-color-scheme: dark` rules, keeping the light defaults.
+
+    `favicon.svg` adapts its outline per scheme, which is right for an SVG a
+    browser renders live and impossible for an .ico, which carries fixed
+    pixels. Baking the choice here rather than leaning on the renderer: a
+    `color-scheme: light` wrapper does NOT stop headless Chrome matching the
+    dark rule, which it did — producing an off-white outline that vanished
+    against a pale tab bar, leaving two floating dots.
+    """
+    return DARK_SCHEME_BLOCK.sub("", markup)
+
+
+def write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    print(f"  {path.relative_to(ROOT)}  ({len(text.encode()):,} B)")
+
+
+def build_svgs() -> None:
+    print("SVG compositions:")
+
+    # The plain logo: mark on its light disc. 500x500 and a 200-radius circle
+    # reproduce what the previous asset used, so anything sizing on the
+    # viewBox keeps working. The mark spans 230 units — inside the disc with
+    # room for the stroke, which would otherwise clip against the edge.
+    write(
+        LOGO_DIR / "logo-plain.svg",
+        doc(
+            "0 0 500 500",
+            f'<circle cx="250" cy="250" r="200" fill="{GROUND}"/>'
+            + embed("enoiko-mark.svg", 135, 135, 230, 230),
+            "Enoiko",
+        ),
+    )
+
+    # Maskable: Android crops this to an arbitrary shape, so the background
+    # is full-bleed and the art stays inside the central 80% safe zone. The
+    # mark spans 300 of 500 units (60%), which survives a circular crop.
+    write(
+        LOGO_DIR / "logo-maskable.svg",
+        doc(
+            "0 0 500 500",
+            f'<rect width="500" height="500" fill="{GROUND}"/>'
+            + embed("enoiko-mark.svg", 100, 100, 300, 300),
+            "Enoiko",
+        ),
+    )
+
+    # Open Graph card. 1200x630 is the size every scraper expects; the
+    # lockup is centred at 900 wide, which leaves the art clear of the
+    # crops Twitter and Slack apply to the short edges.
+    lock_w, lock_h = 900, 900 * 1396 / 4561
+    write(
+        LOGO_DIR / "og-image.svg",
+        doc(
+            "0 0 1200 630",
+            f'<rect width="1200" height="630" fill="{GROUND}"/>'
+            + embed("enoiko-logo.svg", (1200 - lock_w) / 2, (630 - lock_h) / 2, lock_w, lock_h),
+            "Enoiko",
+        ),
+    )
+
+    # Favicon source. NO disc, and the art deliberately overscanned.
+    #
+    # The master draws its house inside 18..102 of a 120 viewBox, so 70% of
+    # the box is art and the rest is padding — fine for a logo, wasteful at
+    # 16px where every pixel counts. Embedding it into a box LARGER than the
+    # canvas scales the art up and crops the padding away, landing the house
+    # at ~92% of the icon. A background would only shrink it further, which
+    # is why there is none: transparent sits on whatever tab colour the
+    # browser uses.
+    #
+    # Contrast comes from the master being two-colour already — slate
+    # outline against orange nodes. That only became visible once the
+    # renderer stopped dropping stroked paths.
+    art_fraction = 84 / 120  # how much of the master's box the house spans
+    target = 0.92
+    box = 120 * target / art_fraction
+    write(
+        LOGO_DIR / "favicon-src.svg",
+        doc(
+            "0 0 120 120",
+            pin_light(embed("favicon.svg", (120 - box) / 2, (120 - box) / 2, box, box)),
+            "Enoiko",
+        ),
+    )
+
+    # The docs site shows the same disc as the SPA. A copy rather than a
+    # symlink: VitePress publishes `public/` verbatim and a symlink would
+    # not survive the static deploy.
+    shutil.copyfile(LOGO_DIR / "logo-plain.svg", ROOT / "docs" / "public" / "logo.svg")
+    print("  docs/public/logo.svg  (copy of logo-plain.svg)")
+
+
+CHROME_CANDIDATES = [
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    "chromium",
+    "google-chrome",
+    "google-chrome-stable",
+]
+
+
+def find_chrome() -> str | None:
+    for c in CHROME_CANDIDATES:
+        if "/" in c and Path(c).exists():
+            return c
+        found = shutil.which(c)
+        if found:
+            return found
+    for d in sorted(Path.home().glob("Library/Caches/ms-playwright/chromium-*")):
+        exe = d / "chrome-mac" / "Chromium.app" / "Contents" / "MacOS" / "Chromium"
+        if exe.exists():
+            return str(exe)
+    return None
+
+
+def rasterise(chrome: str, src: Path, out: Path, width: int, height: int) -> None:
+    """SVG -> PNG at an exact pixel size, via headless Chrome.
+
+    **Not ImageMagick.** Its built-in MSVG engine silently drops
+    `<path fill="none" stroke=…>`, which is the slate outline that gives
+    this mark both its structure and its contrast — the rasters came out as
+    a scatter of orange dots. Measured, not guessed: that construct renders
+    to a mean pixel value of exactly 1.0 (blank) while filled paths,
+    circles and lines all draw.
+
+    The SVG is wrapped in an HTML page with exact dimensions rather than
+    screenshotted directly, because Chrome otherwise uses the SVG's
+    intrinsic size — these masters carry only a viewBox, so it falls back
+    to 300x150 and crops.
+
+    `color-scheme: light` is pinned deliberately: `favicon.svg` adapts its
+    outline via `prefers-color-scheme`, headless Chrome reports dark, and an
+    .ico cannot carry both. Light gives the slate outline, which reads on
+    the pale tab bars of both themes.
+    """
+    html = out.with_suffix(".tmp.html")
+    svg = src.read_text(encoding="utf-8")
+    html.write_text(
+        "<!doctype html><meta charset=utf-8>"
+        "<style>:root{color-scheme:light}"
+        "html,body{margin:0;padding:0;background:transparent}"
+        f"svg{{display:block;width:{width}px;height:{height}px}}</style>{svg}",
+        encoding="utf-8",
+    )
+    try:
+        subprocess.run(
+            [
+                chrome, "--headless", "--disable-gpu", "--hide-scrollbars",
+                "--force-color-profile=srgb",
+                "--default-background-color=00000000",
+                f"--window-size={width},{height}",
+                f"--screenshot={out}", f"file://{html}",
+            ],
+            check=True, capture_output=True,
+        )
+    finally:
+        html.unlink(missing_ok=True)
+    print(f"  {out.relative_to(ROOT)}  ({out.stat().st_size:,} B)")
+
+
+def build_rasters() -> None:
+    chrome = find_chrome()
+    if not chrome:
+        print(
+            "\nNo Chrome/Chromium found — SVGs written, rasters skipped.\n"
+            "  ImageMagick cannot stand in: its MSVG engine drops the mark's\n"
+            "  outline entirely. Install Chrome, or run Playwright's:\n"
+            "    (cd tests/e2e && npx playwright install chromium)"
+        )
+        return
+    print(f"\nRasters (via {Path(chrome).name}):")
+    rasterise(chrome, LOGO_DIR / "logo-maskable.svg", LOGO_DIR / "maskable-192.png", 192, 192)
+    rasterise(chrome, LOGO_DIR / "logo-maskable.svg", LOGO_DIR / "maskable-512.png", 512, 512)
+    # Apple applies rounded corners but no mask, so this uses the disc.
+    rasterise(chrome, LOGO_DIR / "logo-plain.svg", LOGO_DIR / "apple-touch-icon.png", 180, 180)
+    rasterise(chrome, LOGO_DIR / "og-image.svg", LOGO_DIR / "og-image.png", 1200, 630)
+    # README logo at a column width. The committed one was 2.4 MB.
+    rasterise(chrome, BRAND / "enoiko-logo.svg", ROOT / "images" / "enoiko-logo.png", 960, 294)
+
+    # favicon.ico carries 16/32/48 so clients fetching `/favicon.ico`
+    # directly get a real ICO — `ocs_handler.rs` advertises that URL to
+    # NextCloud clients. Rendered per size rather than downscaled from one,
+    # so the 16px keeps its outline instead of smearing.
+    ico = ROOT / "frontend" / "static" / "favicon.ico"
+    sizes = []
+    for n in (48, 32, 16):
+        png = ico.with_name(f"favicon-{n}.tmp.png")
+        rasterise(chrome, LOGO_DIR / "favicon-src.svg", png, n, n)
+        sizes.append(png)
+    subprocess.run(["magick", *map(str, sizes), str(ico)], check=True)
+    for png in sizes:
+        png.unlink(missing_ok=True)
+    print(f"  frontend/static/favicon.ico  ({ico.stat().st_size:,} B)")
+
+
+def main() -> int:
+    if not BRAND.is_dir():
+        raise SystemExit(f"no masters at {BRAND}")
+    build_svgs()
+    if "--svg-only" not in sys.argv:
+        build_rasters()
+    print("\nDone. Review the diff before committing — these are the assets users see.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

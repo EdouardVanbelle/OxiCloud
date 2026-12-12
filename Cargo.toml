@@ -31,6 +31,7 @@ exclude = [
     # the risk that a declared-but-missing target bites during publish's
     # verification build.
     "images/",
+    "brand/",
     "charts/",
     "tools/",
     "wasm/",
