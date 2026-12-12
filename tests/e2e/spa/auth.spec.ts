@@ -64,7 +64,7 @@ test.describe('SPA · authentication', () => {
 
   test('logout clears the DPoP keypair from IndexedDB', async ({ page }) => {
     // The browser DPoP keypair is stored in IndexedDB at
-    //   DB: 'enoiko-dpop', store: 'keypair', key: 'current'
+    //   DB: 'oxicloud-dpop', store: 'keypair', key: 'current'
     // (see frontend/src/lib/auth/dpop.ts). `logout()` clears it so the
     // NEXT login mints a fresh identity — no correlation across the
     // logout boundary from the per-request-signature standpoint.
@@ -83,7 +83,7 @@ test.describe('SPA · authentication', () => {
     // `tryBindingThumbprint` which calls `ensureKeypair`).
     const beforeLogout = await page.evaluate(async () => {
       const db = await new Promise<IDBDatabase>((resolve, reject) => {
-        const r = indexedDB.open('enoiko-dpop', 1);
+        const r = indexedDB.open('oxicloud-dpop', 1);
         r.onsuccess = () => resolve(r.result);
         r.onerror = () => reject(r.error);
       });
@@ -105,7 +105,7 @@ test.describe('SPA · authentication', () => {
     // `clearKeypair()` fired as part of the logout teardown.
     const afterLogout = await page.evaluate(async () => {
       const db = await new Promise<IDBDatabase>((resolve, reject) => {
-        const r = indexedDB.open('enoiko-dpop', 1);
+        const r = indexedDB.open('oxicloud-dpop', 1);
         r.onsuccess = () => resolve(r.result);
         r.onerror = () => reject(r.error);
       });

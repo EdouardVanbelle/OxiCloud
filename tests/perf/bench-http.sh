@@ -35,8 +35,8 @@ fail()   { printf "${RED}✗${NC} %s\n" "$1"; }
 # ── Server PID ───────────────────────────────────────────────────────────────
 SERVER_PID=""
 find_server_pid() {
-    SERVER_PID=$(pgrep -f "target/release/oxicloud" 2>/dev/null | head -1 || \
-                 pgrep -f "target/debug/oxicloud"   2>/dev/null | head -1 || echo "")
+    SERVER_PID=$(pgrep -f "target/release/enoiko" 2>/dev/null | head -1 || \
+                 pgrep -f "target/debug/enoiko"   2>/dev/null | head -1 || echo "")
     [[ -z "$SERVER_PID" ]] && { fail "Server PID not found"; exit 1; }
 }
 

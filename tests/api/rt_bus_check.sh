@@ -2400,14 +2400,14 @@ log "S30 OK"
 log "S31: a files:ro app password is refused on job:* but allowed on a folder."
 
 s31_ap=$(c_post "$base_url/api/auth/app-passwords" "$admin_token" \
-  '{"label":"rt_bus_check files:ro","scopes":"oxicloud:files:ro"}')
+  '{"label":"rt_bus_check files:ro","scopes":"enoiko:files:ro"}')
 s31_ap_id=$(printf '%s' "$s31_ap" | jq -r '.id')
 s31_ap_pw=$(printf '%s' "$s31_ap" | jq -r '.password')
 s31_ap_user=$(printf '%s' "$s31_ap" | jq -r '.username')
 [[ -n "$s31_ap_pw" && "$s31_ap_pw" != "null" ]] \
   || die "S31: app-password mint failed: $s31_ap"
-[[ "$(printf '%s' "$s31_ap" | jq -r '.scopes')" == "oxicloud:files:ro" ]] \
-  || die "S31: expected oxicloud:files:ro, got $(printf '%s' "$s31_ap" | jq -r '.scopes')"
+[[ "$(printf '%s' "$s31_ap" | jq -r '.scopes')" == "enoiko:files:ro" ]] \
+  || die "S31: expected enoiko:files:ro, got $(printf '%s' "$s31_ap" | jq -r '.scopes')"
 
 # A ticket per connection: tickets are single-use by construction.
 s31_ticket_for() {

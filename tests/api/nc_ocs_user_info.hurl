@@ -58,7 +58,7 @@ nc_username: jsonpath "$.username"
 nc_password: jsonpath "$.password"
 ap_id:       jsonpath "$.id"
 [Asserts]
-jsonpath "$.password" matches "^enoiko-"
+jsonpath "$.password" matches "^oxicloud-"
 
 
 # ─────────────────────────────────────────────────────────────

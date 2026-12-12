@@ -115,7 +115,7 @@ bash "$COMMON/spawn-db.sh"
 
 # ── 4. Boot the server with the embed forced ─────────────────────────
 #
-# `OXICLOUD_STATIC_PATH=/tmp/oxicloud-bundled-nonexistent-$$` is a path
+# `OXICLOUD_STATIC_PATH=/tmp/enoiko-bundled-nonexistent-$$` is a path
 # that provably doesn't exist (unique to this run's PID). The resolver
 # in `resolve_static_source` runs two filesystem probes derived from
 # this env var, BOTH of which miss:
@@ -137,7 +137,7 @@ set -a
 source "$COMMON/server.env"
 OXICLOUD_SERVER_PORT=$SERVER_PORT
 OXICLOUD_STORAGE_PATH="$STORAGE"
-OXICLOUD_STATIC_PATH="/tmp/oxicloud-bundled-nonexistent-$$"
+OXICLOUD_STATIC_PATH="/tmp/enoiko-bundled-nonexistent-$$"
 # Disable the Prometheus /metrics listener — the shared server.env pins
 # it to 127.0.0.1:9090 which collides when another test server (or a
 # stray dev process) already holds that port, killing our boot before
@@ -223,9 +223,9 @@ fi
 # fallback? a 404? a redirect?) instead of hiding it behind an empty
 # string. Avoids the `head -c 1 | grep` pipeline that emits a spurious
 # "broken pipe" under `set -euo pipefail`.
-locale_status=$(curl -s -o /tmp/oxicloud-bundled-locale-$$ -w '%{http_code}|%{content_type}' "$base_url/locales/en.json")
-locale_body=$(cat /tmp/oxicloud-bundled-locale-$$ 2>/dev/null || echo '')
-rm -f /tmp/oxicloud-bundled-locale-$$
+locale_status=$(curl -s -o /tmp/enoiko-bundled-locale-$$ -w '%{http_code}|%{content_type}' "$base_url/locales/en.json")
+locale_body=$(cat /tmp/enoiko-bundled-locale-$$ 2>/dev/null || echo '')
+rm -f /tmp/enoiko-bundled-locale-$$
 locale_code="${locale_status%%|*}"
 locale_ct="${locale_status##*|}"
 locale_first_char="${locale_body:0:1}"

@@ -50,7 +50,7 @@ POST {{base_url}}/api/auth/device/authorize
 Content-Type: application/json
 {
   "client_name": "hurl-device-flow-A",
-  "scope":       "oxicloud:files:rw,oxicloud:calendar:rw,oxicloud:contacts:rw"
+  "scope":       "enoiko:files:rw,enoiko:calendar:rw,enoiko:contacts:rw"
 }
 
 HTTP 200
@@ -130,7 +130,7 @@ jsonpath "$.expires_in" > 0
 # mint, so a request for more than it allows comes back narrowed.
 # RFC 6749 §5.1 requires the response to say so when it differs from
 # what was asked. This read `webdav,caldav,carddav` before the rename.
-jsonpath "$.scope" == "oxicloud:files:rw,oxicloud:calendar:rw,oxicloud:contacts:rw"
+jsonpath "$.scope" == "enoiko:files:rw,enoiko:calendar:rw,enoiko:contacts:rw"
 
 
 # ─────────────────────────────────────────────────────────────
@@ -160,7 +160,7 @@ GET {{base_url}}/api/auth/device/verify?code={{legacy_user_code}}
 
 HTTP 200
 [Asserts]
-jsonpath "$.scopes" == "oxicloud:files:rw,oxicloud:calendar:rw"
+jsonpath "$.scopes" == "enoiko:files:rw,enoiko:calendar:rw"
 
 
 # ═════════════════════════════════════════════════════════════
@@ -177,7 +177,7 @@ POST {{base_url}}/api/auth/device/authorize
 Content-Type: application/json
 {
   "client_name": "hurl-device-flow-B",
-  "scope":       "oxicloud:files:rw"
+  "scope":       "enoiko:files:rw"
 }
 
 HTTP 200

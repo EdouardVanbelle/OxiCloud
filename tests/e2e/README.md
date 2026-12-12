@@ -35,6 +35,6 @@ npx playwright test -c playwright.coverage.config.ts -g 'add and delete'
 `testDir` is `./spa`, and a positional argument is matched against the file
 path — so either `spa/profile.spec.ts` or `profile.spec.ts` selects it.
 
-The run reuses `target/debug/oxicloud` when one is already built and says so.
+The run reuses `target/debug/enoiko` when one is already built and says so.
 `E2E_BUILD=cargo` forces a rebuild; do that after changing server code, or
 the suite silently tests the old binary.

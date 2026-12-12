@@ -34,7 +34,7 @@ NCC_DIR="$REPO_ROOT/tests/nextcloudcmd"
 source "$NCC_DIR/test.env"
 
 SERVER_PORT="${base_url##*:}"
-IMAGE="enoiko-nextcloudcmd:local"
+IMAGE="oxicloud-nextcloudcmd:local"
 
 log()  { echo "[nextcloudcmd] $*"; }
 die()  { echo "[nextcloudcmd] ERROR: $*" >&2; exit 1; }
@@ -57,7 +57,7 @@ cleanup() {
         log "── end server log tail ─────────────────────────────────────"
     fi
     # A killed pytest can leave a throttled sync container behind.
-    docker ps -q --filter "name=^enoiko-ncc-" | xargs -r docker kill >/dev/null 2>&1 || true
+    docker ps -q --filter "name=^oxicloud-ncc-" | xargs -r docker kill >/dev/null 2>&1 || true
     if [[ -n "$SERVER_PID" ]]; then
         log "Stopping Enoiko (pid $SERVER_PID)..."
         kill "$SERVER_PID" 2>/dev/null || true
@@ -96,7 +96,7 @@ source "$COMMON/wipe-storage.sh"
 wipe_storage "$OXICLOUD_STORAGE_PATH"
 
 BUILD_TARGET="${BUILD_TARGET:-debug}"
-OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/oxicloud"
+OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/enoiko"
 
 # Use the binary if it's already there — CI downloads the pre-built release
 # artifact. `just test-nextcloudcmd` runs `cargo build` first, so local runs

@@ -248,7 +248,7 @@ WOPI_MOCK_PID=""
 # again on exit. That is what makes the mount scenarios idempotent — the
 # residue lives on the filesystem, so the reset has to happen here and not in
 # a hurl teardown that a fail-stop can skip.
-MOUNT_FIXTURE_ROOT="${TMPDIR:-/tmp}/oxicloud-hurl-mounts"
+MOUNT_FIXTURE_ROOT="${TMPDIR:-/tmp}/enoiko-hurl-mounts"
 
 # `hello-mtime.txt` carries a FIXED past mtime so the external-mount
 # scenarios can assert `content_modified_at` end-to-end on both surfaces.
@@ -326,7 +326,7 @@ wipe_storage "$OXICLOUD_STORAGE_PATH"
 # ── 3. Start Enoiko server ──────────────────────────────────────────────────
 
 BUILD_TARGET="${BUILD_TARGET:-debug}"
-OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/oxicloud"
+OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/enoiko"
 
 # Build synchronously (no time cap — clean builds take minutes) BEFORE
 # starting the server, so the `/ready` poll below only times what we
@@ -381,7 +381,7 @@ if [[ ! -x "$OXICLOUD_BIN" ]]; then
 fi
 
 # Themes are discovered at boot; fixtures must exist before starting the server.
-THEME_FIXTURE_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/oxicloud-themes.XXXXXX")
+THEME_FIXTURE_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/enoiko-themes.XXXXXX")
 mkdir -p "$THEME_FIXTURE_ROOT/hurl-sober"
 printf ':root { --color-accent: \043123456; }\n.theme-smoke { border-radius: 2rem !important; }\n' > "$THEME_FIXTURE_ROOT/hurl-sober/index.css"
 export OXICLOUD_THEMES_PATH="$THEME_FIXTURE_ROOT"

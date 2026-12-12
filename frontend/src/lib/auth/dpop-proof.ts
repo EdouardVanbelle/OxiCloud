@@ -20,7 +20,7 @@
 
 import { ensureKeypair } from './dpop';
 
-const NONCE_STORAGE_KEY = 'enoiko-dpop-nonce';
+const NONCE_STORAGE_KEY = 'oxicloud-dpop-nonce';
 
 let currentNonce: string | null = null;
 

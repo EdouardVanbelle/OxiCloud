@@ -73,7 +73,7 @@ const SHARED_WORKER_SPECS = /message-bus-.*\.spec\.ts/;
  *
  * `cargo run` is a 5-minute rebuild whenever the last cargo invocation used a
  * different feature set. The `just` recipes now share one set (`dev`), but
- * anything run by hand with other flags still does, and `target/debug/oxicloud`
+ * anything run by hand with other flags still does, and `target/debug/enoiko`
  * is usually sitting right there.
  *
  * Reuse is only safe if the binary is actually equivalent to what `cargo run`
@@ -166,7 +166,7 @@ function assertFreshBundle(): void {
 
 function serverCommand(): string {
   if (process.env.BUILD_TARGET) {
-    return `bash "${startScript}" "${workspace}/target/${process.env.BUILD_TARGET}/oxicloud"`;
+    return `bash "${startScript}" "${workspace}/target/${process.env.BUILD_TARGET}/enoiko"`;
   }
 
   const cargo = `bash "${startScript}" cargo run --features dev`;
@@ -183,18 +183,18 @@ function serverCommand(): string {
     path.join(workspace, 'Cargo.lock'),
   ]);
   if (srcAge > binAge) {
-    console.log('[e2e] target/debug/oxicloud is older than the sources — rebuilding via cargo.');
+    console.log('[e2e] target/debug/enoiko is older than the sources — rebuilding via cargo.');
     return cargo;
   }
   if (!hasPluginsFeature(bin)) {
     console.log(
-      '[e2e] target/debug/oxicloud was not built with --features plugins — rebuilding via cargo.'
+      '[e2e] target/debug/enoiko was not built with --features plugins — rebuilding via cargo.'
     );
     return cargo;
   }
 
   console.log(
-    `[e2e] reusing target/debug/oxicloud (built ${new Date(binAge).toISOString()}). ` +
+    `[e2e] reusing target/debug/enoiko (built ${new Date(binAge).toISOString()}). ` +
       'Set E2E_BUILD=cargo to force a rebuild.'
   );
   return `bash "${startScript}" "${bin}"`;

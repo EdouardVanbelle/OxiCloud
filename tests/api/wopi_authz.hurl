@@ -485,7 +485,7 @@ HTTP 401
 POST {{base_url}}/api/auth/app-passwords
 Authorization: Bearer {{alice_token}}
 Content-Type: application/json
-{ "label": "wopi_authz files read-only", "scopes": "oxicloud:files:ro" }
+{ "label": "wopi_authz files read-only", "scopes": "enoiko:files:ro" }
 
 HTTP 200
 [Captures]
@@ -493,7 +493,7 @@ ro_ap_id: jsonpath "$.id"
 ro_ap_pw: jsonpath "$.password"
 ro_ap_user: jsonpath "$.username"
 [Asserts]
-jsonpath "$.scopes" == "oxicloud:files:ro"
+jsonpath "$.scopes" == "enoiko:files:ro"
 
 
 # Leg 1 — the mint is REACHED. `files:ro` satisfies the relaxed

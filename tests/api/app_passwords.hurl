@@ -69,9 +69,9 @@ jsonpath "$.id" exists
 jsonpath "$.id" matches "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
 jsonpath "$.label" == "app-passwords hurl #1"
 # The plain-text secret — returned exactly ONCE. Format pinned by
-# the handler's own docstring: `enoiko-` prefix + 32 chars.
+# the handler's own docstring: `oxicloud-` prefix + 32 chars.
 jsonpath "$.password" exists
-jsonpath "$.password" matches "^enoiko-[A-Za-z0-9]{20,}$"
+jsonpath "$.password" matches "^oxicloud-[A-Za-z0-9]{20,}$"
 # `username` is what NC Basic Auth expects for this account.
 jsonpath "$.username" == "{{admin_username}}"
 # `scopes` falls back to the handler's default when the request
@@ -84,7 +84,7 @@ jsonpath "$.username" == "{{admin_username}}"
 # rather than which protocol it speaks. The SPA never sends this
 # field (it relies on the default), so the rename reached clients
 # only through this value.
-jsonpath "$.scopes" == "oxicloud:files:rw,oxicloud:calendar:rw,oxicloud:contacts:rw,oxicloud:sharing:ro"
+jsonpath "$.scopes" == "enoiko:files:rw,enoiko:calendar:rw,enoiko:contacts:rw,enoiko:sharing:ro"
 # Request omitted `expires_in_days` → server stores NULL → wire
 # emits the field as JSON null (no `skip_serializing_if` on the
 # DTO). `null` is a legitimate "never expires" marker, so pin the
@@ -107,7 +107,7 @@ jsonpath "$.instructions.curl_example" exists
 POST {{base_url}}/api/auth/app-passwords
 Authorization: Bearer {{admin_token}}
 Content-Type: application/json
-{ "label": "app-passwords hurl #2", "scopes": "oxicloud:files:rw", "expires_in_days": 7 }
+{ "label": "app-passwords hurl #2", "scopes": "enoiko:files:rw", "expires_in_days": 7 }
 
 HTTP 200
 [Captures]
@@ -116,7 +116,7 @@ ap2_id: jsonpath "$.id"
 # endpoint a real client uses, and then prove it stopped working.
 ap2_password: jsonpath "$.password"
 [Asserts]
-jsonpath "$.scopes" == "oxicloud:files:rw"
+jsonpath "$.scopes" == "enoiko:files:rw"
 # Explicit `expires_in_days` → non-null wire field, ISO-8601 string.
 jsonpath "$.expires_at" exists
 jsonpath "$.expires_at" matches "^[0-9]{4}-[0-9]{2}-[0-9]{2}T"
@@ -147,11 +147,11 @@ jsonpath "$.app_passwords[0].id" exists
 jsonpath "$.app_passwords[0].label" exists
 jsonpath "$.app_passwords[0].prefix" exists
 # Shape per `AppPasswordService::list` + the storage-time prefix:
-#   stored prefix = `enoiko-` (9) + first 8 chars of the random body = 17 chars
+#   stored prefix = `oxicloud-` (9) + first 8 chars of the random body = 17 chars
 #   list response then appends `"..."` → exactly 20 chars on the wire.
 # Pinned here so a shift in TOKEN_PREFIX, prefix length, or the trailing
 # ellipsis surfaces before the admin UI silently renders a wrong label.
-jsonpath "$.app_passwords[0].prefix" matches "^enoiko-[A-Za-z0-9]{8}\\.\\.\\.$"
+jsonpath "$.app_passwords[0].prefix" matches "^oxicloud-[A-Za-z0-9]{8}\\.\\.\\.$"
 jsonpath "$.app_passwords[0].scopes" exists
 jsonpath "$.app_passwords[0].created_at" exists
 # Was `.active == true`. The boolean was DERIVED as
@@ -287,7 +287,7 @@ HTTP 400
 # anywhere, which is how two bugs lived in it:
 #
 #   1. it resolved only the NextCloud token format, so an
-#      `enoiko-`-prefixed secret normalised to prefix
+#      `oxicloud-`-prefixed secret normalised to prefix
 #      `OXICLOUD`, matched no row, and nothing was deleted;
 #   2. it reported success unconditionally — prefix-resolution
 #      failure, no-match, and a swallowed error all returned
@@ -299,7 +299,7 @@ HTTP 400
 # It is the 401 after it: the credential must actually stop
 # working.
 #
-# `ap2` is an `enoiko-` credential, which is precisely the
+# `ap2` is an `oxicloud-` credential, which is precisely the
 # format that silently failed.
 # ─────────────────────────────────────────────────────────────
 GET {{base_url}}/api/folders

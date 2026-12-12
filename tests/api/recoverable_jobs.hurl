@@ -24,7 +24,7 @@
 #
 # Drift-finding assertions land alongside the `jobs.run_findings`
 # migration — the current build LOGS findings to
-# `oxicloud::consistency` without persisting them. Log-tail
+# `enoiko::consistency` without persisting them. Log-tail
 # assertions from Hurl are fragile so we defer them.
 # =============================================================
 
