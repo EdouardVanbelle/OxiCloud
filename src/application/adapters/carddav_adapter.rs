@@ -6,7 +6,7 @@ use quick_xml::{
  * CardDAV Adapter Module
  *
  * This module provides conversion between CardDAV protocol XML structures and
- * OxiCloud domain objects. It handles parsing CardDAV request XML and generating
+ * Enoiko domain objects. It handles parsing CardDAV request XML and generating
  * CardDAV response XML according to RFC 6352.
  */
 use std::io::{BufReader, Read, Write};

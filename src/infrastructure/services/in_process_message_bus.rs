@@ -61,7 +61,7 @@ impl InProcessMessageBus {
     /// multi-instance ships, it becomes the pg-NOTIFY or broker impl.
     ///
     /// The GC task holds a [`Weak`] handle so it exits naturally when the
-    /// last outer `Arc` drops — matches OxiCloud's DI convention that
+    /// last outer `Arc` drops — matches Enoiko's DI convention that
     /// background tasks are dropped on runtime shutdown, no explicit
     /// signal needed.
     pub fn with_replicator(replicator: Arc<dyn BusReplicator>) -> Arc<Self> {

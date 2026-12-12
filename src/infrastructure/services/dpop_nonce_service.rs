@@ -28,7 +28,7 @@
 //! At ~64 bytes/entry and a 100k cap, worst-case ~6 MB. Under
 //! normal traffic the pool is far below the cap.
 //!
-//! **Multi-instance caveat**: each OxiCloud replica has its own
+//! **Multi-instance caveat**: each Enoiko replica has its own
 //! pool. A nonce issued by node A + validated by node B will 401 →
 //! challenge → retry → one extra round trip, no security impact.
 //! Elevate to a shared Redis if the operational impact ever

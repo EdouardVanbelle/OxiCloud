@@ -16,7 +16,7 @@
 //!   fingerprint does NOT match the last-successful rotate.
 //!
 //! Both actions previously lived as top-level flags (`--select-storage`,
-//! `--fingerprint`) on the `oxicloud` binary. Moved into the subcommand
+//! `--fingerprint`) on the `enoiko` binary. Moved into the subcommand
 //! tree in v0.9.0 for CLI consistency — see docs/plan/bundled-binary.md
 //! § 1c. Behaviour is identical.
 
@@ -59,7 +59,7 @@ pub enum Action {
     /// history:
     ///
     /// ```text
-    /// echo -n '<base64>' | oxicloud storage fingerprint -
+    /// echo -n '<base64>' | enoiko storage fingerprint -
     /// ```
     Fingerprint {
         /// Base64-encoded AES-256 key, or `-` to read the key from stdin.

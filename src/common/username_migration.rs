@@ -21,7 +21,7 @@
 //!    action is limited to cases where there is exactly one correct
 //!    move (rename the sole mixed-case row to its lowercase form).
 //!    Anywhere ambiguity exists (which of `Alice` and `alice` keeps
-//!    the canonical name?), boot refuses and defers to `oxicloud
+//!    the canonical name?), boot refuses and defers to `enoiko
 //!    migrate lowercase-usernames`.
 //!
 //! 2. [`apply_auto_renames`] — the one-transaction UPDATE loop that
@@ -256,8 +256,8 @@ pub fn format_refusal_message_collisions(groups: &[CollisionGroup]) -> String {
          more active accounts share the same lowercase form, and only \
          a human can decide who keeps the canonical name.\n\n\
          Run the migration:\n\n  \
-             oxicloud migrate lowercase-usernames --dry-run     # preview the tiebreak\n  \
-             oxicloud migrate lowercase-usernames               # apply\n\n\
+             enoiko migrate lowercase-usernames --dry-run     # preview the tiebreak\n  \
+             enoiko migrate lowercase-usernames               # apply\n\n\
          The tiebreak rule is `last_login_at DESC NULLS LAST, \
          created_at ASC` — the most recently active member keeps the \
          canonical lowercase name; the losers get `-2`, `-3`, … as a \
@@ -354,7 +354,7 @@ mod tests {
         let msg = format_refusal_message_collisions(&groups);
         assert!(msg.contains("1 colliding username group(s)"));
         assert!(msg.contains("2 affected account(s)"));
-        assert!(msg.contains("oxicloud migrate lowercase-usernames"));
+        assert!(msg.contains("enoiko migrate lowercase-usernames"));
         assert!(msg.contains("Canonical form: alice"));
         assert!(msg.contains("Alice"));
         assert!(msg.contains("last_login: never"));

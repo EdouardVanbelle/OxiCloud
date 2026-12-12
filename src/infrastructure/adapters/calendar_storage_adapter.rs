@@ -225,7 +225,7 @@ impl CalendarStoragePort for CalendarStorageAdapter {
 
         // Generate basic iCal data
         let ical_data = format!(
-            "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//OxiCloud//EN\nBEGIN:VEVENT\nUID:{}@oxicloud\nDTSTAMP:{}\nDTSTART:{}\nDTEND:{}\nSUMMARY:{}\nEND:VEVENT\nEND:VCALENDAR",
+            "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Enoiko//EN\nBEGIN:VEVENT\nUID:{}@enoiko\nDTSTAMP:{}\nDTSTART:{}\nDTEND:{}\nSUMMARY:{}\nEND:VEVENT\nEND:VCALENDAR",
             uuid::Uuid::new_v4(),
             chrono::Utc::now().format("%Y%m%dT%H%M%SZ"),
             dto.start_time.format("%Y%m%dT%H%M%SZ"),

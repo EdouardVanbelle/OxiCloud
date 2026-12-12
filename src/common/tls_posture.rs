@@ -1,6 +1,6 @@
 //! Tier-1 posture pin for the native-only TLS strategy.
 //!
-//! Every outbound TLS surface in OxiCloud (sqlx → PG, reqwest → OIDC /
+//! Every outbound TLS surface in Enoiko (sqlx → PG, reqwest → OIDC /
 //! webhooks / Azure / WOPI, aws-sdk-s3, lettre → SMTP, extism plugin
 //! HTTP) must consume the OS native cert store, never bundled Mozilla
 //! roots. See `src/AGENTS.md` § "Outbound TLS and trust store" for the
@@ -75,7 +75,7 @@ mod tests {
             hits.is_empty(),
             "Cargo.toml enables one or more forbidden TLS feature flags: {hits:?}. \
              Each of these silently reintroduces bundled Mozilla roots \
-             (webpki-roots) as a trust source. OxiCloud's posture requires the \
+             (webpki-roots) as a trust source. Enoiko's posture requires the \
              OS native cert store ONLY — see src/AGENTS.md § 'Outbound TLS and \
              trust store' for the per-crate rules + docs/config/deployment.md \
              § 'Outbound TLS and Trust Store' for the operator-facing contract. \

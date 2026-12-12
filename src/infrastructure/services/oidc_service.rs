@@ -86,7 +86,7 @@ struct IdTokenClaims {
     locale: Option<String>,
     /// OIDC session identifier — only set by IdPs configured to emit it
     /// (Keycloak: "Backchannel Logout Session Required"). When present,
-    /// bind it to the OxiCloud session so BCL can revoke just that device.
+    /// bind it to the Enoiko session so BCL can revoke just that device.
     sid: Option<String>,
     // Standard JWT fields
     #[allow(dead_code)]

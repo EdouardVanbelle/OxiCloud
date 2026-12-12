@@ -10,6 +10,13 @@ use std::str::FromStr;
 
 use uuid::Uuid;
 
+/// **Stays `oxicloud.local` after the Enoiko rename — it is wire state, not
+/// branding.** Clients persist the `sync-token` between syncs and send it
+/// back on the next `sync-collection` REPORT, where `FromStr` below does
+/// `strip_prefix` on exactly this string. Change it and every token any
+/// CalDAV/CardDAV client is holding stops parsing, so each one falls back
+/// to a full resync of every collection. Opaque to clients per RFC 6578,
+/// which is what makes the stale name harmless.
 const SYNC_TOKEN_PREFIX: &str = "http://oxicloud.local/ns/sync/";
 
 /// A position in a change log, exact even when transactions commit out of

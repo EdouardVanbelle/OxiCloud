@@ -684,7 +684,7 @@ pub async fn resume_migration(
 // The typed-reason gate from
 // `application::services::backend_write_gate` covers four variants:
 // `Migration`, `Backup`, `Rotation` (held by the job that owns the
-// operation), and `External` (held by an operator who needs OxiCloud
+// operation), and `External` (held by an operator who needs Enoiko
 // to quiesce while they run restic / borg / a filesystem snapshot).
 // These three endpoints expose the External variant to the admin
 // UI — one GET to inspect the holder, one POST to acquire, one
@@ -1407,7 +1407,7 @@ pub async fn generate_encryption_key() -> Result<impl IntoResponse, AppError> {
         );
     let key_b64 = base64::Engine::encode(&base64::engine::general_purpose::STANDARD, key);
     // Fingerprint uses the same colon-hex rendering as the boot log,
-    // the pair chain in admin/storage, and `oxicloud --fingerprint`.
+    // the pair chain in admin/storage, and `enoiko --fingerprint`.
     // Ed can cross-reference it against `.env` after pasting the key
     // in — if the fingerprints match, the key made it into the
     // config intact.
@@ -1646,7 +1646,7 @@ pub async fn get_dashboard_stats(
         //
         // Looking up the active entry explicitly instead of reading
         // `config.storage.backend`: in a multi-entry deployment (the
-        // common shape for OxiCloud post-storage-multi-entry) the
+        // common shape for Enoiko post-storage-multi-entry) the
         // top-level legacy `backend` field stays at its
         // `StorageBackendType::Local` default while the real backend
         // is one of the `storage_entries` selected via
@@ -2622,9 +2622,9 @@ pub async fn send_smtp_test(
 
     let message = crate::application::ports::email_sender::EmailMessage {
         to: recipient.clone(),
-        subject: "OxiCloud SMTP test".to_string(),
+        subject: "Enoiko SMTP test".to_string(),
         text_body: format!(
-            "This is a diagnostic message sent from your OxiCloud instance.\n\
+            "This is a diagnostic message sent from your Enoiko instance.\n\
              \n\
              If you are reading this, your SMTP relay accepted the message — \
              outbound email is wired up correctly.\n\

@@ -411,7 +411,7 @@ struct GenericErrorTemplate {
 // the locale comes from the `RequestLocale` extractor.
 
 /// Pre-resolve the strings shared across nearly every page (the title
-/// fallback and "Return to OxiCloud" footer link). Keeps every builder
+/// fallback and "Return to Enoiko" footer link). Keeps every builder
 /// terse.
 async fn translate(state: &Arc<AppState>, locale: &Locale, key: &str) -> String {
     state

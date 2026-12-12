@@ -1,7 +1,7 @@
 /**
  * WebDAV Handler Module
  *
- * This module implements the WebDAV protocol (RFC 4918) endpoints for OxiCloud.
+ * This module implements the WebDAV protocol (RFC 4918) endpoints for Enoiko.
  * It provides a complete WebDAV server implementation that allows clients to
  * perform file operations over HTTP, including reading, writing, and manipulating
  * files and directories.
@@ -4022,8 +4022,8 @@ mod tests {
         // a subpath deployment they must carry the prefix — unlike the
         // nest-stripped request URIs the handlers match on.
         assert_eq!(
-            webdav_href_with_base("/oxicloud", "Documents/report.pdf"),
-            "/oxicloud/webdav/Documents/report.pdf"
+            webdav_href_with_base("/enoiko", "Documents/report.pdf"),
+            "/enoiko/webdav/Documents/report.pdf"
         );
         assert_eq!(webdav_href_with_base("", "file.txt"), "/webdav/file.txt");
     }

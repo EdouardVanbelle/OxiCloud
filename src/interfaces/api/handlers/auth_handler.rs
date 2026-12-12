@@ -570,7 +570,7 @@ pub async fn login(
                         "Login for '{}': Secure cookies are enabled but the request \
                          does not appear to be over HTTPS (no X-Forwarded-Proto: https). \
                          The browser may reject the cookies. Set OXICLOUD_COOKIE_SECURE=false \
-                         in .env if you access OxiCloud via plain HTTP.",
+                         in .env if you access Enoiko via plain HTTP.",
                         dto.username,
                     );
                 }
@@ -1342,7 +1342,7 @@ pub async fn logout(
             AppError::unauthorized("Refresh token required for logout (JSON body or cookie)")
         })?;
 
-    // Post-logout redirect URI = OxiCloud's `/login`. Must be registered on
+    // Post-logout redirect URI = Enoiko's `/login`. Must be registered on
     // the OIDC client (Keycloak: "Valid post logout redirect URIs"), else
     // the IdP will refuse the redirect and strand the user on its error page.
     // #117: a non-primary origin lands back on its own frontend; the primary
@@ -1449,7 +1449,7 @@ pub async fn dpop_bind(
 ///
 /// Response codes are constrained by the spec (§2.8):
 /// - 200 on successful processing (including a validated token that
-///   matched no OxiCloud sessions — the notification is still "handled").
+///   matched no Enoiko sessions — the notification is still "handled").
 /// - 400 on any validation failure (bad signature, expired, missing
 ///   required claims, replay). We do NOT return 200 with an error body.
 ///

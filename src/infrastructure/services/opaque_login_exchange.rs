@@ -8,7 +8,7 @@
 //!
 //! ## Why in-memory
 //!
-//! Single-instance deployments (the current OxiCloud shape) can use a
+//! Single-instance deployments (the current Enoiko shape) can use a
 //! process-local cache without correctness issues — KE1 and KE3 always
 //! hit the same server. Multi-instance deployments (Phase 5+ if we go
 //! there) would need to swap the backing to Redis or session-affinity

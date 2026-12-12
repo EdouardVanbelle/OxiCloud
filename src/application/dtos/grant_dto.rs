@@ -154,7 +154,7 @@ impl From<Permission> for PermissionDto {
 ///
 /// The historical `"admin"` alias for `Owner` (used during the D-Prep
 /// dual-write window for cached clients) has been retired in the cleanup
-/// PR — the OxiCloud UI emits `"owner"` exclusively. Stragglers receive
+/// PR — the Enoiko UI emits `"owner"` exclusively. Stragglers receive
 /// a 422 on POST/PUT, which surfaces the upgrade cleanly.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "lowercase")]
@@ -227,7 +227,7 @@ pub enum SubjectInputDto {
 /// Strictly role-keyed since the cleanup PR: callers send exactly one
 /// role; the engine writes a single row in `storage.role_grants`. The
 /// historical per-permission shape (`permissions: [...]`) was dropped —
-/// the OxiCloud UI is the only known caller and it already sends `role`.
+/// the Enoiko UI is the only known caller and it already sends `role`.
 #[derive(Debug, Deserialize, ToSchema)]
 pub struct CreateGrantDto {
     pub subject: SubjectInputDto,

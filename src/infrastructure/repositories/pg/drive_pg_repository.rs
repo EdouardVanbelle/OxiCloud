@@ -413,7 +413,7 @@ impl DriveRepository for DrivePgRepository {
         //   - Owner grant subject is caller-supplied — either a single
         //     User (becomes the sole drive Owner) or a Group (transitive
         //     members inherit Owner via subject expansion).
-        //   - `granted_by` is the OxiCloud admin who provisioned the drive;
+        //   - `granted_by` is the Enoiko admin who provisioned the drive;
         //     same value goes onto the folder's `created_by`/`updated_by`
         //     for §14 provenance.
         let mut tx = self

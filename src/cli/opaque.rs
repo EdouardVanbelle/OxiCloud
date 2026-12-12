@@ -6,10 +6,10 @@
 //! * `reset` — clear envelope columns so silent-migration re-mints them
 //!   under the current KSF. Used after KSF rotation.
 //!
-//! Previously lived in `src/bin/oxicloud-cli.rs::mod opaque` before the
+//! Previously lived in `src/bin/enoiko-cli.rs::mod opaque` before the
 //! v0.9.0 CLI/server merge — see docs/plan/bundled-binary.md § 1b.
 //! Behaviour is identical; the only change is the invocation form
-//! (`oxicloud opaque <action>` instead of `oxicloud-cli opaque <action>`).
+//! (`enoiko opaque <action>` instead of `enoiko-cli opaque <action>`).
 
 use std::env;
 

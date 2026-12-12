@@ -707,7 +707,7 @@ fn capabilities_payload(
                         "ocs-endpoints": ["list", "get", "delete", "delete-all"]
                     },
                     "theming": {
-                        "name": "OxiCloud",
+                        "name": "Enoiko",
                         "url": base_url,
                         "logo": format!("{}/logo.png", base_url),
                         "color": "#0082c9",

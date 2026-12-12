@@ -55,7 +55,7 @@ use crate::interfaces::middleware::auth::CurrentCaller;
 /// authority differ from the external ones; without normalising here
 /// the verifier fires `wrong_htu` on every request.
 ///
-/// Priority chain (RFC 7239-adjacent — mirror what oxicloud audit
+/// Priority chain (RFC 7239-adjacent — mirror what enoiko audit
 /// spans use for `client_ip`):
 ///   1. `X-Forwarded-Proto` + `X-Forwarded-Host`
 ///   2. `Host` header with scheme inferred from `is_https` request
@@ -459,7 +459,7 @@ fn nonce_challenge_response(
 
 /// Build the standardised 401 response for a rejected DPoP proof.
 /// Response shape: RFC 9449 §7.1 `WWW-Authenticate: DPoP error="…"`
-/// plus OxiCloud's `error_type` JSON body so the SPA can key off it.
+/// plus Enoiko's `error_type` JSON body so the SPA can key off it.
 /// Also carries a fresh `DPoP-Nonce` so a client whose failure was
 /// nonce-shaped (rare after this refactor, but future error paths
 /// might need it) can retry immediately.

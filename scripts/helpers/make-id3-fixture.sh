@@ -30,7 +30,7 @@ ffmpeg -hide_banner -loglevel error \
     -f lavfi -i "sine=frequency=440:duration=0.4" \
     -codec:a libmp3lame -b:a 32k -ar 22050 -ac 1 \
     -metadata title="Sniff Test" \
-    -metadata artist="OxiCloud QA" \
+    -metadata artist="Enoiko QA" \
     -metadata album="Fixture Sessions" \
     -metadata album_artist="Various QA" \
     -metadata genre="Electronic" \

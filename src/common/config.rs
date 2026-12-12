@@ -502,7 +502,7 @@ impl Default for RetryConfig {
 
 /// The AEAD (or absence of one) used by a single [`KeyPair`].
 ///
-/// * `AesGcm256` — the only real AEAD OxiCloud ships today. On the
+/// * `AesGcm256` — the only real AEAD Enoiko ships today. On the
 ///   wire (v1 header): `[12-byte nonce] [ciphertext] [16-byte tag]`.
 /// * `None` — no cipher. A pair with `CipherKind::None` says
 ///   "writes routed to this pair produce raw plaintext". This is
@@ -519,7 +519,7 @@ impl Default for RetryConfig {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CipherKind {
     /// AES-256 in Galois/Counter Mode. 96-bit nonce + 128-bit tag.
-    /// The only real AEAD OxiCloud ships today. On the wire (v1
+    /// The only real AEAD Enoiko ships today. On the wire (v1
     /// header): `[12-byte nonce] [ciphertext] [16-byte tag]`.
     AesGcm256,
     /// No cipher. Writes produce raw plaintext; reads return raw
@@ -613,7 +613,7 @@ impl KeyPair {
     /// truncation as the v1 header's `<key_fp>` field and the
     /// `head_key_fp` reported by `backend_rotate` on completion, so
     /// operators can cross-reference the boot log against a rotate
-    /// report or the CLI's `oxicloud storage fingerprint <base64key>`
+    /// report or the CLI's `enoiko storage fingerprint <base64key>`
     /// output without any format conversion.
     ///
     /// Returns `None` for `CipherKind::None` (nothing to
@@ -824,7 +824,7 @@ pub fn parse_encryption_pair_list(entry_name: &str, raw: &str) -> Result<Vec<Key
 /// with the same base64 / length validation the pair-list parser
 /// uses, so callers don't have to reimplement it.
 ///
-/// Used by the `oxicloud storage fingerprint <base64>` CLI subcommand so
+/// Used by the `enoiko storage fingerprint <base64>` CLI subcommand so
 /// admins can identify which key in their `.env` corresponds to the
 /// `head_key_fp` a `backend_rotate` run reported on completion —
 /// see `docs/plan/storage-key-rotation.md`.
@@ -1438,7 +1438,7 @@ impl Default for DatabaseConfig {
     fn default() -> Self {
         Self {
             // Updated connection string with default credentials that PostgreSQL often uses
-            connection_string: "postgres://postgres:postgres@localhost:5432/oxicloud".to_string(),
+            connection_string: "postgres://postgres:postgres@localhost:5432/enoiko".to_string(),
             max_connections: 20,
             min_connections: 5,
             connect_timeout_secs: 10,
@@ -1915,7 +1915,7 @@ impl AuthConfig {
 pub struct OidcConfig {
     /// Whether OIDC authentication is enabled
     pub enabled: bool,
-    /// OIDC Issuer URL (e.g. https://authentik.example.com/application/o/oxicloud/)
+    /// OIDC Issuer URL (e.g. https://authentik.example.com/application/o/enoiko/)
     pub issuer_url: String,
     /// OIDC Client ID
     pub client_id: String,
@@ -2495,7 +2495,7 @@ pub struct SmtpConfig {
     /// SASL password. Logged as `***` redacted in startup banner.
     pub pass: String,
     /// `From:` mailbox. Either a bare address (`noreply@example.com`)
-    /// or RFC 5322 name-address (`OxiCloud <noreply@example.com>`).
+    /// or RFC 5322 name-address (`Enoiko <noreply@example.com>`).
     pub from: String,
     /// Transport encryption mode. See [`SmtpTlsMode`].
     pub tls: SmtpTlsMode,
@@ -2768,7 +2768,7 @@ pub struct FeaturesConfig {
     /// Face detection + identity clustering for the photo library ("People").
     /// Biometric data — OFF by default; opt-in per deployment/user.
     pub enable_faces: bool,
-    /// Expose other OxiCloud users as a read-only "system" address book
+    /// Expose other Enoiko users as a read-only "system" address book
     /// at GET /api/address-books. Set to false to hide the user directory.
     pub expose_system_users: bool,
     /// Generate video thumbnails server-side via `ffmpeg` on upload. When true
@@ -2784,7 +2784,7 @@ pub struct FeaturesConfig {
     pub enable_external_mounts: bool,
     /// WebDAV protocol surface (`/webdav/*`). When off the router is not
     /// mounted and non-SPA clients see 404. Default: true — operators
-    /// who want browser-only OxiCloud without exposing WebDAV flip this
+    /// who want browser-only Enoiko without exposing WebDAV flip this
     /// off. Env: `OXICLOUD_ENABLE_WEBDAV`.
     pub enable_webdav: bool,
     /// CalDAV protocol surface (`/caldav/*` + `/.well-known/caldav`
@@ -3667,7 +3667,7 @@ impl Default for FeaturesConfig {
             enable_recent_changes: true,   // Recent changes feed (/api/files/recent-changes)
             enable_places: true,           // Photo map (GET /api/photos/geo + Places tab)
             enable_faces: false,           // People/faces (biometric) — opt-in, off by default
-            expose_system_users: true,     // Expose OxiCloud users as address book by default
+            expose_system_users: true,     // Expose Enoiko users as address book by default
             enable_video_thumbnails: true, // Video thumbs via ffmpeg (if detected)
             enable_external_mounts: false, // External mounts — opt-in, off by default
             enable_webdav: true,           // WebDAV protocol surface
@@ -3948,14 +3948,14 @@ pub struct AppConfig {
     /// often mounted as tmpfs (RAM-backed); production
     /// deployments concerned about physical RAM under
     /// high concurrency should point this at a disk-backed
-    /// directory (e.g. `/var/lib/oxicloud/tmp`).
+    /// directory (e.g. `/var/lib/enoiko/tmp`).
     pub temp_dir: PathBuf,
     /// Server port
     pub server_port: u16,
     /// Server host
     pub server_host: String,
     /// URL path prefix the whole application is served under, e.g.
-    /// `/oxicloud` when the public URL is `https://example.com/oxicloud`.
+    /// `/enoiko` when the public URL is `https://example.com/enoiko`.
     ///
     /// Env: `OXICLOUD_BASE_PATH`. Empty (the default) = served at the
     /// origin root, exactly as before this knob existed. Normalized to
@@ -5964,7 +5964,7 @@ pub fn server_base_path() -> &'static str {
 ///
 /// An empty value or `/` (common .env shapes for "no prefix") maps to the
 /// empty string — served at the origin root. Anything else must be an
-/// absolute, already-normalized path such as `/oxicloud` or `/cloud/oxi`.
+/// absolute, already-normalized path such as `/enoiko` or `/cloud/oxi`.
 /// Trailing slashes are stripped so the result can be glued directly in
 /// front of root-relative paths (`{base}/api/...`).
 ///
@@ -6334,28 +6334,28 @@ mod tests {
 
     #[test]
     fn base_path_strips_trailing_slash_and_keeps_nested_prefixes() {
-        assert_eq!(parse_base_path("/oxicloud"), "/oxicloud");
-        assert_eq!(parse_base_path("/oxicloud/"), "/oxicloud");
-        assert_eq!(parse_base_path(" /oxicloud "), "/oxicloud");
+        assert_eq!(parse_base_path("/enoiko"), "/enoiko");
+        assert_eq!(parse_base_path("/enoiko/"), "/enoiko");
+        assert_eq!(parse_base_path(" /enoiko "), "/enoiko");
         assert_eq!(parse_base_path("/cloud/oxi"), "/cloud/oxi");
     }
 
     #[test]
     #[should_panic(expected = "must start with '/'")]
     fn base_path_rejects_missing_leading_slash() {
-        parse_base_path("oxicloud");
+        parse_base_path("enoiko");
     }
 
     #[test]
     #[should_panic(expected = "no empty, '.' or '..' segments")]
     fn base_path_rejects_dot_segments() {
-        parse_base_path("/cloud/../oxicloud");
+        parse_base_path("/cloud/../enoiko");
     }
 
     #[test]
     #[should_panic(expected = "no empty, '.' or '..' segments")]
     fn base_path_rejects_empty_segments() {
-        parse_base_path("/cloud//oxicloud");
+        parse_base_path("/cloud//enoiko");
     }
 
     #[test]
@@ -6367,11 +6367,11 @@ mod tests {
     #[test]
     fn prefixed_path_glues_the_base_path_in_front() {
         let config = AppConfig {
-            base_path: "/oxicloud".to_string(),
+            base_path: "/enoiko".to_string(),
             ..AppConfig::default()
         };
-        assert_eq!(config.prefixed_path("/login"), "/oxicloud/login");
-        assert_eq!(config.prefixed_path("/api/auth"), "/oxicloud/api/auth");
+        assert_eq!(config.prefixed_path("/login"), "/enoiko/login");
+        assert_eq!(config.prefixed_path("/api/auth"), "/enoiko/api/auth");
     }
 
     /// The derived (no `OXICLOUD_BASE_URL`) public URL must carry the
@@ -6380,14 +6380,14 @@ mod tests {
     #[test]
     fn derived_base_url_includes_the_base_path() {
         let config = AppConfig {
-            base_path: "/oxicloud".to_string(),
+            base_path: "/enoiko".to_string(),
             ..AppConfig::default()
         };
         // Only meaningful when OXICLOUD_BASE_URL is unset; the explicit
         // var (checked first in base_url) is documented to already
         // include the prefix. Avoid env mutation in tests — skip if set.
         if std::env::var("OXICLOUD_BASE_URL").is_err() {
-            assert_eq!(config.base_url(), "http://127.0.0.1:8086/oxicloud");
+            assert_eq!(config.base_url(), "http://127.0.0.1:8086/enoiko");
         }
     }
 
@@ -6806,7 +6806,7 @@ mod tests {
             wipe_env();
             set("OXICLOUD_STORAGE_ENTRIES", "local_main,s3_prod");
             set("OXICLOUD_STORAGE_local_main_BACKEND", "local");
-            set("OXICLOUD_STORAGE_local_main_ROOT_DIR", "/srv/oxicloud");
+            set("OXICLOUD_STORAGE_local_main_ROOT_DIR", "/srv/enoiko");
             set("OXICLOUD_STORAGE_s3_prod_BACKEND", "s3");
             set("OXICLOUD_STORAGE_s3_prod_S3_BUCKET", "prod-bucket");
 
@@ -6814,7 +6814,7 @@ mod tests {
             assert_eq!(entries.len(), 2);
             assert_eq!(entries[0].name, "local_main");
             assert_eq!(entries[0].backend, StorageBackendType::Local);
-            assert_eq!(entries[0].root_dir.as_deref(), Some("/srv/oxicloud"));
+            assert_eq!(entries[0].root_dir.as_deref(), Some("/srv/enoiko"));
             assert_eq!(entries[1].name, "s3_prod");
             assert_eq!(entries[1].backend, StorageBackendType::S3);
             assert_eq!(entries[1].s3.as_ref().unwrap().bucket, "prod-bucket");
@@ -7162,7 +7162,7 @@ mod tests {
             // SSH-style 8-byte colon-hex (16 hex + 7 colons = 23 chars)
             // so operators can cross-reference against the v1 header's
             // `<key_fp>` field + `backend_rotate`'s `head_key_fp`
-            // output + the `oxicloud storage fingerprint` CLI.
+            // output + the `enoiko storage fingerprint` CLI.
             let pairs =
                 parse_encryption_pair_list("t", &format!("aes-256-gcm:{K1_B64},none:")).unwrap();
             let fp0 = pairs[0].fingerprint_short().unwrap();

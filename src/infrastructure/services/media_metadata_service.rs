@@ -532,7 +532,7 @@ mod tests {
             Some(Utc.with_ymd_and_hms(2019, 7, 14, 10, 30, 0).unwrap()),
             "DateTimeOriginal",
         );
-        assert_eq!(meta.camera_make.as_deref(), Some("OxiCloud"));
+        assert_eq!(meta.camera_make.as_deref(), Some("Enoiko"));
         assert_eq!(meta.camera_model.as_deref(), Some("TestCam A1"));
         assert_eq!(meta.orientation, Some(6), "rotate 90° CW");
 

@@ -231,7 +231,7 @@ impl FindingAlert {
     /// stays renderable everywhere instead of prettier in one place.
     pub fn summary(&self) -> String {
         match (self.class, self.transition) {
-            (AlertClass::Test, _) => "This is a test message from OxiCloud. Your webhook is \
+            (AlertClass::Test, _) => "This is a test message from Enoiko. Your webhook is \
                  configured correctly — real alerts will arrive here."
                 .to_string(),
 
@@ -408,7 +408,7 @@ mod tests {
             class: AlertClass::Test,
         };
         let s = alert.summary();
-        assert!(s.contains("test message from OxiCloud"), "{s}");
+        assert!(s.contains("test message from Enoiko"), "{s}");
         assert!(
             !s.contains("finding(s)") && !s.contains("scanned"),
             "a test must not read as a finding: {s}"

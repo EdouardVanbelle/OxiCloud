@@ -1,6 +1,6 @@
 //! Nextcloud-compatible preview/thumbnail endpoint.
 //!
-//! Maps Nextcloud preview requests to OxiCloud's thumbnail service.
+//! Maps Nextcloud preview requests to Enoiko's thumbnail service.
 
 use axum::{
     body::Body,
@@ -62,7 +62,7 @@ pub async fn handle_preview(
         }
     };
 
-    // Look up the OxiCloud file UUID from the Nextcloud ID
+    // Look up the Enoiko file UUID from the Nextcloud ID
     let object_id = match state.nextcloud.as_ref() {
         Some(nc) => match nc.file_ids.get_oxicloud_id(nc_file_id).await {
             Ok(id) => id,

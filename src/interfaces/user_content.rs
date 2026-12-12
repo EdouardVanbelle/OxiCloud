@@ -154,7 +154,7 @@ pub const CSP_USER_CONTENT_SANDBOXED: &str = "default-src 'none'; \
 /// twice, and no second list to drift out of step.
 ///
 /// If someone verifies that `sandbox` is harmless for these in the
-/// browsers OxiCloud targets, collapsing both constants into one is a
+/// browsers Enoiko targets, collapsing both constants into one is a
 /// strict improvement — delete this and route everything through the
 /// sandboxed policy.
 pub const CSP_USER_CONTENT_MEDIA: &str = "script-src 'none'; \

@@ -38,7 +38,7 @@ pub struct WopiState {
     pub app_state: Arc<crate::common::di::AppState>,
     /// Public base URL for host page origin and postMessage origin
     pub public_base_url: String,
-    /// Base URL used for WOPISrc callbacks from Collabora to OxiCloud
+    /// Base URL used for WOPISrc callbacks from Collabora to Enoiko
     pub wopi_base_url: String,
 }
 
@@ -847,7 +847,7 @@ async fn host_page(
 <html>
 <head>
     <meta charset="utf-8">
-    <title>{safe_name} - OxiCloud Editor</title>
+    <title>{safe_name} - Enoiko Editor</title>
     <style nonce="{nonce}">
         body {{ margin: 0; overflow: hidden; }}
         iframe {{ width: 100%; height: 100vh; border: none; }}

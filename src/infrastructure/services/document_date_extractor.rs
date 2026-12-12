@@ -495,7 +495,7 @@ mod tests {
     }
 
     fn temp_path(name: &str) -> std::path::PathBuf {
-        std::env::temp_dir().join(format!("oxicloud-dde-{}-{name}", std::process::id()))
+        std::env::temp_dir().join(format!("enoiko-dde-{}-{name}", std::process::id()))
     }
 
     /// The real OOXML path, through a real archive — the unit tests above
@@ -712,7 +712,7 @@ mod tests {
     /// gates differ (extractable text, no extractable date).
     #[test]
     fn unsupported_content_never_reaches_a_parser() {
-        let missing = Path::new("/nonexistent/oxicloud-test-file");
+        let missing = Path::new("/nonexistent/enoiko-test-file");
         assert_eq!(extract(missing, "text/plain"), None);
         assert_eq!(extract(missing, "image/jpeg"), None);
         assert_eq!(extract(missing, ""), None);

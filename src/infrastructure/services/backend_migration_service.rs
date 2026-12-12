@@ -1186,7 +1186,7 @@ impl BackendMigrationService {
         //     so the retry costs only the failed ones), OR
         //   - fixes the source, retries, OR
         //   - accepts the loss and manually flips via
-        //     `oxicloud --select-storage <target>`.
+        //     `enoiko --select-storage <target>`.
         //
         // Readonly is cleared either way — the source is still the
         // active backend, and users shouldn't be locked out because
@@ -1233,14 +1233,14 @@ impl BackendMigrationService {
                 source_missing = source_missing,
                 "🛑 backend_migration aborted — {failed} blob(s) failed, active backend left at \
                  `{previous_active}`, readonly cleared. Inspect findings and retry, or accept \
-                 the partial migration via `oxicloud storage select {target_name}`."
+                 the partial migration via `enoiko storage select {target_name}`."
             );
             return RunOutcome::Failed {
                 message: format!(
                     "{failed} blob(s) failed to migrate — active backend NOT switched \
                      (still `{previous_active}`). Retry the run (short-circuits on already-copied \
                      blobs) or accept the partial migration manually via \
-                     `oxicloud storage select {target_name}`."
+                     `enoiko storage select {target_name}`."
                 ),
             };
         }
@@ -1376,7 +1376,7 @@ fn entry_identity(entry: &NamedStorageEntry) -> String {
 /// what the old `migration_job::copy_blob` did — some backends'
 /// `put_blob` want a path they can `rename(2)` or multi-part upload
 /// from, not an in-memory buffer. The temp file lives in
-/// `std::env::temp_dir()/oxicloud-migration/{hash}.tmp` and is
+/// `std::env::temp_dir()/enoiko-migration/{hash}.tmp` and is
 /// removed on success (best-effort on the failure paths — the OS
 /// cleans up on reboot).
 async fn copy_blob(

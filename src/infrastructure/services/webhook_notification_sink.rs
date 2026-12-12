@@ -133,7 +133,7 @@ impl WebhookFormat {
             }
             Self::Ntfy => json!({
                 "topic":    target,
-                "title":    format!("OxiCloud: {}", alert.job),
+                "title":    format!("Enoiko: {}", alert.job),
                 "message":  alert.summary(),
                 // ntfy's scale is 1–5. Data loss is the case worth
                 // breaking a do-not-disturb rule for; other appearances
@@ -390,9 +390,9 @@ mod tests {
         let by_name = WebhookFormat::Telegram.body(&a, Some("@oxicloud_alerts"));
         assert_eq!(by_name["chat_id"], "@oxicloud_alerts");
 
-        let ntfy = WebhookFormat::Ntfy.body(&a, Some("oxicloud-alerts"));
-        assert_eq!(ntfy["topic"], "oxicloud-alerts");
-        assert_eq!(ntfy["title"], "OxiCloud: backend_consistency");
+        let ntfy = WebhookFormat::Ntfy.body(&a, Some("enoiko-alerts"));
+        assert_eq!(ntfy["topic"], "enoiko-alerts");
+        assert_eq!(ntfy["title"], "Enoiko: backend_consistency");
         assert!(
             ntfy["message"]
                 .as_str()

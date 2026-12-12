@@ -241,7 +241,7 @@ impl RecoverableJobHandler for FilesConsistencyCheck {
             // `missing_blob` — a matched row has `blob.size`
             // populated; a miss surfaces as NULL.
             // Three LEFT JOINs — the blob-existence check has to
-            // handle BOTH storage paths OxiCloud uses:
+            // handle BOTH storage paths Enoiko uses:
             //
             //   * `storage.chunk_manifests` (CDC / FastCDC) — the
             //     dominant path for anything ingested after Apr 2026.

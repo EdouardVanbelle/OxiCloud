@@ -554,7 +554,7 @@ export type BackendCacheInfoDto = {
  *
  * One variant per operation shape. The admin API's `External`
  * variant covers operator-driven quiesce (restic / borg / filesystem
- * snapshot) — anything OxiCloud itself doesn't know how to perform.
+ * snapshot) — anything Enoiko itself doesn't know how to perform.
  *
  * Serialized as JSON into
  * `admin_settings.storage.backend_write_lock_holder` for restart
@@ -1034,7 +1034,7 @@ export type CreateFolderDto = {
  * Strictly role-keyed since the cleanup PR: callers send exactly one
  * role; the engine writes a single row in `storage.role_grants`. The
  * historical per-permission shape (`permissions: [...]`) was dropped —
- * the OxiCloud UI is the only known caller and it already sends `role`.
+ * the Enoiko UI is the only known caller and it already sends `role`.
  */
 export type CreateGrantDto = {
     /**
@@ -1674,7 +1674,7 @@ export type DashboardStatsDto = {
     /**
      * `true` when an IP→country database is loaded and its own build date
      * is over 35 days old — i.e. at least one monthly release has been
-     * missed, and `oxicloud geoip update` is worth running.
+     * missed, and `enoiko geoip update` is worth running.
      *
      * Measured from the database's `build_epoch`, NOT the file's mtime:
      * re-downloading the same month's file moves the mtime and changes
@@ -2188,7 +2188,7 @@ export type DriveDto = {
     };
     /**
      * Storage cap in bytes. `None` means "no quota" (admin override /
-     * future system drives). Mutation is OxiCloud-admin only — drive
+     * future system drives). Mutation is Enoiko-admin only — drive
      * owners cannot self-grant capacity.
      */
     quota_bytes?: number | null;
@@ -2268,7 +2268,7 @@ export type DrivePolicies = {
     forbid_external_sharing?: boolean;
     /**
      * Locks the Owner-role membership set: no owner can be added,
-     * removed, or demoted by another owner — only OxiCloud admin can
+     * removed, or demoted by another owner — only Enoiko admin can
      * change the Owner roster. Editor / Viewer mutations by remaining
      * owners are unaffected. Personal drives are already
      * single-owner-immutable via `refuse_if_personal`, so this policy
@@ -3287,7 +3287,7 @@ export type GrantableScopeDto = {
      * The fully-qualified token, e.g. `oxicloud:files:rw`.
      *
      * Included so a client can build a scope string without reimplementing
-     * the `oxicloud:` prefix rule — the namespace exists so OxiCloud areas
+     * the `oxicloud:` prefix rule — the namespace exists so Enoiko areas
      * cannot collide with OIDC's reserved names, and a client that guesses
      * at it gets a value the parser rejects.
      */
@@ -4097,7 +4097,7 @@ export type NotifyOutcomeSetDto = {
  *
  * `error` here is a **lowercase_snake OAuth error code** (e.g.
  * `invalid_request`, `invalid_token`, `unsupported_token_type`), NOT
- * the OxiCloud machine `error_type` discriminator used elsewhere.
+ * the Enoiko machine `error_type` discriminator used elsewhere.
  * Specifically distinct from `ApiErrorBody.error_type`: an IdP sees
  * `invalid_request` and knows it must retry/resign; our SPA sees
  * `error_type: InvalidInput` and shows a localised message. Different
@@ -4128,7 +4128,7 @@ export type OAuthErrorResponse = {
 
 /**
  * OIDC / SSO block within [`AuthDto`]. Carries the enablement
- * flag plus a list of configured providers. Today OxiCloud
+ * flag plus a list of configured providers. Today Enoiko
  * supports one OIDC provider per deployment, so `providers` is
  * either a one-element list or empty — but the array shape is
  * future-proof for the planned multi-provider work (one deployment
@@ -4750,7 +4750,7 @@ export type PhotoKind = 'all' | 'photo' | 'video';
  * `storage.files.media_sort_date` column, so uploads without EXIF
  * fall back to when their content last changed rather than sinking
  * to NULL.
- * - `CreatedAt` — "when did this file ARRIVE in OxiCloud". Pure
+ * - `CreatedAt` — "when did this file ARRIVE in Enoiko". Pure
  * `storage.files.created_at`; EXIF capture date ignored. Useful
  * for the operator-style "recently uploaded" view.
  * - `ModifiedAt` (`modified_at` on the wire) — "when did this file's
@@ -5307,7 +5307,7 @@ export type RestoreFromTrashRequest = {
  *
  * The historical `"admin"` alias for `Owner` (used during the D-Prep
  * dual-write window for cached clients) has been retired in the cleanup
- * PR — the OxiCloud UI emits `"owner"` exclusively. Stragglers receive
+ * PR — the Enoiko UI emits `"owner"` exclusively. Stragglers receive
  * a 422 on POST/PUT, which surfaces the upgrade cleanly.
  */
 export type RoleDto = 'viewer' | 'commenter' | 'contributor' | 'editor' | 'owner';
@@ -6477,7 +6477,7 @@ export type StorageEncryptionPairDto = {
     /**
      * SSH-style colon-hex 8-byte truncation of `sha256(key)`.
      * Matches the v1 header's `<key_fp>` field and the CLI's
-     * `oxicloud --fingerprint <key>` output. `None` for `none:`
+     * `enoiko --fingerprint <key>` output. `None` for `none:`
      * pairs (no key material to fingerprint).
      */
     fingerprint?: string | null;
@@ -12471,7 +12471,7 @@ export type UpdateDrivePoliciesData = {
 
 export type UpdateDrivePoliciesErrors = {
     /**
-     * Drive not found OR caller is not OxiCloud admin
+     * Drive not found OR caller is not Enoiko admin
      */
     404: ApiErrorBody;
 };
@@ -12507,7 +12507,7 @@ export type UpdateDriveQuotaErrors = {
      */
     400: ApiErrorBody;
     /**
-     * Drive not found OR caller is not OxiCloud admin
+     * Drive not found OR caller is not Enoiko admin
      */
     404: ApiErrorBody;
 };

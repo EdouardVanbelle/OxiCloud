@@ -28,7 +28,7 @@ pub trait CountryLookupPort: Send + Sync {
 /// call: a session list routinely repeats one address — several sessions from
 /// one home connection — and the map lives and dies with the response, so
 /// unlike a long-lived cache it cannot serve a stale country after
-/// `oxicloud geoip update` swaps the file. There is deliberately no cache
+/// `enoiko geoip update` swaps the file. There is deliberately no cache
 /// beyond this: the database is memory-mapped, a lookup is a tree walk in
 /// the low hundreds of nanoseconds, and the page cache already is the cache.
 pub fn resolve_countries<'a>(

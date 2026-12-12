@@ -19,7 +19,7 @@ use uuid::Uuid;
 /// its type's namespace.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Subject {
-    /// A registered OxiCloud user (`auth.users.id`).
+    /// A registered Enoiko user (`auth.users.id`).
     User(Uuid),
     /// A user group (reserved for future use; no group CRUD in v1).
     Group(Uuid),

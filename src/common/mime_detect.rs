@@ -818,7 +818,7 @@ mod tests {
         for (path, expected) in [
             ("tests/fixtures/green-image.png", "image/png"),
             ("tests/fixtures/dedup-test.jpg", "image/jpeg"),
-            ("tests/fixtures/oxicloud-logo.jpg", "image/jpeg"),
+            ("tests/fixtures/enoiko-logo.jpg", "image/jpeg"),
             ("tests/fixtures/free_video_over_1MB.mp4", "video/mp4"),
             ("tests/fixtures/broken.pdf", "application/pdf"),
             ("tests/e2e/fixtures/tone.wav", "audio/x-wav"),

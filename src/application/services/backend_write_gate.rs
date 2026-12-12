@@ -47,7 +47,7 @@ use uuid::Uuid;
 ///
 /// One variant per operation shape. The admin API's `External`
 /// variant covers operator-driven quiesce (restic / borg / filesystem
-/// snapshot) — anything OxiCloud itself doesn't know how to perform.
+/// snapshot) — anything Enoiko itself doesn't know how to perform.
 ///
 /// Serialized as JSON into
 /// `admin_settings.storage.backend_write_lock_holder` for restart

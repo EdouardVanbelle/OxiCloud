@@ -556,7 +556,7 @@ impl SubjectGroupRepository for SubjectGroupPgRepository {
 //   bash tests/common/spawn-db.sh                          # one-time
 //   sqlx migrate run --database-url $TEST_DB               # if needed
 //   cargo test --features integration_tests \
-//       -p oxicloud --lib subject_group_pg_repository::integration_tests
+//       -p enoiko --lib subject_group_pg_repository::integration_tests
 //
 // `TEST_DB` defaults to `postgres://oxicloud_test:oxicloud_test@localhost:5433/
 // oxicloud_test` — the same DB used by `tests/api/run.sh`.

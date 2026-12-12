@@ -354,7 +354,7 @@ pub struct DashboardStatsDto {
     pub opaque_migration_recommended: bool,
     /// `true` when an IP→country database is loaded and its own build date
     /// is over 35 days old — i.e. at least one monthly release has been
-    /// missed, and `oxicloud geoip update` is worth running.
+    /// missed, and `enoiko geoip update` is worth running.
     ///
     /// Measured from the database's `build_epoch`, NOT the file's mtime:
     /// re-downloading the same month's file moves the mtime and changes
@@ -590,7 +590,7 @@ pub struct StorageEncryptionPairDto {
     pub cipher: String,
     /// SSH-style colon-hex 8-byte truncation of `sha256(key)`.
     /// Matches the v1 header's `<key_fp>` field and the CLI's
-    /// `oxicloud --fingerprint <key>` output. `None` for `none:`
+    /// `enoiko --fingerprint <key>` output. `None` for `none:`
     /// pairs (no key material to fingerprint).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fingerprint: Option<String>,

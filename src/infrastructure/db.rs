@@ -106,7 +106,7 @@ pub async fn create_database_pools(config: &AppConfig) -> Result<DbPools> {
             if let Err(e) = apply_auto_renames(&primary, &accounts).await {
                 return Err(DbError(format!(
                     "username lowercase auto-rename failed at boot: {e}. \
-                     Run `oxicloud migrate lowercase-usernames --dry-run` to \
+                     Run `enoiko migrate lowercase-usernames --dry-run` to \
                      inspect the current state, then apply manually."
                 )));
             }
@@ -284,16 +284,16 @@ mod redact_tests {
     #[test]
     fn password_is_replaced_username_stays() {
         assert_eq!(
-            redact_db_url("postgres://oxicloud:s3cr3t@127.0.0.1:5435/oxicloud"),
-            "postgres://oxicloud:redacted@127.0.0.1:5435/oxicloud"
+            redact_db_url("postgres://oxicloud:s3cr3t@127.0.0.1:5435/enoiko"),
+            "postgres://oxicloud:redacted@127.0.0.1:5435/enoiko"
         );
     }
 
     #[test]
     fn username_without_password_is_unchanged() {
         assert_eq!(
-            redact_db_url("postgres://oxicloud@127.0.0.1/db"),
-            "postgres://oxicloud@127.0.0.1/db"
+            redact_db_url("postgres://enoiko@127.0.0.1/db"),
+            "postgres://enoiko@127.0.0.1/db"
         );
     }
 
@@ -308,8 +308,8 @@ mod redact_tests {
     #[test]
     fn url_without_credentials_is_unchanged() {
         assert_eq!(
-            redact_db_url("postgres://127.0.0.1:5435/oxicloud"),
-            "postgres://127.0.0.1:5435/oxicloud"
+            redact_db_url("postgres://127.0.0.1:5435/enoiko"),
+            "postgres://127.0.0.1:5435/enoiko"
         );
     }
 

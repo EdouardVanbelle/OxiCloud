@@ -68,7 +68,7 @@ impl S3BlobBackend {
             &config.secret_key,
             None,
             None,
-            "oxicloud",
+            "enoiko",
         );
 
         // `Builder::new()` starts from nothing — in particular with no
@@ -679,7 +679,7 @@ impl BlobStorageBackend for S3BlobBackend {
     /// not ours come back as `unknowns` rather than being dropped, so an
     /// operator can see what is sharing the bucket. **On a bucket shared
     /// with other workloads that means every foreign object is reported
-    /// as an unknown on every sweep** — give OxiCloud its own bucket, or
+    /// as an unknown on every sweep** — give Enoiko its own bucket, or
     /// expect the noise.
     fn list_blob_hashes(
         &self,
@@ -788,7 +788,7 @@ impl BlobStorageBackend for S3BlobBackend {
                             "S3 enumeration stalled after {requests} request(s) and {} \
                              non-blob key(s) without reaching a blob, so no resume cursor \
                              can be produced. Bucket '{}' likely holds a large foreign \
-                             namespace — give OxiCloud a dedicated bucket.",
+                             namespace — give Enoiko a dedicated bucket.",
                             unknowns.len(),
                             self.bucket,
                         ),

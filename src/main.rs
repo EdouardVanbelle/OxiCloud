@@ -27,9 +27,9 @@ use tower_http::request_id::{PropagateRequestIdLayer, SetRequestIdLayer};
 use tower_http::trace::TraceLayer;
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
 
-/// OxiCloud - Cloud Storage Platform
+/// Enoiko - Cloud Storage Platform
 ///
-/// OxiCloud is a NextCloud-like file storage system built in Rust with a focus on
+/// Enoiko is a NextCloud-like file storage system built in Rust with a focus on
 /// performance, security, and clean architecture. The system provides:
 ///
 /// - File and folder management with rich metadata
@@ -49,7 +49,7 @@ use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
 /// Dependencies are managed through dependency inversion, with high-level modules
 /// defining interfaces (ports) that low-level modules implement (adapters).
 ///
-/// @author OxiCloud Development Team
+/// @author Enoiko Development Team
 use oxicloud::common;
 use oxicloud::infrastructure;
 use oxicloud::interfaces;
@@ -80,7 +80,7 @@ const BOOT_STORAGE_RETRY_BUDGET: Duration = Duration::from_secs(60);
 /// opposite treatment and, more importantly, opposite MESSAGES.
 ///
 /// The old single message advised checking "that the storage volume is writable
-/// by the oxicloud user (UID 1001)" for every failure — which for a DNS failure
+/// by the enoiko user (UID 1001)" for every failure — which for a DNS failure
 /// sends the operator to entirely the wrong place, and is the part of this that
 /// actually costs time at 3am.
 async fn build_app_state_with_boot_retry(
@@ -132,7 +132,7 @@ async fn build_app_state_with_boot_retry(
                      configuration one: check that the backend host resolves and is routable \
                      from this container, that any S3/Azure endpoint is correct and reachable, \
                      and that a dependent service (network, VPN, object store) finishes starting \
-                     before OxiCloud. If storage genuinely starts slower than this, raise the \
+                     before Enoiko. If storage genuinely starts slower than this, raise the \
                      boot budget rather than restarting in a loop.",
                     BOOT_STORAGE_RETRY_BUDGET.as_secs(),
                 );
@@ -144,7 +144,7 @@ async fn build_app_state_with_boot_retry(
                      \n\
                      The error is NOT transient, so this is a configuration or permission \
                      problem and retrying would not fix it. If running in Docker, ensure the \
-                     storage volume is writable by the oxicloud user (UID 1001); otherwise \
+                     storage volume is writable by the enoiko user (UID 1001); otherwise \
                      check backend credentials, the bucket or container name, and the \
                      encryption key material."
                 );
@@ -222,12 +222,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     //
     // If argv[1] matches a known subcommand domain, hand off to the
     // clap-driven CLI tree in `src/cli/` and exit with its ExitCode.
-    // Bare `oxicloud` (or oxicloud with legacy top-level flags below)
+    // Bare `enoiko` (or enoiko with legacy top-level flags below)
     // falls through to the server startup path — backwards compat with
     // every existing Docker CMD line, systemd unit, and docker-compose
-    // entry that just runs `oxicloud` with no args.
+    // entry that just runs `enoiko` with no args.
     //
-    // Absorbed here from the standalone `oxicloud-cli` +
+    // Absorbed here from the standalone `enoiko-cli` +
     // `migrate-nfc-filenames` binaries in v0.9.0 so the release tarball
     // ships one executable. See docs/plan/bundled-binary.md § 1b.
     if let Some(first) = std::env::args().nth(1)
@@ -235,7 +235,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     {
         // Load `.env` from CWD before dispatching so subcommands see the
         // same `DATABASE_URL` / `OXICLOUD_*` variables the server-startup
-        // path does. Without this, `oxicloud migrate nfc-filenames`
+        // path does. Without this, `enoiko migrate nfc-filenames`
         // errors out with `DATABASE_URL not set` for any operator who
         // keeps their config in `.env` (i.e. every self-host on a
         // homelab, per the standard project layout).
@@ -276,8 +276,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     //                               file and nothing else" boot.
     //
     // NB: `--select-storage <name>` and `--fingerprint <key>` moved to
-    // subcommands in v0.9.0 as `oxicloud storage select <name>` and
-    // `oxicloud storage fingerprint <key>` respectively — dispatched
+    // subcommands in v0.9.0 as `enoiko storage select <name>` and
+    // `enoiko storage fingerprint <key>` respectively — dispatched
     // above via the `matches!` guard. See docs/plan/bundled-binary.md § 1c.
     let mut args = std::env::args().skip(1);
     let mut config_path: Option<String> = None;
@@ -285,7 +285,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         match arg.as_str() {
             "--version" | "-V" => {
                 println!(
-                    "OxiCloud v{} (branch={} commit={})",
+                    "Enoiko v{} (branch={} commit={})",
                     env!("OXICLOUD_VERSION"),
                     env!("GIT_BRANCH"),
                     env!("GIT_HASH"),
@@ -305,7 +305,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             other => {
                 eprintln!("Unknown argument: {other}");
-                eprintln!("Try `oxicloud --help`.");
+                eprintln!("Try `enoiko --help`.");
                 std::process::exit(2);
             }
         }
@@ -390,25 +390,25 @@ fn load_config_file(path: &str) -> Result<(), Box<dyn std::error::Error>> {
 /// listing all 80+ env knobs here would rot every release.
 fn print_help() {
     println!(
-        "OxiCloud v{} (branch={} commit={})",
+        "Enoiko v{} (branch={} commit={})",
         env!("OXICLOUD_VERSION"),
         env!("GIT_BRANCH"),
         env!("GIT_HASH"),
     );
     println!();
     println!("USAGE:");
-    println!("  oxicloud [--config <path>]              Boot the server. This is the normal");
+    println!("  enoiko [--config <path>]                Boot the server. This is the normal");
     println!("                                          invocation for a docker/systemd unit.");
     println!("                                          <path> is a TOML config file (.toml) or");
     println!("                                          a .env file; OXICLOUD_CONFIG=<path> does");
     println!("                                          the same and is honoured by subcommands.");
     println!();
-    println!("  oxicloud <subcommand> [args...]         Operator toolbox — one-shot tools that");
+    println!("  enoiko <subcommand> [args...]           Operator toolbox — one-shot tools that");
     println!("                                          exit after completing (see SUBCOMMANDS).");
     println!();
-    println!("  oxicloud --version                      Print version + commit and exit.");
+    println!("  enoiko --version                        Print version + commit and exit.");
     println!();
-    println!("  oxicloud --help                         Print this help and exit.");
+    println!("  enoiko --help                           Print this help and exit.");
     println!();
     println!();
     println!("SUBCOMMANDS:");
@@ -436,7 +436,7 @@ fn print_help() {
     println!("                        DB-IP Lite (CC BY 4.0) and to");
     println!("                        OXICLOUD_GEOIP_DATABASE_PATH; --url takes a mirror");
     println!("                        or a MaxMind file, --path a one-off target. Run it");
-    println!("                        from cron \u{2014} OxiCloud never downloads on its own.");
+    println!("                        from cron \u{2014} Enoiko never downloads on its own.");
     println!();
     println!("  storage <action>      Storage-config repair + crypto helpers.");
     println!("      select <name>     Set the active storage-entry backend and exit. Use to");
@@ -457,7 +457,7 @@ fn print_help() {
     println!("                        an owner already exists (transfer instead). Args:");
     println!("                        <email|username>, plus --dry-run.");
     println!();
-    println!("  Each subcommand has its own `--help`, e.g. `oxicloud opaque reset --help`.");
+    println!("  Each subcommand has its own `--help`, e.g. `enoiko opaque reset --help`.");
     println!("  Subcommands require the same env vars as the server (DATABASE_URL etc.).");
     println!();
     println!();
@@ -561,7 +561,7 @@ fn build_runtime(cfg: &common::config::RuntimeConfig) -> std::io::Result<tokio::
     tokio::runtime::Builder::new_multi_thread()
         .worker_threads(workers)
         .max_blocking_threads(max_blocking)
-        .thread_name("oxicloud-worker")
+        .thread_name("enoiko-worker")
         .enable_all()
         .build()
 }
@@ -611,7 +611,7 @@ fn resolve_locales_path(source: &StaticSource) -> std::path::PathBuf {
 #[cfg(feature = "bundled-assets")]
 fn extract_embedded_locales() -> std::path::PathBuf {
     use interfaces::web::embedded::EmbeddedAssets;
-    let dir = std::env::temp_dir().join(format!("oxicloud-locales-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("enoiko-locales-{}", std::process::id()));
     if let Err(e) = std::fs::create_dir_all(&dir) {
         panic!(
             "FATAL: failed to create embedded-locales staging dir at {}: {e}",
@@ -657,7 +657,7 @@ async fn run(config: common::config::AppConfig) -> Result<(), Box<dyn std::error
     oxicloud::interfaces::middleware::trusted_proxy::log_config();
 
     tracing::info!(
-        "OxiCloud v{} | branch={} commit={}",
+        "Enoiko v{} | branch={} commit={}",
         env!("OXICLOUD_VERSION"),
         env!("GIT_BRANCH"),
         env!("GIT_HASH")
@@ -853,8 +853,8 @@ async fn run(config: common::config::AppConfig) -> Result<(), Box<dyn std::error
             &app_state.wopi_lock_service,
             &app_state.wopi_discovery_service,
         ) {
-            // WOPI_BASE_URL: the URL OnlyOffice/Collabora uses to call back into OxiCloud
-            // WOPI_PUBLIC_BASE_URL: the URL the browser uses to reach OxiCloud
+            // WOPI_BASE_URL: the URL OnlyOffice/Collabora uses to call back into Enoiko
+            // WOPI_PUBLIC_BASE_URL: the URL the browser uses to reach Enoiko
             // Both must be set for Docker/multi-host deployments. WOPI_BASE_URL takes
             // precedence if both are set (supports the legacy single-URL pattern).
             let wopi_base_url = config
@@ -894,7 +894,7 @@ async fn run(config: common::config::AppConfig) -> Result<(), Box<dyn std::error
                 tracing::warn!(
                     "OXICLOUD_WOPI_BASE_URL is set without OXICLOUD_WOPI_PUBLIC_BASE_URL — \
                      the browser will open the WOPI host page on the callback URL ({wopi_base_url}). \
-                     If that address is internal, set OXICLOUD_WOPI_PUBLIC_BASE_URL to OxiCloud's \
+                     If that address is internal, set OXICLOUD_WOPI_PUBLIC_BASE_URL to Enoiko's \
                      public URL."
                 );
             }
@@ -1664,7 +1664,7 @@ async fn run(config: common::config::AppConfig) -> Result<(), Box<dyn std::error
         );
     }
 
-    tracing::info!("Starting OxiCloud server on http://{}", addr);
+    tracing::info!("Starting Enoiko server on http://{}", addr);
 
     // Opt-in Prometheus `/metrics` exporter on a separate listener.
     // Installs the recorder BEFORE the main listener starts serving so
@@ -1696,7 +1696,7 @@ async fn run(config: common::config::AppConfig) -> Result<(), Box<dyn std::error
     let app = app.with_state(app_state);
 
     // Serve the entire surface under OXICLOUD_BASE_PATH when configured
-    // (subpath deployments, e.g. https://host/oxicloud behind a reverse
+    // (subpath deployments, e.g. https://host/enoiko behind a reverse
     // proxy that forwards the prefix unstripped). A single `nest` here
     // prefixes every route merged above at once — API, DAV, WOPI,
     // Nextcloud, WebSocket and the SPA fallback included. Requests

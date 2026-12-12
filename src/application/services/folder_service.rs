@@ -3146,7 +3146,7 @@ mod mount_authz_integration {
 // How to run:
 //   bash tests/common/spawn-db.sh
 //   cargo test --features integration_tests \
-//       -p oxicloud --lib folder_service::cascade_hook_integration_tests
+//       -p enoiko --lib folder_service::cascade_hook_integration_tests
 // ────────────────────────────────────────────────────────────────────────────
 #[cfg(feature = "integration_tests")]
 #[allow(dead_code)]

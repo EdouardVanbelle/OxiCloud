@@ -24,6 +24,25 @@ use uuid::Uuid;
 /// App password token length (32 random alphanumeric chars after prefix).
 const TOKEN_LENGTH: usize = 32;
 /// Prefix for all app password tokens (makes them easily identifiable).
+///
+/// **Stays `oxicloud-` after the Enoiko rename, and this one is not a
+/// preference.** The prefix is part of the SECRET, and the secret is stored
+/// only as an Argon2 hash — the plaintext is gone, so no migration can
+/// re-prefix a credential that already exists. Every app password ever
+/// issued is permanently `oxicloud-…`, and this verifier has to keep
+/// recognising them.
+///
+/// Changing it breaks authentication twice over, neither visibly:
+///   * the stored `prefix` column is sliced as `TOKEN_PREFIX.len() + 8`
+///     (see `create`, `rotate` and `find_by_prefix`), so a shorter prefix
+///     changes the lookup key's length and NO existing row matches;
+///   * `is_nc_format` is `!prefix.starts_with(TOKEN_PREFIX)`, so every
+///     existing row would be misclassified as a Nextcloud-format password
+///     and take the wrong verification path.
+///
+/// A rename would need a second, legacy prefix accepted on verify while
+/// minting the new one — and the length arithmetic above makes that
+/// genuinely delicate. Not worth it for a cosmetic gain.
 const TOKEN_PREFIX: &str = "oxicloud-";
 
 // ── Nextcloud-format app password constants ──

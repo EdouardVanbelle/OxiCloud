@@ -1,7 +1,7 @@
 /**
  * CardDAV Handler Module
  *
- * This module implements the CardDAV protocol (RFC 6352) endpoints for OxiCloud.
+ * This module implements the CardDAV protocol (RFC 6352) endpoints for Enoiko.
  * It provides contact/address book access and management through standard CardDAV
  * methods, allowing clients like Thunderbird, Apple Contacts, GNOME Contacts,
  * and DAVx⁵ to sync contacts.

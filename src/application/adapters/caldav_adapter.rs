@@ -6,7 +6,7 @@ use quick_xml::{
 /**
  * CalDAV Adapter Module
  *
- * This module provides conversion between CalDAV protocol XML structures and OxiCloud domain objects.
+ * This module provides conversion between CalDAV protocol XML structures and Enoiko domain objects.
  * It handles parsing CalDAV request XML and generating CalDAV response XML according to RFC 4791.
  */
 use std::io::{BufReader, Read, Write};
@@ -67,7 +67,7 @@ fn parse_caldav_datetime(value: &str) -> Option<DateTime<Utc>> {
 }
 
 /// Byte index of the first ASCII-case-insensitive occurrence of
-/// `needle` in `hay` at or after `from`. Every stored body OxiCloud
+/// `needle` in `hay` at or after `from`. Every stored body Enoiko
 /// itself writes carries uppercase tags, so try the memchr-backed
 /// exact `find` first; only genuinely mixed-case foreign bodies pay
 /// the manual scan. Either way this replaces the old
@@ -314,7 +314,7 @@ pub(crate) fn group_objects_by_uid<'a, T: CalendarObjectRow>(rows: &'a [T]) -> V
 /// caller decides whether to treat that as 404 upstream).
 pub(crate) fn bundle_to_calendar_body<T: CalendarObjectRow>(bundle: &[&T]) -> String {
     let mut buf = String::with_capacity(256 + bundle.len() * 320);
-    buf.push_str("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OxiCloud//NONSGML Calendar//EN\r\n");
+    buf.push_str("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Enoiko//NONSGML Calendar//EN\r\n");
     let mut seen_tzids: std::collections::HashSet<&str> = std::collections::HashSet::new();
     for row in bundle {
         for vtz in extract_vtimezone_chunks(row.row_ical_data()) {
@@ -1129,10 +1129,10 @@ impl CalDavAdapter {
     }
 
     /// Write `C:supported-calendar-component-set` advertising every
-    /// component kind OxiCloud stores: VEVENT + VTODO (#754). Tasks
+    /// component kind Enoiko stores: VEVENT + VTODO (#754). Tasks
     /// clients (DAVx⁵ + Tasks.org / jtx Board) only enable task sync
     /// on a collection when VTODO is advertised here. MKCALENDAR does
-    /// not accept a client-chosen set — every OxiCloud calendar holds
+    /// not accept a client-chosen set — every Enoiko calendar holds
     /// both kinds.
     fn write_supported_component_set<W: Write>(xml_writer: &mut Writer<W>) -> Result<()> {
         xml_writer.write_event(Event::Start(BytesStart::new(
@@ -1989,7 +1989,7 @@ END:VCALENDAR\r
 
     /// A stored row written after the #689 fix: the PUT body's
     /// VTIMEZONE (RRULEs included) embedded ahead of the VEVENT.
-    const AUCKLAND_VTZ_ROW: &str = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OxiCloud//NONSGML Calendar//EN\r\nBEGIN:VTIMEZONE\r\nTZID:Pacific/Auckland\r\nBEGIN:DAYLIGHT\r\nTZNAME:NZDT\r\nTZOFFSETFROM:+1200\r\nTZOFFSETTO:+1300\r\nDTSTART:19700927T020000\r\nRRULE:FREQ=YEARLY;BYMONTH=9;BYDAY=-1SU\r\nEND:DAYLIGHT\r\nBEGIN:STANDARD\r\nTZNAME:NZST\r\nTZOFFSETFROM:+1300\r\nTZOFFSETTO:+1200\r\nDTSTART:19700405T030000\r\nRRULE:FREQ=YEARLY;BYMONTH=4;BYDAY=1SU\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nUID:u\r\nDTSTART;TZID=Pacific/Auckland:20260115T120000\r\nSUMMARY:s\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+    const AUCKLAND_VTZ_ROW: &str = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Enoiko//NONSGML Calendar//EN\r\nBEGIN:VTIMEZONE\r\nTZID:Pacific/Auckland\r\nBEGIN:DAYLIGHT\r\nTZNAME:NZDT\r\nTZOFFSETFROM:+1200\r\nTZOFFSETTO:+1300\r\nDTSTART:19700927T020000\r\nRRULE:FREQ=YEARLY;BYMONTH=9;BYDAY=-1SU\r\nEND:DAYLIGHT\r\nBEGIN:STANDARD\r\nTZNAME:NZST\r\nTZOFFSETFROM:+1300\r\nTZOFFSETTO:+1200\r\nDTSTART:19700405T030000\r\nRRULE:FREQ=YEARLY;BYMONTH=4;BYDAY=1SU\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nUID:u\r\nDTSTART;TZID=Pacific/Auckland:20260115T120000\r\nSUMMARY:s\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
 
     #[test]
     fn extract_vtimezone_finds_block_with_observances_and_tzid() {

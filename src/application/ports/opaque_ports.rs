@@ -135,7 +135,7 @@ pub trait OpaqueRepositoryPort: Send + Sync + 'static {
     /// pick their own on next login. Change-password is the inverse:
     /// user chose the value, no re-choice needed.
     ///
-    /// Also used by `oxicloud-cli opaque reset --user X` for KSF
+    /// Also used by `enoiko-cli opaque reset --user X` for KSF
     /// rotation recovery — same "envelope stale, don't touch other
     /// state" semantics.
     ///

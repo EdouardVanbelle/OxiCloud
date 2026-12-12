@@ -53,6 +53,11 @@ pub const INDEX_SCHEMA_VERSION: &str = "2";
 pub const EXTRACTOR_VERSION: &str = "rust-native-1";
 
 /// Marker file inside the index directory carrying the schema version.
+/// **Stays `oxicloud-index.version` after the Enoiko rename.** It names a
+/// file already on disk in every existing deployment; looking for a
+/// different name makes the index read as absent and triggers a full
+/// content reindex on upgrade — self-healing, but hours of CPU on a large
+/// instance for a cosmetic gain.
 const META_FILE: &str = "oxicloud-index.version";
 
 /// RAM budget for the single-threaded writer. Indexing is a trickle-feed

@@ -1,20 +1,20 @@
 //! Operator-tools subcommand tree.
 //!
 //! Dispatched from `src/main.rs` when the first positional arg matches
-//! a known domain (`opaque`, `migrate`, `storage`). Bare `oxicloud` (or
-//! oxicloud with legacy top-level flags like `--config`) falls through
+//! a known domain (`opaque`, `migrate`, `storage`). Bare `enoiko` (or
+//! enoiko with legacy top-level flags like `--config`) falls through
 //! to server startup — backwards compat with existing Docker CMD lines
 //! and systemd units.
 //!
-//! History: this tree previously lived in a standalone `oxicloud-cli`
-//! binary. Folded into the main `oxicloud` binary in v0.9.0 so the
+//! History: this tree previously lived in a standalone `enoiko-cli`
+//! binary. Folded into the main `enoiko` binary in v0.9.0 so the
 //! release tarball ships one executable. Growth pattern preserved from
 //! the old bin's header — see docs/plan/bundled-binary.md § 1b.
 //!
 //! ## Layout
 //!
 //! ```text
-//! oxicloud <domain> <action> [flags]
+//! enoiko <domain> <action> [flags]
 //!
 //! Domains:
 //!   opaque    OPAQUE aPAKE substrate management
@@ -53,11 +53,11 @@ pub mod user;
 
 #[derive(Parser)]
 #[command(
-    name = "oxicloud",
+    name = "enoiko",
     version,
-    about = "OxiCloud operator toolbox — subcommand entrypoint for \
+    about = "Enoiko operator toolbox — subcommand entrypoint for \
              operational tasks that don't belong in the main server \
-             binary. Run `oxicloud` (with no subcommand) to start the \
+             binary. Run `enoiko` (with no subcommand) to start the \
              server."
 )]
 struct Cli {
@@ -161,7 +161,7 @@ mod tests {
         assert!(is_domain("geoip"), "the geoip domain must dispatch");
         assert!(!is_domain("not-a-domain"));
         // `help` is clap's own, not a Domain — it must not be mistaken for
-        // one, or `oxicloud help` would route into the subcommand tree
+        // one, or `enoiko help` would route into the subcommand tree
         // instead of printing the server's hand-written help.
         assert!(!is_domain("--config"));
     }

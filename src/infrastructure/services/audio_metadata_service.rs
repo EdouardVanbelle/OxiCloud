@@ -349,7 +349,7 @@ mod tests {
             .expect("the fixture is tagged, so extraction must yield fields");
 
         assert_eq!(m.title.as_deref(), Some("Sniff Test"));
-        assert_eq!(m.artist.as_deref(), Some("OxiCloud QA"));
+        assert_eq!(m.artist.as_deref(), Some("Enoiko QA"));
         assert_eq!(m.album.as_deref(), Some("Fixture Sessions"));
         assert_eq!(m.album_artist.as_deref(), Some("Various QA"), "TPE2");
         assert_eq!(m.genre.as_deref(), Some("Electronic"));

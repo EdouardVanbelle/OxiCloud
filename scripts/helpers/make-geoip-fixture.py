@@ -200,14 +200,14 @@ def build() -> bytes:
             # Named for what it is. Our reader logs this and never branches
             # on it — gating on `database_type` would reject every MaxMind
             # file, which an early draft of the plan would have done.
-            ("database_type", enc_str("OxiCloud-Test-Country")),
+            ("database_type", enc_str("Enoiko-Test-Country")),
             ("languages", enc_array([enc_str("en")])),
             ("binary_format_major_version", enc_uint(2, 5)),
             ("binary_format_minor_version", enc_uint(0, 5)),
             ("build_epoch", enc_uint(BUILD_EPOCH, 9)),
             (
                 "description",
-                enc_map([("en", enc_str("OxiCloud test fixture — documentation ranges only"))]),
+                enc_map([("en", enc_str("Enoiko test fixture — documentation ranges only"))]),
             ),
         ]
     )

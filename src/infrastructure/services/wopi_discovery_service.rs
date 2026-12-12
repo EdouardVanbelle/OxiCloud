@@ -356,7 +356,7 @@ mod tests {
         *service.last_fetched.write().await = Some(Instant::now());
 
         let url = service
-            .get_action_url("docx", "edit", "https://oxicloud.test/wopi/files/abc")
+            .get_action_url("docx", "edit", "https://enoiko.test/wopi/files/abc")
             .await
             .expect("Should build URL")
             .expect("Action URL should exist");

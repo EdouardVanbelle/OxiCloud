@@ -41,7 +41,7 @@ pub struct CalendarEventParts {
     pub updated_at: DateTime<Utc>,
 }
 
-/// The raw top-level components of an iCalendar body that OxiCloud
+/// The raw top-level components of an iCalendar body that Enoiko
 /// cares about, as extracted by
 /// [`CalendarEvent::split_components`]. Each block is the verbatim,
 /// CRLF-terminated `BEGIN:X` … `END:X` slice of the source body —
@@ -1065,7 +1065,7 @@ impl CalendarEvent {
             // stored `ical_data` per row is self-describing (RFC 5545
             // §3.4 mandates VERSION + PRODID on any exported body).
             let wrapped = format!(
-                "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OxiCloud//NONSGML Calendar//EN\r\n{vtimezones}{block}END:VCALENDAR\r\n",
+                "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Enoiko//NONSGML Calendar//EN\r\n{vtimezones}{block}END:VCALENDAR\r\n",
             );
             out.push(Self::from_ical(calendar_id, wrapped)?);
         }
@@ -1480,9 +1480,9 @@ mod ical_parser_tests {
     const TIMED_EVENT: &str = "\
 BEGIN:VCALENDAR\r
 VERSION:2.0\r
-PRODID:-//OxiCloud test//EN\r
+PRODID:-//Enoiko test//EN\r
 BEGIN:VEVENT\r
-UID:timed-1@oxicloud.test\r
+UID:timed-1@enoiko.test\r
 DTSTAMP:20260101T100000Z\r
 DTSTART:20260101T120000Z\r
 DTEND:20260101T130000Z\r
@@ -1498,9 +1498,9 @@ END:VCALENDAR\r
     const ALL_DAY_EVENT: &str = "\
 BEGIN:VCALENDAR\r
 VERSION:2.0\r
-PRODID:-//OxiCloud test//EN\r
+PRODID:-//Enoiko test//EN\r
 BEGIN:VEVENT\r
-UID:allday-1@oxicloud.test\r
+UID:allday-1@enoiko.test\r
 DTSTAMP:20260101T100000Z\r
 DTSTART;VALUE=DATE:20260201\r
 DTEND;VALUE=DATE:20260202\r
@@ -1518,9 +1518,9 @@ END:VCALENDAR\r
     const RECURRING_WITH_EXCEPTION: &str = "\
 BEGIN:VCALENDAR\r
 VERSION:2.0\r
-PRODID:-//OxiCloud test//EN\r
+PRODID:-//Enoiko test//EN\r
 BEGIN:VEVENT\r
-UID:daily-1@oxicloud.test\r
+UID:daily-1@enoiko.test\r
 DTSTAMP:20260101T100000Z\r
 DTSTART:20260101T090000Z\r
 DTEND:20260101T100000Z\r
@@ -1528,7 +1528,7 @@ SUMMARY:Daily standup\r
 RRULE:FREQ=DAILY;COUNT=10\r
 END:VEVENT\r
 BEGIN:VEVENT\r
-UID:daily-1@oxicloud.test\r
+UID:daily-1@enoiko.test\r
 DTSTAMP:20260101T100000Z\r
 DTSTART:20260103T110000Z\r
 DTEND:20260103T120000Z\r
@@ -1544,9 +1544,9 @@ END:VCALENDAR\r
     const ALL_DAY_RECURRING_WITH_EXCEPTION: &str = "\
 BEGIN:VCALENDAR\r
 VERSION:2.0\r
-PRODID:-//OxiCloud test//EN\r
+PRODID:-//Enoiko test//EN\r
 BEGIN:VEVENT\r
-UID:weekly-allday@oxicloud.test\r
+UID:weekly-allday@enoiko.test\r
 DTSTAMP:20260101T100000Z\r
 DTSTART;VALUE=DATE:20260105\r
 DTEND;VALUE=DATE:20260106\r
@@ -1554,7 +1554,7 @@ SUMMARY:Weekly all-day\r
 RRULE:FREQ=WEEKLY;COUNT=4\r
 END:VEVENT\r
 BEGIN:VEVENT\r
-UID:weekly-allday@oxicloud.test\r
+UID:weekly-allday@enoiko.test\r
 DTSTAMP:20260101T100000Z\r
 DTSTART;VALUE=DATE:20260113\r
 DTEND;VALUE=DATE:20260114\r
@@ -1571,9 +1571,9 @@ END:VCALENDAR\r
     /// the entire event upload with a 400 (#682).
     const FLOATING_TIME_EVENT: &str = "BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//OxiCloud test//EN
+PRODID:-//Enoiko test//EN
 BEGIN:VEVENT
-UID:floating-1@oxicloud.test
+UID:floating-1@enoiko.test
 DTSTAMP:20260101T100000Z
 DTSTART:20260831T154000
 DTEND:20260831T164000
@@ -1629,7 +1629,7 @@ END:VCALENDAR
         // extending.
         let ev = parse_ok(RECURRING_WITH_EXCEPTION);
         assert_eq!(ev.summary(), "Daily standup");
-        assert_eq!(ev.ical_uid(), "daily-1@oxicloud.test");
+        assert_eq!(ev.ical_uid(), "daily-1@enoiko.test");
         assert_eq!(ev.rrule(), Some("FREQ=DAILY;COUNT=10"));
     }
 
@@ -1642,7 +1642,7 @@ END:VCALENDAR
         // all_day flag is set from the master's DTSTART parameters.
         let ev = parse_ok(ALL_DAY_RECURRING_WITH_EXCEPTION);
         assert!(ev.all_day());
-        assert_eq!(ev.ical_uid(), "weekly-allday@oxicloud.test");
+        assert_eq!(ev.ical_uid(), "weekly-allday@enoiko.test");
     }
 
     #[test]
@@ -1652,9 +1652,9 @@ END:VCALENDAR
         let body = "\
 BEGIN:VCALENDAR\r
 VERSION:2.0\r
-PRODID:-//OxiCloud test//EN\r
+PRODID:-//Enoiko test//EN\r
 BEGIN:VEVENT\r
-UID:missing-dtstart@oxicloud.test\r
+UID:missing-dtstart@enoiko.test\r
 DTSTAMP:20260101T100000Z\r
 DTEND:20260101T130000Z\r
 SUMMARY:No DTSTART\r
@@ -1735,9 +1735,9 @@ END:VCALENDAR\r
         let exception = "\
 BEGIN:VCALENDAR\r
 VERSION:2.0\r
-PRODID:-//OxiCloud test//EN\r
+PRODID:-//Enoiko test//EN\r
 BEGIN:VEVENT\r
-UID:daily-1@oxicloud.test\r
+UID:daily-1@enoiko.test\r
 DTSTAMP:20260101T100000Z\r
 DTSTART:20260103T110000Z\r
 DTEND:20260103T120000Z\r
@@ -1765,9 +1765,9 @@ END:VCALENDAR\r
         let exception = "\
 BEGIN:VCALENDAR\r
 VERSION:2.0\r
-PRODID:-//OxiCloud test//EN\r
+PRODID:-//Enoiko test//EN\r
 BEGIN:VEVENT\r
-UID:weekly-allday@oxicloud.test\r
+UID:weekly-allday@enoiko.test\r
 DTSTAMP:20260101T100000Z\r
 DTSTART;VALUE=DATE:20260113\r
 DTEND;VALUE=DATE:20260114\r
@@ -1797,9 +1797,9 @@ END:VCALENDAR\r
     const MASTER_PLUS_TIMED_EXCEPTION: &str = "\
 BEGIN:VCALENDAR\r
 VERSION:2.0\r
-PRODID:-//OxiCloud test//EN\r
+PRODID:-//Enoiko test//EN\r
 BEGIN:VEVENT\r
-UID:daily-1@oxicloud.test\r
+UID:daily-1@enoiko.test\r
 DTSTAMP:20260101T100000Z\r
 DTSTART:20260101T090000Z\r
 DTEND:20260101T093000Z\r
@@ -1807,7 +1807,7 @@ SUMMARY:Daily standup\r
 RRULE:FREQ=DAILY;COUNT=10\r
 END:VEVENT\r
 BEGIN:VEVENT\r
-UID:daily-1@oxicloud.test\r
+UID:daily-1@enoiko.test\r
 DTSTAMP:20260101T100000Z\r
 DTSTART:20260103T110000Z\r
 DTEND:20260103T120000Z\r
@@ -1828,8 +1828,8 @@ END:VCALENDAR\r
             .expect("both VEVENTs must parse");
 
         assert_eq!(events.len(), 2, "expected master + exception");
-        assert_eq!(events[0].ical_uid(), "daily-1@oxicloud.test");
-        assert_eq!(events[1].ical_uid(), "daily-1@oxicloud.test");
+        assert_eq!(events[0].ical_uid(), "daily-1@enoiko.test");
+        assert_eq!(events[1].ical_uid(), "daily-1@enoiko.test");
 
         assert!(
             events[0].recurrence_id().is_none(),
@@ -1873,9 +1873,9 @@ END:VCALENDAR\r
         let body = "\
 BEGIN:VCALENDAR\r
 VERSION:2.0\r
-PRODID:-//OxiCloud test//EN\r
+PRODID:-//Enoiko test//EN\r
 BEGIN:VEVENT\r
-UID:weekly-allday@oxicloud.test\r
+UID:weekly-allday@enoiko.test\r
 DTSTAMP:20260101T100000Z\r
 DTSTART;VALUE=DATE:20260105\r
 DTEND;VALUE=DATE:20260106\r
@@ -1883,7 +1883,7 @@ SUMMARY:Weekly review\r
 RRULE:FREQ=WEEKLY;COUNT=4\r
 END:VEVENT\r
 BEGIN:VEVENT\r
-UID:weekly-allday@oxicloud.test\r
+UID:weekly-allday@enoiko.test\r
 DTSTAMP:20260101T100000Z\r
 DTSTART;VALUE=DATE:20260113\r
 DTEND;VALUE=DATE:20260114\r
@@ -2114,7 +2114,7 @@ BEGIN:VCALENDAR\r
 VERSION:2.0\r
 PRODID:-//test//EN\r
 BEGIN:VEVENT\r
-UID:daily-1@oxicloud.test\r
+UID:daily-1@enoiko.test\r
 DTSTAMP:20260101T100000Z\r
 DTSTART;TZID=Europe/Paris:20260103T110000\r
 DTEND;TZID=Europe/Paris:20260103T120000\r

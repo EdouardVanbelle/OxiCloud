@@ -5073,7 +5073,7 @@ mod tests {
 
     #[tokio::test]
     async fn test_cdc_small_file_single_chunk() {
-        let data = b"Hello, OxiCloud CDC dedup!";
+        let data = b"Hello, Enoiko CDC dedup!";
         let (hash, chunks) = stream_cdc(data, TEST_FRAME).await;
 
         assert_eq!(chunks.len(), 1, "tiny file must be a single chunk");

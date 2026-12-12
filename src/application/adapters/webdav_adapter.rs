@@ -9,7 +9,7 @@ use quick_xml::{
 /**
  * WebDAV Adapter Module
  *
- * This module provides conversion between WebDAV protocol XML structures and OxiCloud domain objects.
+ * This module provides conversion between WebDAV protocol XML structures and Enoiko domain objects.
  * It handles parsing WebDAV request XML and generating WebDAV response XML according to RFC 4918.
  */
 use std::io::{BufReader, Read, Write};

@@ -8,7 +8,7 @@
 //! subcommand ships inside the binary that reads the file, which is also
 //! why it can verify with the server's own code — see below.
 //!
-//! **Why not a background job.** OxiCloud does not decide when the
+//! **Why not a background job.** Enoiko does not decide when the
 //! operator's data is refreshed. Someone running MaxMind's `geoipupdate`
 //! on their own schedule, or mirroring internally, must not have a second
 //! downloader fighting them. So this runs when invoked — from cron, from a

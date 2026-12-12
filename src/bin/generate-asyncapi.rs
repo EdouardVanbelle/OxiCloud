@@ -68,7 +68,7 @@ fn build_asyncapi() -> Value {
         // — that's expected, not a bug.
         "asyncapi": "3.0.0",
         "info": {
-            "title":   "OxiCloud message bus",
+            "title":   "Enoiko message bus",
             // OXICLOUD_TAG (bare tag, no `git describe` suffix), NOT
             // OXICLOUD_VERSION — this file is committed under
             // resources/gen/ and drift-checked by CI on every PR.
@@ -97,7 +97,7 @@ Phase C (sync-client push, album live) extend the same channels — see
                 "host": "{host}",
                 "pathname": "/api/rt/ws",
                 "protocol": "wss",
-                "description": "OxiCloud message bus WebSocket endpoint. Text frames are JSON-RPC 2.0 (control plane + `rt.event` notifications). Binary frames are the Yjs sync protocol for the collab editor — layout `[1 byte kind][16 bytes file_id BE][payload]`, see the `Collab` channel below and `docs/plan/markdown-collab.md`.",
+                "description": "Enoiko message bus WebSocket endpoint. Text frames are JSON-RPC 2.0 (control plane + `rt.event` notifications). Binary frames are the Yjs sync protocol for the collab editor — layout `[1 byte kind][16 bytes file_id BE][payload]`, see the `Collab` channel below and `docs/plan/markdown-collab.md`.",
                 "variables": {
                     "host": {
                         "description": "Server host — replace with the deployment domain",
@@ -671,7 +671,7 @@ fn components() -> Value {
                 "type": "http",
                 "scheme": "bearer",
                 "bearerFormat": "JWT",
-                "description": "OxiCloud JWT — same access_token minted by `POST /api/auth/login` (or the OPAQUE handshake). Programmatic clients set `Authorization: Bearer <jwt>` on the WS upgrade request. DPoP-bound tokens are refused on this path (the WS handshake cannot carry a DPoP proof); browsers use `ticketAuth` instead.",
+                "description": "Enoiko JWT — same access_token minted by `POST /api/auth/login` (or the OPAQUE handshake). Programmatic clients set `Authorization: Bearer <jwt>` on the WS upgrade request. DPoP-bound tokens are refused on this path (the WS handshake cannot carry a DPoP proof); browsers use `ticketAuth` instead.",
             },
             // `httpApiKey` (not bare `apiKey`) — AsyncAPI 3.0 reserves
             // `apiKey` for server-variable-based schemes; a header-

@@ -214,7 +214,7 @@ pub fn create_web_routes(
         //
         // NOT access control, and nothing here should be mistaken for it: a
         // share token's protection is that it is unguessable and expirable.
-        // An operator fronting OxiCloud with a public landing page overrides
+        // An operator fronting Enoiko with a public landing page overrides
         // this at their reverse proxy.
         .layer(SetResponseHeaderLayer::if_not_present(
             HeaderName::from_static("x-robots-tag"),
@@ -231,8 +231,8 @@ pub fn create_web_routes(
         ))
         // Authorize the DPoP service worker's widened scope on subpath
         // deployments. The SPA's home URL is the BARE base path
-        // (`/oxicloud`, no trailing slash), which falls outside the
-        // default scope derived from the script URL (`/oxicloud/`) — an
+        // (`/enoiko`, no trailing slash), which falls outside the
+        // default scope derived from the script URL (`/enoiko/`) — an
         // out-of-scope document never matches the registration and
         // `navigator.serviceWorker.ready` never settles, hanging the
         // boot splash. The SPA registers with `scope: base`; per the

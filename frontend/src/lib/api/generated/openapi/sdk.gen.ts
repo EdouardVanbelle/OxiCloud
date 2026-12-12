@@ -20,7 +20,7 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
 
 /**
  * List all address books accessible to the current user (owned + shared),
- * plus the virtual read-only system book listing all OxiCloud users.
+ * plus the virtual read-only system book listing all Enoiko users.
  */
 export const listAddressBooks = <ThrowOnError extends boolean = false>(options?: Options<ListAddressBooksData, ThrowOnError>): RequestResult<ListAddressBooksResponses, ListAddressBooksErrors, ThrowOnError, 'data'> => (options?.client ?? client).get<ListAddressBooksResponses, ListAddressBooksErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
@@ -71,7 +71,7 @@ export const updateAddressBook = <ThrowOnError extends boolean = false>(options:
 
 /**
  * List contacts in an address book.
- * `book_id = "system"` returns all OxiCloud users (excluding the caller).
+ * `book_id = "system"` returns all Enoiko users (excluding the caller).
  */
 export const listContacts = <ThrowOnError extends boolean = false>(options: Options<ListContactsData, ThrowOnError>): RequestResult<ListContactsResponses, ListContactsErrors, ThrowOnError, 'data'> => (options.client ?? client).get<ListContactsResponses, ListContactsErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
@@ -106,7 +106,7 @@ export const deleteContact = <ThrowOnError extends boolean = false>(options: Opt
 
 /**
  * Get a single contact. Returns an `ETag` header for optimistic concurrency.
- * `book_id = "system"` looks up an OxiCloud user by UUID.
+ * `book_id = "system"` looks up an Enoiko user by UUID.
  */
 export const getContact = <ThrowOnError extends boolean = false>(options: Options<GetContactData, ThrowOnError>): RequestResult<GetContactResponses, GetContactErrors, ThrowOnError, 'data'> => (options.client ?? client).get<GetContactResponses, GetContactErrors, ThrowOnError, 'data'>({
     responseStyle: 'data',
@@ -1585,7 +1585,7 @@ export const oidcAuthorize = <ThrowOnError extends boolean = false>(options?: Op
  *
  * Response codes are constrained by the spec (§2.8):
  * - 200 on successful processing (including a validated token that
- * matched no OxiCloud sessions — the notification is still "handled").
+ * matched no Enoiko sessions — the notification is still "handled").
  * - 400 on any validation failure (bad signature, expired, missing
  * required claims, replay). We do NOT return 200 with an error body.
  *
@@ -2389,7 +2389,7 @@ export const updateDriveMember = <ThrowOnError extends boolean = false>(options:
 });
 
 /**
- * `PATCH /api/drives/{id}/policies` — **OxiCloud-admin only** policy
+ * `PATCH /api/drives/{id}/policies` — **Enoiko-admin only** policy
  * update (D5).
  *
  * Policies were originally owner-mutable, but that made them
@@ -2421,7 +2421,7 @@ export const updateDrivePolicies = <ThrowOnError extends boolean = false>(option
 });
 
 /**
- * `PATCH /api/drives/{id}/quota` — **OxiCloud-admin only** storage-cap
+ * `PATCH /api/drives/{id}/quota` — **Enoiko-admin only** storage-cap
  * mutation for **shared** drives (D4).
  *
  * Personal drives are refused with `400 InvalidInput` — their

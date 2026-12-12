@@ -5,7 +5,7 @@
 //! hardcoded in a .hurl body. `opaque_substrate.hurl` therefore
 //! covers only the wire shape (401/400/503 error paths, params publish,
 //! login lookup, ciphersuite-mismatch). This binary closes the gap by
-//! running a full crypto handshake against a live OxiCloud server, so
+//! running a full crypto handshake against a live Enoiko server, so
 //! the api-test suite catches regressions on:
 //!
 //!   * handler happy path (KE1 → 200 with exchange_id + response,

@@ -479,7 +479,7 @@ use crate::interfaces::middleware::server_status::{HeaderPayload, ProgressHeader
             // endpoints federated IdPs call directly (OIDC Back-Channel
             // Logout today; future federated endpoints too). Keeps the
             // spec-required `{error, error_description}` shape separate
-            // from the OxiCloud-flavoured `ApiErrorBody` — different
+            // from the Enoiko-flavoured `ApiErrorBody` — different
             // audience, different vocabulary.
             crate::interfaces::errors::OAuthErrorResponse,
             // Folder schemas
@@ -833,9 +833,9 @@ use crate::interfaces::middleware::server_status::{HeaderPayload, ProgressHeader
         // hash on every developer's local checkout (each with its own
         // `git describe` output) and false-positive the check on
         // every PR. See build.rs → strip_describe_suffix().
-        title = "OxiCloud API",
+        title = "Enoiko API",
         version = env!("OXICLOUD_TAG"),
-        description = "REST API for OxiCloud — self-hosted cloud storage, calendar & contacts",
+        description = "REST API for Enoiko — self-hosted cloud storage, calendar & contacts",
         license(name = "MIT")
     )
 )]
@@ -848,11 +848,11 @@ pub struct ApiDoc;
 /// operation.
 ///
 /// ```json
-/// "x-oxicloud-policy": { "caller": "admin" }
+/// "x-enoiko-policy": { "caller": "admin" }
 /// ```
 ///
-/// Three sibling keys came first — `x-oxicloud-minrole`,
-/// `x-oxicloud-principal`, `x-oxicloud-scope` — each emitted only when it
+/// Three sibling keys came first — `x-enoiko-minrole`,
+/// `x-enoiko-principal`, `x-enoiko-scope` — each emitted only when it
 /// DIFFERED from the default, on the reasoning that marking 250
 /// operations `principal: user` was noise. That reasoning was wrong, and
 /// a consumer is why: absence could not be read. An operation with no
@@ -877,7 +877,7 @@ pub struct ApiDoc;
 /// Fields added as the axes land: `scope` (`"files:rw"`) in PR 2, and an
 /// `elevated` flag when `Condition::Elevated` exists — which is the case
 /// that motivated one object rather than more sibling keys.
-pub const POLICY_EXTENSION: &str = "x-oxicloud-policy";
+pub const POLICY_EXTENSION: &str = "x-enoiko-policy";
 
 /// Injects the `bearerAuth` HTTP Bearer security scheme into the generated
 /// spec, and marks the operations a public-share visitor may reach.
@@ -890,7 +890,7 @@ pub const POLICY_EXTENSION: &str = "x-oxicloud-policy";
 /// for every other type. `bearerAuth` is `http`/bearer, so scopes there make
 /// the document non-conformant — which is why Swagger UI renders nothing for
 /// them. Vendor extensions are the sanctioned way to carry information the
-/// spec has no field for, so the marker is `x-oxicloud-scope` and the scopes
+/// spec has no field for, so the marker is `x-enoiko-scope` and the scopes
 /// array stays empty. A sentence is appended to the operation's description
 /// as well, because that is the part Swagger UI actually shows a human.
 ///
@@ -939,7 +939,7 @@ fn area_name(scope: crate::application::ports::scope_ports::Scope) -> &'static s
 /// PR 2 step 4. `mark_policies` skips an operation it cannot compile —
 /// correctly, since a spec is no place to report a boot error — but that
 /// made a broken declaration indistinguishable from an undeclared one:
-/// both left the operation with no `x-oxicloud-policy` object. 34
+/// both left the operation with no `x-enoiko-policy` object. 34
 /// operations were failing silently when this was written, which is how
 /// it was found.
 ///
@@ -1213,8 +1213,8 @@ pub fn mark_policies(
             // Three states, three renderings — and `Undefined` as `null`
             // is load-bearing, not cosmetic. It makes
             //
-            //     jq '[.. | objects | select(has("x-oxicloud-policy"))
-            //          | .["x-oxicloud-policy"].scope]
+            //     jq '[.. | objects | select(has("x-enoiko-policy"))
+            //          | .["x-enoiko-policy"].scope]
             //         | map(select(. == null)) | length'
             //
             // a count of operations NOBODY CLASSIFIED, which is the same
