@@ -31,7 +31,7 @@ jobs:
     # manually via `workflow_dispatch` if they want, and the guard is bypassed
     # for that path (event != schedule). Additional fork repositories are
     # opted-in explicitly below.
-    if: github.event_name != 'schedule' || github.repository == 'enoiko/enoiko' || github.repository == 'EdouardVanbelle/Enoiko'
+    if: github.event_name != 'schedule' || github.repository == 'Enoiko/enoiko' || github.repository == 'EdouardVanbelle/enoiko'
     # tunning on Ed's nuc to ensure stable environment
     # treating regressions here as merge-blocking. ubuntu-latest is too noisy
     # for trustworthy p95/p99 deltas.
@@ -121,7 +121,7 @@ jobs:
         # already in the artifact, and the workflow's exit code marks the run
         # as failed regardless. Forks that want issue notifications can enable
         # issues on their repo and remove this condition.
-        if: steps.load.outcome == 'failure' && github.repository == 'enoiko/enoiko'
+        if: steps.load.outcome == 'failure' && github.repository == 'Enoiko/enoiko'
         uses: peter-evans/create-issue-from-file@v5
         with:
           # `github.sha` resolves to the workflow's ref, not the tested ref,
