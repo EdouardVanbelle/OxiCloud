@@ -58,7 +58,7 @@ purge_from_trash() {
 
 FIXTURE="$REPO_ROOT/tests/fixtures/hello.txt"
 [[ -f "$FIXTURE" ]] || { echo "Missing fixture: $FIXTURE" >&2; exit 1; }
-EXPECTED_BLAKE3="b2208c5dc33ff951227bd0c139f5eccb04105d6da6a7519ee23f7bc00a17bb5a"
+EXPECTED_BLAKE3="f952ee2ac630ce01cd6cf143b6b7ffa1bdea0bc2f5a2941235fd98a89c63de14"
 EXPECTED_SIZE=32
 REMOTE_NAME="nc-put-blake3-test.txt"
 

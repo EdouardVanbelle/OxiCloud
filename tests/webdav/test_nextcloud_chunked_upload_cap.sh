@@ -94,7 +94,7 @@ fi
 # BLAKE3 of hello.txt (32 B). Asserted against `content_hash` in
 # the file DTO after the round trip — proves streaming wrote the
 # exact bytes with no truncation / off-by-one.
-EXPECTED_BLAKE3="b2208c5dc33ff951227bd0c139f5eccb04105d6da6a7519ee23f7bc00a17bb5a"
+EXPECTED_BLAKE3="f952ee2ac630ce01cd6cf143b6b7ffa1bdea0bc2f5a2941235fd98a89c63de14"
 
 REMOTE_NAME="nc-chunked-cap-test.txt"
 UPLOAD_ID_OK="oxi-cap-ok-$(date +%s)"

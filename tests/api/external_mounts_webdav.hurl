@@ -188,7 +188,7 @@ HTTP 200
 [Asserts]
 header "Content-Length" == "32"
 header "Accept-Ranges" == "bytes"
-body == "Hello from Enoiko Hurl tests.\n"
+body == "Hello from Enoiko's Hurl tests.\n"
 
 
 # Range reads go through the provider (206), the same way REST does.

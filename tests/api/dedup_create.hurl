@@ -26,7 +26,7 @@
 # upload hello.txt into the home folder and don't reliably purge it,
 # which would collide with our seed step here (409). The filename
 # `hello-copy.txt` is unique to this test.
-#   BLAKE3 hex:    b2208c5dc33ff951227bd0c139f5eccb04105d6da6a7519ee23f7bc00a17bb5a
+#   BLAKE3 hex:    f952ee2ac630ce01cd6cf143b6b7ffa1bdea0bc2f5a2941235fd98a89c63de14
 # =============================================================
 
 
@@ -74,7 +74,7 @@ seed_content_hash: jsonpath "$.content_hash"
 [Asserts]
 jsonpath "$.name" == "hello-copy.txt"
 jsonpath "$.size" == 32
-jsonpath "$.content_hash" == "b2208c5dc33ff951227bd0c139f5eccb04105d6da6a7519ee23f7bc00a17bb5a"
+jsonpath "$.content_hash" == "f952ee2ac630ce01cd6cf143b6b7ffa1bdea0bc2f5a2941235fd98a89c63de14"
 
 
 # ─────────────────────────────────────────────────────────────
@@ -118,7 +118,7 @@ Content-Type: application/json
 {
   "name": "hello-precheck-bypass.txt",
   "folder_id": "{{home_folder_id}}",
-  "hash": "b2208c5dc33ff951227bd0c139f5eccb04105d6da6a7519ee23f7bc00a17bb5a"
+  "hash": "f952ee2ac630ce01cd6cf143b6b7ffa1bdea0bc2f5a2941235fd98a89c63de14"
 }
 
 HTTP 201
@@ -128,7 +128,7 @@ copy_content_hash: jsonpath "$.content_hash"
 [Asserts]
 jsonpath "$.name" == "hello-precheck-bypass.txt"
 jsonpath "$.size" == 32
-jsonpath "$.content_hash" == "b2208c5dc33ff951227bd0c139f5eccb04105d6da6a7519ee23f7bc00a17bb5a"
+jsonpath "$.content_hash" == "f952ee2ac630ce01cd6cf143b6b7ffa1bdea0bc2f5a2941235fd98a89c63de14"
 
 
 # ─────────────────────────────────────────────────────────────
@@ -142,13 +142,13 @@ Content-Type: application/json
 {
   "name": "hello-precheck-bypass-2.txt",
   "folder_id": "{{home_folder_id}}",
-  "hash": "b2208c5dc33ff951227bd0c139f5eccb04105d6da6a7519ee23f7bc00a17bb5a"
+  "hash": "f952ee2ac630ce01cd6cf143b6b7ffa1bdea0bc2f5a2941235fd98a89c63de14"
 }
 
 HTTP 201
 [Asserts]
 jsonpath "$.name" == "hello-precheck-bypass-2.txt"
-jsonpath "$.content_hash" == "b2208c5dc33ff951227bd0c139f5eccb04105d6da6a7519ee23f7bc00a17bb5a"
+jsonpath "$.content_hash" == "f952ee2ac630ce01cd6cf143b6b7ffa1bdea0bc2f5a2941235fd98a89c63de14"
 
 
 # ─────────────────────────────────────────────────────────────

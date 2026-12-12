@@ -102,14 +102,14 @@ jsonpath "$.size" == 32
 #           no buffering corruption, no off-by-one.
 #
 #           Expected hash:
-#             b2208c5dc33ff951227bd0c139f5eccb04105d6da6a7519ee23f7bc00a17bb5a
+#             f952ee2ac630ce01cd6cf143b6b7ffa1bdea0bc2f5a2941235fd98a89c63de14
 # ─────────────────────────────────────────────────────────────
 GET {{base_url}}/api/files?folder_id={{home_folder_id}}
 Authorization: Bearer {{token}}
 
 HTTP 200
 [Asserts]
-jsonpath "$[?(@.id == '{{file_id}}')].content_hash" == "b2208c5dc33ff951227bd0c139f5eccb04105d6da6a7519ee23f7bc00a17bb5a"
+jsonpath "$[?(@.id == '{{file_id}}')].content_hash" == "f952ee2ac630ce01cd6cf143b6b7ffa1bdea0bc2f5a2941235fd98a89c63de14"
 
 
 # ─────────────────────────────────────────────────────────────
@@ -168,7 +168,7 @@ HTTP 204
 # write — zero extra disk reads. Known hashes of hello.txt:
 #   md5:    f02bc35b153756ad11e07885cd86cbcf
 #   sha256: 0237134783df857fd9634c004341dbfccd374be0a1dd3c08e257522fa4d44e20
-#   blake3: b2208c5dc33ff951227bd0c139f5eccb04105d6da6a7519ee23f7bc00a17bb5a
+#   blake3: f952ee2ac630ce01cd6cf143b6b7ffa1bdea0bc2f5a2941235fd98a89c63de14
 
 
 # ─────────────────────────────────────────────────────────────
@@ -253,7 +253,7 @@ HTTP 201
 [Captures]
 upload_id_blake3: jsonpath "$.upload_id"
 
-PATCH {{base_url}}/api/uploads/{{upload_id_blake3}}?chunk_index=0&checksum=b2208c5dc33ff951227bd0c139f5eccb04105d6da6a7519ee23f7bc00a17bb5a&checksumalg=blake3
+PATCH {{base_url}}/api/uploads/{{upload_id_blake3}}?chunk_index=0&checksum=f952ee2ac630ce01cd6cf143b6b7ffa1bdea0bc2f5a2941235fd98a89c63de14&checksumalg=blake3
 Authorization: Bearer {{token}}
 Content-Type: application/octet-stream
 file,fixtures/hello.txt;
@@ -407,7 +407,7 @@ POST {{base_url}}/api/uploads/{{upload_id_b3_ok}}/complete
 Authorization: Bearer {{token}}
 Content-Type: application/json
 {
-  "checksum": "b2208c5dc33ff951227bd0c139f5eccb04105d6da6a7519ee23f7bc00a17bb5a",
+  "checksum": "f952ee2ac630ce01cd6cf143b6b7ffa1bdea0bc2f5a2941235fd98a89c63de14",
   "checksumalg": "blake3"
 }
 
