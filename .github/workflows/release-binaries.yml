@@ -172,7 +172,7 @@ jobs:
           path: static-dist/
 
       # `--features bundled-assets` bakes static-dist/ into the binary
-      # via rust-embed. `--bin oxicloud` — the single binary the merge
+      # via rust-embed. `--bin enoiko` — the single binary the merge
       # (Deliverable 1b) consolidated everything into.
       - name: Build binary
         env:
@@ -194,7 +194,7 @@ jobs:
         run: |
           export OXICLOUD_VERSION="${RAW_REF#v}"
           echo "Building oxicloud ${OXICLOUD_VERSION} for ${{ matrix.triple }}"
-          cargo build --release --features bundled-assets --bin oxicloud --target ${{ matrix.triple }}
+          cargo build --release --features bundled-assets --bin enoiko --target ${{ matrix.triple }}
 
       # Assemble the tarball layout documented in
       # docs/plan/bundled-binary.md § 4: oxicloud + example.env +

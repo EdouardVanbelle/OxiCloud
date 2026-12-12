@@ -47,7 +47,7 @@ jobs:
         uses: grafana/setup-k6-action@v1
 
       - name: Build OxiCloud (debug)
-        run: cargo build --bin oxicloud
+        run: cargo build --bin enoiko
 
       - name: Run smoke scenario
         run: bash tests/load/smoke.sh

@@ -1,5 +1,39 @@
 [package]
-name = "oxicloud"
+name = "enoiko"
+description = "Self-hosted file sync and share with collaboration, calendars and contacts, speaking WebDAV, CalDAV, CardDAV and the NextCloud APIs. A fork of OxiCloud."
+repository = "https://github.com/enoiko/enoiko"
+homepage = "https://enoiko.org"
+license = "MIT"
+# crates.io rejects a `.crate` over 10 MiB. Unfiltered this package is
+# 54.9 MiB across 2419 files, and the bulk is already-compressed fixtures
+# that gzip cannot shrink — a 6 MiB `test.zip`, a 3 MiB `.docx`, a 2.6 MiB
+# `.mp4`. So the published crate carries what it needs to COMPILE and
+# nothing else: `src/`, `build.rs`, `migrations/` (applied at startup) and
+# `resources/` (`tokens.css` is `include_str!`'d, so excluding it breaks the
+# build, not just the extras).
+#
+# `static-dist/` is absent deliberately: the embed is behind the non-default
+# `bundled-assets` feature, so a published build serves the SPA from disk.
+# Anyone wanting the bundled binary builds from the repo, which is what
+# `[package.metadata.binstall]` above points at.
+exclude = [
+    "tests/",
+    "frontend/",
+    "docs/",
+    "benches/",
+    "images/",
+    "charts/",
+    "tools/",
+    "wasm/",
+    "scripts/",
+    "checks/",
+    "templates/",
+    "static-dist/",
+    ".github/",
+    "docker-compose*.yml",
+    "Dockerfile*",
+    "justfile",
+]
 # Deliberately pinned at 0.0.0. The real version is derived at build time
 # by `build.rs` from (in priority): $OXICLOUD_VERSION → GITHUB_REF_NAME on
 # tag builds → `git describe --tags --always --dirty=-dirty` → fallback.
@@ -8,25 +42,44 @@ name = "oxicloud"
 # pre-bump PR — the shipped binary reports the tag verbatim.
 version = "0.0.0"
 edition = "2024"
-default-run = "oxicloud"
+default-run = "enoiko"
 
-# `cargo binstall oxicloud` — fetches the prebuilt release tarball for the
+# `cargo binstall enoiko` — fetches the prebuilt release tarball for the
 # host triple from GitHub Releases (attached by
 # `.github/workflows/release-binaries.yml`) instead of compiling from
 # source. Templates match the tarball naming
-# `oxicloud-<version>-<triple>.tar.gz` produced by that workflow.
+# `enoiko-<version>-<triple>.tar.gz` produced by that workflow.
 #
 # `pkg-fmt = "tgz"` — otherwise binstall guesses from the URL extension;
-# being explicit lets `cargo binstall oxicloud` succeed on Windows too
+# being explicit lets `cargo binstall enoiko` succeed on Windows too
 # (where the URL string parsing differs).
 #
 # Once the first tagged release lands on GitHub, this becomes a one-line
 # install for anyone with the Rust toolchain who prefers not to build
 # from source and doesn't want Docker either.
 [package.metadata.binstall]
-pkg-url = "{ repo }/releases/download/v{ version }/oxicloud-{ version }-{ target }.tar.gz"
+pkg-url = "{ repo }/releases/download/v{ version }/enoiko-{ version }-{ target }.tar.gz"
 pkg-fmt = "tgz"
-bin-dir = "oxicloud-{ version }-{ target }/{ bin }{ binary-ext }"
+bin-dir = "enoiko-{ version }-{ target }/{ bin }{ binary-ext }"
+
+# The LIBRARY stays `oxicloud` while the package and binary are `enoiko`.
+#
+# Deliberate, and the reason is upstream merges: renaming the lib rewrites
+# `use oxicloud::…` in 312 places across 63 files, so every pending OxiCloud
+# PR touching an import block would conflict. A fork that intends to keep
+# pulling from upstream cannot afford that, and the gain would be cosmetic —
+# the lib name is not published, not user-visible, and not in the spec.
+#
+# It also keeps the 236 `target: "oxicloud::…"` tracing targets coherent with
+# the module paths they name, which is the same reason the OXICLOUD_* env vars
+# stay: inward-facing identifiers are frozen, the outward-facing surface
+# (package, binary, image, UI, docs, protocol strings) is renamed.
+#
+# Revisit when divergence makes upstream merges moot — it is a one-line change
+# here plus a mechanical rewrite, and nothing depends on the name.
+[lib]
+name = "oxicloud"
+path = "src/lib.rs"
 
 
 [dependencies]
@@ -62,7 +115,7 @@ chrono = { version = "0.4.45", features = ["serde"] }
 # DST transition evaluation stays client-side: VTIMEZONE blocks (with
 # their RRULEs) are preserved and served verbatim, never evaluated here.
 chrono-tz = "0.10"
-# CLI argument parser for the operator toolbox (`oxicloud-cli`). `derive`
+# CLI argument parser for the operator toolbox (`enoiko-cli`). `derive`
 # for the subcommand tree; the runtime dep is small (< 300 KiB compiled)
 # and shared with any future subcommand additions.
 clap = { version = "4", features = ["derive"] }
@@ -274,7 +327,7 @@ plugins = ["dep:extism", "dep:file-rotate"]
 # Empty marker feature that gates the `load-seed` binary so it isn't built
 # by default (and skipped in prod Docker builds). Kept separate from
 # test_utils so enabling it doesn't pull the Hurl helpers' deps into the build.
-# (Any feature change still recompiles the oxicloud lib itself — see `dev`.)
+# (Any feature change still recompiles the enoiko lib itself — see `dev`.)
 load_seed_bin = []
 # Real ONNX-backed face analyzer (detector + embedder) for the People feature.
 # Opt-in: pulls `ort` (ONNX Runtime, load-dynamic — dlopen's libonnxruntime at
@@ -1240,7 +1293,7 @@ split-debuginfo = "unpacked"
 # incremental's savings didn't cover the disk cost. Re-enabled
 # 2026-08-29 as the full-rebuild time crossed the "feels annoying"
 # threshold on typical dev-loop edits. If disk pressure ever spikes,
-# `cargo clean -p oxicloud --profile dev` clears the incremental cache
+# `cargo clean -p enoiko --profile dev` clears the incremental cache
 # without wiping compiled deps.
 incremental = true
 
