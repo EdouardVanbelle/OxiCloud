@@ -9,8 +9,12 @@ license = "MIT"
 # that gzip cannot shrink — a 6 MiB `test.zip`, a 3 MiB `.docx`, a 2.6 MiB
 # `.mp4`. So the published crate carries what it needs to COMPILE and
 # nothing else: `src/`, `build.rs`, `migrations/` (applied at startup) and
-# `resources/` (`tokens.css` is `include_str!`'d, so excluding it breaks the
-# build, not just the extras).
+# `resources/` (`tokens.css` is `include_str!`'d), `templates/` (askama
+# compiles the magic-link email and error pages IN, so excluding it fails
+# the build with "template not found") and `migrations/` (`sqlx::migrate!`
+# embeds them). Excluding any of those three breaks the build rather than
+# merely trimming extras — `cargo package` without `--no-verify` is what
+# catches it, and is worth running before any publish.
 #
 # `static-dist/` is absent deliberately: the embed is behind the non-default
 # `bundled-assets` feature, so a published build serves the SPA from disk.
@@ -20,14 +24,18 @@ exclude = [
     "tests/",
     "frontend/",
     "docs/",
-    "benches/",
+    # `benches/` is NOT excluded: the `[[bench]]` targets are declared in
+    # this manifest, and excluding their sources makes cargo warn
+    # "ignoring benchmark …" ~40 times on every package and publish. They
+    # cost 0.4 MiB in a 3.2 MiB crate, which is not worth that noise — or
+    # the risk that a declared-but-missing target bites during publish's
+    # verification build.
     "images/",
     "charts/",
     "tools/",
     "wasm/",
     "scripts/",
     "checks/",
-    "templates/",
     "static-dist/",
     ".github/",
     "docker-compose*.yml",
