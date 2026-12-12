@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BrandGlyph from '$lib/components/BrandGlyph.svelte';
 	import { apiFetch } from '$lib/api/client';
 	import Icon from '$lib/icons/Icon.svelte';
 	import { t } from '$lib/i18n/index.svelte';
@@ -41,11 +42,7 @@
 	<div class="about-overlay" onclick={(e) => e.target === e.currentTarget && (open = false)}>
 		<div class="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
 			<div class="about-modal__logo">
-				<svg viewBox="95 67 320 320" aria-hidden="true">
-					<path
-						d="M345 310c32 0 58-26 58-58s-26-58-58-58c-6.2 0-12 0.9-17.5 2.7C318 166 289 143 255 143c-34.3 0-63.1 22.6-73 53.7C176.9 195.7 171 195 165 195c-32 0-58 26-58 58s26 58 58 58h180z"
-					/>
-				</svg>
+				<BrandGlyph />
 			</div>
 			<h2 id="about-modal-title" class="about-modal__title">Enoiko</h2>
 			<div class="about-modal__version">{appVersion || 'v…'}</div>
@@ -192,14 +189,18 @@
 	}
 
 	.about-modal__logo {
-		/* 73px (not 64) so the cloud keeps its rendered scale after the viewBox
-		   grew 280→320 to stop clipping its left bulge: 73/320 ≈ 64/280. */
+		/* 73px is inherited from the cloud glyph, where it compensated for a
+		   viewBox grown 280→320 to stop clipping a bulge. The mark's box has
+		   no such padding, so this is now just a size — worth an eye if the
+		   dialog looks off, but changing it is a visual decision. */
 		width: 73px;
 		height: 73px;
 		color: var(--color-accent);
 	}
 
-	.about-modal__logo svg {
+	/* `:global` because the <svg> now lives inside <BrandGlyph>, and Svelte's
+	   scoped styles stop at a child component's boundary. */
+	.about-modal__logo :global(svg) {
 		width: 100%;
 		height: 100%;
 		fill: currentColor;

@@ -70,10 +70,10 @@ describe('AppSplash', () => {
 			BRAND_MARK_PATH
 		);
 		for (const decl of [
-			'r="150"',
+			'r="54"',
 			'pathLength="100"',
-			'transform="rotate(-90 255 227)"',
-			'translate(255 227) scale(0.62) translate(-255 -227)'
+			'transform="rotate(-90 60 60)"',
+			'translate(60 60) scale(0.62) translate(-60 -60)'
 		]) {
 			expect(html.includes(decl), `app.html's splash mark must carry ${decl}`).toBe(true);
 			expect(mark.includes(decl), `LoaderMark must carry ${decl}`).toBe(true);

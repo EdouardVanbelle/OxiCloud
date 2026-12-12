@@ -1,4 +1,6 @@
 <script lang="ts">
+	import BrandGlyph from '$lib/components/BrandGlyph.svelte';
+	import Wordmark from '$lib/components/Wordmark.svelte';
 	// Route-scoped auth styles (this page uses the .auth-* classes).
 	import '$lib/styles/ported/auth.css';
 	import { errorMessage } from '$lib/utils/errors';
@@ -151,13 +153,9 @@
 	<div class="device__card">
 		<div class="auth-logo">
 			<div class="auth-logo-icon">
-				<svg viewBox="95 67 320 320" aria-hidden="true">
-					<path
-						d="M345 310c32 0 58-26 58-58s-26-58-58-58c-6.2 0-12 0.9-17.5 2.7C318 166 289 143 255 143c-34.3 0-63.1 22.6-73 53.7C176.9 195.7 171 195 165 195c-32 0-58 26-58 58s26 58 58 58h180z"
-					/>
-				</svg>
+				<BrandGlyph />
 			</div>
-			<div class="auth-logo-text"><span class="brand-oxi">Oxi</span>Cloud</div>
+			<div class="auth-logo-text"><Wordmark /></div>
 		</div>
 		<h1>{t('device.title', 'Device verification')}</h1>
 
