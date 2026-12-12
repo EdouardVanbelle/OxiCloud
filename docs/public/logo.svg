@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
-  <!-- Fondo circular -->
-  <circle cx="250" cy="250" r="200" fill="#f8f9fa" />
-  
-  <!-- Forma de nube principal - inspirada en Nextcloud pero con estilo propio -->
-  <path d="M330 280c27.6 0 50-22.4 50-50s-22.4-50-50-50c-5.3 0-10.3 0.8-15.1 2.3C307.4 154.5 282.6 135 253 135c-29.6 0-54.4 19.5-62.9 46.3C185.3 180.8 180.3 180 175 180c-27.6 0-50 22.4-50 50s22.4 50 50 50h155z" fill="#ff5e3a" />
-  
-  <!-- Texto del logotipo - solo el nombre -->
-  <text x="250" y="350" font-family="Arial, sans-serif" font-size="55" font-weight="bold" text-anchor="middle" fill="#2b3a4a">Enoiko</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-label="Enoiko"><title>Enoiko</title><circle cx="250" cy="250" r="200" fill="#f8f9fa"/><g transform="translate(135 135) scale(1.91667)"><path d="M20 56 L60 20 L100 56 L100 102 L20 102 Z" fill="none" stroke="#2b3a4a" stroke-width="7" stroke-linejoin="round"/><g stroke="#2b3a4a" stroke-width="3"><line x1="60" y1="68" x2="20" y2="56"/><line x1="60" y1="68" x2="100" y2="56"/><line x1="60" y1="68" x2="60" y2="20"/></g><circle cx="60" cy="20" r="12" fill="#ff5e3a"/><circle cx="20" cy="56" r="12" fill="#ff5e3a"/><circle cx="100" cy="56" r="12" fill="#ff5e3a"/><circle cx="20" cy="102" r="12" fill="#ff5e3a"/><circle cx="100" cy="102" r="12" fill="#ff5e3a"/><circle cx="60" cy="68" r="15" fill="#ff2d55"/></g></svg>
