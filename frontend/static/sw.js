@@ -3,7 +3,7 @@
 //
 // Browsers that installed the old SW keep it registered across upgrades
 // and it intercepts every navigation, serving a stale index.html from its
-// `enoiko-cache*` Cache Storage. The stale shell's meta-CSP predates
+// `oxicloud-cache*` Cache Storage. The stale shell's meta-CSP predates
 // the SvelteKit build's inline-script hashes, so hydration is blocked by
 // CSP and the app hangs on the spinner. Symptom: infinite loader on
 // fresh visits, only cleared by a hard refresh. Ref: issue #560.
@@ -28,7 +28,7 @@ self.addEventListener('activate', (event) => {
 	event.waitUntil(
 		(async () => {
 			// 1. Drop every Cache Storage bucket the legacy SW may have
-			//    populated. We match the `enoiko-cache*` prefix the old
+			//    populated. We match the `oxicloud-cache*` prefix the old
 			//    SW used, plus a defensive wildcard clear if that prefix
 			//    was ever changed in a fork/downstream build.
 			if (self.caches) {

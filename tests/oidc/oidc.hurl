@@ -136,7 +136,7 @@ header "Location" matches "^{{oidc_authorize_endpoint}}\\?"
 header "Location" contains "state="
 header "Location" contains "code_challenge="
 header "Location" contains "code_challenge_method=S256"
-header "Location" contains "client_id=oxicloud-test"
+header "Location" contains "client_id=enoiko-test"
 header "Location" contains "redirect_uri="
 
 

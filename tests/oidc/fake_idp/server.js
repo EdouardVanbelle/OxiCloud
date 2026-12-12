@@ -191,7 +191,7 @@ const _bclPublicKeyRef = bclPublicKey; // kept for symmetry / debugging
 const configuration = {
   clients: [
     {
-      client_id: 'oxicloud-test',
+      client_id: 'enoiko-test',
       client_secret: 'test-client-secret-not-used-in-prod',
       // 8087: automated tests/oidc/oidc.hurl suite. 8090: human-run
       // tests/oidc/run-manual-sso-only.sh (SSO-only auto-redirect check).
@@ -486,7 +486,7 @@ async function handleControl(req, res) {
     const jwt = await new SignJWT(payload)
       .setProtectedHeader({ alg: 'RS256', kid: BCL_KID, typ: 'JWT' })
       .setIssuer(ISSUER)
-      .setAudience('oxicloud-test')
+      .setAudience('enoiko-test')
       .setIssuedAt(now)
       .setJti(`bcl-${now}-${Math.random().toString(36).slice(2, 10)}`)
       .sign(bclPrivateKey);
