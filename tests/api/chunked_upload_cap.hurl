@@ -166,8 +166,8 @@ HTTP 204
 # omitted, preserving the legacy `Content-MD5` contract). All
 # three algorithms compute incrementally during the streaming
 # write — zero extra disk reads. Known hashes of hello.txt:
-#   md5:    f02bc35b153756ad11e07885cd86cbcf
-#   sha256: 0237134783df857fd9634c004341dbfccd374be0a1dd3c08e257522fa4d44e20
+#   md5:    a1219af9d5068a5bb168b5aa85f4a16f
+#   sha256: 0c69ccb9c9885f61380f0d952bb9177c182b3738074353a99a598aa0e89c25eb
 #   blake3: f952ee2ac630ce01cd6cf143b6b7ffa1bdea0bc2f5a2941235fd98a89c63de14
 
 
@@ -189,7 +189,7 @@ HTTP 201
 [Captures]
 upload_id_md5: jsonpath "$.upload_id"
 
-PATCH {{base_url}}/api/uploads/{{upload_id_md5}}?chunk_index=0&checksum=f02bc35b153756ad11e07885cd86cbcf
+PATCH {{base_url}}/api/uploads/{{upload_id_md5}}?chunk_index=0&checksum=a1219af9d5068a5bb168b5aa85f4a16f
 Authorization: Bearer {{token}}
 Content-Type: application/octet-stream
 file,fixtures/hello.txt;
@@ -220,7 +220,7 @@ HTTP 201
 [Captures]
 upload_id_sha: jsonpath "$.upload_id"
 
-PATCH {{base_url}}/api/uploads/{{upload_id_sha}}?chunk_index=0&checksum=0237134783df857fd9634c004341dbfccd374be0a1dd3c08e257522fa4d44e20&checksumalg=sha256
+PATCH {{base_url}}/api/uploads/{{upload_id_sha}}?chunk_index=0&checksum=0c69ccb9c9885f61380f0d952bb9177c182b3738074353a99a598aa0e89c25eb&checksumalg=sha256
 Authorization: Bearer {{token}}
 Content-Type: application/octet-stream
 file,fixtures/hello.txt;
@@ -444,7 +444,7 @@ POST {{base_url}}/api/uploads/{{upload_id_sha_ok}}/complete
 Authorization: Bearer {{token}}
 Content-Type: application/json
 {
-  "checksum": "0237134783df857fd9634c004341dbfccd374be0a1dd3c08e257522fa4d44e20",
+  "checksum": "0c69ccb9c9885f61380f0d952bb9177c182b3738074353a99a598aa0e89c25eb",
   "checksumalg": "sha256"
 }
 
