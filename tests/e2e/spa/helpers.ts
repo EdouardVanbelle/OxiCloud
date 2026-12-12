@@ -1,5 +1,5 @@
 import { test as base, Page, expect } from '@playwright/test';
-import { startStack, Stack } from '../fixtures/oxicloud-stack';
+import { startStack, Stack } from '../fixtures/enoiko-stack';
 
 /**
  * When `OXICLOUD_E2E_CONTAINERS=1`, each Playwright worker boots its own

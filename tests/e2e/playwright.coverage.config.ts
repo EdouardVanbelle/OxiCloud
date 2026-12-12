@@ -92,7 +92,7 @@ const SHARED_WORKER_SPECS = /message-bus-.*\.spec\.ts/;
  *     present in a plugins build, absent entirely otherwise.
  *
  * `BUILD_TARGET` keeps its old meaning exactly — an explicit "use
- * target/<profile>/oxicloud", unconditional, no probing. That is the CI path
+ * target/<profile>/enoiko", unconditional, no probing. That is the CI path
  * (CI just built it, from a known feature set) and it stays untouched.
  * `E2E_BUILD=cargo` forces the cargo path when you want to be sure.
  */
