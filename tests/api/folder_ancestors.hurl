@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — GET /api/folders/{id}/ancestors
+# Enoiko — GET /api/folders/{id}/ancestors
 # =============================================================
 # Pins the shared-breadcrumb endpoint. Coverage:
 #   1. Own personal drive: leaf returns full chain [root, sub, leaf]

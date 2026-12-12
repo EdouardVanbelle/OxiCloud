@@ -1,6 +1,6 @@
 # Favorites and Recent Items
 
-OxiCloud includes two per-user tracking features backed by PostgreSQL:
+Enoiko includes two per-user tracking features backed by PostgreSQL:
 
 - Favorites for pinning files and folders you want to reach quickly
 - Recent items for tracking the files and folders you accessed most recently

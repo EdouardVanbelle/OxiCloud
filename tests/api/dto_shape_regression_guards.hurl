@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — DTO shape regression guards (Phase 3 enum tightening)
+# Enoiko — DTO shape regression guards (Phase 3 enum tightening)
 # =============================================================
 # Pins the three request-shape tightenings `oasdiff breaking` flagged
 # as REAL breaking changes (as opposed to the 79 "server already

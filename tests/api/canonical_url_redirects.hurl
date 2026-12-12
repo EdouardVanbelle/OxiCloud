@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – canonical-URL redirects
+# Enoiko – canonical-URL redirects
 #
 # Pins the alias table in `interfaces/web/mod.rs::CANONICAL_REDIRECTS`,
 # wired as a sub-router by `canonical_redirects_router()`. Each alias

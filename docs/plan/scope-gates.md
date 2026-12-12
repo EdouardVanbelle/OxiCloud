@@ -67,7 +67,7 @@ view. Keep both current.
 | Credential scopes — `ScopeReq`, `ScopeSet`, the area map | **done** — declared, minted, carried and ENFORCED on REST, DAV, NextCloud, OCS, the message bus and WOPI; 0 operations `Undefined` |
 | Authentication by default (`NotAnonymous` inverted) | **falls out, not built** — `Policy::default()` IS an authenticated user, so an undeclared operation is already closed to anonymous callers |
 | A password-change condition | **never** — it is a scope narrowing, not a condition; the layer is deleted by `authn-pipeline.md` part B after PR 2. § Fold in |
-| OpenAPI generation | **derived from the policy engine** — ONE `x-oxicloud-policy` object plus the `security` array, and generation REPORTS any annotation that disagrees |
+| OpenAPI generation | **derived from the policy engine** — ONE `x-enoiko-policy` object plus the `security` array, and generation REPORTS any annotation that disagrees |
 | `authorization-axes.md` | **written and current** — describes the END state, so it names no layer being deleted |
 | `AGENTS.md` / `src/AGENTS.md` rules | **written** — grant-vs-scope, declare-at-the-route, the two per-method traps |
 
@@ -870,7 +870,7 @@ lookup.
 
 ### Wire format: namespaced, both delimiters
 
-OxiCloud resource scopes are **prefixed `oxicloud:`**:
+Enoiko resource scopes are **prefixed `oxicloud:`**:
 
 ```
 oxicloud:files:rw oxicloud:calendar:ro
@@ -878,10 +878,10 @@ oxicloud:files:rw oxicloud:calendar:ro
 
 The prefix is not decoration. `POST /api/auth/device/authorize`
 implements RFC 8628, which inherits RFC 6749's `scope` parameter — so
-OxiCloud is **already an OAuth 2.0 authorization server** for that
+Enoiko is **already an OAuth 2.0 authorization server** for that
 grant, and its scope values already live in the OAuth scope namespace.
 `openid`, `profile`, `email`, `address`, `phone` and `offline_access`
-are reserved there (OIDC Core §5.4), and OxiCloud already *requests*
+are reserved there (OIDC Core §5.4), and Enoiko already *requests*
 `"openid profile email"` as an OIDC client (`config.oidc.scopes`).
 
 An unprefixed `profile` scope would therefore have collided head-on:
@@ -892,15 +892,15 @@ reject-unknown rule as: `openid` rejected, `email` rejected, `profile`
 **accepted with the wrong meaning**. A partial parse that silently
 mis-resolves the one token that matched is worse than a clean failure.
 
-Prefixing removes OxiCloud's vocabulary from the reserved space
+Prefixing removes Enoiko's vocabulary from the reserved space
 permanently, so a mixed request stays unambiguous
 (`openid profile email oxicloud:files:rw`) and future OIDC evolution
 cannot collide with it. Accordingly the resource formerly called
 `profile` is **`account`** — unreserved even unprefixed, so the name is
 safe in logs, docs and UI copy where the prefix is dropped.
 
-A token without the `oxicloud:` prefix is not an OxiCloud resource and
-is **rejected**, until and unless OxiCloud becomes an OIDC provider and
+A token without the `oxicloud:` prefix is not an Enoiko resource and
+is **rejected**, until and unless Enoiko becomes an OIDC provider and
 a separate layer claims the standard names.
 
 **Delimiters: accept space AND comma.** RFC 6749 §3.3 specifies
@@ -928,7 +928,7 @@ never the raw token.
 **An omitted scope does NOT mean every scope.** That is the fail-open
 shape, and it is the bug this section exists to fix: scope ignored ⇒
 full access. RFC 6749 §3.3 requires an omitted `scope` to resolve to a
-*pre-defined* default or fail the request, and OxiCloud already has one
+*pre-defined* default or fail the request, and Enoiko already has one
 — serde's `default_scopes()` supplies `webdav,caldav,carddav` when the
 field is absent, so today's documented behaviour is already a subset.
 
@@ -1721,7 +1721,7 @@ clear consumer, and `authn-pipeline.md` part A is where it lands.
 Recorded so the next reader does not treat the permit set as permanent
 architecture. The intent is that **app passwords disappear in favour of
 OIDC for interactive login and the device flow for everything else**,
-with OxiCloud's own client replacing the NextCloud one.
+with Enoiko's own client replacing the NextCloud one.
 
 That makes the app-password CEILING a **deprecation instrument** rather
 than a permanent allowance: as each sync surface moves to the device
@@ -1920,7 +1920,7 @@ it. Two reasons the declaration is not redundant with the layer:
 
 Elevation joins `role` and `scope` as a condition, so it declares where
 every other axis does and the compile step folds it with them. The spec
-then publishes it in `x-oxicloud-policy` beside the rest — `elevation` is
+then publishes it in `x-enoiko-policy` beside the rest — `elevation` is
 already a commented field on `Policy` for exactly this.
 
 The distinction worth keeping from the earlier pseudo-scope sketch:
@@ -1985,7 +1985,7 @@ Two reasons it is not what shipped:
 
 What ships instead: `security` stays conformant and derived — `[{"bearerAuth":
 []}]` on 231 operations, `[]` on the 21 public ones — and the policy
-travels in `x-oxicloud-policy`, an extension, which is the conformant way
+travels in `x-enoiko-policy`, an extension, which is the conformant way
 to publish something OpenAPI has no field for. `just gen-openapi` fails
 on any disagreement between the two, so the spec cannot drift from the
 gate.
@@ -2171,13 +2171,13 @@ drift becomes impossible rather than merely detectable.
 auth marker is ONE object per operation, mirroring `Policy` field for
 field, on all 250 operations, with explicit nulls.
 
-    x-oxicloud-policy  { "role":      null | internal | admin | owner,
+    x-enoiko-policy  { "role":      null | internal | admin | owner,
                          "principal": public | visitor | user,
                          "scope":     null | "files:rw" }   (inert until PR 2)
     security: []       when the principal is Public
 
-Three sibling keys came first — `x-oxicloud-minrole`,
-`x-oxicloud-principal`, `x-oxicloud-scope` — each emitted only when it
+Three sibling keys came first — `x-enoiko-minrole`,
+`x-enoiko-principal`, `x-enoiko-scope` — each emitted only when it
 DIFFERED from the default, since marking 250 operations `principal: user`
 looked like noise. Two things were wrong with that:
 
@@ -2508,7 +2508,7 @@ router.nest("/admin", admin_router.policy([Condition::role(MinRole::Admin)]))
 .route("/{id}", delete(remove))          // no policy: the safe default
 ```
 
-`get`/`post`/`put`/`delete`/`patch` are OxiCloud's (`policy_router.rs`),
+`get`/`post`/`put`/`delete`/`patch` are Enoiko's (`policy_router.rs`),
 not axum's, because axum's return a `MethodRouter` that has forgotten its
 verb — so `.policy()` on one could only declare for the whole PATH.
 `.policy()` on a `MethodRouter` is therefore a COMPILE error. Not a
@@ -2646,8 +2646,8 @@ before the boot refusal rather than alongside it.** Every operation
 publishes its policy since `3302841c3`, so once the areas are declared:
 
 ```
-jq '[.. | objects | select(has("x-oxicloud-policy")) |
-     .["x-oxicloud-policy"].scope] | map(select(. == null)) | length' \
+jq '[.. | objects | select(has("x-enoiko-policy")) |
+     .["x-enoiko-policy"].scope] | map(select(. == null)) | length' \
   resources/gen/openapi.json     # must be 0
 ```
 

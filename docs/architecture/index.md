@@ -1,6 +1,6 @@
 # Internal Architecture
 
-OxiCloud follows a **hexagonal (ports & adapters) architecture** with four layers:
+Enoiko follows a **hexagonal (ports & adapters) architecture** with four layers:
 
 ```
 ┌───────────────────────────────────────────────────────────────┐

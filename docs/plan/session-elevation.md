@@ -215,7 +215,7 @@ stolen one.
 ### Why a bare `last_seen_ip != created_ip` would be a mistake
 
 The products above all do something more careful than equality, and the
-reasons apply to OxiCloud with more force, not less:
+reasons apply to Enoiko with more force, not less:
 
 - **Phones roam constantly.** Cellular↔WiFi handover, CGNAT pool
   rotation and IPv6 privacy extensions all change the address within one
@@ -226,7 +226,7 @@ reasons apply to OxiCloud with more force, not less:
   strict IP enforcement to *trusted* networks for exactly this reason.
 - **One signal is not a risk score.** The market treats IP change as an
   input, never a verdict.
-- **And the OxiCloud-specific blocker: DAV clients cannot elevate.** An
+- **And the Enoiko-specific blocker: DAV clients cannot elevate.** An
   app password has no interactive channel — `POST /api/auth/elevate`
   needs a human at a browser. A roaming trigger reaching a syncing
   Thunderbird or DAVx5 would not challenge it, it would simply break it.

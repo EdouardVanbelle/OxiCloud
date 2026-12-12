@@ -1,7 +1,7 @@
 """CalDAV REPORT method coverage via python-caldav.
 
 The REPORT verb (RFC 4791 §7) is how clients do bulk sync + filtered
-lookup. Three subtypes matter for OxiCloud's server surface:
+lookup. Three subtypes matter for Enoiko's server surface:
 
   * `calendar-query` (§7.8) — filter events by time-range /
     property. `search(start=..., end=...)` in pycaldav emits this.

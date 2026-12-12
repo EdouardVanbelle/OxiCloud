@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — admin-panel OIDC: env-locked fields + login offer (#251)
+# Enoiko — admin-panel OIDC: env-locked fields + login offer (#251)
 # =============================================================
 # #251: with OXICLOUD_OIDC_ENABLED=false in the env (example.env), an
 # admin save of `enabled` returned 200 and changed nothing; with the
@@ -52,7 +52,7 @@ Content-Type: application/json
 {
   "enabled": true,
   "issuer_url": "http://127.0.0.1:9101",
-  "client_id": "oxicloud-251",
+  "client_id": "enoiko-251",
   "client_secret": "secret-251"
 }
 HTTP 200

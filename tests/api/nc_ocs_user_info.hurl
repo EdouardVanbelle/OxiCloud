@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Baseline: OCS user-info + provisioning
+# Enoiko — Baseline: OCS user-info + provisioning
 # =============================================================
 # Group C from BASELINE_TESTS_NC_WEBDAV.md.
 #
@@ -58,7 +58,7 @@ nc_username: jsonpath "$.username"
 nc_password: jsonpath "$.password"
 ap_id:       jsonpath "$.id"
 [Asserts]
-jsonpath "$.password" matches "^oxicloud-"
+jsonpath "$.password" matches "^enoiko-"
 
 
 # ─────────────────────────────────────────────────────────────

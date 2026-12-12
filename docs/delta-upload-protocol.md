@@ -12,7 +12,7 @@ Editing a few bytes of a 500 MB file re-uploads ~1 MiB instead of
 
 ## Who can use it
 
-Any authenticated API client. The OxiCloud web frontend uses it
+Any authenticated API client. The Enoiko web frontend uses it
 automatically for files ≥ 8 MiB (`frontend/src/lib/api/endpoints/deltaUpload.ts` +
 `frontend/static/workers/deltaWorker.js`, chunking with the vendored WASM build of the
 server's own FastCDC+BLAKE3 crates, falling back to a plain byte upload

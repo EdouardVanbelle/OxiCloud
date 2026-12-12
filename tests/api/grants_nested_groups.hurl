@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — ReBAC grant cascading through nested subject groups
+# Enoiko — ReBAC grant cascading through nested subject groups
 # =============================================================
 # Mirrors the comprehensive permission walk from grants.hurl Phase 2,
 # but the grant target is a *parent group* and the test user reaches

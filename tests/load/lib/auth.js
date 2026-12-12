@@ -1,4 +1,4 @@
-// Login helper for OxiCloud k6 load tests.
+// Login helper for Enoiko k6 load tests.
 // Returns the JWT access token from POST /api/auth/login.
 
 import { check, fail } from 'k6';

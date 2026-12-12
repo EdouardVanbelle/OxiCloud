@@ -1,6 +1,6 @@
 # ZIP and Compression
 
-OxiCloud ships two compression-related features:
+Enoiko ships two compression-related features:
 
 - ZIP download for folders
 - Gzip compression for suitable file responses
@@ -31,7 +31,7 @@ curl -H "Authorization: Bearer $TOKEN" \
 
 ## Gzip Compression
 
-OxiCloud can compress responses when it is worth doing so.
+Enoiko can compress responses when it is worth doing so.
 
 ### Compression threshold
 

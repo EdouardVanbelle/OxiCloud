@@ -12,7 +12,7 @@ What landed, in build order:
 | the lookup service | mmap + `ArcSwap`, boot fail-fast, reload fails safe, vendor-neutral |
 | four surfaces | profile sessions, admin sessions, app passwords, admin users |
 | `<IPGeoLoc>` | one renderer for all four |
-| `oxicloud geoip update` | download, verify by OPENING it, atomic swap, one generation kept |
+| `enoiko geoip update` | download, verify by OPENING it, atomic swap, one generation kept |
 | attribution | a folded credits list in About, from a machine-checked record |
 
 Four things the implementation decided that this plan did not, each
@@ -81,16 +81,16 @@ non-event later: the city file is the same format read by the same code,
 so "upgrade" means pointing at a different file, and the only work is
 rendering a second line.
 
-## Who downloads it: `oxicloud geoip update`
+## Who downloads it: `enoiko geoip update`
 
 A subcommand, not a flag and not the server. It joins the existing
 `opaque | migrate | storage | user` nouns dispatched at `src/main.rs:234`
 — **and that `matches!` list is the line everyone forgets**: without
-`"geoip"` in it, `oxicloud geoip update` falls through and tries to boot a
+`"geoip"` in it, `enoiko geoip update` falls through and tries to boot a
 server.
 
 ```
-oxicloud geoip update    # fetch, verify, swap in; keeps one previous copy
+enoiko geoip update    # fetch, verify, swap in; keeps one previous copy
 ```
 
 **One command, because verification is part of updating rather than a thing
@@ -129,7 +129,7 @@ Four reasons this beats documenting a URL for the operator to `curl`:
 - **It can be atomic.** The `.tmp` → verify → swap sequence above. A
   truncated file at the configured path is a boot panic under the fail-fast
   rule, so verify-before-swap is not optional.
-- **The operator owns the schedule.** `oxicloud geoip update` in their own
+- **The operator owns the schedule.** `enoiko geoip update` in their own
   cron or systemd timer gives refresh with no mirror of ours and no
   in-server timer phoning db-ip.com.
 - **It refuses to clobber.** A file the operator placed by hand is theirs;
@@ -232,8 +232,8 @@ itself.
 **Check the file's identity behind a TTL, and reopen when it changes.** Not
 SIGHUP as the mechanism, for one decisive reason: the design already hands
 the operator the schedule — their cron runs `geoip update`. If reload needed
-a signal, that cron becomes `oxicloud geoip update && systemctl reload
-oxicloud`, and the first time someone forgets the second half the server
+a signal, that cron becomes `enoiko geoip update && systemctl reload
+enoiko`, and the first time someone forgets the second half the server
 runs a year-old database and says nothing. A staleness check makes the
 update command sufficient on its own, which is the property worth paying
 for.
@@ -310,7 +310,7 @@ data's origin. If we ever add an optional fetch helper, it does that.
 ## Attribution — bigger than this feature
 
 CC BY 4.0 requires crediting db-ip.com, and Ed's answer is the About
-dialog. Checking it first surfaced that **OxiCloud makes no user-visible
+dialog. Checking it first surfaced that **Enoiko makes no user-visible
 third-party attribution today**, and already owes some:
 
 - **Font Awesome Free** icon paths in `lib/icons/registry.ts` are CC BY
@@ -372,7 +372,7 @@ What replaces all of that is one check that cannot be vendor-specific:
 the file is readable, that its data section is populated, and that we can
 get a country out of it — which is the only property the feature needs.
 
-`oxicloud geoip update` stays DB-IP-specific by nature, since it is the
+`enoiko geoip update` stays DB-IP-specific by nature, since it is the
 DB-IP downloader: it knows that vendor's URL pattern and month-stamped
 filename. The READER must know none of it, so an operator running MaxMind's
 own `geoipupdate` on their own schedule is a first-class path rather than a
@@ -662,7 +662,7 @@ fetch rather than trusting a status code.
 - the default path verifies without it — `Content-Length` against bytes
   received, gzip's CRC, the MMDB parse, a known-address lookup,
   `build_epoch`;
-- `oxicloud geoip update --sha1 <hex>` (or `--md5`) lets an operator paste
+- `enoiko geoip update --sha1 <hex>` (or `--md5`) lets an operator paste
   the value from the page when they want that assurance, and fails closed
   when it does not match.
 

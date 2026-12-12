@@ -1,6 +1,6 @@
 # Background Jobs
 
-OxiCloud runs periodic maintenance work through a central **JobRegistry**
+Enoiko runs periodic maintenance work through a central **JobRegistry**
 scheduler. This document is for implementors adding a new tenant or
 debugging an existing one.
 
@@ -245,7 +245,7 @@ registering with a scheduler (e.g. isolated unit tests), skip the
   independently. If you find yourself needing "job B runs after job A
   completes", route the completion signal through a lifecycle hook
   (`FileLifecycleHook`, `BlobLifecycleHook`), not through the scheduler.
-- **Distributed scheduling.** Single-process only. If OxiCloud ever
+- **Distributed scheduling.** Single-process only. If Enoiko ever
   runs multi-node, the pattern is `SELECT … FOR UPDATE SKIP LOCKED`
   on a lease table — not this design.
 - **Cron expressions.** Fixed intervals only. Real cron

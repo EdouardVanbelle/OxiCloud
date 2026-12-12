@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Baseline: subject-group effective-members
+# Enoiko — Baseline: subject-group effective-members
 # =============================================================
 # Pins the transitive group-expansion contract that the ReBAC
 # permissions story relies on. The interesting case is nesting:

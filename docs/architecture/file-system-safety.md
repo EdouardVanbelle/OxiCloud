@@ -1,6 +1,6 @@
 # Storage Safety
 
-OxiCloud protects file integrity with two layers working together:
+Enoiko protects file integrity with two layers working together:
 
 - PostgreSQL transactions for metadata
 - Atomic blob writes for content
@@ -36,7 +36,7 @@ This prevents partially written blobs from appearing as valid stored content.
 
 ## Deduplication Notes
 
-OxiCloud's deduplication pipeline uses BLAKE3 hashing and chunk manifest tracking. The storage layer can therefore reuse identical content while still keeping metadata changes transactional.
+Enoiko's deduplication pipeline uses BLAKE3 hashing and chunk manifest tracking. The storage layer can therefore reuse identical content while still keeping metadata changes transactional.
 
 If content is stored successfully but the later metadata transaction fails, the content may remain as an unreferenced blob. That is a space leak, not a consistency leak, and can be cleaned up later.
 

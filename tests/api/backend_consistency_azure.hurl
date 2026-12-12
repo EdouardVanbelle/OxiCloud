@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – backend_consistency against the Azure backend
+# Enoiko – backend_consistency against the Azure backend
 #
 # Runs against **Azurite**, the Azure Blob emulator started by
 # `tests/common/spawn-db.sh`. It speaks the real Blob REST API, so this
@@ -136,7 +136,7 @@ jsonpath "$.bytes_read" != 0
 #
 # An earlier version ran `backend_migration ?storage=azurite` first, to
 # put real bytes in the container. It hangs, on the first blob, and the
-# cause is in `azure_core` 0.21 rather than in anything OxiCloud does.
+# cause is in `azure_core` 0.21 rather than in anything Enoiko does.
 #
 # The chain, all verified in source:
 #

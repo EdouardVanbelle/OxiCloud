@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — WOPI PutFile against a shared drive
+# Enoiko — WOPI PutFile against a shared drive
 # =============================================================
 # Regression pin for AuthZ audit #18 (2026-07-12).
 #

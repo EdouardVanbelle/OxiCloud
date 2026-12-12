@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — vCard parameter value encoding (RFC 6868)
+# Enoiko — vCard parameter value encoding (RFC 6868)
 # =============================================================
 # Contact `type` fields (EMAIL/TEL/ADR) are free text, not a fixed
 # enum — a value containing a comma, semicolon, colon, or DQUOTE

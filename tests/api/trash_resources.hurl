@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – Cursor-paginated trash listing (GET /api/trash/resources)
+# Enoiko – Cursor-paginated trash listing (GET /api/trash/resources)
 # =============================================================
 # Depends on files-folders.hurl having run first (home folder exists).
 # Runs after trash.hurl, which leaves an empty trash.

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Multi-entry storage: GET /admin/settings/storage
+# Enoiko — Multi-entry storage: GET /admin/settings/storage
 # =============================================================
 # Pins the multi-entry projection on the admin storage endpoint
 # (`docs/plan/storage-multi-entry.md` slice 6).

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — NC WebDAV quota properties (RFC 4331)
+# Enoiko — NC WebDAV quota properties (RFC 4331)
 # =============================================================
 # The NextCloud-compatible WebDAV surface
 # (`interfaces/nextcloud/webdav_handler.rs`) previously had NO

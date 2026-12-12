@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — the Photos timeline sorts on the CONTENT clock
+# Enoiko — the Photos timeline sorts on the CONTENT clock
 # =============================================================
 # Covers plan §3, which shipped without a test of its own.
 #

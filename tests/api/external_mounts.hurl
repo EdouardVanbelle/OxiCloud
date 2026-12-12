@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — External file mounts: admin CRUD + authz gate
+# Enoiko — External file mounts: admin CRUD + authz gate
 # =============================================================
 # Black-box HTTP coverage for the admin mount endpoints
 # (`admin_external_mounts.rs`), which previously had no

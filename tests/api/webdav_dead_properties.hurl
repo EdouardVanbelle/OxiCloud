@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — WebDAV dead-properties (RFC 4918 §4.2) end-to-end
+# Enoiko — WebDAV dead-properties (RFC 4918 §4.2) end-to-end
 # =============================================================
 # Exercises the PROPPATCH/PROPFIND round-trip backed by
 # `storage.webdav_dead_properties` (the table introduced in
@@ -11,7 +11,7 @@
 # use them to persist per-resource labels / sync state. A
 # regression where PROPPATCH succeeds but PROPFIND returns nothing
 # is silently catastrophic for those clients (they think the
-# server is broken; OxiCloud sees nothing wrong in its logs).
+# server is broken; Enoiko sees nothing wrong in its logs).
 #
 # Coverage:
 #   1.  Setup admin, capture JWT, PUT a probe file.

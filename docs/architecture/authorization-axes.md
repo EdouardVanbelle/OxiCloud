@@ -121,10 +121,10 @@ check make a stale array a build failure. See
 
 ### Not to be confused with OIDC client scopes
 
-`config.oidc.scopes` is unrelated: those are the scopes **OxiCloud
+`config.oidc.scopes` is unrelated: those are the scopes **Enoiko
 requests from an identity provider** at login (`openid`, `profile`,
 `email`). They are real and in use. Credential scopes are what
-OxiCloud's **own** credentials are limited to, and are the inert ones.
+Enoiko's **own** credentials are limited to, and are the inert ones.
 Same word, opposite direction.
 
 ## A fourth thing, which is not an axis: integrity
@@ -358,7 +358,7 @@ projection of the same registry the gate enforces:
 
 ```sh
 jq -r '.paths | to_entries[] | .key as $p | .value | to_entries[]
-       | "\(.key|ascii_upcase)\t\($p)\t\(.value["x-oxicloud-policy"].scope
+       | "\(.key|ascii_upcase)\t\($p)\t\(.value["x-enoiko-policy"].scope
            // "UNDEFINED" | if type=="array" then join(",") else . end)"' \
   resources/gen/openapi.json | sort -t$'\t' -k2,2 -k1,1 | column -t -s $'\t'
 ```
@@ -636,7 +636,7 @@ A reader of that file sees all three without cross-referencing, and the
 path appears exactly once — `.policy()` attaches conditions, and the
 `nest`/`route` call supplies the path.
 
-**Per VERB, not per path.** `get(h)` and `delete(h)` here are OxiCloud's
+**Per VERB, not per path.** `get(h)` and `delete(h)` here are Enoiko's
 constructors (`interfaces/api/policy_router.rs`), not axum's, because
 axum's return a `MethodRouter` that has forgotten which verb it is — so
 `.policy()` on one could only declare for the whole path.

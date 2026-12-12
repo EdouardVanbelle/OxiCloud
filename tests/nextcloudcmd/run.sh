@@ -4,7 +4,7 @@
 #
 # Litmus proves RFC 4918 conformance and the Hurl/WebDAV suites pin wire
 # shapes; neither proves that the client NextCloud users actually install
-# can keep a folder in sync with OxiCloud. This suite changes files on both
+# can keep a folder in sync with Enoiko. This suite changes files on both
 # sides between syncs (renames, moves, delete + restore from trash,
 # conflicting edits, killed syncs) and requires the local and server trees
 # to end byte-identical. See test_sync_convergence.py.
@@ -34,7 +34,7 @@ NCC_DIR="$REPO_ROOT/tests/nextcloudcmd"
 source "$NCC_DIR/test.env"
 
 SERVER_PORT="${base_url##*:}"
-IMAGE="oxicloud-nextcloudcmd:local"
+IMAGE="enoiko-nextcloudcmd:local"
 
 log()  { echo "[nextcloudcmd] $*"; }
 die()  { echo "[nextcloudcmd] ERROR: $*" >&2; exit 1; }
@@ -57,9 +57,9 @@ cleanup() {
         log "── end server log tail ─────────────────────────────────────"
     fi
     # A killed pytest can leave a throttled sync container behind.
-    docker ps -q --filter "name=^oxicloud-ncc-" | xargs -r docker kill >/dev/null 2>&1 || true
+    docker ps -q --filter "name=^enoiko-ncc-" | xargs -r docker kill >/dev/null 2>&1 || true
     if [[ -n "$SERVER_PID" ]]; then
-        log "Stopping OxiCloud (pid $SERVER_PID)..."
+        log "Stopping Enoiko (pid $SERVER_PID)..."
         kill "$SERVER_PID" 2>/dev/null || true
         wait "$SERVER_PID" 2>/dev/null || true
     fi
@@ -82,7 +82,7 @@ log "Client: $(docker run --rm "$IMAGE" --version 2>/dev/null | head -n 1)"
 
 bash "$COMMON/spawn-db.sh"
 
-# ── 3. Start OxiCloud ────────────────────────────────────────────────────────
+# ── 3. Start Enoiko ────────────────────────────────────────────────────────
 
 set -a
 # shellcheck source=../common/server.env
@@ -102,20 +102,20 @@ OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/oxicloud"
 # artifact. `just test-nextcloudcmd` runs `cargo build` first, so local runs
 # through the justfile never test a stale binary.
 if [[ ! -x "$OXICLOUD_BIN" ]]; then
-    log "Building OxiCloud ($BUILD_TARGET) — no pre-built binary at $OXICLOUD_BIN..."
+    log "Building Enoiko ($BUILD_TARGET) — no pre-built binary at $OXICLOUD_BIN..."
     # `--features dev` (debug; `plugins` for release) to share one artifact with every other build of
     # this binary — see `tests/common/cargo_build.sh`.
     case "$BUILD_TARGET" in
-        debug)   (cd "$REPO_ROOT" && cargo build --features dev --bin oxicloud               2>&1 | tail -n 20) || die "cargo build failed" ;;
-        release) (cd "$REPO_ROOT" && cargo build --features plugins --release --bin oxicloud 2>&1 | tail -n 20) || die "cargo build --release failed" ;;
+        debug)   (cd "$REPO_ROOT" && cargo build --features dev --bin enoiko               2>&1 | tail -n 20) || die "cargo build failed" ;;
+        release) (cd "$REPO_ROOT" && cargo build --features plugins --release --bin enoiko 2>&1 | tail -n 20) || die "cargo build --release failed" ;;
         *)       die "Unsupported BUILD_TARGET='$BUILD_TARGET' (expected 'debug' or 'release')" ;;
     esac
     [[ -x "$OXICLOUD_BIN" ]] || die "Build completed but $OXICLOUD_BIN is missing"
 else
-    log "Using pre-built OxiCloud at $OXICLOUD_BIN ($BUILD_TARGET)"
+    log "Using pre-built Enoiko at $OXICLOUD_BIN ($BUILD_TARGET)"
 fi
 
-log "Starting OxiCloud ($BUILD_TARGET) on port $SERVER_PORT..."
+log "Starting Enoiko ($BUILD_TARGET) on port $SERVER_PORT..."
 # `--config` pins the env file, suppressing the default `.env` probe so a
 # developer's repo-root `.env` can never leak into a test run.
 SERVER_LOG="$NCC_DIR/server.log"

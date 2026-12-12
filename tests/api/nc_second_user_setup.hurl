@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Baseline: second-user fixture (bob)
+# Enoiko — Baseline: second-user fixture (bob)
 # =============================================================
 # (Re)creates the `bob` user so the Group O cross-user
 # isolation scenarios (and Group C's C4 admin-reads-another-

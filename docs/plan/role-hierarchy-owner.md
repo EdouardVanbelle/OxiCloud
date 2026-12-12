@@ -10,7 +10,7 @@ What landed, in order: Step 0 (14 fail-open role parsers converted to
 `from_stored`, the 3 external-identity guards restated as "not a plain
 user"), the `Owner` variant with its two migrations, hierarchy
 enforcement via `require_can_modify`, the transfer endpoint, the
-`oxicloud user promote-to-owner` CLI, the frontend badge and transfer
+`enoiko user promote-to-owner` CLI, the frontend badge and transfer
 flow, and docs.
 
 Three things the plan did not predict, each found by running something
@@ -329,7 +329,7 @@ themselves can transfer ownership via a dedicated flow.
 
    *Upgrading an existing install* does NOT auto-promote the
    earliest-created Admin. Ops run
-   `oxicloud user promote-to-owner <username-or-email>` explicitly.
+   `enoiko user promote-to-owner <username-or-email>` explicitly.
    Auto-promotion is unsafe here: the earliest admin may not be the
    current maintainer — someone took over, someone left.
 
@@ -569,12 +569,12 @@ from_user_id = <caller_id>
 to_user_id = <new_owner_id>
 ```
 
-### 6. CLI — `oxicloud user promote-to-owner`
+### 6. CLI — `enoiko user promote-to-owner`
 
-New subcommand under `oxicloud user` (new subcommand family since
+New subcommand under `enoiko user` (new subcommand family since
 we don't have one yet):
 ```
-oxicloud user promote-to-owner <username-or-email> [--dry-run]
+enoiko user promote-to-owner <username-or-email> [--dry-run]
 ```
 
 - Resolves the argument to a user_id (email by `@` presence, same
@@ -685,7 +685,7 @@ The admin panel currently shows a set of buttons per user. Add:
   runtime toggle).
 - `docs/install/binary.md` — Upgrading section gains a subsection:
   "After the upgrade, promote your server owner:
-  `oxicloud user promote-to-owner <name>`." Say plainly that this is
+  `enoiko user promote-to-owner <name>`." Say plainly that this is
   an **upgrade-only** step: a fresh install already has an owner (the
   account created at setup), and an operator who reads the command
   without that caveat will go looking for something to fix.

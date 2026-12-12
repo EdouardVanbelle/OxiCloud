@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Anonymous share sessions (the share ring)
+# Enoiko — Anonymous share sessions (the share ring)
 # =============================================================
 # Pins the mechanism that lets a public-share visitor use the
 # NORMAL API instead of the bespoke `/api/s/*` mirror: unlocking

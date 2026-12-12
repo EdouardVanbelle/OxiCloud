@@ -1,4 +1,4 @@
-OxiCloud cache_header.hurl fixture — content unique to this scenario.
+Enoiko cache_header.hurl fixture — content unique to this scenario.
 
 This file exists so the X-Oxicloud-Cache MISS → HIT transition pinned by
 tests/api/cache_header.hurl is honest. The moka file-content cache is

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — default CalDAV calendar + CardDAV address book
+# Enoiko — default CalDAV calendar + CardDAV address book
 # =============================================================
 # Regression pin for issue #545: fresh internal users must have a
 # default calendar ("Personal") and address book ("Contacts") ready

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Boot a clean test DB then start OxiCloud serving the *SvelteKit* SPA
+# Boot a clean test DB then start Enoiko serving the *SvelteKit* SPA
 # (static-dist) for the coverage e2e suite. Mirrors start-server.sh but uses a
 # separate storage dir so it can coexist with the legacy suite's state.
 #

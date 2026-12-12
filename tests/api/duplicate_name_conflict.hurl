@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — duplicate-name must surface 409 + AlreadyExists
+# Enoiko — duplicate-name must surface 409 + AlreadyExists
 # =============================================================
 # One pin covering all four duplicate-name mutations the SPA can
 # issue — rename × {folder, file} and move × {folder, file}. Each

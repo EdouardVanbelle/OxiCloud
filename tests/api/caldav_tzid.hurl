@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — CalDAV TZID support regression (#689)
+# Enoiko — CalDAV TZID support regression (#689)
 # =============================================================
 # Regression pin for AtalayaLabs/OxiCloud#689: CalDAV PUT rejected
 # valid `DTSTART`/`DTEND` values carrying a `TZID` parameter (the

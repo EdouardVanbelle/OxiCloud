@@ -149,7 +149,7 @@ Recent items are not auto-recorded on upload — step 3 explicitly registers the
 | 10 | List contacts – assert empty again |
 | 11 | Delete personal address book |
 | 12 | List address books – assert `book_id` no longer present |
-| 13 | List system address book – assert non-empty collection of OxiCloud users |
+| 13 | List system address book – assert non-empty collection of Enoiko users |
 
 ## Legacy bash tests
 

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – Music (playlist) + Round-3 AuthZ end-to-end scenario
+# Enoiko – Music (playlist) + Round-3 AuthZ end-to-end scenario
 # =============================================================
 # Verifies the full playlist REST surface post-Round-3:
 #

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — D0 drives foundation
+# Enoiko — D0 drives foundation
 # =============================================================
 # Verifies the D0 server-side foundation lands end-to-end:
 #

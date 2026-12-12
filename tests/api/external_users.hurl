@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — invite-by-email + magic-link redemption (PR 9)
+# Enoiko — invite-by-email + magic-link redemption (PR 9)
 # =============================================================
 # End-to-end: Alice shares a folder with bob@externalcompany.com,
 # the server lazily provisions bob as an external user, sends the
@@ -207,7 +207,7 @@ Authorization: Bearer {{bob_access_token}}
 
 HTTP 200
 [Asserts]
-body not contains "OxiCloud Users"
+body not contains "Enoiko Users"
 body not contains "\"id\":\"system\""
 
 # 11b — system contacts listing: 403 for bob.
@@ -365,7 +365,7 @@ HTTP 403
 #        an invited user. Gating the nest would have 403'd a guest out
 #        of a book shared with them, and made the external-caller
 #        branch in `list_address_books` (it hides the system
-#        "OxiCloud Users" book) dead code.
+#        "Enoiko Users" book) dead code.
 #
 #        200, not 403 — that status IS the assertion. Deliberately no
 #        count assertion: `list_user_address_books` unions grants with
@@ -429,7 +429,7 @@ HTTP 201
 [Captures]
 alice_playlist_id: jsonpath "$.id"
 
-# 11o — the SYSTEM address book ("OxiCloud Users", id `system`) is the
+# 11o — the SYSTEM address book ("Enoiko Users", id `system`) is the
 #        internal-user directory, not a real book: it's synthesised in
 #        the listing from `auth_service.list_users`. An external must
 #        not see it at all — it would hand an invited guest the
@@ -446,14 +446,14 @@ Authorization: Bearer {{alice_token}}
 
 HTTP 200
 [Asserts]
-body contains "OxiCloud Users"
+body contains "Enoiko Users"
 
 GET {{base_url}}/api/address-books
 Authorization: Bearer {{bob_access_token}}
 
 HTTP 200
 [Asserts]
-body not contains "OxiCloud Users"
+body not contains "Enoiko Users"
 
 # 11p — and bob cannot reach its CONTENTS by guessing the id, which is
 #        the literal string `system` rather than a UUID. Hiding a row

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – failed NC chunk assembly must not release a reference
+# Enoiko – failed NC chunk assembly must not release a reference
 #            it does not own (#916)
 # =============================================================
 # A failed assembly MOVE released the dedup reference twice, deleting the

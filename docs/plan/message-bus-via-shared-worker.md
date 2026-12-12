@@ -19,7 +19,7 @@ data-plane). Operator-facing documentation of the feature flag:
 
 ## Motivation
 
-OxiCloud's message-bus client (`frontend/src/lib/message-bus/client.svelte.ts`)
+Enoiko's message-bus client (`frontend/src/lib/message-bus/client.svelte.ts`)
 opens **one WebSocket per tab**. Modern browser usage doesn't match
 that assumption: users routinely keep 5–30 tabs of the same site
 open, and every tab drags a full `/api/rt/ws` connection along
@@ -132,9 +132,9 @@ a reduction in load, not a schema change.
 ## Non-goals
 
 - **Cross-browser sharing.** Same-origin means same browser session.
-  A user opening OxiCloud in Chrome AND Firefox still has two
+  A user opening Enoiko in Chrome AND Firefox still has two
   WebSockets; that's inherent to the origin sandbox.
-- **Cross-origin sharing.** Embedding OxiCloud in a third-party page
+- **Cross-origin sharing.** Embedding Enoiko in a third-party page
   won't share the parent site's SharedWorker. Same-origin only.
 - **Reducing the number of Yjs client IDs.** Two tabs on the same
   file each generate their own `Y.Doc` and therefore their own Yjs
@@ -185,7 +185,7 @@ API. Runtime handshake — not `typeof SharedWorker !== 'undefined'`
                               /api/rt/ws
                                     │
                                     ▼
-                              OxiCloud server
+                              Enoiko server
 ```
 
 Each tab owns exactly one `MessagePort`; the worker owns exactly
@@ -296,7 +296,7 @@ correlate a call to its response; envelopes without are broadcasts.
   [buffer])` — zero-copy transfer of ownership.
 - **Server → Worker → N tabs** (fan-out): the `postMessage` API can't
   transfer to N ports; structured clone per port is unavoidable.
-  Cheap for OxiCloud's frame sizes (20–200 B per Yjs UPDATE) but
+  Cheap for Enoiko's frame sizes (20–200 B per Yjs UPDATE) but
   worth calling out.
 - **Single-port fast path**: when the fan-out target set has size
   1, transfer instead of clone. Two-line branch that recaptures
@@ -684,7 +684,7 @@ close every browser tab before resuming.
   we should log an audit `oxi:message-bus` info line when
   detection fails so operators can see why their instance is
   running in per-tab mode.
-- **iOS PWA edge case**: home-screen-installed OxiCloud may run
+- **iOS PWA edge case**: home-screen-installed Enoiko may run
   in an isolated storage container where SharedWorker doesn't
   reach the same instance. The 1-second handshake timeout will
   catch this and fall back.
@@ -713,7 +713,7 @@ close every browser tab before resuming.
 
 ## Migration path from an operator's perspective
 
-1. Upgrade OxiCloud. The feature ships **on by default** (opt-out)
+1. Upgrade Enoiko. The feature ships **on by default** (opt-out)
    now that the observation window has closed. On browsers that
    support SharedWorker + a CSP that allows it, users drop from N WS
    per tab to 1 WS per browser on their next load; browsers that

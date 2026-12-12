@@ -40,7 +40,7 @@ command -v k6 >/dev/null 2>&1 || die "k6 is required (https://k6.io/docs/get-sta
 SERVER_PID=""
 cleanup() {
   if [[ -n "$SERVER_PID" ]]; then
-    log "Stopping OxiCloud server (pid $SERVER_PID)..."
+    log "Stopping Enoiko server (pid $SERVER_PID)..."
     kill "$SERVER_PID" 2>/dev/null || true
     wait "$SERVER_PID" 2>/dev/null || true
   fi
@@ -66,10 +66,10 @@ BUILD_TARGET="${BUILD_TARGET:-debug}"
 OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/oxicloud"
 
 if [[ -x "$OXICLOUD_BIN" ]]; then
-  log "Starting pre-built OxiCloud server ($BUILD_TARGET) on port $SERVER_PORT..."
+  log "Starting pre-built Enoiko server ($BUILD_TARGET) on port $SERVER_PORT..."
   "$OXICLOUD_BIN" &
 else
-  log "Building and starting OxiCloud server ($BUILD_TARGET) on port $SERVER_PORT..."
+  log "Building and starting Enoiko server ($BUILD_TARGET) on port $SERVER_PORT..."
   cd "$REPO_ROOT"
   if [[ "$BUILD_TARGET" == "release" ]]; then
     cargo run --release &

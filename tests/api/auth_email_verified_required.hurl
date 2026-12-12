@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — OXICLOUD_REQUIRE_VERIFIED_EMAIL=true
+# Enoiko — OXICLOUD_REQUIRE_VERIFIED_EMAIL=true
 # =============================================================
 # Runs in its OWN server pass. `tests/api/run.sh` stops the main
 # server and restarts it with this one policy flipped, because it

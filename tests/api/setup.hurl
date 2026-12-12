@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – First-time admin setup
+# Enoiko – First-time admin setup
 # =============================================================
 # Creates the initial admin account. Only works once: the
 # endpoint is disabled after the first admin exists.
@@ -75,7 +75,7 @@ jsonpath "$.auth.min_password_length" >= 8
 # candidate for ownership — whoever runs setup is by definition
 # standing the instance up — and setup is guarded once-only, so
 # there is nothing to guess. Upgraded installs take the other
-# path (`oxicloud user promote-to-owner`), where the earliest
+# path (`enoiko user promote-to-owner`), where the earliest
 # admin may not be the current maintainer.
 #
 # This pins the difference, because the whole hierarchy rests on

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — renaming a file refreshes its category rank
+# Enoiko — renaming a file refreshes its category rank
 # =============================================================
 # `storage.files.category_order` is derived from BOTH inputs:
 # `category_order_for(name, mime)`. The classifier consults the

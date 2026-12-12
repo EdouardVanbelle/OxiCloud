@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — App-password endpoints: shape + lifecycle contract
+# Enoiko — App-password endpoints: shape + lifecycle contract
 # =============================================================
 # The three endpoints under /api/auth/app-passwords are exercised
 # transitively by every NC-WebDAV Hurl flow — those use create+
@@ -69,9 +69,9 @@ jsonpath "$.id" exists
 jsonpath "$.id" matches "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
 jsonpath "$.label" == "app-passwords hurl #1"
 # The plain-text secret — returned exactly ONCE. Format pinned by
-# the handler's own docstring: `oxicloud-` prefix + 32 chars.
+# the handler's own docstring: `enoiko-` prefix + 32 chars.
 jsonpath "$.password" exists
-jsonpath "$.password" matches "^oxicloud-[A-Za-z0-9]{20,}$"
+jsonpath "$.password" matches "^enoiko-[A-Za-z0-9]{20,}$"
 # `username` is what NC Basic Auth expects for this account.
 jsonpath "$.username" == "{{admin_username}}"
 # `scopes` falls back to the handler's default when the request
@@ -147,11 +147,11 @@ jsonpath "$.app_passwords[0].id" exists
 jsonpath "$.app_passwords[0].label" exists
 jsonpath "$.app_passwords[0].prefix" exists
 # Shape per `AppPasswordService::list` + the storage-time prefix:
-#   stored prefix = `oxicloud-` (9) + first 8 chars of the random body = 17 chars
+#   stored prefix = `enoiko-` (9) + first 8 chars of the random body = 17 chars
 #   list response then appends `"..."` → exactly 20 chars on the wire.
 # Pinned here so a shift in TOKEN_PREFIX, prefix length, or the trailing
 # ellipsis surfaces before the admin UI silently renders a wrong label.
-jsonpath "$.app_passwords[0].prefix" matches "^oxicloud-[A-Za-z0-9]{8}\\.\\.\\.$"
+jsonpath "$.app_passwords[0].prefix" matches "^enoiko-[A-Za-z0-9]{8}\\.\\.\\.$"
 jsonpath "$.app_passwords[0].scopes" exists
 jsonpath "$.app_passwords[0].created_at" exists
 # Was `.active == true`. The boolean was DERIVED as
@@ -287,7 +287,7 @@ HTTP 400
 # anywhere, which is how two bugs lived in it:
 #
 #   1. it resolved only the NextCloud token format, so an
-#      `oxicloud-`-prefixed secret normalised to prefix
+#      `enoiko-`-prefixed secret normalised to prefix
 #      `OXICLOUD`, matched no row, and nothing was deleted;
 #   2. it reported success unconditionally — prefix-resolution
 #      failure, no-match, and a swallowed error all returned
@@ -299,7 +299,7 @@ HTTP 400
 # It is the 401 after it: the credential must actually stop
 # working.
 #
-# `ap2` is an `oxicloud-` credential, which is precisely the
+# `ap2` is an `enoiko-` credential, which is precisely the
 # format that silently failed.
 # ─────────────────────────────────────────────────────────────
 GET {{base_url}}/api/folders

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – CalDAV + Round-3 AuthZ end-to-end scenario
+# Enoiko – CalDAV + Round-3 AuthZ end-to-end scenario
 # =============================================================
 # Verifies the full CalDAV surface post-Round-3:
 #

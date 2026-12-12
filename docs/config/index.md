@@ -1,6 +1,6 @@
 # Configuration
 
-OxiCloud is configured entirely via **environment variables** (no config files needed).
+Enoiko is configured entirely via **environment variables** (no config files needed).
 
 ## Sections
 

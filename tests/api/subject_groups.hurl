@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — ReBAC subject groups (POST/GET/PATCH/DELETE /api/groups)
+# Enoiko — ReBAC subject groups (POST/GET/PATCH/DELETE /api/groups)
 # =============================================================
 # Exercises:
 #   • Admin-only gate on mutations (403 for non-admin)
@@ -368,7 +368,7 @@ HTTP 409
 
 
 # 11b — Add Grace as a co-Owner of the drive via the admin endpoint.
-#       Alice (the OxiCloud admin) created the drive but doesn't
+#       Alice (the Enoiko admin) created the drive but doesn't
 #       auto-grant herself a role on it, so she lacks `Manage` on the
 #       user-facing `/api/drives/{id}/members` — the admin route
 #       bypasses that check for exactly this case.

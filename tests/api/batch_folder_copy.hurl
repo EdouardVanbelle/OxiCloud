@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – Batch folder copy end-to-end scenario
+# Enoiko – Batch folder copy end-to-end scenario
 # =============================================================
 # Verifies that copying a folder (containing one file) into a
 # target folder produces an independent copy: the copied folder

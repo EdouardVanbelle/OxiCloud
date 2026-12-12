@@ -78,7 +78,7 @@ reasoning there is now the corrected one.
 - Migrating the five other pages onto `lib/utils/listActions.ts`, which this
   page introduced to avoid becoming the seventh copy of the favourite toggle.
 
-OxiCloud has `/recent`, which answers *what did I open*
+Enoiko has `/recent`, which answers *what did I open*
 (`auth.user_recent_files`, recorded per viewer on access, private to the
 viewer). It has no answer for *what changed, and who changed it* across the
 drives a user can reach — the view OneDrive puts behind "People". This plan
@@ -502,7 +502,7 @@ against.
 ## §3 — Access filter: three branches
 
 Every row must be one the caller could already open. The predicate is a union,
-because OxiCloud's access model has three doors into a file and `require()`
+because Enoiko's access model has three doors into a file and `require()`
 honours all three:
 
 **Only `user` and `group` subjects count.** `storage.role_grants` also carries

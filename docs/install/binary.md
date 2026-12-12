@@ -1,13 +1,13 @@
-# Installing OxiCloud from a Binary Release
+# Installing Enoiko from a Binary Release
 
-OxiCloud ships prebuilt binaries for common Linux and macOS platforms
+Enoiko ships prebuilt binaries for common Linux and macOS platforms
 attached to every tagged release on GitHub. This page covers downloading,
 verifying, and running one.
 
-If you'd rather run OxiCloud as a container, see the Docker image at
+If you'd rather run Enoiko as a container, see the Docker image at
 `ghcr.io/atalayalabs/oxicloud`. If you're a Rust developer who just
 wants the binary without hand-fetching a tarball, `cargo binstall
-oxicloud` picks the right archive for your host automatically.
+enoiko` picks the right archive for your host automatically.
 
 ## Which tarball do I want?
 
@@ -16,9 +16,9 @@ Pick by your host's architecture and OS:
 
 | Host | Tarball |
 |---|---|
-| Linux x86-64 (Intel / AMD servers, most VPS, WSL) | `oxicloud-<version>-x86_64-unknown-linux-musl.tar.gz` |
-| Linux ARM64 (Raspberry Pi 4/5, Ampere, Graviton, ARM servers) | `oxicloud-<version>-aarch64-unknown-linux-musl.tar.gz` |
-| macOS Apple Silicon (M-series) | `oxicloud-<version>-aarch64-apple-darwin.tar.gz` |
+| Linux x86-64 (Intel / AMD servers, most VPS, WSL) | `enoiko-<version>-x86_64-unknown-linux-musl.tar.gz` |
+| Linux ARM64 (Raspberry Pi 4/5, Ampere, Graviton, ARM servers) | `enoiko-<version>-aarch64-unknown-linux-musl.tar.gz` |
+| macOS Apple Silicon (M-series) | `enoiko-<version>-aarch64-apple-darwin.tar.gz` |
 
 The Linux tarballs link against musl, so they run on ANY glibc version
 — Alpine, Debian, Ubuntu, Fedora, Arch, Rocky, and every version in
@@ -27,7 +27,7 @@ between. You never need to worry about `GLIBC_x.yy not found`.
 **Intel macOS, Windows, and 32-bit ARM are not currently shipped as
 prebuilt tarballs.** Intel Mac users have three fallbacks:
 
-1. `cargo install oxicloud --locked --features bundled-assets` from
+1. `cargo install enoiko --locked --features bundled-assets` from
    source (needs the Rust toolchain).
 2. Docker: `docker pull --platform linux/amd64 ghcr.io/atalayalabs/oxicloud`.
 3. Run one of the two Linux musl tarballs inside a Linux VM
@@ -62,20 +62,20 @@ succeeds when just the tarball you downloaded matches its entry.
 The archive lands as a per-version-per-triple directory next to it:
 
 ```
-tar xzf oxicloud-<version>-<triple>.tar.gz
-cd oxicloud-<version>-<triple>/
+tar xzf enoiko-<version>-<triple>.tar.gz
+cd enoiko-<version>-<triple>/
 ls
-# oxicloud  example.env  LICENSE  README-install.md  README-themes.md  resources/
+# enoiko  example.env  LICENSE  README-install.md  README-themes.md  resources/
 ```
 
 The archive contains:
 
-- `oxicloud` — the single self-contained binary. The server, all
-  operator subcommands (`oxicloud opaque setup`, `oxicloud migrate
-  nfc-filenames`, `oxicloud storage select`, `oxicloud geoip update`),
+- `enoiko` — the single self-contained binary. The server, all
+  operator subcommands (`enoiko opaque setup`, `enoiko migrate
+  nfc-filenames`, `enoiko storage select`, `enoiko geoip update`),
   and the SvelteKit web
   frontend are all baked in.
-- `example.env` — every OxiCloud environment variable documented with
+- `example.env` — every Enoiko environment variable documented with
   defaults. Copy to `.env` and edit as needed.
 - `LICENSE` — the project license.
 - `README-install.md` — a shorter version of this page for offline
@@ -160,15 +160,15 @@ in.
 ## Running as a systemd service (Linux)
 
 Move the binary to a system location and create a systemd unit. The
-example below runs as a dedicated `oxicloud` user, loads config from
+example below runs as a dedicated `enoiko` user, loads config from
 `/etc/oxicloud/oxicloud.env`, and stores data under `/var/lib/oxicloud`.
 
 ```
-sudo useradd --system --home /var/lib/oxicloud --create-home --shell /usr/sbin/nologin oxicloud
-sudo install -m 0755 oxicloud /usr/local/bin/oxicloud
+sudo useradd --system --home /var/lib/oxicloud --create-home --shell /usr/sbin/nologin enoiko
+sudo install -m 0755 enoiko /usr/local/bin/oxicloud
 sudo mkdir -p /etc/oxicloud
 sudo cp example.env /etc/oxicloud/oxicloud.env
-sudo chown -R oxicloud:oxicloud /etc/oxicloud
+sudo chown -R oxicloud:enoiko /etc/oxicloud
 sudo chmod 0640 /etc/oxicloud/oxicloud.env
 ```
 
@@ -176,14 +176,14 @@ Create `/etc/systemd/system/oxicloud.service`:
 
 ```
 [Unit]
-Description=OxiCloud self-hosted cloud storage
+Description=Enoiko self-hosted cloud storage
 After=network-online.target postgresql.service
 Wants=network-online.target
 
 [Service]
 Type=simple
-User=oxicloud
-Group=oxicloud
+User=enoiko
+Group=enoiko
 WorkingDirectory=/var/lib/oxicloud
 ExecStart=/usr/local/bin/oxicloud --config /etc/oxicloud/oxicloud.env
 Restart=on-failure
@@ -204,13 +204,13 @@ Enable and start:
 
 ```
 sudo systemctl daemon-reload
-sudo systemctl enable --now oxicloud
-sudo systemctl status oxicloud
-journalctl -u oxicloud -f
+sudo systemctl enable --now enoiko
+sudo systemctl status enoiko
+journalctl -u enoiko -f
 ```
 
 Terminate the reverse-proxy (nginx, Caddy, HAProxy, Traefik) in front
-of it for TLS and public exposure — OxiCloud itself binds plaintext
+of it for TLS and public exposure — Enoiko itself binds plaintext
 HTTP on `127.0.0.1` by default.
 
 ## Upgrading
@@ -220,12 +220,12 @@ Replace the binary and restart the service:
 ```
 # Download and verify the new tarball
 sha256sum -c SHA256SUMS
-tar xzf oxicloud-<new-version>-<triple>.tar.gz
-cd oxicloud-<new-version>-<triple>/
+tar xzf enoiko-<new-version>-<triple>.tar.gz
+cd enoiko-<new-version>-<triple>/
 
-sudo systemctl stop oxicloud
-sudo install -m 0755 oxicloud /usr/local/bin/oxicloud
-sudo systemctl start oxicloud
+sudo systemctl stop enoiko
+sudo install -m 0755 enoiko /usr/local/bin/oxicloud
+sudo systemctl start enoiko
 ```
 
 Database migrations apply automatically on startup. Rollbacks are not
@@ -255,7 +255,7 @@ here.
 Name your owner once, on the server, with the database reachable:
 
 ```
-oxicloud user promote-to-owner <email-or-username>
+enoiko user promote-to-owner <email-or-username>
 ```
 
 Add `--dry-run` to see what it would change first. The command
@@ -289,11 +289,11 @@ both exist as active accounts). The server **refuses to boot**
 
 ```
 # Preview the tiebreak — no writes.
-sudo -u oxicloud OXICLOUD_DB_CONNECTION_STRING="postgres://..." \
+sudo -u enoiko OXICLOUD_DB_CONNECTION_STRING="postgres://..." \
     /usr/local/bin/oxicloud migrate lowercase-usernames --dry-run
 
 # Apply. Renames run in a single transaction; safe to re-run if aborted.
-sudo -u oxicloud OXICLOUD_DB_CONNECTION_STRING="postgres://..." \
+sudo -u enoiko OXICLOUD_DB_CONNECTION_STRING="postgres://..." \
     /usr/local/bin/oxicloud migrate lowercase-usernames
 ```
 
@@ -310,7 +310,7 @@ Neither blocks boot.
 After the migration completes, restart the service:
 
 ```
-sudo systemctl start oxicloud
+sudo systemctl start enoiko
 ```
 
 **Nextcloud desktop clients** will prompt a one-time re-sync on
@@ -328,7 +328,7 @@ miss it. Full plan and rationale in
 
 **Explicit-preview path.** If you'd rather run the migration
 before the binary swap — to review renames on your own schedule
-or to gate a backup step — run `oxicloud migrate
+or to gate a backup step — run `enoiko migrate
 lowercase-usernames --dry-run` against the OLD binary's DB
 first, then apply. On next boot the new binary sees a
 lowercase-clean DB and the auto-rename path is a no-op.
@@ -339,12 +339,12 @@ If you already have the Rust toolchain and just want the binary
 without hand-picking a tarball:
 
 ```
-cargo binstall oxicloud
+cargo binstall enoiko
 ```
 
 `cargo-binstall` reads the URL template baked into the release
 metadata, downloads the tarball for your host triple, verifies its
-signature (when present), and installs `oxicloud` into
+signature (when present), and installs `enoiko` into
 `~/.cargo/bin`. This resolves to the same tarball you'd download by
 hand.
 
@@ -358,4 +358,4 @@ hand.
   [`docs/config/storage.md`](../config/storage.md) if present, or the
   entries under `OXICLOUD_STORAGE_*` in the environment reference.
 - File a bug or a feature request — GitHub issues at
-  https://github.com/AtalayaLabs/OxiCloud.
+  https://github.com/enoiko/enoiko.

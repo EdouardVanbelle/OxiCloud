@@ -333,7 +333,7 @@ The user-facing recipe (goes verbatim into `docs/guide/backend-storage.md`):
 2. Append it to the entry's key list. Order matters — the NEW key goes LAST:
    OXICLOUD_STORAGE_s3_prod_ENCRYPTION_KEY=aes-256-gcm:<OLD>,aes-256-gcm:<NEW>
 
-3. Restart OxiCloud. New uploads are now encrypted with the new key; existing
+3. Restart Enoiko. New uploads are now encrypted with the new key; existing
    blobs still decrypt with the old one.
 
 4. In the admin panel, click "Rotate encryption key" on the entry. This
@@ -347,7 +347,7 @@ The user-facing recipe (goes verbatim into `docs/guide/backend-storage.md`):
 6. Remove the OLD key from the list:
    OXICLOUD_STORAGE_s3_prod_ENCRYPTION_KEY=aes-256-gcm:<NEW>
 
-7. Restart OxiCloud. Rotation is complete.
+7. Restart Enoiko. Rotation is complete.
 ```
 
 ### Encrypting a previously-plaintext deployment

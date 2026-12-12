@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — D-Prep: role_grants dual-write + new wire format
+# Enoiko — D-Prep: role_grants dual-write + new wire format
 # =============================================================
 # Pins the D-Prep refactor behaviours that don't fit naturally into
 # the existing `grants.hurl` (which is API-shape-focused). Specifically:

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – content-type sniffing on upload, end to end
+# Enoiko – content-type sniffing on upload, end to end
 #
 # `common/mime_detect::refine_content_type` sniffs magic bytes BEFORE
 # trusting the uploader's declared Content-Type, because the stored

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# OxiCloud — Baseline: NC cross-user isolation (security)
+# Enoiko — Baseline: NC cross-user isolation (security)
 # =============================================================
 # Group O from BASELINE_TESTS_NC_WEBDAV.md (4 scenarios).
 #

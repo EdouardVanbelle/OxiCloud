@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# OxiCloud — Baseline: NC WebDAV PUT / MKCOL + BLAKE3 round-trip
+# Enoiko — Baseline: NC WebDAV PUT / MKCOL + BLAKE3 round-trip
 # =============================================================
 # Group F from BASELINE_TESTS_NC_WEBDAV.md.
 #

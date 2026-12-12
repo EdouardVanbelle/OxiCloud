@@ -1,6 +1,6 @@
 # Resource Listing API Contract
 
-Every OxiCloud endpoint that returns a **collection** of items must follow the conventions in
+Every Enoiko endpoint that returns a **collection** of items must follow the conventions in
 this document.  Consistency makes the REST API predictable for clients and keeps server-side
 code easy to audit and extend.
 

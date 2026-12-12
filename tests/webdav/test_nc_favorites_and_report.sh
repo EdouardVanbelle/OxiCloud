@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# OxiCloud — Baseline: NC PROPPATCH favorites + REPORT
+# Enoiko — Baseline: NC PROPPATCH favorites + REPORT
 # =============================================================
 # Groups H + I from BASELINE_TESTS_NC_WEBDAV.md (7 scenarios).
 # Combined because they exercise the same two-step round-trip:

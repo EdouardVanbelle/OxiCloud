@@ -67,7 +67,7 @@ async function exists(p) {
 }
 
 // Policy chip injected at the top of each operation's description. The
-// `x-oxicloud-policy` extension (emitted by the `#[utoipa::path]`
+// `x-enoiko-policy` extension (emitted by the `#[utoipa::path]`
 // generator in src/bin/generate-openapi.rs) gives us `principal`,
 // `role`, and `scope[]` per operation. The chip surfaces them inline
 // in Swagger UI, which renders operation descriptions as (mostly-)
@@ -109,7 +109,7 @@ function decorateWithPolicies(spec) {
     if (!methods || typeof methods !== "object") continue;
     for (const op of Object.values(methods)) {
       if (!op || typeof op !== "object") continue;
-      const chip = renderPolicyChip(op["x-oxicloud-policy"]);
+      const chip = renderPolicyChip(op["x-enoiko-policy"]);
       if (!chip) continue;
       op.description = op.description ? `${chip}\n\n${op.description}` : chip;
       decorated += 1;
@@ -130,7 +130,7 @@ async function main() {
       `                Run \`just openapi\` (or the CI Rust step) first.`,
     );
   } else {
-    // Read, decorate every operation that carries `x-oxicloud-policy`
+    // Read, decorate every operation that carries `x-enoiko-policy`
     // with a scannable chip in its description, then write to
     // public/api/. The upstream spec at resources/gen/openapi.json
     // is left untouched; the decoration is docs-only.
@@ -143,7 +143,7 @@ async function main() {
     // `swagger-ui-dist` into public/api/openapi/ and stamp a small
     // index.html that points Swagger at ../openapi.json. Zero CDN
     // dependency — every asset the page needs is served from the
-    // same origin as the OxiCloud docs site itself.
+    // same origin as the Enoiko docs site itself.
     await rm(OPENAPI_HTML_OUT, { recursive: true, force: true });
     await mkdir(OPENAPI_HTML_OUT, { recursive: true });
 
@@ -168,7 +168,7 @@ async function main() {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>OxiCloud REST API</title>
+  <title>Enoiko REST API</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
   <link rel="stylesheet" href="./swagger-ui.css" />
@@ -237,7 +237,7 @@ async function main() {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>OxiCloud Message Bus (AsyncAPI)</title>
+  <title>Enoiko Message Bus (AsyncAPI)</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="./styles.css" />
   <style>html, body { margin: 0; }</style>

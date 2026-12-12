@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Baseline: auth session lifecycle
+# Enoiko — Baseline: auth session lifecycle
 # =============================================================
 # Covers the refresh-token / logout / status surface that the
 # existing `auth_login.hurl` deliberately leaves alone (login +

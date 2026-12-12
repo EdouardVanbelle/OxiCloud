@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – `/api/config` + `/api/status` wire-shape pins
+# Enoiko – `/api/config` + `/api/status` wire-shape pins
 # =============================================================
 # Pins the public `/api/config` shape (auth-method matrix,
 # `initialized` — pure capability discovery, no runtime state)

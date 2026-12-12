@@ -1,6 +1,6 @@
 # Sharing
 
-OxiCloud lets you share any file, folder, drive, calendar, address
+Enoiko lets you share any file, folder, drive, calendar, address
 book, or playlist with other people. Open the item, click **Share**,
 and pick who you'd like to share it with.
 
@@ -13,7 +13,7 @@ and pick who you'd like to share it with.
 
 | Share with | When to use it |
 |---|---|
-| **Another OxiCloud user** | The person already has an account here. |
+| **Another Enoiko user** | The person already has an account here. |
 | **A group** | A team or department — every member of the group gets access. |
 | **An email address** | The person doesn't have an account yet. We'll send them an invitation by email. |
 | **A public link with password** | Anyone with the link *and* the password can open the file. |
@@ -56,7 +56,7 @@ This is especially handy for public links and one-off collaborations.
 
 ## Sharing by email
 
-When you enter someone's email address, OxiCloud sends them a message
+When you enter someone's email address, Enoiko sends them a message
 with a sign-in link. Clicking that link signs them in and opens the
 file or folder you shared — no password to create, no form to fill in.
 

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — CalDAV calendar-query REPORT time-range regression
+# Enoiko — CalDAV calendar-query REPORT time-range regression
 # =============================================================
 # Regression pin for the time-range parser fix on
 # fix/caldav-time-range-parser.

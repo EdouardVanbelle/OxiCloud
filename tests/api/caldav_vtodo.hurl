@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — CalDAV VTODO (tasks) support regression (#754)
+# Enoiko — CalDAV VTODO (tasks) support regression (#754)
 # =============================================================
 # Regression pin for AtalayaLabs/OxiCloud#754: the CalDAV surface
 # only accepted VEVENT. Tasks clients (DAVx⁵ + Tasks.org / jtx

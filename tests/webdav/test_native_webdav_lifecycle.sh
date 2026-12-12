@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# OxiCloud — Baseline: Native /webdav/ + LOCK / UNLOCK
+# Enoiko — Baseline: Native /webdav/ + LOCK / UNLOCK
 # =============================================================
 # Groups M + N from BASELINE_TESTS_NC_WEBDAV.md (11 scenarios).
 #

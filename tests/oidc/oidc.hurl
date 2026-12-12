@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — OIDC happy-path integration test
+# Enoiko — OIDC happy-path integration test
 # =============================================================
 # Drives the full SSO flow against the fake IdP under
 # tests/oidc/fake_idp/ (panva/node-oidc-provider with an auto-approve
@@ -20,7 +20,7 @@
 #   3. GET /api/auth/oidc/authorize — server mints state + PKCE,
 #      redirects to the IdP.
 #   4. GET <IdP>/auth (+ full redirect chain) — fake-idp
-#      auto-approves login + consent, OxiCloud's callback
+#      auto-approves login + consent, Enoiko's callback
 #      JIT-provisions the user and redirects to
 #      {frontend_url}/login?oidc_code=… The final 404 (no SPA
 #      shell in test config) IS the test signal: we assert on
@@ -131,20 +131,20 @@ idp_url: header "Location"
 [Asserts]
 # panva/node-oidc-provider publishes authorize at /auth (not
 # /authorize). The OXICLOUD_OIDC_ISSUER_URL points at the issuer
-# root; the discovery doc tells OxiCloud the actual endpoint.
+# root; the discovery doc tells Enoiko the actual endpoint.
 header "Location" matches "^{{oidc_authorize_endpoint}}\\?"
 header "Location" contains "state="
 header "Location" contains "code_challenge="
 header "Location" contains "code_challenge_method=S256"
-header "Location" contains "client_id=oxicloud-test"
+header "Location" contains "client_id=enoiko-test"
 header "Location" contains "redirect_uri="
 
 
 # ─────────────────────────────────────────────────────────────
-# Step 4 — Walk the entire IdP + OxiCloud redirect chain.
+# Step 4 — Walk the entire IdP + Enoiko redirect chain.
 #
 #          The fake IdP's auto-approve handler resolves login +
-#          consent silently and 302s back to OxiCloud's callback;
+#          consent silently and 302s back to Enoiko's callback;
 #          the callback validates state + exchanges code with the
 #          IdP, JIT-provisions the user, then 307s the browser to
 #          {frontend_url}/login?oidc_code=…
@@ -241,7 +241,7 @@ jsonpath "$.full.user.email"    == "oidc@example.com"
 jsonpath "$.full.federation_kind"   == "oidc"
 jsonpath "$.full.federation_issuer" == "{{oidc_issuer}}"
 # Full claim round-trip — the fake IdP (tests/oidc/fake_idp/server.js)
-# pins these values and OxiCloud must persist each one verbatim during
+# pins these values and Enoiko must persist each one verbatim during
 # JIT provisioning (see auth_application_service.rs around line 2257).
 # A regression that drops, swaps, or truncates a claim trips here.
 # Note the field name flip on the API side: OIDC `picture` becomes
@@ -263,7 +263,7 @@ jsonpath "$.full.user.role" == "admin"
 #
 #          POST /api/auth/refresh reads the refresh token from
 #          the HttpOnly oxicloud_refresh cookie (the browser flow
-#          OxiCloud's SPA uses; the JSON body shape is only a
+#          Enoiko's SPA uses; the JSON body shape is only a
 #          backwards-compat path for non-browser clients) and
 #          re-issues all three cookies. Token-family rotation:
 #          the prior refresh token is invalidated server-side
@@ -901,7 +901,7 @@ HTTP 207
 # =============================================================
 # Proves the /api/auth/oidc/backchannel-logout endpoint accepts a
 # valid IdP-signed logout_token and evicts the corresponding
-# OxiCloud session — the shared-computer / single-sign-out fix
+# Enoiko session — the shared-computer / single-sign-out fix
 # that RP-initiated logout alone doesn't cover (RPI needs the
 # browser; BCL is server-to-server and works even when the user's
 # device is offline).
@@ -909,10 +909,10 @@ HTTP 207
 # The fake IdP mints and posts the logout_token itself via its
 # `/control/backchannel-logout` endpoint (server.js handleControl):
 # it signs with the same RS256 keypair whose public half sits at
-# /jwks.json, so OxiCloud's validator (identical code path to
+# /jwks.json, so Enoiko's validator (identical code path to
 # id_token verification) accepts the signature. The Node fetch()
 # then POSTs the token as application/x-www-form-urlencoded to
-# OxiCloud, matching BCL §2.5.
+# Enoiko, matching BCL §2.5.
 #
 # We deliberately test the sub-only path here (no `sid`) so the
 # service exercises revoke_user_sessions_by_oidc_subject (the
@@ -1064,7 +1064,7 @@ jsonpath "$.user.full.user.username" == "oidc_user"
 
 # ─────────────────────────────────────────────────────────────
 # Step 13c-5 — The sid the IdP just put in Bob's id_token, which
-#            OxiCloud persisted on `auth.sessions.oidc_sid`. The
+#            Enoiko persisted on `auth.sessions.oidc_sid`. The
 #            fake IdP records it off the token-endpoint response
 #            (an id_token is a plain JWT, so this reads the wire,
 #            not a library internal). Captured NOW because the
@@ -1237,10 +1237,10 @@ HTTP 200
 #            branch. The fake IdP's control endpoint mints a
 #            spec-compliant logout_token (RS256-signed, correct
 #            iss/aud, events claim, sub, jti, fresh iat) and POSTs
-#            it to OxiCloud as application/x-www-form-urlencoded
+#            it to Enoiko as application/x-www-form-urlencoded
 #            per BCL §2.5. Empty body `{}` → the control endpoint
 #            defaults to sub-only (`parsed.sub ?? TEST_USER_SUB`),
-#            so OxiCloud MUST now revoke what the sid logout
+#            so Enoiko MUST now revoke what the sid logout
 #            deliberately spared.
 # ─────────────────────────────────────────────────────────────
 POST {{oidc_issuer}}/control/backchannel-logout
@@ -1332,7 +1332,7 @@ HTTP 403
 # ─────────────────────────────────────────────────────────────
 # Step 13f — Replay guard. Firing the exact same logout_token
 #            twice in the freshness window must be a no-op —
-#            OxiCloud's app service dedupes by `jti` (see
+#            Enoiko's app service dedupes by `jti` (see
 #            auth_application_service::backchannel_logout). The
 #            IdP still returns 200 for the second call because
 #            the control endpoint mints a NEW jti each time

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — NextCloud PATCH data-consistency + authz/lock gaps
+# Enoiko — NextCloud PATCH data-consistency + authz/lock gaps
 # =============================================================
 # `nc_webdav_patch.hurl` covers the PATCH contract on the NC surface.
 # This file targets the specific gaps closed by the review-fix commit

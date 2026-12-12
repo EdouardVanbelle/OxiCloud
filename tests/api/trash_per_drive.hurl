@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Per-drive trash empty (D2b stage 4 follow-up)
+# Enoiko — Per-drive trash empty (D2b stage 4 follow-up)
 # =============================================================
 # Pins the contract on `DELETE /api/trash/drive/{drive_id}` — the
 # per-drive variant of `DELETE /api/trash/empty`. Scope of coverage:

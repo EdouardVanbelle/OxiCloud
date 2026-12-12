@@ -1,6 +1,6 @@
 # tests/load/
 
-K6 load-test suite for OxiCloud. Detects performance regressions by comparing
+K6 load-test suite for Enoiko. Detects performance regressions by comparing
 each run's p50/p95/p99 against a committed baseline.
 
 ## Suites

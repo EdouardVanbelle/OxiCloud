@@ -1399,7 +1399,7 @@ direction, on purpose.
 A transient backend error at startup panics after a **700 ms** total budget
 (3 retries × 100/200/400 ms), via `main.rs:687`. The error kind is
 `TransientBackend` — the code knows it is transient — and the panic text
-advises checking that "the storage volume is writable by the oxicloud user
+advises checking that "the storage volume is writable by the enoiko user
 (UID 1001)", which for a DNS failure sends the operator to entirely the
 wrong place.
 

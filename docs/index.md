@@ -2,12 +2,12 @@
 layout: home
 
 hero:
-  name: "OxiCloud"
+  name: "Enoiko"
   text: "Self-hosted cloud storage"
   tagline: "Files, calendar & contacts — blazingly fast, written in Rust"
   image:
     src: /logo.svg
-    alt: OxiCloud Logo
+    alt: Enoiko Logo
   actions:
     - theme: brand
       text: Get Started
@@ -16,7 +16,7 @@ hero:
       text: View on GitHub
       link: https://github.com/DioCrafts/OxiCloud
     - theme: alt
-      text: Why OxiCloud?
+      text: Why Enoiko?
       link: /guide/
 
 features:

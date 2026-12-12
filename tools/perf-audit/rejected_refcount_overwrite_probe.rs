@@ -5,13 +5,13 @@
 //! not a copy of `swap_blob_hash`.
 
 use moka::sync::Cache;
-use enoiko::application::ports::blob_lifecycle::BlobLifecycleHook;
-use enoiko::application::ports::blob_storage_ports::BlobStorageBackend;
-use enoiko::application::ports::storage_ports::FileWritePort;
-use enoiko::application::services::blob_lifecycle_service::BlobLifecycleService;
-use enoiko::infrastructure::repositories::pg::file_blob_write_repository::FileBlobWriteRepository;
-use enoiko::infrastructure::services::dedup_service::DedupService;
-use enoiko::infrastructure::services::local_blob_backend::LocalBlobBackend;
+use oxicloud::application::ports::blob_lifecycle::BlobLifecycleHook;
+use oxicloud::application::ports::blob_storage_ports::BlobStorageBackend;
+use oxicloud::application::ports::storage_ports::FileWritePort;
+use oxicloud::application::services::blob_lifecycle_service::BlobLifecycleService;
+use oxicloud::infrastructure::repositories::pg::file_blob_write_repository::FileBlobWriteRepository;
+use oxicloud::infrastructure::services::dedup_service::DedupService;
+use oxicloud::infrastructure::services::local_blob_backend::LocalBlobBackend;
 use sqlx::postgres::PgPoolOptions;
 use std::path::Path;
 use std::sync::{Arc, Mutex};

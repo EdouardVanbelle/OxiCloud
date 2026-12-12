@@ -38,7 +38,7 @@ SERVER_PID=""
 
 cleanup() {
     if [[ -n "$SERVER_PID" ]]; then
-        log "Stopping OxiCloud (pid $SERVER_PID)..."
+        log "Stopping Enoiko (pid $SERVER_PID)..."
         kill "$SERVER_PID" 2>/dev/null || true
         wait "$SERVER_PID" 2>/dev/null || true
     fi
@@ -51,7 +51,7 @@ trap cleanup EXIT
 
 bash "$COMMON/spawn-db.sh"
 
-# ── 2. Start OxiCloud ─────────────────────────────────────────────────────────
+# ── 2. Start Enoiko ─────────────────────────────────────────────────────────
 
 set -a
 source "$COMMON/server.env"
@@ -66,14 +66,14 @@ BUILD_TARGET="${BUILD_TARGET:-debug}"
 OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/oxicloud"
 
 if [[ -x "$OXICLOUD_BIN" ]]; then
-    log "Starting pre-built OxiCloud ($BUILD_TARGET) on port $SERVER_PORT..."
+    log "Starting pre-built Enoiko ($BUILD_TARGET) on port $SERVER_PORT..."
     "$OXICLOUD_BIN" --config "$COMMON/server.env" &
 else
-    log "Building and starting OxiCloud on port $SERVER_PORT..."
+    log "Building and starting Enoiko on port $SERVER_PORT..."
     cd "$REPO_ROOT"
     # `--features dev` to share one artifact with every other build of
     # this binary — see `tests/common/cargo_build.sh`.
-    cargo build --features dev --bin oxicloud 2>&1
+    cargo build --features dev --bin enoiko 2>&1
     "$REPO_ROOT/target/debug/oxicloud" --config "$COMMON/server.env" &
 fi
 SERVER_PID=$!

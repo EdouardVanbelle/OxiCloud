@@ -4,8 +4,8 @@ pkgs.rustPlatform.buildRustPackage rec {
   version = "v.0.5.5";
 
   src = pkgs.fetchFromGitHub {
-    owner = "DioCrafts";
-    repo = "Enoiko";
+    owner = "enoiko";
+    repo = "enoiko";
     rev = "v0.5.5";
     hash = "sha256-Nn8qgLdiw7w4PZIMCiI+UHZGNW64fjWZ5mErTJifRZU=";
   };
@@ -78,7 +78,7 @@ pkgs.rustPlatform.buildRustPackage rec {
 
   meta = with pkgs.lib; {
     description = "Lightweight Rust-powered self-hosted cloud (Nextcloud alternative)";
-    homepage = "https://github.com/DioCrafts/Enoiko";
+    homepage = "https://github.com/enoiko/enoiko";
     license = licenses.mit;
     platforms = platforms.linux;
   };

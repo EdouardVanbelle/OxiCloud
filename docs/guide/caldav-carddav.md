@@ -1,16 +1,16 @@
 # CalDAV & CardDAV
 
-OxiCloud provides built-in CalDAV (calendar) and CardDAV (contacts) servers — no extra apps or plugins needed.
+Enoiko provides built-in CalDAV (calendar) and CardDAV (contacts) servers — no extra apps or plugins needed.
 
 ## Authentication
 
 CalDAV and CardDAV clients authenticate with an **app password**, not
-your regular OxiCloud account password. Your account password is
+your regular Enoiko account password. Your account password is
 refused on `/caldav/` and `/carddav/` (same as `/webdav/`). This is by
 design — app passwords are the only credential shape that works
 uniformly across all account types (password, magic-link-only, OIDC).
 
-**Generate one:** in OxiCloud web UI, go to **Profile → App Passwords**,
+**Generate one:** in Enoiko web UI, go to **Profile → App Passwords**,
 click *Create*, name it (e.g. "Thunderbird calendar"), and copy the
 token shown once. Use your username + that token in every DAV client
 below.
@@ -40,7 +40,7 @@ CalDAV is mounted at the top level, not under `/api`:
 - `/caldav/`
 - `/caldav/{*path}`
 
-OxiCloud also exposes `/.well-known/caldav` and redirects it to `/caldav/`.
+Enoiko also exposes `/.well-known/caldav` and redirects it to `/caldav/`.
 
 Typical resource shapes:
 
@@ -91,7 +91,7 @@ A refused write returns `403 Forbidden`.
 2. Right-click → **New Calendar** → **On the Network**
 3. Format: **CalDAV**
 4. URL: `https://your-server:8086/caldav/`
-5. Enter your OxiCloud username and an [app password](#authentication) — the account password is refused
+5. Enter your Enoiko username and an [app password](#authentication) — the account password is refused
 
 ---
 
@@ -147,7 +147,7 @@ Typical resource shapes:
 1. Install [DAVx⁵](https://www.davx5.com/) from F-Droid or Play Store
 2. Add account → **Login with URL and user name**
 3. Base URL: `https://your-server:8086/`
-4. Enter your OxiCloud username and an [app password](#authentication) — the account password is refused
+4. Enter your Enoiko username and an [app password](#authentication) — the account password is refused
 5. DAVx⁵ auto-discovers both CalDAV and CardDAV endpoints
 
 ::: info

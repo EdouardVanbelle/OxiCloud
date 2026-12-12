@@ -54,7 +54,7 @@ jobs:
     # owner opts in via `vars.ENABLE_BINARY_RELEASE=true` under Settings
     # → Secrets and variables → Actions → Variables.
     if: |
-      github.repository == 'AtalayaLabs/Enoiko' ||
+      github.repository == 'enoiko/enoiko' ||
       vars.ENABLE_BINARY_RELEASE == 'true'
     runs-on: ubuntu-latest
     steps:
@@ -96,7 +96,7 @@ jobs:
   #     queues stretched past 1 h during v0.9.0-rc1 build. Intel Mac
   #     users have three fallbacks: (1) `cargo install enoiko
   #     --locked --features bundled-assets` from source, (2) `docker
-  #     pull --platform linux/amd64 ghcr.io/${{ github.repository_owner }}/enoiko`,
+  #     pull --platform linux/amd64 ghcr.io/enoiko/enoiko`,
   #     (3) any of the two Linux musl tarballs via a Linux VM. The
   #     Intel-Mac install base is small and shrinking (Apple Silicon
   #     >90% of new sales) so first-class shipping isn't worth the
@@ -226,7 +226,7 @@ jobs:
             cat > "dist/${DIST}/README-install.md" <<'MD'
           # Enoiko — Installation
 
-          Full documentation: https://github.com/AtalayaLabs/Enoiko/tree/main/docs
+          Full documentation: https://github.com/enoiko/enoiko/tree/main/docs
 
           Quickstart:
             1. Set DATABASE_URL to a PostgreSQL 13+ instance

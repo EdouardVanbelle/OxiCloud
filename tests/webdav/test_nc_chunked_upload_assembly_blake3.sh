@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# OxiCloud — Baseline: NC chunked-upload assembly + BLAKE3
+# Enoiko — Baseline: NC chunked-upload assembly + BLAKE3
 # =============================================================
 # Group J from BASELINE_TESTS_NC_WEBDAV.md.
 #

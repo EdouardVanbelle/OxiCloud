@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – Calendar REST API (SPA JSON surface)
+# Enoiko – Calendar REST API (SPA JSON surface)
 # =============================================================
 # Covers the endpoints the SvelteKit calendar view calls:
 #
@@ -582,7 +582,7 @@ HTTP 204
 
 # ─────────────────────────────────────────────────────────────
 # Step 9c2 – SPA events created before TZID storage are UTC with an
-# `@oxicloud` UID. The first edit rewrites the same instant in the
+# `@enoiko` UID. The first edit rewrites the same instant in the
 # browser zone, so they stop drifting across DST without a migration.
 # ─────────────────────────────────────────────────────────────
 POST {{base_url}}/api/calendars/{{calendar_id}}/events

@@ -70,7 +70,7 @@ handler that interleaves I/O with on-worker compute), over 4 s.
 
 3. **This microbenchmark is a worst case *for* the tuned config.** It is pure
    on-worker CPU, which is exactly where over-subscription's throughput edge
-   shows. Real OxiCloud handlers push CPU to `spawn_blocking` and the async
+   shows. Real Enoiko handlers push CPU to `spawn_blocking` and the async
    workers mostly await I/O (DB, disk) — there the over-subscription throughput
    edge evaporates (idle workers just park) while its tail-latency penalty
    remains. Production should see the worker change as ≥ neutral on throughput

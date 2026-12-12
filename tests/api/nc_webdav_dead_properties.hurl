@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — NextCloud WebDAV: dead-properties (RFC 4918 §4.2)
+# Enoiko — NextCloud WebDAV: dead-properties (RFC 4918 §4.2)
 # =============================================================
 # `tests/api/webdav_dead_properties.hurl` covers the native
 # `/webdav/` surface end-to-end. This file covers the same

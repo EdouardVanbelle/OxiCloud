@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Backend write-lock gate (External variant)
+# Enoiko — Backend write-lock gate (External variant)
 # =============================================================
 # Pins the end-to-end contract introduced by
 # `BackendWriteGate`: an operator engaging the lock refuses user

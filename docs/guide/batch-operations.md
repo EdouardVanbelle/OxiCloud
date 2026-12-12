@@ -1,6 +1,6 @@
 # Batch Operations
 
-OxiCloud exposes batch endpoints for bulk file and folder operations under `/api/batch`. Batch requests reduce round-trips, run concurrently behind a semaphore, and return per-item success and failure details instead of aborting on the first error.
+Enoiko exposes batch endpoints for bulk file and folder operations under `/api/batch`. Batch requests reduce round-trips, run concurrently behind a semaphore, and return per-item success and failure details instead of aborting on the first error.
 
 ## What You Can Do
 
@@ -91,7 +91,7 @@ All batch endpoints return the same envelope:
 
 ## Concurrency Model
 
-Batch work is coordinated by `BatchOperationService` and a `tokio::sync::Semaphore`. By default, OxiCloud caps concurrent work with `max_concurrent_files = 10` so large batches do not starve the rest of the application.
+Batch work is coordinated by `BatchOperationService` and a `tokio::sync::Semaphore`. By default, Enoiko caps concurrent work with `max_concurrent_files = 10` so large batches do not starve the rest of the application.
 
 Individual failures are collected in the `failed` array. One bad item does not cancel the whole request unless the batch cannot start at all.
 

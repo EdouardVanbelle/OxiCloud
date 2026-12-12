@@ -11,7 +11,7 @@ import { test, expect, uiLogin } from './coverage-helpers';
  *     the first tab's persisted keypair via IndexedDB, so both tabs
  *     sign requests with the same JWK thumbprint (`dpop_jkt`) →
  *     server accepts both under a single bound session.
- *   * `BroadcastChannel('oxicloud-session-cleared')` — logout on
+ *   * `BroadcastChannel('enoiko-session-cleared')` — logout on
  *     one tab must cause the other tab's root layout to reset the
  *     session store and redirect to `/login` synchronously, without
  *     waiting for a network round trip to 401. See
@@ -85,7 +85,7 @@ test.describe('SPA · DPoP multi-tab', () => {
         body: '{}'
       });
       if (!res.ok) throw new Error(`logout returned ${res.status}`);
-      new BroadcastChannel('oxicloud-session-cleared').postMessage({
+      new BroadcastChannel('enoiko-session-cleared').postMessage({
         kind: 'session_cleared',
         at: Date.now()
       });

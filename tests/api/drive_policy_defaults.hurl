@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – per-drive-kind DEFAULT policies + live inheritance
+# Enoiko – per-drive-kind DEFAULT policies + live inheritance
 # =============================================================
 # Run:
 #   hurl --variables-file tests/api/test.env --file-root tests \

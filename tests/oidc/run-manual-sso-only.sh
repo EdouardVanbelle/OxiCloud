@@ -15,13 +15,13 @@
 #     real browser actually navigates away when the backend is genuinely
 #     OIDC-only.
 #
-# This script starts OxiCloud with tests/common/server-with-oidc-only.env
+# This script starts Enoiko with tests/common/server-with-oidc-only.env
 # (OIDC is the ONLY login method) against the same fake IdP used by the
 # automated suite, then blocks until you Ctrl-C.
 #
 # Ports (deliberately distinct from tests/oidc/run.sh's 8087 / 1080, so
 # this can run alongside `just api-test` or a local `cargo run` dev
-# server): OxiCloud on 8090, fake IdP on 1081.
+# server): Enoiko on 8090, fake IdP on 1081.
 #
 # Prerequisites: docker, cargo, node >= 20, npm.
 set -euo pipefail
@@ -68,7 +68,7 @@ SERVER_PID=""
 
 cleanup() {
   if [[ -n "$SERVER_PID" ]]; then
-    log "Stopping OxiCloud server (pid $SERVER_PID)..."
+    log "Stopping Enoiko server (pid $SERVER_PID)..."
     kill "$SERVER_PID" 2>/dev/null || true
     wait "$SERVER_PID" 2>/dev/null || true
   fi
@@ -128,22 +128,22 @@ if [[ ! -f "$DIST_DIR/index.html" ]]; then
     && npm run build) || die "Frontend build failed; static-dist/ is required"
 fi
 
-# ── 4. Start OxiCloud server with OIDC-only config ──────────────────────────
+# ── 4. Start Enoiko server with OIDC-only config ──────────────────────────
 BUILD_TARGET="${BUILD_TARGET:-debug}"
 OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/oxicloud"
 
 if [[ ! -x "$OXICLOUD_BIN" ]]; then
-  log "Building OxiCloud server ($BUILD_TARGET)..."
+  log "Building Enoiko server ($BUILD_TARGET)..."
   # `--features dev` (debug; `plugins` for release) to share one artifact with every other build of this
   # binary — see `tests/common/cargo_build.sh`.
   case "$BUILD_TARGET" in
-    debug)   (cd "$REPO_ROOT" && cargo build --features dev --bin oxicloud               2>&1 | tail -n 20) || die "cargo build failed" ;;
-    release) (cd "$REPO_ROOT" && cargo build --features plugins --release --bin oxicloud 2>&1 | tail -n 20) || die "cargo build --release failed" ;;
+    debug)   (cd "$REPO_ROOT" && cargo build --features dev --bin enoiko               2>&1 | tail -n 20) || die "cargo build failed" ;;
+    release) (cd "$REPO_ROOT" && cargo build --features plugins --release --bin enoiko 2>&1 | tail -n 20) || die "cargo build --release failed" ;;
     *)       die "Unsupported BUILD_TARGET='$BUILD_TARGET' (expected 'debug' or 'release')" ;;
   esac
 fi
 
-log "Starting OxiCloud server with OIDC-only config on port $SERVER_PORT..."
+log "Starting Enoiko server with OIDC-only config on port $SERVER_PORT..."
 "$OXICLOUD_BIN" --config "$COMMON/server-with-oidc-only.env" &
 SERVER_PID=$!
 log "Waiting for server at $base_url..."

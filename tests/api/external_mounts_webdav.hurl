@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — External file mounts over BOTH WebDAV surfaces
+# Enoiko — External file mounts over BOTH WebDAV surfaces
 # =============================================================
 # Regression pins for #792 and #794 (reported 2026-10-06):
 #
@@ -188,7 +188,7 @@ HTTP 200
 [Asserts]
 header "Content-Length" == "32"
 header "Accept-Ranges" == "bytes"
-body == "Hello from OxiCloud Hurl tests.\n"
+body == "Hello from Enoiko Hurl tests.\n"
 
 
 # Range reads go through the provider (206), the same way REST does.

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Upload precheck (`POST /api/files/by-hash`)
+# Enoiko — Upload precheck (`POST /api/files/by-hash`)
 # =============================================================
 # Validates the content_hash precheck that lets a client skip a
 # body upload when the server already has the content for THIS

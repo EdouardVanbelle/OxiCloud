@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — WebDAV drive-root URL scheme, `OXICLOUD_WEBDAV_DRIVE_LISTING_PREFIX=""` variant
+# Enoiko — WebDAV drive-root URL scheme, `OXICLOUD_WEBDAV_DRIVE_LISTING_PREFIX=""` variant
 # =============================================================
 # Companion to `webdav_drive_root.hurl`. That file exercises the
 # default config (`OXICLOUD_WEBDAV_DRIVE_LISTING_PREFIX="@drive"`); this

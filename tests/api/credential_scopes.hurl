@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — credential scopes: the SCOPE axis, end to end
+# Enoiko — credential scopes: the SCOPE axis, end to end
 # =============================================================
 # The third axis of the authorization engine. Gate asks what KIND
 # of caller this is, Grant asks about THIS resource, and Scope
@@ -190,7 +190,7 @@ HTTP 200
 #
 # The contrast that keeps step 6 honest. `webdav` is ours to alias;
 # `profile` is not — it is reserved by OIDC and would match an
-# OxiCloud area with the OPPOSITE meaning, read-only identity claims
+# Enoiko area with the OPPOSITE meaning, read-only identity claims
 # there against write access to user data here. So a legacy token
 # beside a foreign one must still fail as a whole.
 # ─────────────────────────────────────────────────────────────

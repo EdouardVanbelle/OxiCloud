@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Bundled-binary integration test.
 #
-# Builds `oxicloud` with `--features bundled-assets`, then boots it
+# Builds `enoiko` with `--features bundled-assets`, then boots it
 # with the on-disk `static-dist/` moved aside and OXICLOUD_STATIC_PATH
 # pointed at a nonexistent directory — the ONLY code path this can
 # take is the embedded corpus. Then curls the SPA shell, a locale
@@ -103,7 +103,7 @@ fi
 # Debug build — matches what a dev iterates on locally, faster than
 # --release, and the `debug-embed` feature in rust-embed makes debug
 # and release behave identically here (both compile-time embed).
-log "Building oxicloud with --features bundled-assets..."
+log "Building enoiko with --features bundled-assets..."
 (cd "$REPO_ROOT" && cargo build --features bundled-assets --bin enoiko 2>&1 | tail -n 5) \
   || die "cargo build --features bundled-assets failed"
 OXICLOUD_BIN="$REPO_ROOT/target/debug/enoiko"

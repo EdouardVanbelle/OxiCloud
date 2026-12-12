@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — ReBAC grant management (POST/DELETE/GET /api/grants)
+# Enoiko — ReBAC grant management (POST/DELETE/GET /api/grants)
 # =============================================================
 # Exercises cross-user grants, cascading, roles, revoke, lifecycle
 # cleanup. Uses ONLY endpoints that route through the

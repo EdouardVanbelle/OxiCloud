@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – Copy-folder ref_count regression
+# Enoiko – Copy-folder ref_count regression
 # =============================================================
 # Regression test for the ref_count drift found on Ed's sandbox
 # (2026-08-22) and traced to the copy-folder path. When a folder

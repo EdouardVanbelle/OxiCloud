@@ -18,7 +18,7 @@
 #
 # Two identities, not one mutated identity: the fake IdP sends a picture
 # for every sub except `sub-user-without-picture` (see
-# `fake_idp/server.js`). Each is JIT-provisioned as its own OxiCloud
+# `fake_idp/server.js`). Each is JIT-provisioned as its own Enoiko
 # account, so neither case depends on the order they run in.
 #
 # Run: bash tests/oidc/run.sh avatar_idp_picture_absent
@@ -52,7 +52,7 @@ GET {{nopic_idp_url}}
 [Options]
 location: true
 # `location-trusted` as well, exactly as the dance in oidc.hurl does it:
-# the chain crosses from the OP back to OxiCloud, and without it the
+# the chain crosses from the OP back to Enoiko, and without it the
 # credentials are dropped on the hop, so it never lands on the SPA URL
 # that carries `oidc_code`. Omitting it is why the first version of this
 # file failed with "a filter didn't return any result".
@@ -133,7 +133,7 @@ GET {{nopic_idp_url_2}}
 [Options]
 location: true
 # `location-trusted` as well, exactly as the dance in oidc.hurl does it:
-# the chain crosses from the OP back to OxiCloud, and without it the
+# the chain crosses from the OP back to Enoiko, and without it the
 # credentials are dropped on the hop, so it never lands on the SPA URL
 # that carries `oidc_code`. Omitting it is why the first version of this
 # file failed with "a filter didn't return any result".
@@ -188,7 +188,7 @@ GET {{pic_idp_url}}
 [Options]
 location: true
 # `location-trusted` as well, exactly as the dance in oidc.hurl does it:
-# the chain crosses from the OP back to OxiCloud, and without it the
+# the chain crosses from the OP back to Enoiko, and without it the
 # credentials are dropped on the hop, so it never lands on the SPA URL
 # that carries `oidc_code`. Omitting it is why the first version of this
 # file failed with "a filter didn't return any result".

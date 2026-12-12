@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Operator-authored banner messages
+# Enoiko — Operator-authored banner messages
 # =============================================================
 # Pins the admin CRUD surface on `/api/admin/banners` plus the
 # authenticated wire exposure through `/api/status.banners` and

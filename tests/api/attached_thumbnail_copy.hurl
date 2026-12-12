@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud – An UPLOADED thumbnail survives both copy paths
+# Enoiko – An UPLOADED thumbnail survives both copy paths
 # =============================================================
 # A user-supplied preview is not derivable from the file's content, so
 # nothing can regenerate it. If a copy loses it, it is gone — and the loss

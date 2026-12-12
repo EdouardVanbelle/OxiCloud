@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Full Hurl API test runner.
-# Starts postgres + OxiCloud server, runs Hurl tests, tears everything down.
+# Starts postgres + Enoiko server, runs Hurl tests, tears everything down.
 #
 # Usage (from repo root):
 #   bash tests/api/run.sh
@@ -40,7 +40,7 @@ SERVER_PID=""
 
 cleanup() {
   if [[ -n "$SERVER_PID" ]]; then
-    log "Stopping OxiCloud server (pid $SERVER_PID)..."
+    log "Stopping Enoiko server (pid $SERVER_PID)..."
     kill "$SERVER_PID" 2>/dev/null || true
     wait "$SERVER_PID" 2>/dev/null || true
   fi
@@ -69,7 +69,7 @@ set +a
 source "$COMMON/wipe-storage.sh"
 wipe_storage "$OXICLOUD_STORAGE_PATH"
 
-# ── 3. Start OxiCloud server ──────────────────────────────────────────────────
+# ── 3. Start Enoiko server ──────────────────────────────────────────────────
 
 BUILD_TARGET="${BUILD_TARGET:-debug}"
 OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/oxicloud"
@@ -80,10 +80,10 @@ OXICLOUD_BIN="$REPO_ROOT/target/$BUILD_TARGET/oxicloud"
 # test harness itself reads via $OXICLOUD_* stays available; dotenvy won't
 # override those already-exported values.
 if [[ -x "$OXICLOUD_BIN" ]]; then
-  log "Starting pre-built OxiCloud server ($BUILD_TARGET) on port $SERVER_PORT..."
+  log "Starting pre-built Enoiko server ($BUILD_TARGET) on port $SERVER_PORT..."
   "$OXICLOUD_BIN" --config "$COMMON/server.env" &
 else
-  log "Building and starting OxiCloud server on port $SERVER_PORT..."
+  log "Building and starting Enoiko server on port $SERVER_PORT..."
   cd "$REPO_ROOT"
   # `--features dev` to share one artifact with every other build of this
   # binary — see `tests/common/cargo_build.sh`.

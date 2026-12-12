@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — WebDAV quota properties (RFC 4331)
+# Enoiko — WebDAV quota properties (RFC 4331)
 # =============================================================
 # `DAV:quota-available-bytes` / `DAV:quota-used-bytes` are resolved once
 # per PROPFIND request via `AppState::resolve_webdav_quota` — see

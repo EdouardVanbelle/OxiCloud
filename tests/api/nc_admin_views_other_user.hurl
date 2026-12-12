@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Baseline: admin views another user's OCS profile
+# Enoiko — Baseline: admin views another user's OCS profile
 # =============================================================
 # C4 from BASELINE_TESTS_NC_WEBDAV.md.
 #

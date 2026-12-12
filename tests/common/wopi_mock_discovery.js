@@ -7,7 +7,7 @@
 //
 // The `urlsrc` we hand back points at a black-hole host so no real
 // editor process needs to be running — the Hurl suite only asserts on
-// OxiCloud's own responses (token contents, HTTP status codes,
+// Enoiko's own responses (token contents, HTTP status codes,
 // headers). The mock exists purely to let `get_editor_url` succeed
 // end-to-end so we can exercise the mint-time authz path (Viewer-
 // clicks-Edit gets a read-only token).

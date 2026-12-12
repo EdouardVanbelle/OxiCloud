@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — PUT /api/auth/me/image: wire shape + lifecycle
+# Enoiko — PUT /api/auth/me/image: wire shape + lifecycle
 # =============================================================
 # The avatar endpoint was the one profile.ts wrapper that had no
 # utoipa annotation until `6417b482`; before that there was no

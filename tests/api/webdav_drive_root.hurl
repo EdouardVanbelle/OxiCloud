@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — WebDAV drive-root URL scheme
+# Enoiko — WebDAV drive-root URL scheme
 # =============================================================
 # Exercises the native WebDAV URL scheme documented in
 # `src/interfaces/api/handlers/webdav_handler.rs::resolve_webdav_scope`:

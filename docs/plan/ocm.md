@@ -144,7 +144,7 @@ does itself organically:
   server-to-server and less user-driven.
 
 **CLI subcommand shape (optional, ships later if needed)** — lives
-under `oxicloud-cli federation …` (see `src/bin/oxicloud-cli.rs` for
+under `enoiko-cli federation …` (see `src/bin/oxicloud-cli.rs` for
 the domain/action pattern; add `federation` module alongside
 `opaque`). Two subcommands worth having if operators want proactive
 control:
@@ -173,7 +173,7 @@ Applies to any subcommand that takes a user reference.
     labels into the SAME issuer — WRONG for rows that predate the
     label swap. **Refuse to auto-backfill**; emit a boot audit warning
     listing the distinct current values + affected user_ids; require
-    operator to pick a mapping via CLI (`oxicloud federation
+    operator to pick a mapping via CLI (`enoiko federation
     remap-issuer --from-label X --to-issuer https://…`) or accept
     the current-config issuer for all rows via
     `--all-legacy-labels`.
@@ -501,7 +501,7 @@ KNOWN LIMITATION, not an oversight.
 ## Future — merge with a generic grant-request workflow
 
 `ocm.inbound_shares.state` is a purpose-specific state machine for the
-MVP. If OxiCloud later gains a local pending-approval workflow (Alice
+MVP. If Enoiko later gains a local pending-approval workflow (Alice
 asks Bob for Read on his folder; Bob approves) — a real
 enterprise-features ask — the natural refactor is to extract a shared
 workflow spine:

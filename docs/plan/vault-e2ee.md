@@ -1,9 +1,9 @@
 # Vault encrypted files and sharing
 
-**Status: proposal, not implemented.** Reviewed against OxiCloud
+**Status: proposal, not implemented.** Reviewed against Enoiko
 `efed8bc67106d4140319a3233278ba0dc71c36f4` on 2026-10-10.
 
-Bring client-encrypted files, metadata, sharing and notes to OxiCloud through
+Bring client-encrypted files, metadata, sharing and notes to Enoiko through
 the Vault direction in [AGENTS.md](../../AGENTS.md). Preserve shared drives,
 the authorization engine and the existing storage lifecycle. Build this as a
 series of reviewable changes; the transport fix and this design do not enable
@@ -11,14 +11,14 @@ end-to-end encryption.
 
 ## Existing capabilities and the actual gap
 
-OxiCloud already provides local/S3/Azure backends, server-side encryption and
+Enoiko already provides local/S3/Azure backends, server-side encryption and
 key rotation, chunked and delta transfers, OPAQUE login, DPoP session binding,
 grants, public links, collaborative text editing and a recoverable job engine.
 Rebuilding these alongside a second storage server would create competing
 authorization and lifecycle rules.
 
 The missing property is that file contents and sensitive metadata can remain
-unreadable to the OxiCloud server. Today:
+unreadable to the Enoiko server. Today:
 
 - `DriveKind` has `Personal` and `Shared` only. This proposal uses "Vault" for
   an encrypted personal or shared drive, with protection independent of kind.
@@ -36,29 +36,29 @@ unreadable to the OxiCloud server. Today:
 
 ## Proposed Vault capabilities
 
-Implement these capabilities through OxiCloud's existing architecture, using
+Implement these capabilities through Enoiko's existing architecture, using
 original code and libraries compatible with its MIT license and dependency
 policy. Dependency and cryptographic format choices require separate review.
 
-| Capability | OxiCloud integration |
+| Capability | Enoiko integration |
 |---|---|
 | Browser encryption, encrypted names and thumbnails | Vault file envelopes; client-only previews; explicit exclusion from server indexing. Keep sensitive names out of paths and logs. |
-| OPAQUE login and encrypted private-key storage | Extend OxiCloud's existing auth client with a distinct unlock/recovery lifecycle. Retain OIDC and define how an OIDC user unlocks a Vault. |
+| OPAQUE login and encrypted private-key storage | Extend Enoiko's existing auth client with a distinct unlock/recovery lifecycle. Retain OIDC and define how an OIDC user unlocks a Vault. |
 | Per-file symmetric encryption and recipient key wrapping | Versioned format with authenticated context, independently generated file revision keys and authenticated recipient identities. Select a compatible implementation after interoperability and security review. |
 | Public links with a decryption key in the URL fragment | Reuse token grants and expiry controls; encrypt link metadata and the selected file revision key. Keep the key outside request URLs, analytics and logs. |
 | Account sharing, folder sharing and share groups | Reuse User/Group/Token grants. Couple envelopes to membership epochs and enforce revocation during finalization. |
 | Concurrent encrypted chunk transfers, optional S3 direct transfer | Bounded requests and memory, authenticated resumable manifests, idempotent finalization. Keep proxy transfer first; consider direct transfer only with verified ciphertext registration and short-lived scoped URLs. |
 | Encrypted Markdown notes and file version history | Client editor plus immutable encrypted revisions; reuse file retention and GC accounting. Multi-user access is part of the first usable release. |
 | Client-tagged search using keyed tokens | Start with local search over decrypted metadata. An optional keyed index needs a documented leakage model and key-rotation/reindexing plan. |
-| TOTP, invitations and admin/session management | MFA is a separate OxiCloud auth contribution; reuse existing invitations, admin controls and SSO. |
-| SQLite/PostgreSQL and local/S3 deployment | Retain OxiCloud's PostgreSQL metadata and existing backends. A SQLite port is not an E2EE prerequisite. |
+| TOTP, invitations and admin/session management | MFA is a separate Enoiko auth contribution; reuse existing invitations, admin controls and SSO. |
+| SQLite/PostgreSQL and local/S3 deployment | Retain Enoiko's PostgreSQL metadata and existing backends. A SQLite port is not an E2EE prerequisite. |
 
 ## Threat model and visible metadata
 
 Protect file bytes, filenames, notes, previews and key material from a storage
 provider or server operator who can inspect stored data and normal protocol
 traffic. Preserve availability and integrity checks already supplied by
-OxiCloud. Authenticated encryption must detect changed, reordered, substituted
+Enoiko. Authenticated encryption must detect changed, reordered, substituted
 or truncated content before a download is accepted.
 
 The server still observes accounts, grants, opaque object identifiers,

@@ -1,7 +1,7 @@
 # External mounts
 
 External mounts expose files from a provider such as a host directory inside an
-OxiCloud drive. Enable the feature with `OXICLOUD_ENABLE_EXTERNAL_MOUNTS=true`,
+Enoiko drive. Enable the feature with `OXICLOUD_ENABLE_EXTERNAL_MOUNTS=true`,
 then configure mounts from **Administration > External Mounts**.
 
 Each mount must be attached to a drive. The mount-root is a normal folder in
@@ -13,9 +13,9 @@ membership and roles:
 - mutations additionally require the corresponding drive permission and are
   always rejected when the mount is configured as read-only.
 
-Removing a mount deletes only its OxiCloud mount-root and configuration. It does
+Removing a mount deletes only its Enoiko mount-root and configuration. It does
 not delete the provider's root directory. Deleting files or folders *inside* a
-writable mount is permanent because external mounts do not use OxiCloud trash.
+writable mount is permanent because external mounts do not use Enoiko trash.
 
 Mounts created before drive selection was introduced remain attached to their
 existing drive, normally the configuring administrator's personal drive. To

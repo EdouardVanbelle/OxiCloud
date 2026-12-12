@@ -15,7 +15,7 @@
 #
 # Licence: nextcloud-desktop is GPL-2.0-or-later. It is used here as an
 # external test tool in a container that is built locally and never
-# published; nothing from it is linked into or shipped with OxiCloud (MIT).
+# published; nothing from it is linked into or shipped with Enoiko (MIT).
 
 FROM debian:trixie-slim@sha256:62bd423aeee912639ca8ee681c2b762cb3e25137e0a92b20be455898a9f034ad
 

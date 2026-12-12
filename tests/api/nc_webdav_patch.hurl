@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — NextCloud HTTP PATCH partial content updates (RFC 5789)
+# Enoiko — NextCloud HTTP PATCH partial content updates (RFC 5789)
 # =============================================================
 # The NextCloud-compatible WebDAV surface (/remote.php/dav/…) had no
 # PATCH dispatch arm at all (fell through to 405), unlike the plain-file

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — a rename must not change a file's ETag
+# Enoiko — a rename must not change a file's ETag
 # =============================================================
 # This is the payoff of the whole dates plan, and until now nothing
 # asserted it.

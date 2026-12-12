@@ -1,6 +1,6 @@
 # WebDAV
 
-OxiCloud exposes a fully RFC 4918 compliant WebDAV interface at `/webdav/`. It works with all major file managers and sync clients.
+Enoiko exposes a fully RFC 4918 compliant WebDAV interface at `/webdav/`. It works with all major file managers and sync clients.
 
 ## Base URL
 
@@ -61,7 +61,7 @@ Authorization: Basic base64(username:app_password)
 
 ::: warning Use an app password, NOT your account password
 DAV clients authenticate with an **app password** — a distinct, revocable,
-scoped credential. Your regular OxiCloud account password (used in the
+scoped credential. Your regular Enoiko account password (used in the
 web login) will always be refused on `/webdav/`, `/caldav/`, and
 `/carddav/`.
 
@@ -69,7 +69,7 @@ Why: app passwords are the only credential that works uniformly across
 all account types (password, magic-link-only, OIDC-linked), and they can
 be revoked individually without touching your account password.
 
-**Generate an app password:** open OxiCloud in your browser, go to
+**Generate an app password:** open Enoiko in your browser, go to
 **Profile → App Passwords**, click *Create*, name it (e.g. "Thunderbird
 laptop"), and copy the token shown once. Use your username + that token
 in every DAV client.
@@ -159,28 +159,28 @@ DELETE /webdav/projects/document.pdf HTTP/1.1
 1. Open **This PC** → **Map network drive**
 2. Enter: `https://your-server:8086/webdav/`
 3. Check **Connect using different credentials**
-4. Enter your OxiCloud username and an [app password](#authentication)
+4. Enter your Enoiko username and an [app password](#authentication)
 
 ### macOS Finder
 
 1. **Go** → **Connect to Server** (⌘K)
 2. Enter: `https://your-server:8086/webdav/`
-3. Enter your OxiCloud username and an [app password](#authentication)
+3. Enter your Enoiko username and an [app password](#authentication)
 
 ### Linux (Nautilus / Files)
 
 1. Open Files → **Other Locations**
 2. In the address bar, type: `davs://your-server:8086/webdav/`
-3. Enter your OxiCloud username and an [app password](#authentication)
+3. Enter your Enoiko username and an [app password](#authentication)
 
 ### Linux (Dolphin / KDE)
 
 1. In the address bar, type: `webdavs://your-server:8086/webdav/`
-2. Enter your OxiCloud username and an [app password](#authentication)
+2. Enter your Enoiko username and an [app password](#authentication)
 
 ### Command Line (curl)
 
-`user:apppw` below means your OxiCloud username + the app-password token
+`user:apppw` below means your Enoiko username + the app-password token
 you generated in *Profile → App Passwords* (not your account password).
 
 ```bash
@@ -200,22 +200,22 @@ curl -u user:apppw -X MKCOL https://your-server:8086/webdav/new-folder/
 
 ## Streaming PROPFIND
 
-OxiCloud streams PROPFIND responses, so listing directories with thousands of files doesn't consume excessive memory.
+Enoiko streams PROPFIND responses, so listing directories with thousands of files doesn't consume excessive memory.
 
 ## Integration Notes
 
 - the WebDAV handler is only an HTTP adapter; file and folder operations still go through the same application services used by the REST API
-- HTTP Basic Authentication is supported for DAV clients, while authorization rules remain the same as the rest of OxiCloud
+- HTTP Basic Authentication is supported for DAV clients, while authorization rules remain the same as the rest of Enoiko
 - delete operations integrate with trash when the trash feature is enabled
 
 ## Troubleshooting
 
 - **401 Unauthorized on every request?** You're almost certainly using
-  your account password instead of an app password. Open OxiCloud in
+  your account password instead of an app password. Open Enoiko in
   your browser → *Profile* → *App Passwords* → *Create*, then use the
   token shown once (with your username) in your client. See
   [Authentication](#authentication) above.
 - Always use the `/webdav/` base path
 - Prefer HTTPS because WebDAV uses Basic Authentication
 - On Windows, make sure the `WebClient` service is enabled
-- OxiCloud rejects path traversal segments such as `.` and `..` at the HTTP boundary
+- Enoiko rejects path traversal segments such as `.` and `..` at the HTTP boundary

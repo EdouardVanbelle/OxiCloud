@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — WebDAV: nested-folder MOVE descendant cascade
+# Enoiko — WebDAV: nested-folder MOVE descendant cascade
 # =============================================================
 # Regression guard for the litmus `copymove → move_coll`
 # scenario: when a parent folder is renamed (or moved), every

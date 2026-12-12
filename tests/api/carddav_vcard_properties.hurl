@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — CardDAV vCard property round-trip regression
+# Enoiko — CardDAV vCard property round-trip regression
 # =============================================================
 # Regression pin for fix/carddav-parser-tel-adr.
 #

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — WebDAV PATCH (RFC 5789) partial content update
+# Enoiko — WebDAV PATCH (RFC 5789) partial content update
 # =============================================================
 # RFC 4918 §9.7.1 forbids partial updates on PUT (a `Content-Range`
 # on PUT is rejected, see webdav_handler.rs::handle_put). PATCH is

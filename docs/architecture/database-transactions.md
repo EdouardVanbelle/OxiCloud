@@ -1,6 +1,6 @@
 # Database Transactions
 
-OxiCloud uses explicit PostgreSQL transactions for multi-step operations that must either commit together or fail together.
+Enoiko uses explicit PostgreSQL transactions for multi-step operations that must either commit together or fail together.
 
 ## ACID Guarantees
 
@@ -43,7 +43,7 @@ Moves, renames, trash operations, and other multi-step metadata changes rely on 
 
 ## Isolation Levels
 
-OxiCloud can use different isolation levels depending on the operation.
+Enoiko can use different isolation levels depending on the operation.
 
 | Level | Use case |
 | --- | --- |

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — keyset pagination over divergent clocks
+# Enoiko — keyset pagination over divergent clocks
 # =============================================================
 # The §2 cursor hazard, which is the only defect class in the dates work
 # that corrupts results silently instead of erroring.

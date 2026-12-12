@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# OxiCloud – Bug 1 & 2: thumbnail refresh after WebDAV PUT
+# Enoiko – Bug 1 & 2: thumbnail refresh after WebDAV PUT
 # =============================================================
 # Bug 1: stale moka cache served after blob swap (overwrite)
 # Bug 2: no background thumbnail generation after update
@@ -12,7 +12,7 @@
 # Test strategy:
 #   1. PUT dedup-test.jpg via /webdav  → thumbnail generated
 #   2. Prime the moka cache with GET /thumbnail
-#   3. PUT oxicloud-logo.jpg to the same path (overwrite)
+#   3. PUT enoiko-logo.jpg to the same path (overwrite)
 #   4. GET /thumbnail again → must return different bytes
 #
 # Bug 1 detection: if moka is not evicted, step 4 returns the
@@ -185,13 +185,13 @@ echo "  step 2: thumbnail sha256=$THUMB_V1"
     || fail "Thumbnail after initial upload is empty (sha256=$THUMB_V1)"
 pass "Initial thumbnail present and non-empty (sha256=$THUMB_V1)"
 
-# ── Step 3: PUT oxicloud-logo.jpg (overwrite) ────────────────
+# ── Step 3: PUT enoiko-logo.jpg (overwrite) ────────────────
 
 echo "  step 3: PUT $REMOTE (overwrite)..."
 STATUS=$(webdav_put "$REMOTE" "$FIXTURE_V2" "image/jpeg")
 echo "  step 3: WebDAV PUT → $STATUS"
 [[ "$STATUS" == "204" ]] || fail "WebDAV PUT (overwrite) expected 204, got $STATUS"
-pass "WebDAV PUT oxicloud-logo.jpg overwrite → 204 No Content"
+pass "WebDAV PUT enoiko-logo.jpg overwrite → 204 No Content"
 
 # ── Step 4: GET thumbnail after overwrite ────────────────────
 # Fix: delete_thumbnails() evicts moka (bug 1),

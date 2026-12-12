@@ -163,7 +163,7 @@ async fn seed(pool: &PgPool, n: usize) -> Seeded {
         // response ordering is deterministic (byte-identity gate).
         let exception = i % 5 == 4;
         let master = if exception { i - 1 } else { i };
-        let uid = format!("evt-{master:06}@oxicloud.bench");
+        let uid = format!("evt-{master:06}@enoiko.bench");
         let start = base + chrono::Duration::seconds((i as i64) * 137);
         let recurrence: Option<DateTime<Utc>> = exception.then_some(start);
         sqlx::query(

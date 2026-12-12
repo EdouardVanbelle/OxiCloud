@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — WebDAV PATCH data-consistency chain (RFC 5789)
+# Enoiko — WebDAV PATCH data-consistency chain (RFC 5789)
 # =============================================================
 # `webdav_patch.hurl` covers the PATCH contract itself (ranges, append,
 # preconditions, locks). This file chains multiple PATCHes against the

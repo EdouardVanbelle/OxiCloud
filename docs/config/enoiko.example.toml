@@ -1,7 +1,7 @@
-# OxiCloud configuration file.
+# Enoiko configuration file.
 #
-#   oxicloud --config /etc/oxicloud/oxicloud.toml
-#   OXICLOUD_CONFIG=/etc/oxicloud/oxicloud.toml oxicloud
+#   enoiko --config /etc/oxicloud/oxicloud.toml
+#   OXICLOUD_CONFIG=/etc/oxicloud/oxicloud.toml enoiko
 #
 # Every key is an environment variable with the `OXICLOUD_` prefix dropped, so
 # `docs/config/env.md` documents this file too: `server_port` here is
@@ -16,7 +16,7 @@
 # themes_path = "/srv/oxicloud/themes"
 # force_default_theme = false
 # Resolve a session IP to a country (off unless set). You supply the file —
-# `oxicloud geoip update` fetches DB-IP Lite, or point at a MaxMind GeoLite2
+# `enoiko geoip update` fetches DB-IP Lite, or point at a MaxMind GeoLite2
 # you already refresh yourself. An unopenable path fails the boot.
 # geoip_database_path = "/var/lib/oxicloud/dbip-country-lite.mmdb"
 # Days before the admin panel advises an update (default 35, 0 silences it).
@@ -56,7 +56,7 @@ login_window_secs = 60
 [auth.oidc]
 enabled = true
 issuer_url = "https://sso.example.org"
-client_id = "oxicloud"
+client_id = "enoiko"
 client_secret = "change-me"
 redirect_uri = "https://cloud.example.org/api/auth/oidc/callback"
 admin_groups = ["admin"]
@@ -90,9 +90,9 @@ enable_video_thumbnails = true
 [integrations.smtp]
 host = "smtp.example.org"
 port = 587
-user = "oxicloud@example.org"
+user = "enoiko@example.org"
 pass = "change-me"
-from = "OxiCloud <oxicloud@example.org>"
+from = "Enoiko <enoiko@example.org>"
 tls = "starttls"
 
 [integrations.wopi]

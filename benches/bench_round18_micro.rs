@@ -253,18 +253,18 @@ fn apply_after(base: &str, ops: &[Op]) -> String {
 fn base_body() -> String {
     let mut b = String::from(
         "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OxiCloud//NONSGML Calendar//EN\r\n\
-         BEGIN:VEVENT\r\nUID:evt-round18@oxicloud.test\r\nDTSTAMP:20260101T100000Z\r\n\
+         BEGIN:VEVENT\r\nUID:evt-round18@enoiko.test\r\nDTSTAMP:20260101T100000Z\r\n\
          DTSTART:20260101T120000Z\r\nDTEND:20260101T130000Z\r\n\
          SUMMARY:Original quarterly planning sync\r\n\
          DESCRIPTION:The original description body for the event, moderately long.\r\n\
          LOCATION:Room A, Ground Floor\r\nCATEGORIES:work,planning,quarterly\r\n\
-         ORGANIZER;CN=Alice Example:mailto:alice@oxicloud.test\r\n",
+         ORGANIZER;CN=Alice Example:mailto:alice@enoiko.test\r\n",
     );
     // A handful of attendees + a VALARM to bring the body to a realistic size,
     // so BEFORE's per-property full-body `format!` copies real bytes.
     for i in 0..8 {
         b.push_str(&format!(
-            "ATTENDEE;CN=Guest {i};PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:guest{i}@oxicloud.test\r\n"
+            "ATTENDEE;CN=Guest {i};PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:guest{i}@enoiko.test\r\n"
         ));
     }
     b.push_str(

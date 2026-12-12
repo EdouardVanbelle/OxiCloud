@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — WebDAV per-role permissions + cross-drive MOVE policy
+# Enoiko — WebDAV per-role permissions + cross-drive MOVE policy
 # =============================================================
 # End-to-end coverage for the two WebDAV authz axes exposed by the
 # `@drive` URL scheme:
@@ -270,7 +270,7 @@ HTTP 201
 # Step 15 — Admin flips `forbid_cross_drive_move` ON for Bob's
 #           PERSONAL drive. The policy sits on the SOURCE drive
 #           per `DrivePolicies::refuse_cross_drive_move`; only
-#           OxiCloud-admin can PATCH policies.
+#           Enoiko-admin can PATCH policies.
 # ─────────────────────────────────────────────────────────────
 PATCH {{base_url}}/api/drives/{{bob_personal_drive_id}}/policies
 Authorization: Bearer {{admin_token}}

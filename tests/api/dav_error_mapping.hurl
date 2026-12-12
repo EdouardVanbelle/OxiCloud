@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — DAV error-shape regression pin
+# Enoiko — DAV error-shape regression pin
 # =============================================================
 # Regression pin for the second half of AtalayaLabs/OxiCloud#545 (the
 # funboytwo comment): the CalDAV/CardDAV handlers used to blanket-wrap
@@ -109,7 +109,7 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//OxiCloud test//EN
 BEGIN:VEVENT
-UID:dav-error-test-missing-dtstart@oxicloud.test
+UID:dav-error-test-missing-dtstart@enoiko.test
 DTSTAMP:20260101T120000Z
 DTEND:20260101T130000Z
 SUMMARY:Missing DTSTART regression pin
@@ -223,10 +223,10 @@ Content-Type: text/vcard
 ```
 BEGIN:VCARD
 VERSION:3.0
-UID:dav-error-vcard-ok@oxicloud.test
+UID:dav-error-vcard-ok@enoiko.test
 FN:Regression Sanity
 N:Sanity;Regression;;;
-EMAIL:sanity@oxicloud.test
+EMAIL:sanity@enoiko.test
 END:VCARD
 ```
 

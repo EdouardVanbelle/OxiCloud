@@ -95,7 +95,7 @@ S20-S29 are collab-specific.
 
 ## Context
 
-OxiCloud stores markdown, notes, plain-text files — but has no way
+Enoiko stores markdown, notes, plain-text files — but has no way
 to open one in the browser and edit it, let alone edit it with
 someone else in real time. This plan lands a Google-Docs-style
 collab editor for `.md` and `.txt` files: multiple users, live

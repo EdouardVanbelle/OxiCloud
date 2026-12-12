@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — WebDAV / REST listing ETag cross-check
+# Enoiko — WebDAV / REST listing ETag cross-check
 # =============================================================
 # Regression test for the Cyberduck finding: GET /webdav/<file>
 # and GET /api/folders/<id>/resources used to return DIFFERENT

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Recoverable-run admin surface
+# Enoiko — Recoverable-run admin surface
 # =============================================================
 # Pins the Part 2 (recoverable-run engine) admin endpoints:
 #   * POST /api/admin/jobs/{name}/trigger    (RecoverableJobHandler

@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — WebDAV MOVE/COPY must not delete before it can succeed (#906)
+# Enoiko — WebDAV MOVE/COPY must not delete before it can succeed (#906)
 # =============================================================
 # `Overwrite: T` deleted the destination before resolving the source, so a
 # failing MOVE/COPY had already lost it. Each pin checks the destination's

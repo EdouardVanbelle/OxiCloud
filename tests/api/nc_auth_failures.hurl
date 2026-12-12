@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Baseline: NC Basic Auth failure modes
+# Enoiko — Baseline: NC Basic Auth failure modes
 # =============================================================
 # Group P from BASELINE_TESTS_NC_WEBDAV.md.
 #
@@ -55,7 +55,7 @@ ap_id:       jsonpath "$.id"
 
 # ─────────────────────────────────────────────────────────────
 # P1 — PROPFIND without any Authorization header
-#      → 401 with `WWW-Authenticate: Basic realm="OxiCloud"`.
+#      → 401 with `WWW-Authenticate: Basic realm="Enoiko"`.
 #      NC desktop relies on this challenge to know it should
 #      offer credentials at all.
 # ─────────────────────────────────────────────────────────────

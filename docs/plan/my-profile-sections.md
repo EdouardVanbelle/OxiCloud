@@ -9,7 +9,7 @@ The sections below describe the design as built. **What differed from it is
 recorded at the end** — read that before trusting a detail here.
 
 Give `/profile` the same shape the admin panel has: a sidebar listing the
-sections, a `← Back to OxiCloud` escape hatch, one section on screen at a
+sections, a `← Back to Enoiko` escape hatch, one section on screen at a
 time. Same UX as admin; the implementation differs where that buys
 something, which Ed approved explicitly.
 
@@ -89,7 +89,7 @@ sub-section, because `active()` matches `href` plus any subpath. This is a
 one-line change in an existing function and the single easiest thing to
 miss.
 
-The `← Back to OxiCloud` row already exists in `AppShell` and renders in
+The `← Back to Enoiko` row already exists in `AppShell` and renders in
 section mode; it needs its condition widened from admin to "either
 section", not a second copy.
 

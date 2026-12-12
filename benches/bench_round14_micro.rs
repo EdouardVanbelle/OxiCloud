@@ -446,7 +446,7 @@ fn section_caldav_href_etag() {
     let events: Vec<(String, Uuid)> = (0..40)
         .map(|i| {
             (
-                format!("event-uid-{i:04}-abcdef@oxicloud"),
+                format!("event-uid-{i:04}-abcdef@enoiko"),
                 Uuid::from_u128(0x1000 + i as u128),
             )
         })

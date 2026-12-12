@@ -157,7 +157,7 @@ benefit.
 
 Considered. Trade-offs:
 
-- **Pro**: cross-instance coalescing — multiple OxiCloud processes
+- **Pro**: cross-instance coalescing — multiple Enoiko processes
   behind a load balancer push to one channel, single flusher owns
   writes.
 - **Con**: every request pays a PG round-trip (`SELECT
@@ -165,10 +165,10 @@ Considered. Trade-offs:
   On hot endpoints (delta chunk PUTs, thumbnails) this is
   measurable.
 - **Con**: adds a persistent LISTEN connection to the pool.
-- **Con**: OxiCloud is single-instance today. The multi-instance win
+- **Con**: Enoiko is single-instance today. The multi-instance win
   doesn't apply.
 
-**Deferred**: if OxiCloud ever grows a multi-instance deployment
+**Deferred**: if Enoiko ever grows a multi-instance deployment
 story (Kubernetes, active-active behind a load balancer), migrate
 the flusher to `NOTIFY`-based ingest — schema stays identical, only
 the tracker implementation swaps. Document the migration path in
@@ -362,7 +362,7 @@ One integration (real PG, gated on `integration_tests` cfg):
 
 ## Future — multi-instance
 
-If OxiCloud grows a multi-instance deployment story (K8s replicaset,
+If Enoiko grows a multi-instance deployment story (K8s replicaset,
 active-active behind a load balancer), the in-process DashMap becomes
 insufficient — each process holds its own map, N flushers race
 UPDATEs, coalescing across instances doesn't happen.
@@ -376,7 +376,7 @@ Migration path when that becomes real:
    via advisory lock in PG). That worker `LISTEN`s the channel,
    accumulates into an in-process HashMap, flushes on the same 30 s
    ticker.
-4. Every OxiCloud instance publishes; one instance consumes.
+4. Every Enoiko instance publishes; one instance consumes.
 
 Trade-off: NOTIFY costs a PG round-trip per request (~1 ms) vs the
 current ~50 ns DashMap insert. Only pay that when multi-instance

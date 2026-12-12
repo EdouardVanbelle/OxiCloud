@@ -1,6 +1,6 @@
 # API Reference
 
-OxiCloud exposes two machine-readable schemas that describe its
+Enoiko exposes two machine-readable schemas that describe its
 programmable surface:
 
 - **[REST API](./rest)** — the HTTP endpoints under `/api/*`,
@@ -26,7 +26,7 @@ programmable surface:
   **Message Bus** in addition to REST.
 - If you're building a NextCloud-compatible or WebDAV / CalDAV /
   CardDAV client, those protocols are described by their
-  respective RFCs — this API reference is for OxiCloud's native
+  respective RFCs — this API reference is for Enoiko's native
   surfaces only.
 
 ## Downloading the raw specs

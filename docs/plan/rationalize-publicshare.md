@@ -25,7 +25,7 @@ trusting any section as written:
 - **Pseudo-scopes are a vendor extension, not a bearer scope.** OpenAPI defines
   scope arrays only for `oauth2`/`openIdConnect` and requires them empty
   elsewhere, so `security(("bearerAuth" = ["share:read"]))` made the document
-  non-conformant and Swagger UI dropped it. `x-oxicloud-scope` carries it, and
+  non-conformant and Swagger UI dropped it. `x-enoiko-scope` carries it, and
   both markers are GENERATED from their gates rather than annotated per handler.
 - **Two revocation bugs surfaced**, latent until the ring made token grants
   readable at request time: the `trg_cleanup_role_grants_token` trigger deletes

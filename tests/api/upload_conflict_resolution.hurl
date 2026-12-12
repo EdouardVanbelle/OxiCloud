@@ -1,5 +1,5 @@
 # =============================================================
-# OxiCloud — Upload preflight, replace + CAS, and on_conflict=rename
+# Enoiko — Upload preflight, replace + CAS, and on_conflict=rename
 # =============================================================
 # End-to-end regression suite for issue #947:
 #   1. Batch preflight (`POST /api/folders/{id}/upload-preflight`):

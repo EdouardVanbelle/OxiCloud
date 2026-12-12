@@ -317,7 +317,7 @@ fn make_contacts(n: usize) -> Vec<ContactDto> {
             ContactDto {
                 id: format!("id-{i:05}"),
                 address_book_id: "bench-book".to_string(),
-                uid: format!("bench-contact-{i:05}@oxicloud"),
+                uid: format!("bench-contact-{i:05}@enoiko"),
                 full_name,
                 first_name,
                 last_name,
@@ -348,7 +348,7 @@ fn make_contacts(n: usize) -> Vec<ContactDto> {
                     r#type: "home".to_string(),
                     is_primary: true,
                 }],
-                organization: Some("OxiCloud Benchmarks Inc.".to_string()),
+                organization: Some("Enoiko Benchmarks Inc.".to_string()),
                 title: Some("Engineer".to_string()),
                 notes: (i % 11 == 0).then(|| "line one\nline two & <specials>".to_string()),
                 photo_url: (i % 13 == 0).then(|| format!("https://example.com/avatars/{i}.jpg")),

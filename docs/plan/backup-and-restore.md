@@ -19,7 +19,7 @@ Two use cases drove this design and both are first-class:
 
 1. **Operator disaster recovery** — take a backup, keep several, restore one.
 2. **CI regression fixtures** — upload a small set of documents, back it up,
-   commit the bundle, and use it to prove that an OxiCloud upgrade does not
+   commit the bundle, and use it to prove that an Enoiko upgrade does not
    alter or break previously stored data. *Are old documents still readable?*
 
 The second is the more valuable of the two, for a reason that is easy to miss:
@@ -235,7 +235,7 @@ The backup tool emits it at creation time by reading the instance **through the
 same API the test will later use**. The expectations are therefore
 true-by-construction when the fixture is made, and CI's only job is to assert
 they are *still* true under a new binary. Creating a fixture generation becomes
-`oxicloud backup --with-expectations`, not maintaining JSON by hand.
+`enoiko backup --with-expectations`, not maintaining JSON by hand.
 
 ### Assert behaviour, not values, for anything we may intend to change
 
