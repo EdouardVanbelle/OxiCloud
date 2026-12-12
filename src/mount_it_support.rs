@@ -50,6 +50,7 @@
 //! automatic cleanup of leftover containers.
 
 use std::sync::Arc;
+use std::sync::OnceLock;
 
 use sqlx::PgPool;
 use sqlx::postgres::PgPoolOptions;
@@ -76,14 +77,33 @@ pub struct Provisioned {
     pub mount_folder_id: Uuid,
 }
 
+/// Serialises container STARTUP, and only that.
+///
+/// Sixteen tests in this crate call [`fresh_db`], and cargo runs them in
+/// parallel, so sixteen containers try to come up at once. Under rootless
+/// podman each published port gets its own proxy process, and starting
+/// several at a time races it — the loser fails with
+/// `StartContainer(… 500 … "proxy already running")` and leaves a container
+/// stuck in `Created`, which `docker ps` does not even show without `-a`.
+///
+/// The lock is released the moment the container is up, so the tests
+/// themselves still overlap; only the few hundred milliseconds of startup
+/// are one-at-a-time. Serialising the whole test would cost far more and
+/// buy nothing — the race is in the port proxy, not the database.
+///
+/// Docker's own networking does not have this problem, which is why this
+/// only shows up on a podman host.
+static START_GATE: OnceLock<tokio::sync::Mutex<()>> = OnceLock::new();
+
 /// Bring up an ephemeral Postgres, apply every migration, return a pool. Keep
 /// the returned container handle alive for the test's duration.
 pub async fn fresh_db() -> (ContainerAsync<Postgres>, Arc<PgPool>) {
-    let container = Postgres::default()
-        .with_tag(PG_IMAGE_TAG)
-        .start()
-        .await
-        .expect("start postgres testcontainer (is docker running?)");
+    let gate = START_GATE.get_or_init(|| tokio::sync::Mutex::new(()));
+    let started = {
+        let _held = gate.lock().await;
+        Postgres::default().with_tag(PG_IMAGE_TAG).start().await
+    };
+    let container = started.expect("start postgres testcontainer (is docker running?)");
     let port = container
         .get_host_port_ipv4(5432)
         .await
