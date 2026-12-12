@@ -246,8 +246,12 @@
 }
 
 .logo {
-    width: 40px;
-    height: 40px;
+    /* 56px, chosen by rendering 40/48/56/64 beside the 3.8rem wordmark: at
+       56 the disc's diameter matches the wordmark's visual span, so the two
+       read as one lockup. The collapsed sidebar centres this with no
+       margin, so it has room. */
+    width: 56px;
+    height: 56px;
     /* No background, radius or shadow. Those framed the OLD mark, which was
        a white silhouette and needed a coloured tile to sit on. This mark
        carries its own colours, so a tile behind it is just an orange box
@@ -284,6 +288,10 @@
        `color` still matters — the letters are `currentColor`. */
     display: flex;
     align-items: center;
+    /* `min-width: 0` so this flex item may shrink below the wordmark's
+       intrinsic width; without it the default `min-width: auto` pins the
+       lockup wider than a narrow rail and it overflows. */
+    min-width: 0;
     color: var(--color-sidebar-text-active);
 }
 
