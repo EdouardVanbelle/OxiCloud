@@ -34,7 +34,65 @@ const vars = readFileSync(join(repo, 'resources/themes/tokens.css'), 'utf8');
 const gradMatch = vars.match(/--color-logo-gradient:\s*([^;]+);/);
 const gradient = gradMatch ? gradMatch[1].trim().replace(/\s+/g, ' ') : '(token missing!)';
 
+// ── Inlined copies ──────────────────────────────────────────────────────────
+// Five consumers cannot use <img src> and carry the glyph in their markup:
+// the SPA splash, which paints before any JS runs so the mark is there even
+// if a request is still in flight, and the four askama magic-link pages,
+// served from routes that do not mount the SPA's static tree.
+//
+// `scripts/helpers/make-brand-assets.py` writes all five from
+// `brand/enoiko-mark.svg`. This asserts they still AGREE — with each other
+// and with the master — so editing a master without running
+// `just brand-assets` fails here rather than shipping four stale glyphs,
+// which is exactly how the previous mark came to differ across sites.
+const INLINE_SITES = [
+    'frontend/src/app.html',
+    'templates/magic_link/page_generic_error.html',
+    'templates/magic_link/page_expired_or_used.html',
+    'templates/magic_link/page_cross_browser_confirm.html',
+    'templates/magic_link/page_resend_confirmation.html'
+];
+// The wrapper's attributes are per-site on purpose (id, size, aria), so
+// compare the glyph BODY only.
+// Whitespace-insensitive: prettier reflows `app.html`, and that must not
+// read as brand drift.
+// NORMALISE FIRST, then strip the tags. Prettier writes the closing tag as
+// `</svg\n\t\t\t>` — a newline INSIDE the tag — so a literal `</svg>` strip
+// runs before that is repaired and silently leaves it behind, which reads as
+// six characters of brand drift.
+const normalise = (markup) =>
+    markup
+        .replace(/\s+/g, ' ')
+        .replace(/\s*\/>/g, '/>')
+        .replace(/\s+>/g, '>')
+        .replace(/>\s+</g, '><')
+        .trim();
+const glyphBody = (svg) =>
+    normalise(svg)
+        .replace(/^.*?<svg[^>]*>/, '')
+        .replace(/<\/svg>.*$/, '')
+        .trim();
+const masterBody = glyphBody(readFileSync(join(repo, 'brand/enoiko-mark.svg'), 'utf8').replace(/<title>[\s\S]*?<\/title>/i, ''));
+
 let failed = false;
+
+for (const site of INLINE_SITES) {
+    const text = readFileSync(join(repo, site), 'utf8');
+    const region = text.match(/<!-- brand:mark:start -->([\s\S]*?)<!-- brand:mark:end -->/);
+    if (!region) {
+        console.error(`\u2716 ${site}: brand:mark markers missing — run \`just brand-assets\``);
+        failed = true;
+        continue;
+    }
+    if (glyphBody(region[1]) !== masterBody) {
+        console.error(
+            `\u2716 ${site}: inlined mark differs from brand/enoiko-mark.svg.\n` +
+            '    Run `just brand-assets` — do not hand-edit the inlined copy.'
+        );
+        failed = true;
+    }
+}
+
 const actualLogoHash = sha16(logo);
 if (actualLogoHash !== LOCK.logoHash) {
     console.error(`✖ Brand mark drift: logo-plain.svg hash ${actualLogoHash} ≠ locked ${LOCK.logoHash}`);

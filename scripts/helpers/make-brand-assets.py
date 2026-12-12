@@ -108,6 +108,22 @@ def pin_light(markup: str) -> str:
     return DARK_SCHEME_BLOCK.sub("", markup)
 
 
+def normalise(markup: str) -> str:
+    """Collapse markup to a form no formatter can change.
+
+    Prettier reflows `app.html` and writes `<path … />` where this emits
+    `<path …/>`, plus newlines between elements. Both are whitespace, but
+    only at tag boundaries — so collapsing runs is not enough, the spaces
+    adjacent to `<`, `>` and `/>` have to go too. Without this, prettier and
+    this script rewrite each other on alternate runs and the drift gate
+    flags a brand change that never happened.
+    """
+    text = " ".join(markup.split())
+    text = re.sub(r"\s*/>", "/>", text)
+    text = re.sub(r"\s+>", ">", text)
+    return re.sub(r">\s+<", "><", text)
+
+
 def write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
@@ -293,10 +309,144 @@ def build_rasters() -> None:
     print(f"  frontend/static/favicon.ico  ({ico.stat().st_size:,} B)")
 
 
+
+# ── Inlined copies ──────────────────────────────────────────────────────────
+# Some consumers cannot use <img src>, so the glyph has to live in their
+# markup. Each marks a region; this rewrites what is between the markers, so
+# `brand/` stays the one source even where the bytes are duplicated.
+#
+#   <!-- brand:mark:start -->…generated…<!-- brand:mark:end -->
+#
+# The consumer keeps the wrapper's attributes (id, size, aria) in the table
+# below rather than in its own file, so every inline copy's shape is visible
+# in one place instead of drifting five ways.
+MARK_START = "<!-- brand:mark:start -->"
+MARK_END = "<!-- brand:mark:end -->"
+
+INLINE_SITES: list[tuple[str, str, str, bool]] = [
+    # The splash paints before any JS runs, so an <img> would be a second
+    # request on the critical path — the whole point of inlining it.
+    # INNER ONLY: the splash's <svg> also carries the animated orbit, which
+    # is loader chrome and hand-written in both this file and
+    # `LoaderMark.svelte`. Only the glyph comes from the master.
+    ("frontend/src/app.html", "enoiko-mark.svg", "", True),
+    # Askama-rendered magic-link pages. Served from routes that do not mount
+    # the SPA's static tree, so a relative <img src> would 404; all four
+    # were byte-identical copies of the same stale glyph.
+    *(
+        (f"templates/magic_link/{name}.html", "enoiko-mark.svg", 'class="brand-mark"', False)
+        for name in (
+            "page_generic_error",
+            "page_expired_or_used",
+            "page_cross_browser_confirm",
+            "page_resend_confirmation",
+        )
+    ),
+]
+
+
+def inline_mark(path: str, master_name: str, attrs: str, inner_only: bool = False) -> None:
+    file = ROOT / path
+    text = file.read_text(encoding="utf-8")
+    start, end = text.find(MARK_START), text.find(MARK_END)
+    if start == -1 or end == -1:
+        raise SystemExit(
+            f"{path}: no {MARK_START} / {MARK_END} markers.\n"
+            "  Wrap the inline <svg> in them once; this keeps it in step after that."
+        )
+    view_box, inner = master(master_name)
+    svg = (
+        inner
+        if inner_only
+        else f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view_box}" {attrs}>{inner}</svg>'
+    )
+    current = text[start + len(MARK_START) : end]
+    # Formatters own the whitespace inside these regions; this owns the
+    # glyph. Comparing with whitespace collapsed means prettier can reflow
+    # `app.html` without this rewriting it on the next run, and vice versa.
+    if normalise(current) == normalise(svg):
+        print(f"  {path} (already current)")
+        return
+    file.write_text(
+        text[: start + len(MARK_START)] + svg + text[end:], encoding="utf-8"
+    )
+    print(f"  {path}")
+
+
+def wordmark_exports() -> str:
+    """The wordmark, with the letters switched to `currentColor`.
+
+    The master paints them slate (`#2b3a4a`), which is right for a standalone
+    asset and wrong inside the UI — it would stay dark on a dark background.
+    Inheriting the surrounding text colour makes one wordmark work in both
+    themes; the i-dot keeps its ember so the brand accent survives.
+
+    This replaces the hand-split `<span>Eno</span>iko` treatments, where the
+    product name was markup rather than type: five copies, each a chance to
+    letter it differently, and invisible to any search for the brand name
+    because a tag sat in the middle of the word.
+    """
+    view_box, inner = master("enoiko-wordmark.svg")
+    inner = inner.replace('fill="#2b3a4a"', 'fill="currentColor"')
+    return (
+        "\n/** The `enoiko` wordmark, as outlines — no webfont needed. */\n"
+        f"export const BRAND_WORDMARK_VIEWBOX = {view_box!r};\n".replace("'", '"')
+        + f"export const BRAND_WORDMARK_INNER = {inner!r};\n"
+    )
+
+
+def build_ts_module() -> None:
+    """Emit the Svelte side's shared constants from the same master.
+
+    `frontend/src/lib/icons/brandMark.ts` already existed as the place new
+    code imports the glyph from — it was simply hand-maintained, and held
+    the old cloud path. Generating it closes the loop: components import it,
+    `app.html` and the askama templates get the markup inlined, and all of
+    them come from `brand/enoiko-mark.svg`.
+
+    Three exports because consumers need different shapes of the same art:
+    the full inner markup for anything drawing the whole mark, the outline
+    path alone for a single-path consumer such as a stroke-animated loader,
+    and the viewBox both need.
+    """
+    view_box, inner = master("enoiko-mark.svg")
+    outline = re.search(r'<path[^>]*\bd="([^"]+)"', inner)
+    if not outline:
+        raise SystemExit("enoiko-mark.svg: no <path d=…> to use as the outline")
+    out = ROOT / "frontend" / "src" / "lib" / "icons" / "brandMark.ts"
+    out.write_text(
+        "// GENERATED by scripts/helpers/make-brand-assets.py — do not edit.\n"
+        "// Source: brand/enoiko-mark.svg. Run `just brand-assets` after changing it.\n"
+        "//\n"
+        "// Components import from here. `src/app.html` and the askama\n"
+        "// magic-link pages cannot — they render before or without any bundle —\n"
+        "// so the same master is inlined into them by the same script, and\n"
+        "// `check-brand-drift.mjs` asserts all of it still agrees.\n"
+        "\n"
+        f"export const BRAND_MARK_VIEWBOX = {view_box!r};\n".replace("'", '"')
+        + "\n/** The whole mark: outline, connectors and nodes. */\n"
+        f"export const BRAND_MARK_INNER = {inner!r};\n".replace("\\'", "'")
+        + "\n/** The outline alone, for a single-path consumer such as the loader. */\n"
+        f"export const BRAND_MARK_PATH = {outline.group(1)!r};\n".replace("'", '"')
+        + wordmark_exports(),
+        encoding="utf-8",
+    )
+    print(f"  {out.relative_to(ROOT)}")
+
+
+def build_inlines() -> None:
+    print("\nInlined copies:")
+    for path, master_name, attrs, inner_only in INLINE_SITES:
+        inline_mark(path, master_name, attrs, inner_only)
+
+
 def main() -> int:
     if not BRAND.is_dir():
         raise SystemExit(f"no masters at {BRAND}")
     build_svgs()
+    print("\nShared constants:")
+    build_ts_module()
+    build_inlines()
     if "--svg-only" not in sys.argv:
         build_rasters()
     print("\nDone. Review the diff before committing — these are the assets users see.")

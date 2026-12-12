@@ -49,32 +49,32 @@
 >
 	{#if title}<title>{title}</title>{/if}
 	<!--
-		Orbit: centred on the viewBox centre (255, 227) with r=150, which
+		Orbit: centred on the viewBox centre (60, 60) with r=54, which
 		leaves a 10-unit margin. `rotate(-90)` starts the dashes at twelve
 		o'clock — a bare <circle> begins at three.
 	-->
-	<circle class="loader-mark__track" cx="255" cy="227" r="150" />
+	<circle class="loader-mark__track" cx="60" cy="60" r="54" />
 	<circle
 		class="loader-mark__dash loader-mark__dash--lead"
-		cx="255"
-		cy="227"
-		r="150"
+		cx="60"
+		cy="60"
+		r="54"
 		pathLength="100"
-		transform="rotate(-90 255 227)"
+		transform="rotate(-90 60 60)"
 	/>
 	<circle
 		class="loader-mark__dash loader-mark__dash--trail"
-		cx="255"
-		cy="227"
-		r="150"
+		cx="60"
+		cy="60"
+		r="54"
 		pathLength="100"
-		transform="rotate(-90 255 227)"
+		transform="rotate(-90 60 60)"
 	/>
 	<!-- The mark, scaled to 62% about the viewBox centre so it sits inside
 	     the orbit. -->
 	<path
 		class="loader-mark__glyph"
-		transform="translate(255 227) scale(0.62) translate(-255 -227)"
+		transform="translate(60 60) scale(0.62) translate(-60 -60)"
 		d={BRAND_MARK_PATH}
 	/>
 </svg>

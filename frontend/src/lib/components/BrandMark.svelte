@@ -1,4 +1,6 @@
 <script lang="ts">
+	import BrandGlyph from '$lib/components/BrandGlyph.svelte';
+	import Wordmark from '$lib/components/Wordmark.svelte';
 	/**
 	 * The Enoiko wordmark: cloud glyph + product name.
 	 *
@@ -30,13 +32,9 @@
 
 {#snippet mark()}
 	<div class="logo">
-		<svg viewBox="95 67 320 320" aria-hidden="true">
-			<path
-				d="M345 310c32 0 58-26 58-58s-26-58-58-58c-6.2 0-12 0.9-17.5 2.7C318 166 289 143 255 143c-34.3 0-63.1 22.6-73 53.7C176.9 195.7 171 195 165 195c-32 0-58 26-58 58s26 58 58 58h180z"
-			/>
-		</svg>
+		<BrandGlyph />
 	</div>
-	<div class="app-name">Enoiko</div>
+	<div class="app-name"><Wordmark height="1.1rem" /></div>
 {/snippet}
 
 {#if href}

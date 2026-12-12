@@ -237,31 +237,48 @@
 				`BRAND_MARK_PATH` — a literal here only because this screen
 				paints before any bundle exists.
 			-->
-			<svg id="app-splash__mark" viewBox="95 67 320 320" width="64" height="64" aria-hidden="true">
-				<circle id="app-splash__track" cx="255" cy="227" r="150" />
+			<svg id="app-splash__mark" viewBox="0 0 120 120" width="64" height="64" aria-hidden="true">
+				<circle id="app-splash__track" cx="60" cy="60" r="54" />
 				<circle
 					id="app-splash__lead"
 					class="app-splash__dash"
-					cx="255"
-					cy="227"
-					r="150"
+					cx="60"
+					cy="60"
+					r="54"
 					pathLength="100"
-					transform="rotate(-90 255 227)"
+					transform="rotate(-90 60 60)"
 				/>
 				<circle
 					id="app-splash__trail"
 					class="app-splash__dash"
-					cx="255"
-					cy="227"
-					r="150"
+					cx="60"
+					cy="60"
+					r="54"
 					pathLength="100"
-					transform="rotate(-90 255 227)"
+					transform="rotate(-90 60 60)"
 				/>
-				<path
-					id="app-splash__glyph"
-					transform="translate(255 227) scale(0.62) translate(-255 -227)"
-					d="M345 310c32 0 58-26 58-58s-26-58-58-58c-6.2 0-12 0.9-17.5 2.7C318 166 289 143 255 143c-34.3 0-63.1 22.6-73 53.7C176.9 195.7 171 195 165 195c-32 0-58 26-58 58s26 58 58 58h180z"
-				/>
+				<g id="app-splash__glyph" transform="translate(60 60) scale(0.62) translate(-60 -60)">
+					<!-- brand:mark:start -->
+					<path
+						d="M20 56 L60 20 L100 56 L100 102 L20 102 Z"
+						fill="none"
+						stroke="#2b3a4a"
+						stroke-width="7"
+						stroke-linejoin="round"
+					/>
+					<g stroke="#2b3a4a" stroke-width="3">
+						<line x1="60" y1="68" x2="20" y2="56" />
+						<line x1="60" y1="68" x2="100" y2="56" />
+						<line x1="60" y1="68" x2="60" y2="20" />
+					</g>
+					<circle cx="60" cy="20" r="12" fill="#ff5e3a" />
+					<circle cx="20" cy="56" r="12" fill="#ff5e3a" />
+					<circle cx="100" cy="56" r="12" fill="#ff5e3a" />
+					<circle cx="20" cy="102" r="12" fill="#ff5e3a" />
+					<circle cx="100" cy="102" r="12" fill="#ff5e3a" />
+					<circle cx="60" cy="68" r="15" fill="#ff2d55" />
+					<!-- brand:mark:end -->
+				</g>
 			</svg>
 		</div>
 		<!--
@@ -287,7 +304,7 @@
 						width="72"
 						height="72"
 					/>
-					<p id="app-noscript__brand"><span>Oxi</span>Cloud</p>
+					<p id="app-noscript__brand"><span>Eno</span>iko</p>
 					<p id="app-noscript__msg">
 						Enoiko needs JavaScript to run. Please enable it for this site in your browser settings,
 						then reload this page.
