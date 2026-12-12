@@ -1,5 +1,5 @@
 /**
- * Lazy loader + minimal typing for the vendored OxiCloud hash WASM
+ * Lazy loader + minimal typing for the vendored Enoiko hash WASM
  * (`/vendors/hash-wasm/oxicloud_hash_wasm.js`) — the same BLAKE3 crate the
  * server and the delta worker use. Loaded on the main thread to compute a
  * small file's whole-file BLAKE3 for instant ("by-hash") upload; large files

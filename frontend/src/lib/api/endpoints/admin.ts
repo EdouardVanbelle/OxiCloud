@@ -413,7 +413,7 @@ export interface AdminDashboard {
 	notification_sink_missing: boolean;
 	/** True when an IP→country database IS loaded and its own build
 	 *  date is over 35 days old — at least one monthly release has
-	 *  been missed, so `oxicloud geoip update` is worth running.
+	 *  been missed, so `enoiko geoip update` is worth running.
 	 *  Measured from the database's build date, not the file's mtime:
 	 *  re-downloading the same month changes the mtime and nothing an
 	 *  operator can act on. False when no database is configured — the
@@ -751,7 +751,7 @@ export interface StorageEncryptionPair {
 	cipher: string;
 	/**
 	 * SSH-style colon-hex 8-byte fingerprint of the key. Matches
-	 * `backend_rotate`'s `head_key_fp` and the `oxicloud --fingerprint`
+	 * `backend_rotate`'s `head_key_fp` and the `enoiko --fingerprint`
 	 * CLI output — enables one-glance identification of which key is
 	 * which. `undefined` for `none:` pairs (no key material).
 	 */

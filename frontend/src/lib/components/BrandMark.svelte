@@ -1,6 +1,6 @@
 <script lang="ts">
 	/**
-	 * The OxiCloud wordmark: cloud glyph + product name.
+	 * The Enoiko wordmark: cloud glyph + product name.
 	 *
 	 * Extracted from `AppShell`'s sidebar header so the public-share page can
 	 * show the same brand without copying the SVG path — a duplicated glyph is
@@ -36,7 +36,7 @@
 			/>
 		</svg>
 	</div>
-	<div class="app-name">OxiCloud</div>
+	<div class="app-name">Enoiko</div>
 {/snippet}
 
 {#if href}

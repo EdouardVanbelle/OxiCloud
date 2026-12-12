@@ -8,7 +8,7 @@ import { fetchAsset } from '$lib/utils/assets';
  * libraries don't model. `t()` reads module-level runes, so any component that
  * calls it re-renders when the locale changes.
  *
- * Storage key `oxicloud-locale` and the server round-trip via
+ * Storage key `enoiko-locale` and the server round-trip via
  * PATCH /api/auth/me/profile are preserved for cross-device/email parity.
  */
 import { apiFetch } from '$lib/api/client';

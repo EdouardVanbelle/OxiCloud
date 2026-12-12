@@ -49,7 +49,7 @@
 	}
 </script>
 
-<svelte:head><title>{t('admin.appearance.title', 'Appearance')} · OxiCloud</title></svelte:head>
+<svelte:head><title>{t('admin.appearance.title', 'Appearance')} · Enoiko</title></svelte:head>
 <div class="appearance">
 	<div class="page-sticky-header">
 		<div class="actions-bar">

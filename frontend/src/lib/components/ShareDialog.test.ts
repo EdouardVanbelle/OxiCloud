@@ -509,8 +509,8 @@ function watchSharedFlags(): { seen: (boolean | undefined)[]; stop: () => void }
 		const d = (e as CustomEvent<{ id: string; is_shared?: boolean }>).detail;
 		if (d?.id === 'f1' || d?.id === 'fold1') seen.push(d.is_shared);
 	};
-	window.addEventListener('oxicloud:row-flags-changed', handler);
-	return { seen, stop: () => window.removeEventListener('oxicloud:row-flags-changed', handler) };
+	window.addEventListener('enoiko:row-flags-changed', handler);
+	return { seen, stop: () => window.removeEventListener('enoiko:row-flags-changed', handler) };
 }
 
 it('announces the resource as shared once a public link exists', async () => {

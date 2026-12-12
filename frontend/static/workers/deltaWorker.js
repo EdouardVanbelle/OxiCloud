@@ -1,5 +1,5 @@
 /**
- * OxiCloud — delta-upload worker ("upload only what changed").
+ * Enoiko — delta-upload worker ("upload only what changed").
  *
  * Runs the whole client side of the delta protocol off the main thread:
  *

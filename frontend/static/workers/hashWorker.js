@@ -1,5 +1,5 @@
 /**
- * OxiCloud — whole-file BLAKE3 hashing worker.
+ * Enoiko — whole-file BLAKE3 hashing worker.
  *
  * Computes the instant-upload ("does the server already own this?") hashes
  * OFF the main thread. The previous shape hashed every small file of a

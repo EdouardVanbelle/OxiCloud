@@ -215,7 +215,7 @@ it('tints the shared chip when another surface announces a share', async () => {
 	expect(chip.getAttribute('aria-pressed')).toBe('false');
 
 	window.dispatchEvent(
-		new CustomEvent('oxicloud:row-flags-changed', { detail: { id: 'r1', is_shared: true } })
+		new CustomEvent('enoiko:row-flags-changed', { detail: { id: 'r1', is_shared: true } })
 	);
 
 	await waitFor(() => expect(chip.getAttribute('aria-pressed')).toBe('true'));
@@ -233,7 +233,7 @@ it('clears the chip on un-share without touching the star', async () => {
 	await waitFor(() => expect(star.getAttribute('aria-pressed')).toBe('true'));
 
 	window.dispatchEvent(
-		new CustomEvent('oxicloud:row-flags-changed', { detail: { id: 'r1', is_shared: false } })
+		new CustomEvent('enoiko:row-flags-changed', { detail: { id: 'r1', is_shared: false } })
 	);
 
 	const chip = screen.getByTestId('resource-list-shared-r1-btn');

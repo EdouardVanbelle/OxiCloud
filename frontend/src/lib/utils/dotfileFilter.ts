@@ -7,7 +7,7 @@
  * offers a hide toggle (Nextcloud, ownCloud, Seafile).
  *
  * Windows-style HIDDEN attribute is not honoured — the attribute isn't
- * preserved across upload / dedup, and OxiCloud stores content-
+ * preserved across upload / dedup, and Enoiko stores content-
  * addressable blobs without any filesystem metadata carrier. Matches
  * Nextcloud desktop client behaviour, which also strips HIDDEN on
  * upload.

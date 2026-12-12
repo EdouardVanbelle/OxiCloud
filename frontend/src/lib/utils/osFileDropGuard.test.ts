@@ -47,7 +47,7 @@ beforeEach(() => {
 
 it('tells an OS file drag apart from a browser-internal one', () => {
 	expect(isOsFileDrag(dragEvent(['Files']))).toBe(true);
-	expect(isOsFileDrag(dragEvent(['application/x-oxicloud-item']))).toBe(false);
+	expect(isOsFileDrag(dragEvent(['application/x-enoiko-item']))).toBe(false);
 	expect(isOsFileDrag(dragEvent([]))).toBe(false);
 });
 
@@ -63,7 +63,7 @@ it('os drop: swallows an unhandled one so the browser cannot navigate to the fil
 // An in-app drag — moving an item to a folder, a drive, Favorites — must pass
 // through untouched. Hijacking these would break every drag in the product.
 it('browser drag: ignores an in-app item drag entirely', () => {
-	const e = dragEvent(['application/x-oxicloud-item']);
+	const e = dragEvent(['application/x-enoiko-item']);
 	onOsFileDragOver(e);
 	onOsFileDrop(e);
 	expect(e.defaultPrevented).toBe(false);

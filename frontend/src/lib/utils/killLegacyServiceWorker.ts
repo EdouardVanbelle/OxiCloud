@@ -14,7 +14,7 @@ export async function killLegacyServiceWorker(): Promise<void> {
 		if ('caches' in window) {
 			const keys = await caches.keys();
 			await Promise.all(
-				keys.filter((k) => k.startsWith('oxicloud-cache')).map((k) => caches.delete(k))
+				keys.filter((k) => k.startsWith('enoiko-cache')).map((k) => caches.delete(k))
 			);
 		}
 

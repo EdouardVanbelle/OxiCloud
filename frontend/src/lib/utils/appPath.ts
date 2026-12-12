@@ -7,7 +7,7 @@ import type { Pathname } from '$app/types';
  * route-style literals (`/login`, `/admin`, `PUBLIC_PREFIXES`) and safely
  * re-prefixed later via `resolve()`/`goto`. Without this, every such
  * comparison silently fails under a subpath deployment — e.g. the auth
- * guard treats `/oxicloud/login` as a protected route and bounces it to
+ * guard treats `/enoiko/login` as a protected route and bounces it to
  * `/login?redirect=…` in an endless navigation loop.
  *
  * Identity at the root (`base === ''`) and for pathnames outside the base.

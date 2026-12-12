@@ -117,7 +117,7 @@ export async function deleteDrive(driveId: string): Promise<void> {
 /**
  * `PATCH /api/drives/{id}/policies` — update drive policies (D5).
  *
- * **OxiCloud-admin only.** Owners cannot mutate policies — the carve-out
+ * **Enoiko-admin only.** Owners cannot mutate policies — the carve-out
  * exists because policies are a compliance surface (an owner who could
  * flip them would defeat the gates by disabling, sharing, re-enabling).
  * Non-admin callers receive 404 (anti-enum). The frontend only surfaces

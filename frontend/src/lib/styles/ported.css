@@ -1,4 +1,4 @@
-/* Layout/component CSS ported verbatim from the OxiCloud frontend's static/css.
+/* Layout/component CSS ported verbatim from the Enoiko frontend's static/css.
  * These are token-based and global; the Svelte components emit the same class
  * names and DOM so the rewrite matches the established design. Kept byte-faithful
  * (linters ignore this dir) — restyle via tokens in variables.css, not here. */

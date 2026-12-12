@@ -301,7 +301,7 @@
 	onMount(() => load(true));
 </script>
 
-<svelte:head><title>{t('nav.shared_with_me', 'Shared with me')} · OxiCloud</title></svelte:head>
+<svelte:head><title>{t('nav.shared_with_me', 'Shared with me')} · Enoiko</title></svelte:head>
 
 {#if showUpgradeBanner}
 	<div class="upgrade-banner" role="region" aria-label={t('upgrade.banner_aria', 'Upgrade prompt')}>

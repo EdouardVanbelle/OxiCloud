@@ -15,52 +15,52 @@
         "cross_browser_continue": "Continuar e iniciar sessão",
         "resend_confirmation_title": "Verifique a sua caixa de entrada",
         "resend_confirmation_body": "Se o link de início de sessão pertencia a uma conta ativa, um novo link acaba de ser enviado. Por favor, verifique a sua caixa de entrada.",
-        "return_link": "Voltar ao OxiCloud"
+        "return_link": "Voltar ao Enoiko"
       },
       "email": {
         "invitation": {
-          "subject": "{{inviter}} partilhou um {{kind}} consigo no OxiCloud",
-          "body": "{{inviter_full}} partilhou um {{kind}} consigo no OxiCloud.\n\nAbra-o clicando no link abaixo:\n{{link}}\n\nO link é de uso único e expira em {{ttl_hours}} horas.\nSe não esperava este convite, pode ignorar esta mensagem.\n\n— OxiCloud"
+          "subject": "{{inviter}} partilhou um {{kind}} consigo no Enoiko",
+          "body": "{{inviter_full}} partilhou um {{kind}} consigo no Enoiko.\n\nAbra-o clicando no link abaixo:\n{{link}}\n\nO link é de uso único e expira em {{ttl_hours}} horas.\nSe não esperava este convite, pode ignorar esta mensagem.\n\n— Enoiko"
         },
         "login": {
-          "subject": "Iniciar sessão no OxiCloud",
-          "body": "Olá,\n\nUse o link abaixo para iniciar sessão no OxiCloud. O link é de uso único e expira em {{ttl_minutes}} minutos. Abra-o no mesmo dispositivo em que o solicitou.\n\n{{link}}\n\nSe não solicitou este link de início de sessão, pode ignorar esta mensagem — não é necessária qualquer outra ação.\n\n— OxiCloud"
+          "subject": "Iniciar sessão no Enoiko",
+          "body": "Olá,\n\nUse o link abaixo para iniciar sessão no Enoiko. O link é de uso único e expira em {{ttl_minutes}} minutos. Abra-o no mesmo dispositivo em que o solicitou.\n\n{{link}}\n\nSe não solicitou este link de início de sessão, pode ignorar esta mensagem — não é necessária qualquer outra ação.\n\n— Enoiko"
         },
         "kind_file": "ficheiro",
         "kind_folder": "pasta",
         "english_fallback_divider": "--- Versão em inglês abaixo ---",
         "login_coaching": {
           "oidc": {
-            "subject": "Entrar no OxiCloud via SSO",
-            "body": "Olá {{username}},\n\nAlguém tentou entrar na sua conta OxiCloud com uma senha, mas sua conta está vinculada ao login único (SSO) e deve ser autenticada através do seu provedor de identidade — não com uma senha.\n\nAbra o OxiCloud e clique em «Entrar com SSO»:\n{{login_url}}\n\nSe você não tentou entrar, pode ignorar esta mensagem. Nenhum login foi realizado e nada mudou em sua conta.\n\n— OxiCloud"
+            "subject": "Entrar no Enoiko via SSO",
+            "body": "Olá {{username}},\n\nAlguém tentou entrar na sua conta Enoiko com uma senha, mas sua conta está vinculada ao login único (SSO) e deve ser autenticada através do seu provedor de identidade — não com uma senha.\n\nAbra o Enoiko e clique em «Entrar com SSO»:\n{{login_url}}\n\nSe você não tentou entrar, pode ignorar esta mensagem. Nenhum login foi realizado e nada mudou em sua conta.\n\n— Enoiko"
           }
         },
         "coaching": {
           "oidc": {
-            "subject": "Entrar no OxiCloud via SSO",
-            "body": "Olá {{username}},\n\nAlguém solicitou um link de login para sua conta OxiCloud, mas sua conta está vinculada ao login único (SSO) e deve ser autenticada através do seu provedor de identidade — não por um link por e-mail.\n\nAbra o OxiCloud e clique em «Entrar com SSO»:\n{{login_url}}\n\nSe você não solicitou isto, pode ignorar esta mensagem. Nenhum login foi realizado e nada mudou em sua conta.\n\n— OxiCloud"
+            "subject": "Entrar no Enoiko via SSO",
+            "body": "Olá {{username}},\n\nAlguém solicitou um link de login para sua conta Enoiko, mas sua conta está vinculada ao login único (SSO) e deve ser autenticada através do seu provedor de identidade — não por um link por e-mail.\n\nAbra o Enoiko e clique em «Entrar com SSO»:\n{{login_url}}\n\nSe você não solicitou isto, pode ignorar esta mensagem. Nenhum login foi realizado e nada mudou em sua conta.\n\n— Enoiko"
           },
           "password": {
-            "subject": "Use sua senha para entrar no OxiCloud",
-            "body": "Olá {{username}},\n\nAlguém solicitou um link de login para sua conta OxiCloud, mas sua conta tem uma senha configurada e esta implantação não permite login por link de e-mail quando existe uma senha. Entre com sua senha.\n\nAbra o OxiCloud:\n{{login_url}}\n\nSe você não lembra sua senha, use o link «Esqueceu a senha?» na página de login.\n\nSe você não solicitou isto, pode ignorar esta mensagem. Nenhum login foi realizado e nada mudou em sua conta.\n\n— OxiCloud"
+            "subject": "Use sua senha para entrar no Enoiko",
+            "body": "Olá {{username}},\n\nAlguém solicitou um link de login para sua conta Enoiko, mas sua conta tem uma senha configurada e esta implantação não permite login por link de e-mail quando existe uma senha. Entre com sua senha.\n\nAbra o Enoiko:\n{{login_url}}\n\nSe você não lembra sua senha, use o link «Esqueceu a senha?» na página de login.\n\nSe você não solicitou isto, pode ignorar esta mensagem. Nenhum login foi realizado e nada mudou em sua conta.\n\n— Enoiko"
           },
           "generic": {
-            "subject": "Link de login OxiCloud não enviado",
-            "body": "Olá {{username}},\n\nAlguém solicitou um link de login para sua conta OxiCloud, mas ele não pôde ser entregue. Abra o OxiCloud e faça login com o método configurado para sua conta.\n\n{{login_url}}\n\nSe você não solicitou isto, pode ignorar esta mensagem.\n\n— OxiCloud"
+            "subject": "Link de login Enoiko não enviado",
+            "body": "Olá {{username}},\n\nAlguém solicitou um link de login para sua conta Enoiko, mas ele não pôde ser entregue. Abra o Enoiko e faça login com o método configurado para sua conta.\n\n{{login_url}}\n\nSe você não solicitou isto, pode ignorar esta mensagem.\n\n— Enoiko"
           }
         }
       }
     },
     "notification": {
       "share": {
-        "subject": "{{inviter}} partilhou um {{kind}} consigo no OxiCloud",
-        "body": "{{inviter_full}} partilhou um {{kind}} consigo no OxiCloud.\n\nAbra o OxiCloud para ver a sua nova partilha:\n{{login_link}}\n\nPode ter mais partilhas novas de {{inviter}} — inicie sessão para ver todos os itens partilhados consigo.\n\n— OxiCloud\n\nRecebeu esta mensagem porque tem uma conta OxiCloud e a preferência de notificação de partilhas está ativada. Pode desativá-la no seu perfil (Avisar-me por e-mail quando alguém compartilhar comigo)."
+        "subject": "{{inviter}} partilhou um {{kind}} consigo no Enoiko",
+        "body": "{{inviter_full}} partilhou um {{kind}} consigo no Enoiko.\n\nAbra o Enoiko para ver a sua nova partilha:\n{{login_link}}\n\nPode ter mais partilhas novas de {{inviter}} — inicie sessão para ver todos os itens partilhados consigo.\n\n— Enoiko\n\nRecebeu esta mensagem porque tem uma conta Enoiko e a preferência de notificação de partilhas está ativada. Pode desativá-la no seu perfil (Avisar-me por e-mail quando alguém compartilhar comigo)."
       }
     },
     "security": {
       "password_changed": {
-        "subject": "Sua senha do OxiCloud foi alterada",
-        "body": "Olá,\n\nSua senha do OxiCloud foi alterada em {{timestamp}} (UTC) a partir do endereço IP {{ip}}.\n\nSe foi você, nenhuma ação é necessária — pode ignorar esta mensagem.\n\nSe NÃO foi você, entre em contato com o seu administrador imediatamente. Alguém pode ter obtido acesso à sua conta.\n\n— OxiCloud"
+        "subject": "Sua senha do Enoiko foi alterada",
+        "body": "Olá,\n\nSua senha do Enoiko foi alterada em {{timestamp}} (UTC) a partir do endereço IP {{ip}}.\n\nSe foi você, nenhuma ação é necessária — pode ignorar esta mensagem.\n\nSe NÃO foi você, entre em contato com o seu administrador imediatamente. Alguém pode ter obtido acesso à sua conta.\n\n— Enoiko"
       }
     }
   },
@@ -71,7 +71,7 @@
     "readonly_body": "Envios, renomeações, eliminações e partilhas são temporariamente recusados. Leituras e transferências funcionam normalmente."
   },
   "app": {
-    "title": "OxiCloud",
+    "title": "Enoiko",
     "description": "Sistema de armazenamento em nuvem minimalista"
   },
   "nav": {
@@ -89,7 +89,7 @@
     "groups": "Grupos",
     "primary": "Primário",
     "admin_sections": "Seções administrativas",
-    "back_to_app": "De volta ao OxiCloud",
+    "back_to_app": "De volta ao Enoiko",
     "toggle": "Alternar menu de navegação",
     "account": "Conta",
     "section_library": "Biblioteca",
@@ -284,7 +284,7 @@
   },
   "user_menu": {
     "appearance": "Aparência",
-    "about": "Sobre o OxiCloud",
+    "about": "Sobre o Enoiko",
     "about_description": "Plataforma de armazenamento em nuvem construída com Rust e Arquitetura Limpa. Rápida, segura e privada.",
     "admin_panel": "Painel de administração",
     "profile": "Meu perfil",
@@ -952,7 +952,7 @@
   },
   "admin": {
     "page_title": "Painel de Administração",
-    "back_to_app": "Voltar ao OxiCloud",
+    "back_to_app": "Voltar ao Enoiko",
     "loading": "Carregando…",
     "access_denied": "Acesso Negado",
     "access_denied_desc": "Privilégios de administrador necessários.",
@@ -1113,7 +1113,7 @@
     "smtp_disabled": "Desativado (host não configurado)",
     "smtp_enabled": "Ativado",
     "smtp_enabled_label": "Estado",
-    "smtp_intro": "SMTP é configurado exclusivamente através de variáveis de ambiente (OXICLOUD_SMTP_*). Os valores abaixo são lidos do servidor em execução — para alterá-los, edite o ambiente e reinicie o OxiCloud.",
+    "smtp_intro": "SMTP é configurado exclusivamente através de variáveis de ambiente (OXICLOUD_SMTP_*). Os valores abaixo são lidos do servidor em execução — para alterá-los, edite o ambiente e reinicie o Enoiko.",
     "smtp_not_configured": "SMTP não está configurado neste servidor.",
     "smtp_send_failed": "Falha no envio.",
     "smtp_send_test": "Enviar e-mail de teste",
@@ -1566,7 +1566,7 @@
     "storage_write_lock_acquired_at": "às",
     "storage_write_lock_expires_at": "Expira automaticamente às",
     "storage_write_lock_release": "Libertar bloqueio",
-    "storage_write_lock_free_hint": "Ative antes de uma cópia de segurança externa (restic, borg, snapshot do sistema de ficheiros) ou qualquer manutenção fora da aplicação que leia o backend diretamente. OxiCloud recusa então as escritas de utilizador E suspende as suas próprias tarefas de escrita até libertar.",
+    "storage_write_lock_free_hint": "Ative antes de uma cópia de segurança externa (restic, borg, snapshot do sistema de ficheiros) ou qualquer manutenção fora da aplicação que leia o backend diretamente. Enoiko recusa então as escritas de utilizador E suspende as suas próprias tarefas de escrita até libertar.",
     "storage_write_lock_label_label": "Motivo",
     "storage_write_lock_label_hint": "apenas para operadores, invisível aos utilizadores",
     "storage_write_lock_label_placeholder": "ex. cópia restic noturna para NAS",
@@ -1598,12 +1598,12 @@
     "notification_sink_missing_body": "Os problemas detetados pelas tarefas não têm destino — ninguém é avisado quando algo falha. Configure pelo menos um destino.",
     "notification_sink_missing_howto": "Defina AMBOS OXICLOUD_JOBS_NOTIFY_EMAIL_TO (endereços separados por vírgulas) E OXICLOUD_SMTP_HOST, OU defina OXICLOUD_WEBHOOK_URL — e reinicie.",
     "storage_cache_recommended_body": "Recomenda-se vivamente ativar a cache local ao usar um backend remoto (cache em SSD / NVMe preferida).",
-    "oxicloud_version": "Versão OxiCloud",
+    "oxicloud_version": "Versão Enoiko",
     "storage_cache_recommended_title": "Ativar a cache local de blobs",
     "storage_cache_recommended_howto": "Defina OXICLOUD_STORAGE_CACHE_ENABLED=true para ativar.",
     "opaque_migration_recommended_title": "Ative o OPAQUE no modo migrate",
     "opaque_migration_recommended_body": "É altamente recomendável ativar o OPAQUE no modo migrate, para preparar a transição para nunca enviar senhas ao servidor. Esse é um passo essencial rumo à criptografia de ponta a ponta.",
-    "opaque_migration_recommended_howto": "Gere uma chave com `oxicloud opaque setup`, guarde-a em OXICLOUD_AUTH_OPAQUE_SERVER_SETUP e depois defina OXICLOUD_AUTH_OPAQUE_MODE=migrate. As contas existentes migram no próximo login — nada muda para elas.",
+    "opaque_migration_recommended_howto": "Gere uma chave com `enoiko opaque setup`, guarde-a em OXICLOUD_AUTH_OPAQUE_SERVER_SETUP e depois defina OXICLOUD_AUTH_OPAQUE_MODE=migrate. As contas existentes migram no próximo login — nada muda para elas.",
     "section_cache": "Cache de armazenamento",
     "cache_memory": "Memória (moka)",
     "cache_memory_files": "Memória (moka) · Cache de ficheiros",
@@ -1665,7 +1665,7 @@
   },
   "profile": {
     "page_title": "Perfil",
-    "back_to_app": "Voltar ao OxiCloud",
+    "back_to_app": "Voltar ao Enoiko",
     "loading": "Carregando…",
     "not_authenticated": "Não Autenticado",
     "not_authenticated_desc": "Faça login para ver seu perfil.",
@@ -2084,7 +2084,7 @@
     "change_access": "Alterar",
     "choose_drive": "Qual unidade?",
     "confirm_other_browser": "Esta solicitação foi iniciada em outro dispositivo ou navegador. Fui eu.",
-    "continue_to_app": "Continuar para o OxiCloud",
+    "continue_to_app": "Continuar para o Enoiko",
     "flow_expired": "Esta solicitação expirou. Comece novamente no seu cliente Nextcloud.",
     "grant_btn": "Conceder acesso",
     "grant_expired_inline": "Esta solicitação expirou. Comece novamente no seu cliente.",
@@ -2221,7 +2221,7 @@
     "not_found_body": "Esta unidade não existe ou não tem acesso a ela.",
     "not_found_title": "Unidade não encontrada",
     "policies": "Regras",
-    "policies_help": "Regras que um administrador do OxiCloud definiu para esta unidade. Apenas administradores podem alterá-las; está a ver o estado atual.",
+    "policies_help": "Regras que um administrador do Enoiko definiu para esta unidade. Apenas administradores podem alterá-las; está a ver o estado atual.",
     "quota": "Cota",
     "rename": "Renomear unidade",
     "role": {
@@ -2254,7 +2254,7 @@
     "back": "Voltar"
   },
   "about": {
-    "description": "OxiCloud — um servidor rápido e auto-hospedado para armazenamento e sincronização de arquivos."
+    "description": "Enoiko — um servidor rápido e auto-hospedado para armazenamento e sincronização de arquivos."
   },
   "cmdk": {
     "no_results": "Nenhum comando correspondente",
@@ -2285,7 +2285,7 @@
     }
   },
   "sidebar": {
-    "oxicloud_version": "OxiCloud"
+    "oxicloud_version": "Enoiko"
   },
   "error": {
     "not_found": {

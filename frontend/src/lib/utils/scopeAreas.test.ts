@@ -9,7 +9,7 @@ import {
 
 describe('parseScopes', () => {
 	it('parses the area vocabulary with both access levels', () => {
-		expect(parseScopes('oxicloud:files:rw,oxicloud:sharing:ro')).toEqual([
+		expect(parseScopes('enoiko:files:rw,enoiko:sharing:ro')).toEqual([
 			{ area: 'files', access: 'rw' },
 			{ area: 'sharing', access: 'ro' }
 		]);
@@ -37,7 +37,7 @@ describe('parseScopes', () => {
 	 */
 	it('treats `all` as naming no area', () => {
 		expect(parseScopes('all')).toEqual([]);
-		expect(parseScopes('oxicloud:all:rw')).toEqual([]);
+		expect(parseScopes('enoiko:all:rw')).toEqual([]);
 	});
 
 	/**
@@ -46,14 +46,14 @@ describe('parseScopes', () => {
 	 * Showing nothing looks identical to holding nothing.
 	 */
 	it('skips unknown tokens but keeps the recognised ones', () => {
-		expect(parseScopes('oxicloud:files:ro,oxicloud:nonsense:rw,bogus')).toEqual([
+		expect(parseScopes('enoiko:files:ro,enoiko:nonsense:rw,bogus')).toEqual([
 			{ area: 'files', access: 'ro' }
 		]);
 	});
 
 	/** `rw` implies `ro`, matching the server's mask invariant. */
 	it('lets rw win when an area appears twice', () => {
-		expect(parseScopes('oxicloud:files:ro,oxicloud:files:rw')).toEqual([
+		expect(parseScopes('enoiko:files:ro,enoiko:files:rw')).toEqual([
 			{ area: 'files', access: 'rw' }
 		]);
 	});
@@ -66,14 +66,14 @@ describe('parseScopes', () => {
 
 	/** Order is reading order, not the order tokens arrived in. */
 	it('normalises to reading order', () => {
-		const parsed = parseScopes('oxicloud:account:ro,oxicloud:files:rw');
+		const parsed = parseScopes('enoiko:account:ro,enoiko:files:rw');
 		expect(parsed.map((s) => s.area)).toEqual(['files', 'account']);
 	});
 });
 
 describe('toScopeString', () => {
 	it('round-trips through parseScopes', () => {
-		const raw = 'oxicloud:files:rw,oxicloud:calendar:rw,oxicloud:sharing:ro';
+		const raw = 'enoiko:files:rw,enoiko:calendar:rw,enoiko:sharing:ro';
 		expect(toScopeString(parseScopes(raw))).toBe(raw);
 	});
 });
@@ -86,9 +86,7 @@ describe('groupScopesByAccess', () => {
 	 * it is what a user checks before leaving a credential enabled.
 	 */
 	it('separates read-write from read-only, write first', () => {
-		const groups = groupScopesByAccess(
-			'oxicloud:files:rw,oxicloud:calendar:rw,oxicloud:sharing:ro'
-		);
+		const groups = groupScopesByAccess('enoiko:files:rw,enoiko:calendar:rw,enoiko:sharing:ro');
 		expect(groups).toHaveLength(2);
 		expect(groups[0].access).toBe('rw');
 		expect(groups[0].areas).toHaveLength(2);
@@ -98,14 +96,14 @@ describe('groupScopesByAccess', () => {
 
 	/** One group when every area shares a level — the common cases. */
 	it('collapses to one group when the level is uniform', () => {
-		expect(groupScopesByAccess('oxicloud:files:rw,oxicloud:calendar:rw')).toHaveLength(1);
-		expect(groupScopesByAccess('oxicloud:files:ro,oxicloud:sharing:ro')).toHaveLength(1);
+		expect(groupScopesByAccess('enoiko:files:rw,enoiko:calendar:rw')).toHaveLength(1);
+		expect(groupScopesByAccess('enoiko:files:ro,enoiko:sharing:ro')).toHaveLength(1);
 	});
 
 	/** Icons are the picker's, so the column needs no legend. */
 	it('uses the picker icons per level', () => {
-		const [rw] = groupScopesByAccess('oxicloud:files:rw');
-		const [ro] = groupScopesByAccess('oxicloud:files:ro');
+		const [rw] = groupScopesByAccess('enoiko:files:rw');
+		const [ro] = groupScopesByAccess('enoiko:files:ro');
 		expect(rw.icon).toBe('pencil-alt');
 		expect(ro.icon).toBe('eye');
 	});
@@ -143,8 +141,8 @@ describe('SCOPE_AREAS', () => {
 describe('ceilingByArea', () => {
 	it('indexes the published ceiling', () => {
 		const map = ceilingByArea([
-			{ area: 'files', max_access: 'rw', token: 'oxicloud:files:rw' },
-			{ area: 'sharing', max_access: 'ro', token: 'oxicloud:sharing:ro' }
+			{ area: 'files', max_access: 'rw', token: 'enoiko:files:rw' },
+			{ area: 'sharing', max_access: 'ro', token: 'enoiko:sharing:ro' }
 		]);
 		expect(map.get('files')).toBe('rw');
 		expect(map.get('sharing')).toBe('ro');

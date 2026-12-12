@@ -416,7 +416,7 @@ export class PlayerStore {
 	 *
 	 * This matters more than usual here because the in-app transport lives
 	 * behind a popover — with Media Session, the common case (pause, skip)
-	 * needs no OxiCloud UI at all.
+	 * needs no Enoiko UI at all.
 	 *
 	 * Feature-detected: Safari and Firefox support differs, and a missing API
 	 * must not break playback itself.

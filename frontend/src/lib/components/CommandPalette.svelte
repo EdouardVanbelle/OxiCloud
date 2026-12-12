@@ -89,23 +89,20 @@
 	/**
 	 * Trigger the file picker in the files view. The input lives in the files
 	 * route, so we navigate there first and broadcast an event the page listens
-	 * for. (Follow-up: wire `oxicloud:upload-files` in the files route page.)
+	 * for. (Follow-up: wire `enoiko:upload-files` in the files route page.)
 	 */
 	function uploadFiles() {
 		close();
 		void goto(resolve('/files')).then(() => {
-			window.dispatchEvent(new CustomEvent('oxicloud:upload-files'));
+			window.dispatchEvent(new CustomEvent('enoiko:upload-files'));
 		});
 	}
 
 	async function showAbout() {
 		close();
 		await confirmDialog({
-			title: t('user_menu.about', 'About OxiCloud'),
-			message: t(
-				'about.description',
-				'OxiCloud — a fast, self-hosted file storage and sync server.'
-			),
+			title: t('user_menu.about', 'About Enoiko'),
+			message: t('about.description', 'Enoiko — a fast, self-hosted file storage and sync server.'),
 			confirmText: t('common.ok', 'OK'),
 			cancelText: t('common.close', 'Close')
 		});

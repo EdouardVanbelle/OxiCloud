@@ -231,7 +231,7 @@
 	});
 </script>
 
-<svelte:head><title>{t('nav.trash', 'Trash')} · OxiCloud</title></svelte:head>
+<svelte:head><title>{t('nav.trash', 'Trash')} · Enoiko</title></svelte:head>
 
 <ResourceList
 	title={t('nav.trash', 'Trash')}

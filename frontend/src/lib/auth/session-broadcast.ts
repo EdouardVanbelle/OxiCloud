@@ -27,7 +27,7 @@
  * kicks in as before.
  */
 
-const CHANNEL_NAME = 'oxicloud-session-cleared';
+const CHANNEL_NAME = 'enoiko-session-cleared';
 
 /**
  * Post a "session cleared" event to every other tab of this

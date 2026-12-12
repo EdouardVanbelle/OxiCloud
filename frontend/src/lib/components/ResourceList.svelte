@@ -154,7 +154,7 @@
 		 * the sticky header, so whatever it renders scrolls away on descent
 		 * and only the action bar stays pinned.
 		 *
-		 * Exists for the public-share page, which sets the OxiCloud mark
+		 * Exists for the public-share page, which sets the Enoiko mark
 		 * beside the shared item's name: a visitor has no sidebar, so the
 		 * brand has nowhere else to live, and a separate always-visible bar
 		 * would spend the scarce top-of-viewport strip on a logo.

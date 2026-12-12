@@ -172,7 +172,7 @@
 		return Math.min(100, (drive.used_bytes / drive.quota_bytes) * 100);
 	});
 
-	// Drive policies are OxiCloud-admin-only for mutation (§8), but
+	// Drive policies are Enoiko-admin-only for mutation (§8), but
 	// visible read-only here so members understand what rules apply to
 	// the drive they're on. The admin's "Manage policies" modal on
 	// `/admin` is the only editor. `readAllPolicies` normalises the raw
@@ -414,7 +414,7 @@
 			<p class="muted">
 				{t(
 					'drive.policies_help',
-					"Rules an OxiCloud admin has set for this drive. Only admins can change them; you're seeing the current state."
+					"Rules an Enoiko admin has set for this drive. Only admins can change them; you're seeing the current state."
 				)}
 			</p>
 			<!-- No `compareTo` here, deliberately.

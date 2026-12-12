@@ -305,7 +305,7 @@
 	onMount(() => load(true));
 </script>
 
-<svelte:head><title>{t('nav.favorites', 'Favorites')} · OxiCloud</title></svelte:head>
+<svelte:head><title>{t('nav.favorites', 'Favorites')} · Enoiko</title></svelte:head>
 
 <ResourceList
 	title={t('nav.favorites', 'Favorites')}

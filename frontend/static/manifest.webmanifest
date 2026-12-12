@@ -1,6 +1,6 @@
 {
-	"name": "OxiCloud",
-	"short_name": "OxiCloud",
+	"name": "Enoiko",
+	"short_name": "Enoiko",
 	"description": "Fast, private cloud storage built with Rust.",
 	"start_url": "/",
 	"scope": "/",

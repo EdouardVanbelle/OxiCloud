@@ -1,5 +1,5 @@
 /**
- * The OxiCloud cloud glyph, as path data.
+ * The Enoiko cloud glyph, as path data.
  *
  * This exists because the same path is currently hand-inlined at eleven
  * places across the SPA and the Askama templates — `BrandMark.svelte`,

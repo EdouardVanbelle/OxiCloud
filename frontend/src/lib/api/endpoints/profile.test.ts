@@ -46,7 +46,7 @@ beforeEach(() => {
 	sdkChangePw.mockResolvedValue(undefined);
 	sdkUpdateImage.mockResolvedValue(undefined);
 	sdkList.mockResolvedValue({ app_passwords: [] });
-	sdkCreate.mockResolvedValue({ password: 'oxicloud-stub' });
+	sdkCreate.mockResolvedValue({ password: 'enoiko-stub' });
 	sdkDelete.mockResolvedValue(undefined);
 });
 it('isAutoAppPassword flags generated labels', () => {
@@ -149,15 +149,15 @@ it('createAppPassword unwraps .password out of the DTO envelope', async () => {
 	sdkCreate.mockResolvedValueOnce({
 		id: '00000000-0000-0000-0000-000000000001',
 		label: 'test',
-		password: 'oxicloud-ABCDEFGHIJKLMNOPQRSTUVWXYZ012345',
+		password: 'enoiko-ABCDEFGHIJKLMNOPQRSTUVWXYZ012345',
 		username: 'alice',
-		scopes: 'oxicloud:files:rw,oxicloud:calendar:rw,oxicloud:contacts:rw,oxicloud:sharing:ro',
+		scopes: 'enoiko:files:rw,enoiko:calendar:rw,enoiko:contacts:rw,enoiko:sharing:ro',
 		expires_at: null,
 		instructions: {} as never
 	});
 	const pw = await profile.createAppPassword('test');
 	expect(typeof pw).toBe('string');
-	expect(pw).toBe('oxicloud-ABCDEFGHIJKLMNOPQRSTUVWXYZ012345');
+	expect(pw).toBe('enoiko-ABCDEFGHIJKLMNOPQRSTUVWXYZ012345');
 });
 
 // Pin 3 — create surfaces the server's error message on failure.

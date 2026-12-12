@@ -119,8 +119,8 @@ export async function init(): Promise<void> {
 		// already usable, wiping whatever the user has typed.
 		//
 		// `scope: base || '/'`: the app's home URL is the BARE base path
-		// (`/oxicloud`, no trailing slash), which falls outside the scope
-		// derived from the script URL (`/oxicloud/`). The server authorizes the
+		// (`/enoiko`, no trailing slash), which falls outside the scope
+		// derived from the script URL (`/enoiko/`). The server authorizes the
 		// widened scope with `Service-Worker-Allowed` on the script response.
 		if ('serviceWorker' in navigator) {
 			void navigator.serviceWorker

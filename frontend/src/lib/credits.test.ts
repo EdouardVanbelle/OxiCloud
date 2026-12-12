@@ -43,7 +43,7 @@ it('has a licence and a URL for every entry', () => {
 	expect(incomplete).toEqual([]);
 });
 
-// `hash-wasm/` is built from `wasm/oxicloud-hash` in this repo. The name
+// `hash-wasm/` is built from `wasm/enoiko-hash` in this repo. The name
 // matches a well-known npm package, so the risk is the reverse of the usual
 // one: crediting a third party for our own code.
 it('treats hash-wasm as ours, not a third party', () => {

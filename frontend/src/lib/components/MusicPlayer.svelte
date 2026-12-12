@@ -84,7 +84,7 @@
 		// The music page keeps its own copy of the visible rows; tell it a
 		// duration was discovered so a row showing 0:00 can fill in.
 		if (patched) {
-			window.dispatchEvent(new CustomEvent('oxicloud:track-duration', { detail: patched }));
+			window.dispatchEvent(new CustomEvent('enoiko:track-duration', { detail: patched }));
 		}
 	}
 

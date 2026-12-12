@@ -15,52 +15,52 @@
         "cross_browser_continue": "Doorgaan en aanmelden",
         "resend_confirmation_title": "Controleer je inbox",
         "resend_confirmation_body": "Als de aanmeldlink bij een actief account hoorde, is er zojuist een nieuwe link verstuurd. Controleer je inbox.",
-        "return_link": "Terug naar OxiCloud"
+        "return_link": "Terug naar Enoiko"
       },
       "email": {
         "invitation": {
-          "subject": "{{inviter}} heeft een {{kind}} met je gedeeld op OxiCloud",
-          "body": "{{inviter_full}} heeft een {{kind}} met je gedeeld op OxiCloud.\n\nOpen het door op de onderstaande link te klikken:\n{{link}}\n\nDe link werkt eenmalig en verloopt over {{ttl_hours}} uur.\nAls je deze uitnodiging niet verwacht, kun je dit bericht negeren.\n\n— OxiCloud"
+          "subject": "{{inviter}} heeft een {{kind}} met je gedeeld op Enoiko",
+          "body": "{{inviter_full}} heeft een {{kind}} met je gedeeld op Enoiko.\n\nOpen het door op de onderstaande link te klikken:\n{{link}}\n\nDe link werkt eenmalig en verloopt over {{ttl_hours}} uur.\nAls je deze uitnodiging niet verwacht, kun je dit bericht negeren.\n\n— Enoiko"
         },
         "login": {
-          "subject": "Aanmelden bij OxiCloud",
-          "body": "Hallo,\n\nGebruik de onderstaande link om je aan te melden bij OxiCloud. De link werkt eenmalig en verloopt over {{ttl_minutes}} minuten. Open hem op hetzelfde apparaat waarop je hem hebt aangevraagd.\n\n{{link}}\n\nAls je deze aanmeldlink niet hebt aangevraagd, kun je dit bericht negeren — er is geen verdere actie nodig.\n\n— OxiCloud"
+          "subject": "Aanmelden bij Enoiko",
+          "body": "Hallo,\n\nGebruik de onderstaande link om je aan te melden bij Enoiko. De link werkt eenmalig en verloopt over {{ttl_minutes}} minuten. Open hem op hetzelfde apparaat waarop je hem hebt aangevraagd.\n\n{{link}}\n\nAls je deze aanmeldlink niet hebt aangevraagd, kun je dit bericht negeren — er is geen verdere actie nodig.\n\n— Enoiko"
         },
         "kind_file": "bestand",
         "kind_folder": "map",
         "english_fallback_divider": "--- Engelse versie hieronder ---",
         "login_coaching": {
           "oidc": {
-            "subject": "Inloggen bij OxiCloud via SSO",
-            "body": "Hallo {{username}},\n\nIemand heeft geprobeerd met een wachtwoord in te loggen op je OxiCloud-account, maar je account is gekoppeld aan Single Sign-On (SSO) en moet worden geauthenticeerd via je identiteitsprovider — niet met een wachtwoord.\n\nOpen OxiCloud en klik op \"Inloggen met SSO\":\n{{login_url}}\n\nAls je niet hebt geprobeerd in te loggen, kun je dit bericht negeren. Er is geen inlog gebeurd en er is niets veranderd aan je account.\n\n— OxiCloud"
+            "subject": "Inloggen bij Enoiko via SSO",
+            "body": "Hallo {{username}},\n\nIemand heeft geprobeerd met een wachtwoord in te loggen op je Enoiko-account, maar je account is gekoppeld aan Single Sign-On (SSO) en moet worden geauthenticeerd via je identiteitsprovider — niet met een wachtwoord.\n\nOpen Enoiko en klik op \"Inloggen met SSO\":\n{{login_url}}\n\nAls je niet hebt geprobeerd in te loggen, kun je dit bericht negeren. Er is geen inlog gebeurd en er is niets veranderd aan je account.\n\n— Enoiko"
           }
         },
         "coaching": {
           "oidc": {
-            "subject": "Inloggen bij OxiCloud via SSO",
-            "body": "Hallo {{username}},\n\nIemand heeft een inloglink aangevraagd voor je OxiCloud-account, maar je account is gekoppeld aan Single Sign-On (SSO) en moet worden geauthenticeerd via je identiteitsprovider — niet via een e-maillink.\n\nOpen OxiCloud en klik op \"Inloggen met SSO\":\n{{login_url}}\n\nAls je dit niet hebt aangevraagd, kun je dit bericht negeren. Er is geen inlog gebeurd en er is niets veranderd aan je account.\n\n— OxiCloud"
+            "subject": "Inloggen bij Enoiko via SSO",
+            "body": "Hallo {{username}},\n\nIemand heeft een inloglink aangevraagd voor je Enoiko-account, maar je account is gekoppeld aan Single Sign-On (SSO) en moet worden geauthenticeerd via je identiteitsprovider — niet via een e-maillink.\n\nOpen Enoiko en klik op \"Inloggen met SSO\":\n{{login_url}}\n\nAls je dit niet hebt aangevraagd, kun je dit bericht negeren. Er is geen inlog gebeurd en er is niets veranderd aan je account.\n\n— Enoiko"
           },
           "password": {
-            "subject": "Gebruik je wachtwoord om in te loggen bij OxiCloud",
-            "body": "Hallo {{username}},\n\nIemand heeft een inloglink aangevraagd voor je OxiCloud-account, maar er is een wachtwoord ingesteld voor je account en deze omgeving staat inloggen via e-maillink niet toe wanneer er een wachtwoord bestaat. Log in met je wachtwoord.\n\nOpen OxiCloud:\n{{login_url}}\n\nAls je je wachtwoord niet meer weet, gebruik dan de link \"Wachtwoord vergeten?\" op de inlogpagina.\n\nAls je dit niet hebt aangevraagd, kun je dit bericht negeren. Er is geen inlog gebeurd en er is niets veranderd aan je account.\n\n— OxiCloud"
+            "subject": "Gebruik je wachtwoord om in te loggen bij Enoiko",
+            "body": "Hallo {{username}},\n\nIemand heeft een inloglink aangevraagd voor je Enoiko-account, maar er is een wachtwoord ingesteld voor je account en deze omgeving staat inloggen via e-maillink niet toe wanneer er een wachtwoord bestaat. Log in met je wachtwoord.\n\nOpen Enoiko:\n{{login_url}}\n\nAls je je wachtwoord niet meer weet, gebruik dan de link \"Wachtwoord vergeten?\" op de inlogpagina.\n\nAls je dit niet hebt aangevraagd, kun je dit bericht negeren. Er is geen inlog gebeurd en er is niets veranderd aan je account.\n\n— Enoiko"
           },
           "generic": {
-            "subject": "OxiCloud-inloglink niet verzonden",
-            "body": "Hallo {{username}},\n\nIemand heeft een inloglink aangevraagd voor je OxiCloud-account, maar deze kon niet worden bezorgd. Open OxiCloud en log in met de methode die voor je account is ingesteld.\n\n{{login_url}}\n\nAls je dit niet hebt aangevraagd, kun je dit bericht negeren.\n\n— OxiCloud"
+            "subject": "Enoiko-inloglink niet verzonden",
+            "body": "Hallo {{username}},\n\nIemand heeft een inloglink aangevraagd voor je Enoiko-account, maar deze kon niet worden bezorgd. Open Enoiko en log in met de methode die voor je account is ingesteld.\n\n{{login_url}}\n\nAls je dit niet hebt aangevraagd, kun je dit bericht negeren.\n\n— Enoiko"
           }
         }
       }
     },
     "notification": {
       "share": {
-        "subject": "{{inviter}} heeft een {{kind}} met je gedeeld op OxiCloud",
-        "body": "{{inviter_full}} heeft een {{kind}} met je gedeeld op OxiCloud.\n\nOpen OxiCloud om je nieuwe gedeelde item te bekijken:\n{{login_link}}\n\nMisschien heb je nog meer nieuwe gedeelde items van {{inviter}} — meld je aan om al je gedeelde items te zien.\n\n— OxiCloud\n\nJe ontvangt dit bericht omdat je een OxiCloud-account hebt en je voorkeur voor deelmeldingen aanstaat. Je kunt het uitzetten in je profiel (Stuur me een e-mail wanneer iemand iets met mij deelt)."
+        "subject": "{{inviter}} heeft een {{kind}} met je gedeeld op Enoiko",
+        "body": "{{inviter_full}} heeft een {{kind}} met je gedeeld op Enoiko.\n\nOpen Enoiko om je nieuwe gedeelde item te bekijken:\n{{login_link}}\n\nMisschien heb je nog meer nieuwe gedeelde items van {{inviter}} — meld je aan om al je gedeelde items te zien.\n\n— Enoiko\n\nJe ontvangt dit bericht omdat je een Enoiko-account hebt en je voorkeur voor deelmeldingen aanstaat. Je kunt het uitzetten in je profiel (Stuur me een e-mail wanneer iemand iets met mij deelt)."
       }
     },
     "security": {
       "password_changed": {
-        "subject": "Uw OxiCloud-wachtwoord is gewijzigd",
-        "body": "Hallo,\n\nUw OxiCloud-wachtwoord is zojuist gewijzigd op {{timestamp}} (UTC) vanaf IP-adres {{ip}}.\n\nAls u dit was, is er geen actie nodig — u kunt dit bericht negeren.\n\nAls u dit NIET was, neem dan onmiddellijk contact op met uw beheerder. Iemand kan toegang hebben verkregen tot uw account.\n\n— OxiCloud"
+        "subject": "Uw Enoiko-wachtwoord is gewijzigd",
+        "body": "Hallo,\n\nUw Enoiko-wachtwoord is zojuist gewijzigd op {{timestamp}} (UTC) vanaf IP-adres {{ip}}.\n\nAls u dit was, is er geen actie nodig — u kunt dit bericht negeren.\n\nAls u dit NIET was, neem dan onmiddellijk contact op met uw beheerder. Iemand kan toegang hebben verkregen tot uw account.\n\n— Enoiko"
       }
     }
   },
@@ -71,7 +71,7 @@
     "readonly_body": "Uploads, hernoemingen, verwijderingen en delen worden tijdelijk geweigerd. Lezen en downloaden werken normaal."
   },
   "app": {
-    "title": "OxiCloud",
+    "title": "Enoiko",
     "description": "Minimalistisch cloudopslagsysteem"
   },
   "nav": {
@@ -89,7 +89,7 @@
     "groups": "Groepen",
     "primary": "Primair",
     "admin_sections": "Beheerderssecties",
-    "back_to_app": "Terug naar OxiCloud",
+    "back_to_app": "Terug naar Enoiko",
     "toggle": "Schakel navigatiemenu in",
     "account": "Account",
     "section_library": "Bibliotheek",
@@ -284,7 +284,7 @@
   },
   "user_menu": {
     "appearance": "Weergave",
-    "about": "Over OxiCloud",
+    "about": "Over Enoiko",
     "about_description": "Cloudopslagplatform gebouwd met Rust & Clean Architecture. Snel, veilig en privé.",
     "admin_panel": "Beheerpaneel",
     "profile": "Mijn profiel",
@@ -952,7 +952,7 @@
   },
   "admin": {
     "page_title": "Beheerderspaneel",
-    "back_to_app": "Terug naar OxiCloud",
+    "back_to_app": "Terug naar Enoiko",
     "loading": "Laden…",
     "access_denied": "Toegang geweigerd",
     "access_denied_desc": "Beheerdersrechten vereist.",
@@ -1113,7 +1113,7 @@
     "smtp_disabled": "Uitgeschakeld (host niet ingesteld)",
     "smtp_enabled": "Ingeschakeld",
     "smtp_enabled_label": "Status",
-    "smtp_intro": "SMTP wordt uitsluitend geconfigureerd via omgevingsvariabelen (OXICLOUD_SMTP_*). De onderstaande waarden worden gelezen uit de actieve server — om ze te wijzigen, bewerk de omgeving en herstart OxiCloud.",
+    "smtp_intro": "SMTP wordt uitsluitend geconfigureerd via omgevingsvariabelen (OXICLOUD_SMTP_*). De onderstaande waarden worden gelezen uit de actieve server — om ze te wijzigen, bewerk de omgeving en herstart Enoiko.",
     "smtp_not_configured": "SMTP is niet geconfigureerd op deze server.",
     "smtp_send_failed": "Verzenden mislukt.",
     "smtp_send_test": "Test-e-mail verzenden",
@@ -1566,7 +1566,7 @@
     "storage_write_lock_acquired_at": "om",
     "storage_write_lock_expires_at": "Verloopt automatisch om",
     "storage_write_lock_release": "Vergrendeling opheffen",
-    "storage_write_lock_free_hint": "Zet dit aan voor een externe back-up (restic, borg, bestandssysteem-snapshot) of ander onderhoud dat de backend direct leest. OxiCloud weigert dan gebruikersschrijfacties EN pauzeert eigen backend-schrijftaken totdat je weer vrijgeeft.",
+    "storage_write_lock_free_hint": "Zet dit aan voor een externe back-up (restic, borg, bestandssysteem-snapshot) of ander onderhoud dat de backend direct leest. Enoiko weigert dan gebruikersschrijfacties EN pauzeert eigen backend-schrijftaken totdat je weer vrijgeeft.",
     "storage_write_lock_label_label": "Reden",
     "storage_write_lock_label_hint": "alleen voor beheerders, niet zichtbaar voor eindgebruikers",
     "storage_write_lock_label_placeholder": "bv. nachtelijke restic-back-up naar NAS",
@@ -1598,12 +1598,12 @@
     "notification_sink_missing_body": "Bevindingen uit taken hebben nergens om naartoe te gaan — niemand wordt gewaarschuwd als er iets misgaat. Stel ten minste één kanaal in.",
     "notification_sink_missing_howto": "Zet ZOWEL OXICLOUD_JOBS_NOTIFY_EMAIL_TO (adressen gescheiden door komma’s) ALS OXICLOUD_SMTP_HOST, OF zet OXICLOUD_WEBHOOK_URL — en start opnieuw op.",
     "storage_cache_recommended_body": "Het wordt sterk aanbevolen om de lokale cache in te schakelen bij gebruik van een extern backend (cache op SSD / NVMe heeft de voorkeur).",
-    "oxicloud_version": "OxiCloud-versie",
+    "oxicloud_version": "Enoiko-versie",
     "storage_cache_recommended_title": "Lokale blob-cache inschakelen",
     "storage_cache_recommended_howto": "Zet OXICLOUD_STORAGE_CACHE_ENABLED=true om in te schakelen.",
     "opaque_migration_recommended_title": "OPAQUE in migrate-modus inschakelen",
     "opaque_migration_recommended_body": "Het wordt sterk aangeraden OPAQUE in migrate-modus in te schakelen, om de overgang voor te bereiden waarbij wachtwoorden nooit meer naar de server worden gestuurd. Dit is een belangrijke stap naar eind-tot-eind-versleuteling.",
-    "opaque_migration_recommended_howto": "Genereer een sleutel met `oxicloud opaque setup`, bewaar die in OXICLOUD_AUTH_OPAQUE_SERVER_SETUP en zet daarna OXICLOUD_AUTH_OPAQUE_MODE=migrate. Bestaande accounts gaan over bij hun volgende aanmelding — voor hen verandert niets.",
+    "opaque_migration_recommended_howto": "Genereer een sleutel met `enoiko opaque setup`, bewaar die in OXICLOUD_AUTH_OPAQUE_SERVER_SETUP en zet daarna OXICLOUD_AUTH_OPAQUE_MODE=migrate. Bestaande accounts gaan over bij hun volgende aanmelding — voor hen verandert niets.",
     "section_cache": "Opslagcache",
     "cache_memory": "Geheugen (moka)",
     "cache_memory_files": "Geheugen (moka) · Bestandscache",
@@ -1665,7 +1665,7 @@
   },
   "profile": {
     "page_title": "Profiel",
-    "back_to_app": "Terug naar OxiCloud",
+    "back_to_app": "Terug naar Enoiko",
     "loading": "Laden…",
     "not_authenticated": "Niet geauthenticeerd",
     "not_authenticated_desc": "Log in om uw profiel te bekijken.",
@@ -2084,7 +2084,7 @@
     "change_access": "Wijzigen",
     "choose_drive": "Welke schijf?",
     "confirm_other_browser": "Dit verzoek is op een ander apparaat of in een andere browser gestart. Dat was ik.",
-    "continue_to_app": "Doorgaan naar OxiCloud",
+    "continue_to_app": "Doorgaan naar Enoiko",
     "flow_expired": "Dit verzoek is verlopen. Begin opnieuw vanuit je Nextcloud-client.",
     "grant_btn": "Toegang geven",
     "grant_expired_inline": "Dit verzoek is verlopen. Begin opnieuw vanuit je client.",
@@ -2221,7 +2221,7 @@
     "not_found_body": "Deze schijf bestaat niet of je hebt er geen toegang toe.",
     "not_found_title": "Schijf niet gevonden",
     "policies": "Regels",
-    "policies_help": "Regels die een OxiCloud-beheerder voor deze schijf heeft ingesteld. Alleen beheerders kunnen ze wijzigen; je ziet de huidige status.",
+    "policies_help": "Regels die een Enoiko-beheerder voor deze schijf heeft ingesteld. Alleen beheerders kunnen ze wijzigen; je ziet de huidige status.",
     "quota": "Quotum",
     "rename": "Schijf hernoemen",
     "role": {
@@ -2254,7 +2254,7 @@
     "back": "Rug"
   },
   "about": {
-    "description": "OxiCloud — een snelle, zelfgehoste bestandsopslag- en synchronisatieserver."
+    "description": "Enoiko — een snelle, zelfgehoste bestandsopslag- en synchronisatieserver."
   },
   "cmdk": {
     "no_results": "Geen overeenkomende opdrachten",
@@ -2285,7 +2285,7 @@
     }
   },
   "sidebar": {
-    "oxicloud_version": "OxiCloud"
+    "oxicloud_version": "Enoiko"
   },
   "error": {
     "not_found": {

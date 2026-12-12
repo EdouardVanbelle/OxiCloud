@@ -224,7 +224,7 @@
 	});
 </script>
 
-<svelte:head><title>{t('nav.groups', 'Groups')} · OxiCloud</title></svelte:head>
+<svelte:head><title>{t('nav.groups', 'Groups')} · Enoiko</title></svelte:head>
 
 <div class="groups">
 	<header class="groups__head">

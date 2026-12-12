@@ -508,7 +508,7 @@
 	onMount(() => load(true));
 </script>
 
-<svelte:head><title>{t('nav.shared', 'Shared')} · OxiCloud</title></svelte:head>
+<svelte:head><title>{t('nav.shared', 'Shared')} · Enoiko</title></svelte:head>
 <svelte:window
 	onclick={() => {
 		if (menuFor) closeMenu();

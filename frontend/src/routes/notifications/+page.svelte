@@ -67,7 +67,7 @@
 	onMount(() => ui.markNotificationsRead());
 </script>
 
-<svelte:head><title>{t('notifications.title', 'Notifications')} · OxiCloud</title></svelte:head>
+<svelte:head><title>{t('notifications.title', 'Notifications')} · Enoiko</title></svelte:head>
 
 <div class="notifications-page">
 	<header class="notifications-page__header">

@@ -15,52 +15,52 @@
         "cross_browser_continue": "Fortfahren und anmelden",
         "resend_confirmation_title": "Prüfen Sie Ihren Posteingang",
         "resend_confirmation_body": "Falls der Anmeldelink zu einem aktiven Konto gehörte, wurde gerade ein neuer Link gesendet. Bitte prüfen Sie Ihren Posteingang.",
-        "return_link": "Zurück zu OxiCloud"
+        "return_link": "Zurück zu Enoiko"
       },
       "email": {
         "invitation": {
-          "subject": "{{inviter}} hat einen {{kind}} mit Ihnen auf OxiCloud geteilt",
-          "body": "{{inviter_full}} hat einen {{kind}} mit Ihnen auf OxiCloud geteilt.\n\nÖffnen Sie ihn, indem Sie auf den folgenden Link klicken:\n{{link}}\n\nDer Link kann nur einmal verwendet werden und läuft in {{ttl_hours}} Stunden ab.\nFalls Sie diese Einladung nicht erwartet haben, können Sie diese Nachricht ignorieren.\n\n— OxiCloud"
+          "subject": "{{inviter}} hat einen {{kind}} mit Ihnen auf Enoiko geteilt",
+          "body": "{{inviter_full}} hat einen {{kind}} mit Ihnen auf Enoiko geteilt.\n\nÖffnen Sie ihn, indem Sie auf den folgenden Link klicken:\n{{link}}\n\nDer Link kann nur einmal verwendet werden und läuft in {{ttl_hours}} Stunden ab.\nFalls Sie diese Einladung nicht erwartet haben, können Sie diese Nachricht ignorieren.\n\n— Enoiko"
         },
         "login": {
-          "subject": "Anmeldung bei OxiCloud",
-          "body": "Hallo,\n\nVerwenden Sie den Link unten, um sich bei OxiCloud anzumelden. Der Link kann nur einmal verwendet werden und läuft in {{ttl_minutes}} Minuten ab. Öffnen Sie ihn auf demselben Gerät, von dem aus Sie ihn angefordert haben.\n\n{{link}}\n\nFalls Sie diesen Anmeldelink nicht angefordert haben, können Sie diese Nachricht ignorieren — es ist keine weitere Aktion erforderlich.\n\n— OxiCloud"
+          "subject": "Anmeldung bei Enoiko",
+          "body": "Hallo,\n\nVerwenden Sie den Link unten, um sich bei Enoiko anzumelden. Der Link kann nur einmal verwendet werden und läuft in {{ttl_minutes}} Minuten ab. Öffnen Sie ihn auf demselben Gerät, von dem aus Sie ihn angefordert haben.\n\n{{link}}\n\nFalls Sie diesen Anmeldelink nicht angefordert haben, können Sie diese Nachricht ignorieren — es ist keine weitere Aktion erforderlich.\n\n— Enoiko"
         },
         "kind_file": "Datei",
         "kind_folder": "Ordner",
         "english_fallback_divider": "--- Englische Version unten ---",
         "login_coaching": {
           "oidc": {
-            "subject": "Bei OxiCloud über SSO anmelden",
-            "body": "Hallo {{username}},\n\nJemand hat versucht, sich mit einem Passwort bei Ihrem OxiCloud-Konto anzumelden, aber Ihr Konto ist mit Single Sign-On (SSO) verknüpft und muss über Ihren Identitätsanbieter angemeldet werden — nicht mit einem Passwort.\n\nÖffnen Sie OxiCloud und klicken Sie auf „Mit SSO anmelden\":\n{{login_url}}\n\nWenn Sie keine Anmeldung versucht haben, können Sie diese Nachricht ignorieren. Es wurde keine Anmeldung durchgeführt und an Ihrem Konto hat sich nichts geändert.\n\n— OxiCloud"
+            "subject": "Bei Enoiko über SSO anmelden",
+            "body": "Hallo {{username}},\n\nJemand hat versucht, sich mit einem Passwort bei Ihrem Enoiko-Konto anzumelden, aber Ihr Konto ist mit Single Sign-On (SSO) verknüpft und muss über Ihren Identitätsanbieter angemeldet werden — nicht mit einem Passwort.\n\nÖffnen Sie Enoiko und klicken Sie auf „Mit SSO anmelden\":\n{{login_url}}\n\nWenn Sie keine Anmeldung versucht haben, können Sie diese Nachricht ignorieren. Es wurde keine Anmeldung durchgeführt und an Ihrem Konto hat sich nichts geändert.\n\n— Enoiko"
           }
         },
         "coaching": {
           "oidc": {
-            "subject": "Bei OxiCloud über SSO anmelden",
-            "body": "Hallo {{username}},\n\nJemand hat einen Anmeldelink für Ihr OxiCloud-Konto angefordert, aber Ihr Konto ist mit Single Sign-On (SSO) verknüpft und muss über Ihren Identitätsanbieter angemeldet werden — nicht per E-Mail-Link.\n\nÖffnen Sie OxiCloud und klicken Sie auf „Mit SSO anmelden\":\n{{login_url}}\n\nWenn Sie dies nicht angefordert haben, können Sie diese Nachricht ignorieren. Es wurde keine Anmeldung durchgeführt und an Ihrem Konto hat sich nichts geändert.\n\n— OxiCloud"
+            "subject": "Bei Enoiko über SSO anmelden",
+            "body": "Hallo {{username}},\n\nJemand hat einen Anmeldelink für Ihr Enoiko-Konto angefordert, aber Ihr Konto ist mit Single Sign-On (SSO) verknüpft und muss über Ihren Identitätsanbieter angemeldet werden — nicht per E-Mail-Link.\n\nÖffnen Sie Enoiko und klicken Sie auf „Mit SSO anmelden\":\n{{login_url}}\n\nWenn Sie dies nicht angefordert haben, können Sie diese Nachricht ignorieren. Es wurde keine Anmeldung durchgeführt und an Ihrem Konto hat sich nichts geändert.\n\n— Enoiko"
           },
           "password": {
-            "subject": "Verwenden Sie Ihr Passwort, um sich bei OxiCloud anzumelden",
-            "body": "Hallo {{username}},\n\nJemand hat einen Anmeldelink für Ihr OxiCloud-Konto angefordert, aber für Ihr Konto ist ein Passwort gesetzt und diese Instanz erlaubt keine Anmeldung per E-Mail-Link, wenn ein Passwort existiert. Bitte melden Sie sich stattdessen mit Ihrem Passwort an.\n\nÖffnen Sie OxiCloud:\n{{login_url}}\n\nWenn Sie Ihr Passwort nicht mehr kennen, verwenden Sie den Link „Passwort vergessen?\" auf der Anmeldeseite.\n\nWenn Sie dies nicht angefordert haben, können Sie diese Nachricht ignorieren. Es wurde keine Anmeldung durchgeführt und an Ihrem Konto hat sich nichts geändert.\n\n— OxiCloud"
+            "subject": "Verwenden Sie Ihr Passwort, um sich bei Enoiko anzumelden",
+            "body": "Hallo {{username}},\n\nJemand hat einen Anmeldelink für Ihr Enoiko-Konto angefordert, aber für Ihr Konto ist ein Passwort gesetzt und diese Instanz erlaubt keine Anmeldung per E-Mail-Link, wenn ein Passwort existiert. Bitte melden Sie sich stattdessen mit Ihrem Passwort an.\n\nÖffnen Sie Enoiko:\n{{login_url}}\n\nWenn Sie Ihr Passwort nicht mehr kennen, verwenden Sie den Link „Passwort vergessen?\" auf der Anmeldeseite.\n\nWenn Sie dies nicht angefordert haben, können Sie diese Nachricht ignorieren. Es wurde keine Anmeldung durchgeführt und an Ihrem Konto hat sich nichts geändert.\n\n— Enoiko"
           },
           "generic": {
-            "subject": "OxiCloud-Anmeldelink nicht gesendet",
-            "body": "Hallo {{username}},\n\nJemand hat einen Anmeldelink für Ihr OxiCloud-Konto angefordert, aber er konnte nicht zugestellt werden. Bitte öffnen Sie OxiCloud und melden Sie sich mit der für Ihr Konto konfigurierten Methode an.\n\n{{login_url}}\n\nWenn Sie dies nicht angefordert haben, können Sie diese Nachricht ignorieren.\n\n— OxiCloud"
+            "subject": "Enoiko-Anmeldelink nicht gesendet",
+            "body": "Hallo {{username}},\n\nJemand hat einen Anmeldelink für Ihr Enoiko-Konto angefordert, aber er konnte nicht zugestellt werden. Bitte öffnen Sie Enoiko und melden Sie sich mit der für Ihr Konto konfigurierten Methode an.\n\n{{login_url}}\n\nWenn Sie dies nicht angefordert haben, können Sie diese Nachricht ignorieren.\n\n— Enoiko"
           }
         }
       }
     },
     "notification": {
       "share": {
-        "subject": "{{inviter}} hat einen {{kind}} mit Ihnen auf OxiCloud geteilt",
-        "body": "{{inviter_full}} hat einen {{kind}} mit Ihnen auf OxiCloud geteilt.\n\nÖffnen Sie OxiCloud, um Ihre neue Freigabe zu sehen:\n{{login_link}}\n\nMöglicherweise gibt es weitere neue Freigaben von {{inviter}} — melden Sie sich an, um alle Ihre freigegebenen Elemente zu sehen.\n\n— OxiCloud\n\nSie erhalten diese Nachricht, weil Sie ein OxiCloud-Konto haben und die Benachrichtigung über Freigaben aktiviert ist. Sie können sie in Ihrem Profil deaktivieren (Per E-Mail benachrichtigen, wenn jemand mit mir teilt)."
+        "subject": "{{inviter}} hat einen {{kind}} mit Ihnen auf Enoiko geteilt",
+        "body": "{{inviter_full}} hat einen {{kind}} mit Ihnen auf Enoiko geteilt.\n\nÖffnen Sie Enoiko, um Ihre neue Freigabe zu sehen:\n{{login_link}}\n\nMöglicherweise gibt es weitere neue Freigaben von {{inviter}} — melden Sie sich an, um alle Ihre freigegebenen Elemente zu sehen.\n\n— Enoiko\n\nSie erhalten diese Nachricht, weil Sie ein Enoiko-Konto haben und die Benachrichtigung über Freigaben aktiviert ist. Sie können sie in Ihrem Profil deaktivieren (Per E-Mail benachrichtigen, wenn jemand mit mir teilt)."
       }
     },
     "security": {
       "password_changed": {
-        "subject": "Ihr OxiCloud-Passwort wurde geändert",
-        "body": "Hallo,\n\nIhr OxiCloud-Passwort wurde soeben am {{timestamp}} (UTC) von der IP-Adresse {{ip}} geändert.\n\nWenn Sie das waren, ist keine Aktion erforderlich — Sie können diese Nachricht ignorieren.\n\nWenn Sie das NICHT waren, wenden Sie sich sofort an Ihren Administrator. Möglicherweise hat jemand Zugriff auf Ihr Konto erhalten.\n\n— OxiCloud"
+        "subject": "Ihr Enoiko-Passwort wurde geändert",
+        "body": "Hallo,\n\nIhr Enoiko-Passwort wurde soeben am {{timestamp}} (UTC) von der IP-Adresse {{ip}} geändert.\n\nWenn Sie das waren, ist keine Aktion erforderlich — Sie können diese Nachricht ignorieren.\n\nWenn Sie das NICHT waren, wenden Sie sich sofort an Ihren Administrator. Möglicherweise hat jemand Zugriff auf Ihr Konto erhalten.\n\n— Enoiko"
       }
     }
   },
@@ -71,7 +71,7 @@
     "readonly_body": "Uploads, Umbenennungen, Löschungen und Freigaben werden vorübergehend abgelehnt. Lesen und Herunterladen funktionieren normal."
   },
   "app": {
-    "title": "OxiCloud",
+    "title": "Enoiko",
     "description": "Minimalistisches Cloud-Speichersystem"
   },
   "nav": {
@@ -89,7 +89,7 @@
     "groups": "Gruppen",
     "primary": "Primär",
     "admin_sections": "Admin-Bereiche",
-    "back_to_app": "Zurück zu OxiCloud",
+    "back_to_app": "Zurück zu Enoiko",
     "toggle": "Navigationsmenü umschalten",
     "account": "Konto",
     "section_library": "Bibliothek",
@@ -284,7 +284,7 @@
   },
   "user_menu": {
     "appearance": "Erscheinungsbild",
-    "about": "Über OxiCloud",
+    "about": "Über Enoiko",
     "about_description": "Cloud-Speicherplattform mit Rust und Clean Architecture. Schnell, sicher und privat.",
     "admin_panel": "Admin-Panel",
     "profile": "Mein Profil",
@@ -952,7 +952,7 @@
   },
   "admin": {
     "page_title": "Admin-Panel",
-    "back_to_app": "Zurück zu OxiCloud",
+    "back_to_app": "Zurück zu Enoiko",
     "loading": "Laden…",
     "access_denied": "Zugriff verweigert",
     "access_denied_desc": "Administratorrechte erforderlich.",
@@ -1113,7 +1113,7 @@
     "smtp_disabled": "Deaktiviert (Host nicht gesetzt)",
     "smtp_enabled": "Aktiviert",
     "smtp_enabled_label": "Status",
-    "smtp_intro": "SMTP wird ausschließlich über Umgebungsvariablen (OXICLOUD_SMTP_*) konfiguriert. Die folgenden Werte werden aus dem laufenden Server gelesen — zum Ändern bearbeiten Sie die Umgebung und starten OxiCloud neu.",
+    "smtp_intro": "SMTP wird ausschließlich über Umgebungsvariablen (OXICLOUD_SMTP_*) konfiguriert. Die folgenden Werte werden aus dem laufenden Server gelesen — zum Ändern bearbeiten Sie die Umgebung und starten Enoiko neu.",
     "smtp_not_configured": "SMTP ist auf diesem Server nicht konfiguriert.",
     "smtp_send_failed": "Senden fehlgeschlagen.",
     "smtp_send_test": "Test-E-Mail senden",
@@ -1566,7 +1566,7 @@
     "storage_write_lock_acquired_at": "um",
     "storage_write_lock_expires_at": "Läuft automatisch ab um",
     "storage_write_lock_release": "Sperre aufheben",
-    "storage_write_lock_free_hint": "Vor einer externen Sicherung (restic, borg, Dateisystem-Snapshot) oder sonstiger Wartung aktivieren, die direkt auf das Backend zugreift. OxiCloud lehnt dann Benutzer-Schreibzugriffe ab UND pausiert eigene Backend-Schreibaufgaben, bis Sie wieder freigeben.",
+    "storage_write_lock_free_hint": "Vor einer externen Sicherung (restic, borg, Dateisystem-Snapshot) oder sonstiger Wartung aktivieren, die direkt auf das Backend zugreift. Enoiko lehnt dann Benutzer-Schreibzugriffe ab UND pausiert eigene Backend-Schreibaufgaben, bis Sie wieder freigeben.",
     "storage_write_lock_label_label": "Grund",
     "storage_write_lock_label_hint": "nur für Betreiber, nicht für Endnutzer sichtbar",
     "storage_write_lock_label_placeholder": "z. B. nächtliches restic-Backup auf NAS",
@@ -1598,12 +1598,12 @@
     "notification_sink_missing_body": "Fehler-Befunde aus Hintergrundaufgaben haben kein Ziel — niemand wird benachrichtigt. Richten Sie mindestens eins ein.",
     "notification_sink_missing_howto": "Setzen Sie SOWOHL OXICLOUD_JOBS_NOTIFY_EMAIL_TO (kommagetrennte Adressen) ALS AUCH OXICLOUD_SMTP_HOST, ODER setzen Sie OXICLOUD_WEBHOOK_URL — und starten Sie neu.",
     "storage_cache_recommended_body": "Beim Einsatz eines Remote-Backends wird dringend empfohlen, den lokalen Cache zu aktivieren (Cache auf SSD / NVMe bevorzugt).",
-    "oxicloud_version": "OxiCloud-Version",
+    "oxicloud_version": "Enoiko-Version",
     "storage_cache_recommended_title": "Lokalen Blob-Cache aktivieren",
     "storage_cache_recommended_howto": "OXICLOUD_STORAGE_CACHE_ENABLED=true setzen, um zu aktivieren.",
     "opaque_migration_recommended_title": "OPAQUE im Migrate-Modus aktivieren",
     "opaque_migration_recommended_body": "Es wird dringend empfohlen, OPAQUE im Migrate-Modus zu aktivieren, um den Übergang dahin vorzubereiten, dass Passwörter nie mehr an den Server gesendet werden. Das ist ein wichtiger Schritt zur Ende-zu-Ende-Verschlüsselung.",
-    "opaque_migration_recommended_howto": "Erzeugen Sie einen Schlüssel mit `oxicloud opaque setup`, hinterlegen Sie ihn in OXICLOUD_AUTH_OPAQUE_SERVER_SETUP und setzen Sie dann OXICLOUD_AUTH_OPAQUE_MODE=migrate. Bestehende Konten wechseln bei der nächsten Anmeldung — für sie ändert sich nichts.",
+    "opaque_migration_recommended_howto": "Erzeugen Sie einen Schlüssel mit `enoiko opaque setup`, hinterlegen Sie ihn in OXICLOUD_AUTH_OPAQUE_SERVER_SETUP und setzen Sie dann OXICLOUD_AUTH_OPAQUE_MODE=migrate. Bestehende Konten wechseln bei der nächsten Anmeldung — für sie ändert sich nichts.",
     "section_cache": "Speicher-Cache",
     "cache_memory": "Speicher (moka)",
     "cache_memory_files": "Speicher (moka) · Datei-Cache",
@@ -1665,7 +1665,7 @@
   },
   "profile": {
     "page_title": "Profil",
-    "back_to_app": "Zurück zu OxiCloud",
+    "back_to_app": "Zurück zu Enoiko",
     "loading": "Laden…",
     "not_authenticated": "Nicht authentifiziert",
     "not_authenticated_desc": "Bitte melden Sie sich an, um Ihr Profil anzuzeigen.",
@@ -2084,7 +2084,7 @@
     "change_access": "Ändern",
     "choose_drive": "Welches Laufwerk?",
     "confirm_other_browser": "Diese Anfrage wurde auf einem anderen Gerät oder Browser gestartet. Sie kam von mir.",
-    "continue_to_app": "Weiter zu OxiCloud",
+    "continue_to_app": "Weiter zu Enoiko",
     "flow_expired": "Diese Anfrage ist abgelaufen. Starten Sie erneut in Ihrem Nextcloud-Client.",
     "grant_btn": "Zugriff gewähren",
     "grant_expired_inline": "Diese Anfrage ist abgelaufen. Starten Sie erneut in Ihrem Client.",
@@ -2221,7 +2221,7 @@
     "not_found_body": "Dieses Laufwerk existiert nicht oder du hast keinen Zugriff.",
     "not_found_title": "Laufwerk nicht gefunden",
     "policies": "Regeln",
-    "policies_help": "Regeln, die ein OxiCloud-Administrator für dieses Laufwerk gesetzt hat. Nur Administratoren können sie ändern; du siehst den aktuellen Stand.",
+    "policies_help": "Regeln, die ein Enoiko-Administrator für dieses Laufwerk gesetzt hat. Nur Administratoren können sie ändern; du siehst den aktuellen Stand.",
     "quota": "Kontingent",
     "rename": "Laufwerk umbenennen",
     "role": {
@@ -2254,7 +2254,7 @@
     "back": "Zurück"
   },
   "about": {
-    "description": "OxiCloud – ein schneller, selbst gehosteter Dateispeicher- und Synchronisierungsserver."
+    "description": "Enoiko – ein schneller, selbst gehosteter Dateispeicher- und Synchronisierungsserver."
   },
   "cmdk": {
     "no_results": "Keine passenden Befehle",
@@ -2285,7 +2285,7 @@
     }
   },
   "sidebar": {
-    "oxicloud_version": "OxiCloud"
+    "oxicloud_version": "Enoiko"
   },
   "error": {
     "not_found": {

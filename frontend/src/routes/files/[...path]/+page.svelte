@@ -1475,7 +1475,7 @@
 	/** Name for a server-zipped multi-item archive (matches the legacy format). */
 	function batchZipName(): string {
 		const stamp = new Date().toISOString().replace('T', ' ').replace(/\..*/, '').replace(/:/g, '-');
-		return `oxicloud ${stamp}.zip`;
+		return `enoiko ${stamp}.zip`;
 	}
 
 	async function batchDownload() {
@@ -2671,8 +2671,8 @@
 	// this event so the hidden file picker opens (the input lives on this page).
 	$effect(() => {
 		const open = () => fileInput?.click();
-		window.addEventListener('oxicloud:upload-files', open);
-		return () => window.removeEventListener('oxicloud:upload-files', open);
+		window.addEventListener('enoiko:upload-files', open);
+		return () => window.removeEventListener('enoiko:upload-files', open);
 	});
 
 	// Perform a drop the SIDEBAR took: dropping OS files on a drive row stages
@@ -2698,7 +2698,7 @@
 	});
 </script>
 
-<svelte:head><title>{t('nav.files', 'Files')} · OxiCloud</title></svelte:head>
+<svelte:head><title>{t('nav.files', 'Files')} · Enoiko</title></svelte:head>
 
 <svelte:window
 	onkeydown={onKeydown}

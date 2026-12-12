@@ -291,7 +291,7 @@
 
 	/**
 	 * Human-readable label for the current section — feeds the
-	 * page title (`Admin › Jobs · OxiCloud`) and the h1. Kept in
+	 * page title (`Admin › Jobs · Enoiko`) and the h1. Kept in
 	 * sync with the `ADMIN_LINKS` labels in AppShell manually
 	 * (small list, unlikely to drift). Extracting to a shared
 	 * module would be over-engineering for 9 strings.
@@ -805,7 +805,7 @@
 	// Lives on the Storage tab beside the migration controls — same
 	// gate underneath; the UI exposes "Lock / Unlock" so an admin
 	// running an external backup (restic / borg / snapshot) can tell
-	// OxiCloud to quiesce without starting a migration they don't
+	// Enoiko to quiesce without starting a migration they don't
 	// want.
 	let writeLockStatus: BackendWriteLockStatus | null = $state(null);
 	let writeLockLabel = $state('');
@@ -2261,7 +2261,7 @@
 </script>
 
 <svelte:head>
-	<title>{t('admin.title', 'Admin')} › {tabLabel} · OxiCloud</title>
+	<title>{t('admin.title', 'Admin')} › {tabLabel} · Enoiko</title>
 </svelte:head>
 
 {#snippet envBadge(on: boolean)}
@@ -2286,7 +2286,7 @@
 			{#if serverConfig.loaded && serverConfig.version}
 				<p class="section-meta">
 					<Icon name="tag" />
-					<span>{t('admin.oxicloud_version', 'OxiCloud version')}</span>
+					<span>{t('admin.oxicloud_version', 'Enoiko version')}</span>
 					<code>v{serverConfig.version}</code>
 				</p>
 			{/if}
@@ -3583,7 +3583,7 @@
 					<p class="muted storage-write-lock__hint">
 						{t(
 							'admin.storage_write_lock_free_hint',
-							'Engage this before running an external backup (restic, borg, filesystem snapshot) or any out-of-band maintenance that reads the storage backend directly. OxiCloud refuses user writes AND defers its own backend-writer jobs until you release.'
+							'Engage this before running an external backup (restic, borg, filesystem snapshot) or any out-of-band maintenance that reads the storage backend directly. Enoiko refuses user writes AND defers its own backend-writer jobs until you release.'
 						)}
 					</p>
 					<form

@@ -4,7 +4,7 @@
  * # Key convention
  *
  * Every persistent client-side preference lives under the `oxi-` prefix.
- * Historical mix of `oxicloud_*`, `oxicloud-*`, and `oxi-*` normalised to
+ * Historical mix of `oxicloud_*`, `enoiko-*`, and `oxi-*` normalised to
  * one form so `wipeAppKeys()` below can sweep the whole set with a single
  * `startsWith('oxi-')` predicate.
  *
