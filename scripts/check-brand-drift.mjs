@@ -24,6 +24,11 @@ const LOCK = {
     // `brand/enoiko-mark.svg`, so this hash locks the OUTPUT and the
     // master together: edit either without regenerating, and this fails.
     logoHash: 'a9fa592639dd1d07', // sha256(frontend/static/logo/logo-plain.svg)[:16]
+    // `--color-logo-gradient` has NO use sites left: it painted the tile
+    // behind the old white-silhouette mark, in the sidebar and on the auth
+    // pages. The current mark carries its own disc, so both tiles are gone.
+    // The lock stays as a tripwire — if the token reappears behind a logo,
+    // that is a deliberate decision and this should make someone say so.
     gradient: 'linear-gradient(135deg, #ff5e3a 0%, #ff8a5c 100%)' // --color-logo-gradient
 };
 

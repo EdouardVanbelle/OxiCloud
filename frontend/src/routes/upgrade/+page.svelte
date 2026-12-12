@@ -135,9 +135,9 @@
 	<div class="auth-panel">
 		<div class="auth-logo">
 			<div class="auth-logo-icon">
-				<BrandGlyph />
+				<BrandGlyph disc />
 			</div>
-			<div class="auth-logo-text"><Wordmark /></div>
+			<div class="auth-logo-text"><Wordmark height="3.8rem" /></div>
 		</div>
 
 		<h1 class="auth-title">{t('upgrade.title', 'Upgrade to a full account')}</h1>
