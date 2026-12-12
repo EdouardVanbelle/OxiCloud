@@ -174,31 +174,6 @@ def build_svgs() -> None:
         ),
     )
 
-    # Favicon source. NO disc, and the art deliberately overscanned.
-    #
-    # The master draws its house inside 18..102 of a 120 viewBox, so 70% of
-    # the box is art and the rest is padding — fine for a logo, wasteful at
-    # 16px where every pixel counts. Embedding it into a box LARGER than the
-    # canvas scales the art up and crops the padding away, landing the house
-    # at ~92% of the icon. A background would only shrink it further, which
-    # is why there is none: transparent sits on whatever tab colour the
-    # browser uses.
-    #
-    # Contrast comes from the master being two-colour already — slate
-    # outline against orange nodes. That only became visible once the
-    # renderer stopped dropping stroked paths.
-    art_fraction = 84 / 120  # how much of the master's box the house spans
-    target = 0.92
-    box = 120 * target / art_fraction
-    write(
-        LOGO_DIR / "favicon-src.svg",
-        doc(
-            "0 0 120 120",
-            pin_light(embed("favicon.svg", (120 - box) / 2, (120 - box) / 2, box, box)),
-            "Enoiko",
-        ),
-    )
-
     # The docs site shows the same disc as the SPA. A copy rather than a
     # symlink: VitePress publishes `public/` verbatim and a symlink would
     # not survive the static deploy.
@@ -298,11 +273,25 @@ def build_rasters() -> None:
     # NextCloud clients. Rendered per size rather than downscaled from one,
     # so the 16px keeps its outline instead of smearing.
     ico = ROOT / "frontend" / "static" / "favicon.ico"
+    # Straight from `brand/favicon.svg` — the simplified master: a thicker
+    # outline and two circles rather than the full mark's six, which is what
+    # survives at 16px. No disc and no intermediate composition; the master
+    # is already the icon.
+    #
+    # The one transform is `pin_light`: the master adapts its outline via
+    # `prefers-color-scheme`, an .ico carries fixed pixels, and headless
+    # Chrome reports dark — which rendered an off-white outline that vanished
+    # against a pale tab bar.
+    src = ico.with_name("favicon-src.tmp.svg")
+    src.write_text(pin_light((BRAND / "favicon.svg").read_text(encoding="utf-8")), encoding="utf-8")
     sizes = []
-    for n in (48, 32, 16):
-        png = ico.with_name(f"favicon-{n}.tmp.png")
-        rasterise(chrome, LOGO_DIR / "favicon-src.svg", png, n, n)
-        sizes.append(png)
+    try:
+        for n in (48, 32, 16):
+            png = ico.with_name(f"favicon-{n}.tmp.png")
+            rasterise(chrome, src, png, n, n)
+            sizes.append(png)
+    finally:
+        src.unlink(missing_ok=True)
     subprocess.run(["magick", *map(str, sizes), str(ico)], check=True)
     for png in sizes:
         png.unlink(missing_ok=True)
