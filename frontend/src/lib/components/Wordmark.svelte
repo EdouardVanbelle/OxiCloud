@@ -21,7 +21,18 @@
 	import { BRAND_WORDMARK_VIEWBOX, BRAND_WORDMARK_INNER } from '$lib/icons/brandMark';
 
 	interface Props {
-		/** Rendered height. Width follows the aspect ratio. */
+		/**
+		 * Rendered height of the SVG BOX, not of the letters.
+		 *
+		 * The master's viewBox carries ascender/descender space and a 40-unit
+		 * margin, so the ink is about 54% of the height you set — measured,
+		 * not estimated. Sizing this against another element by its stated
+		 * height therefore undershoots badly: next to the 40px sidebar disc,
+		 * 3.2rem gives ~28px of actual letters, where 1.7rem gives ~15px and
+		 * reads as a caption. Compare ink to ink.
+		 *
+		 * Width follows the aspect ratio.
+		 */
 		height?: string;
 		/** Extra classes for the caller's layout. */
 		class?: string;
