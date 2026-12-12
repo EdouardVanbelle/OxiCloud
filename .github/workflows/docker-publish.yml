@@ -44,10 +44,14 @@ on:
 env:
   # Docker Hub image follows whatever account DOCKERHUB_USERNAME names, so
   # this file carries no hardcoded namespace to go stale. The upstream
-  # version pinned `diocrafts/oxicloud`, which a fork always had to edit;
-  # deriving it from the secret means the only thing to configure is the
-  # secret itself, which publishing needs anyway.
-  REGISTRY_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/enoiko
+  # version pinned `diocrafts/oxicloud`, which a fork always had to edit.
+  #
+  # A VARIABLE, not a secret, and deliberately: the namespace is public —
+  # it is half the image name — and a secret would be MASKED in the logs,
+  # so this line would print `***/enoiko` and a failed push would be
+  # unreadable. The token beside it stays a secret, which is the actual
+  # split: what authenticates is secret, what is published is not.
+  REGISTRY_IMAGE: ${{ vars.DOCKERHUB_USERNAME }}/enoiko
   # GHCR image follows the repo owner, so `enoiko/enoiko` publishes to
   # `ghcr.io/enoiko/enoiko` with no config at all — and a fork of THIS
   # repo opting in via `vars.ENABLE_DOCKER_PUBLISH=true` lands in its own
@@ -155,7 +159,7 @@ jobs:
     # `env.HAS_DOCKERHUB_TOKEN == 'true'` — see the DockerHub login
     # step below.
     env:
-      HAS_DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN != '' }}
+      HAS_DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN != '' && vars.DOCKERHUB_USERNAME != '' }}
     steps:
       # OCI repository names must be lowercase, and `${OWNER,,}` is the
       # only way to get there: Actions expressions cannot lowercase, so the
@@ -193,10 +197,16 @@ jobs:
           GITHUB_REF: ${{ github.ref }}
           DISPATCH_VERSION: ${{ github.event.inputs.version }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
-          # Empty DOCKERHUB_TOKEN → skip DH tags cleanly (forks that
-          # opted in via ENABLE_DOCKER_PUBLISH but didn't set up
-          # DockerHub still get their GHCR image published).
-          SKIP_DOCKERHUB: ${{ secrets.DOCKERHUB_TOKEN == '' && 'true' || 'false' }}
+          # Either half missing → skip DH tags cleanly (forks that opted in
+          # via ENABLE_DOCKER_PUBLISH but didn't set up DockerHub still get
+          # their GHCR image published).
+          #
+          # BOTH are checked because they live in different places now — the
+          # namespace is a repo variable, the token a secret — so setting one
+          # and forgetting the other is an easy mistake with an ugly failure:
+          # an empty namespace makes REGISTRY_IMAGE `/enoiko`, which is not a
+          # valid reference, and the push fails late instead of skipping.
+          SKIP_DOCKERHUB: ${{ (secrets.DOCKERHUB_TOKEN == '' || vars.DOCKERHUB_USERNAME == '') && 'true' || 'false' }}
         run: bash "$GITHUB_WORKSPACE/scripts/compute-docker-tags.sh"
 
       - name: Set up QEMU
@@ -221,7 +231,7 @@ jobs:
         if: env.HAS_DOCKERHUB_TOKEN == 'true'
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Login to GHCR
