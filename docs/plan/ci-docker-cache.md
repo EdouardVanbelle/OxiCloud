@@ -63,22 +63,48 @@ The second is redundant on `main`: the merge queue already built and tested
 exactly. It remains valuable on **pull requests**, where publishing does not
 run — it is what would have caught the `chown: unknown user/group` break.
 
+## The dominant cost is QEMU, not the cache
+
+`docker-publish.yml` uses `setup-qemu-action` with
+`platforms: linux/amd64,linux/arm64` on a single `ubuntu-latest` runner, so
+**arm64 is compiled under emulation**. For a compile-bound Rust workload QEMU
+typically runs 3–10× slower than native, and the two platforms build on the
+one machine.
+
+Measured: the publish run after PR #1 merged was still going at **58
+minutes**, cold.
+
+The repository is **public**, so GitHub's native arm64 runners
+(`ubuntu-24.04-arm`) are free. The documented shape is a matrix job building
+one platform per native runner, pushing **by digest**, then a final job that
+assembles the manifest list with `docker buildx imagetools create`. Both
+halves then run natively and in PARALLEL, rather than sequentially with one
+emulated.
+
+This is listed first below because it is the only lever that attacks the
+build itself; everything after it attacks the cache around the build.
+
 ## Levers, in order of value
 
-1. **`save-if` on the 10 blocks that lack it.** PR builds restore from
+
+1. **Native arm64 runners instead of QEMU** (see above). The largest single
+   win, and the one that needs real work: the build job becomes a
+   per-platform matrix pushing by digest, plus a manifest-merge job.
+   `docker-build.yml` stays single-arch and does not change.
+2. **`save-if` on the 10 blocks that lack it.** PR builds restore from
    `main`'s cache without writing their own. Trade: a PR with several pushes
    recompiles more, since it cannot cache its own intermediate work. Cheaper
    than the current state, where the budget is so tight nothing survives.
-2. **Drop `push:` from `docker-build.yml`**, leaving it `pull_request`-only.
+3. **Drop `push:` from `docker-build.yml`**, leaving it `pull_request`-only.
    Removes one of the three Rust compiles on a `main` push. Do this only
    AFTER the required status checks are populated (see
    `ci/aggregate-required-checks`), or coverage drops from advisory to none.
-3. **`shared-key` across `ci.yml` jobs with identical feature sets.** Biggest
+4. **`shared-key` across `ci.yml` jobs with identical feature sets.** Biggest
    single win, needs care: jobs with different features have different
    fingerprints and sharing a key would thrash.
-4. **`compression=zstd` on the cache export.** Faster and smaller than the
+5. **`compression=zstd` on the cache export.** Faster and smaller than the
    gzip default. Cheap, untested here.
-5. **A cleanup workflow** pruning caches when a PR closes, so the 47-entry
+6. **A cleanup workflow** pruning caches when a PR closes, so the 47-entry
    situation does not rebuild itself.
 
 Not a lever: `mode=min`. It would discard the cargo-chef cacher stage and
