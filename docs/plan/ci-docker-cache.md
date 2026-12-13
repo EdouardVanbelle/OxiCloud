@@ -71,8 +71,11 @@ run — it is what would have caught the `chown: unknown user/group` break.
 typically runs 3–10× slower than native, and the two platforms build on the
 one machine.
 
-Measured: the publish run after PR #1 merged was still going at **58
-minutes**, cold.
+Measured: the publish run after PR #1 merged took **3 h 30 min** for the two
+architectures, cold. That is not a tuning problem — it is the difference
+between a release being a coffee break and an afternoon, and it dwarfs
+everything else on this page. The cache levers below save minutes; this one
+saves hours.
 
 The repository is **public**, so GitHub's native arm64 runners
 (`ubuntu-24.04-arm`) are free. The documented shape is a matrix job building
