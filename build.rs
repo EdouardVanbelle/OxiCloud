@@ -176,7 +176,27 @@ fn git_status() {
                 .then(|| env::var("GITHUB_REF_NAME").ok())
                 .flatten()
         })
-        .or_else(|| git(&["describe", "--tags", "--always", "--dirty=-dirty"]))
+        // `--match 'v*'` is load-bearing: only RELEASE tags may become a
+        // version. Without it `git describe` returns the nearest reachable
+        // tag of any kind, so a non-release tag shadows the real one —
+        // `oxicloud-fork` (marking the last commit shared with OxiCloud)
+        // yielded `oxicloud-fork-53-g5694f3685` instead of
+        // `v0.10.1-494-g5694f3685`, and `generate-openapi` then refused to
+        // write the spec rather than stamp a commit hash into
+        // `info.version`.
+        //
+        // Any annotated tag that is not a release reproduces this, so the
+        // filter belongs here rather than in a convention about tag names.
+        .or_else(|| {
+            git(&[
+                "describe",
+                "--tags",
+                "--match",
+                "v*",
+                "--always",
+                "--dirty=-dirty",
+            ])
+        })
         .unwrap_or_else(|| format!("{}-unknown", env!("CARGO_PKG_VERSION")));
 
     // Strip the leading `v` so downstream displays read like
