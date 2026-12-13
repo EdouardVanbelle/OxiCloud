@@ -92,74 +92,14 @@ jobs:
             GITHUB_HEAD_REF=${{ github.head_ref }}
             OXICLOUD_VERSION=${{ steps.version.outputs.value }}
 
-      - name: Verify image starts correctly
-        run: |
-          # Start the container in background
-          docker run -d --name enoiko-test \
-            -e DATABASE_URL="postgres://test:test@localhost/test" \
-            -p 8080:8080 \
-            test/enoiko:test || true
-
-          # Give it a moment to start (or fail)
-          sleep 3
-
-          # Check that the container exists and show logs
-          echo "=== Container status ==="
-          docker ps -a --filter name=enoiko-test
-          echo "=== Container logs ==="
-          docker logs enoiko-test 2>&1 || true
-
-          # Cleanup
-          docker rm -f enoiko-test || true
-
-      - name: Verify image structure
-        run: |
-          echo "=== Image size ==="
-          docker image ls test/enoiko:test
-
-          echo "=== Binary exists and is executable ==="
-          docker run --rm --entrypoint sh test/enoiko:test -c "test -x /usr/local/bin/enoiko && echo 'OK: binary is executable'"
-
-          echo "=== Static files present ==="
-          docker run --rm --entrypoint sh test/enoiko:test -c "ls /app/static/index.html && echo 'OK: static files present'"
-
-          echo "✅ Docker build and test completed successfully"
-
-      - name: Verify baked-in version + OCI label
-        # Two-sided check: the string embedded in the binary at
-        # compile time (`env!("OXICLOUD_VERSION")` → `enoiko
-        # --version` output) must match the `org.opencontainers.image.version`
-        # label the Dockerfile stamps from the same build-arg. If
-        # both agree AND match the runner-computed version, the
-        # whole build-arg → build.rs → LABEL pipeline is intact.
-        run: |
-          set -euo pipefail
-          expected="${{ steps.version.outputs.value }}"
-          echo "expected version: ${expected}"
-
-          echo "=== enoiko --version (from inside the image) ==="
-          # `--entrypoint` bypasses entrypoint.sh (which is the normal
-          # server-boot flow doing chown + su-exec) and runs the
-          # binary directly — same pattern the "Binary exists" check
-          # above uses.
-          reported=$(docker run --rm --entrypoint /usr/local/bin/enoiko test/enoiko:test --version)
-          echo "${reported}"
-
-          echo "=== org.opencontainers.image.version label ==="
-          label=$(docker image inspect test/enoiko:test \
-            --format '{{ index .Config.Labels "org.opencontainers.image.version" }}')
-          echo "${label}"
-
-          # The binary self-reports as `Enoiko v<version> (branch=... commit=...)`.
-          # Substring-match the expected version against the reported string —
-          # tolerant of formatting drift on either side while still catching
-          # a version mismatch.
-          if ! echo "${reported}" | grep -q "v${expected}"; then
-            echo "❌ binary reports a different version than build-arg: expected v${expected}, got: ${reported}"
-            exit 1
-          fi
-          if [ "${label}" != "${expected}" ]; then
-            echo "❌ OCI label mismatch: expected '${expected}', got '${label}'"
-            exit 1
-          fi
-          echo "✅ binary + OCI label both report v${expected}"
+      # One shared script, called here and again in docker-publish.yml
+      # before the multi-arch push. Two copies of these assertions would
+      # drift exactly the way the container's user:group pair did.
+      #
+      # It replaces three steps, one of which could not fail: the old
+      # "Verify image starts correctly" ran `docker run -d ... || true`,
+      # slept, printed `docker logs ... || true` and exited 0 — so a
+      # container that died on boot was reported as a PASS. Verified by
+      # replaying it against a deliberately broken image.
+      - name: Verify the image
+        run: bash scripts/verify-docker-image.sh test/enoiko:test "${{ steps.version.outputs.value }}"

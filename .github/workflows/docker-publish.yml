@@ -241,6 +241,47 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # ── the gate ───────────────────────────────────────────────────────
+      #
+      # Build the RUNNER's architecture only, load it into the local daemon,
+      # and verify it before anything is pushed. The multi-arch build below
+      # then reuses these layers from cache, so the amd64 half is not
+      # compiled twice — only arm64 is fresh work, which it was anyway.
+      #
+      # Why this is needed even though "Verify published image" exists: that
+      # step runs AFTER the push, so by the time it fails the image is in the
+      # registry and `:main` (or `:latest`) has already moved. It confirms the
+      # push worked; it cannot stop a bad image shipping.
+      #
+      # The concrete case: a rename left the Dockerfile creating user `enoiko`
+      # while entrypoint.sh still said `su-exec oxicloud`. That builds
+      # cleanly — the breakage is only reachable at container start — so
+      # without this gate it would have published an image that dies on boot.
+      - name: Build native arch for verification
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          push: false
+          tags: enoiko:preflight
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          build-args: |
+            VERSION=${{ env.VERSION }}
+            GITHUB_SHA=${{ github.sha }}
+            GITHUB_REF_NAME=${{ github.ref_name }}
+            GITHUB_HEAD_REF=${{ github.head_ref }}
+            OXICLOUD_VERSION=${{ env.VERSION }}
+
+      - name: Verify the image BEFORE pushing
+        # Same script `docker-build.yml` runs on every PR. It asserts the
+        # entrypoint resolves its user and execs (uid 1001), that PUID/PGID
+        # retargeting actually rewrites /etc/passwd — the silent failure
+        # mode, where the container starts as the WRONG uid with no error —
+        # and that the binary, SPA assets and version/OCI label are intact.
+        run: bash scripts/verify-docker-image.sh enoiko:preflight "${{ env.VERSION }}"
+
       - name: Build and Push Multi-Arch Image
         uses: docker/build-push-action@v6
         with:

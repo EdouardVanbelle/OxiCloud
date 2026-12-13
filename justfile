@@ -957,6 +957,16 @@ load-seed:
 test-docker-tags:
     @bash scripts/test-docker-publish-tags.sh
 
+# Unit-test the image verification gate itself (needs Docker, a few seconds).
+#
+# A verification step that cannot fail is worse than none — it reports success
+# and nobody looks again, which is exactly what the step this replaced did.
+# So the gate is tested against three tiny Alpine images: healthy, an
+# entrypoint naming a missing user (dies on boot), and the silent one where
+# only the /etc/passwd anchor drifted (starts as the WRONG uid, no error).
+test-docker-verify:
+    @bash scripts/test-verify-docker-image.sh
+
 # The container's runtime user must be one name across the Dockerfile and
 # entrypoint.sh (sub-second, static).
 #
@@ -970,4 +980,4 @@ check-container-user:
 
 # Check and test everything
 # recommanded before pull request
-pre-pull-request: test-docker-tags check-container-user check fe-check audit check-migrations check-asyncapi-gen check-openapi-gen check-openapi-lint test test-integration fe-test build test-bundle test-api fe-build-e2e  front-test
+pre-pull-request: test-docker-tags test-docker-verify check-container-user check fe-check audit check-migrations check-asyncapi-gen check-openapi-gen check-openapi-lint test test-integration fe-test build test-bundle test-api fe-build-e2e  front-test
