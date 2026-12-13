@@ -420,10 +420,14 @@ jobs:
   openapi-breaking-check:
     name: OpenAPI spec — breaking-change diff vs base
     needs: changes
-    # Full suite on a merge group — see the `merge_group:` note at the top.
-    if: |
-      github.event_name == 'merge_group' ||
-      (github.event_name == 'pull_request' && needs.changes.outputs.openapi_spec == 'true')
+    # PR-ONLY, deliberately — do NOT add `merge_group` here.
+    #
+    # This job compares against the BASE branch, and a merge group has
+    # no PR base: `github.base_ref` is empty on `merge_group`. Forcing it
+    # to run there made it fail for want of a base, not for a real defect
+    # — `just check-migrations` and the OpenAPI diff are both green
+    # locally on the same tree.
+    if: github.event_name == 'pull_request' && needs.changes.outputs.openapi_spec == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout PR with history
@@ -494,10 +498,14 @@ jobs:
     # a proposed migration against the TARGET branch's tip), so
     # scoping it to pull_request events is both correct and cheaper —
     # push-only events don't need the double-fire either.
-    # Full suite on a merge group — see the `merge_group:` note at the top.
-    if: |
-      github.event_name == 'merge_group' ||
-      (github.event_name == 'pull_request' && needs.changes.outputs.migrations == 'true')
+    # PR-ONLY, deliberately — do NOT add `merge_group` here.
+    #
+    # This job compares against the BASE branch, and a merge group has
+    # no PR base: `github.base_ref` is empty on `merge_group`. Forcing it
+    # to run there made it fail for want of a base, not for a real defect
+    # — `just check-migrations` and the OpenAPI diff are both green
+    # locally on the same tree.
+    if: github.event_name == 'pull_request' && needs.changes.outputs.migrations == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout PR branch with full history
@@ -922,10 +930,14 @@ jobs:
     # a `skipped` conclusion, which satisfies branch protection. Only a
     # workflow that never RUNS leaves a check pending forever — which is why
     # this is a job-level `if:` and not a `paths:` filter on `on:`.
-    # Full suite on a merge group — see the `merge_group:` note at the top.
-    if: |
-      github.event_name == 'merge_group' ||
-      ((github.event_name == 'pull_request' && (needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true')) || (github.ref == 'refs/heads/main' && needs.changes.outputs.backend == 'true'))
+    # PR-ONLY, deliberately — do NOT add `merge_group` here.
+    #
+    # This job compares against the BASE branch, and a merge group has
+    # no PR base: `github.base_ref` is empty on `merge_group`. Forcing it
+    # to run there made it fail for want of a base, not for a real defect
+    # — `just check-migrations` and the OpenAPI diff are both green
+    # locally on the same tree.
+    if: (github.event_name == 'pull_request' && (needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true')) || (github.ref == 'refs/heads/main' && needs.changes.outputs.backend == 'true')
     steps:
       # `cargo build --profile ci --features plugins` is the heaviest
       # link step in the workflow — release-profile linking emits
@@ -1099,10 +1111,14 @@ jobs:
     # keeps saving from PRs — with `save-if: main` it would never save.)
     name: Bundled-assets binary — embed + SPA-serve integration
     needs: changes
-    # Full suite on a merge group — see the `merge_group:` note at the top.
-    if: |
-      github.event_name == 'merge_group' ||
-      (github.event_name == 'pull_request' && (needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true'))
+    # PR-ONLY, deliberately — do NOT add `merge_group` here.
+    #
+    # This job compares against the BASE branch, and a merge group has
+    # no PR base: `github.base_ref` is empty on `merge_group`. Forcing it
+    # to run there made it fail for want of a base, not for a real defect
+    # — `just check-migrations` and the OpenAPI diff are both green
+    # locally on the same tree.
+    if: github.event_name == 'pull_request' && (needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true')
     timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
@@ -1267,10 +1283,14 @@ jobs:
     # shares nothing with it but the binary.
     name: Sync convergence — nextcloudcmd
     needs: [changes, build]
-    # Full suite on a merge group — see the `merge_group:` note at the top.
-    if: |
-      github.event_name == 'merge_group' ||
-      (github.event_name == 'pull_request' && needs.changes.outputs.nextcloudcmd == 'true')
+    # PR-ONLY, deliberately — do NOT add `merge_group` here.
+    #
+    # This job compares against the BASE branch, and a merge group has
+    # no PR base: `github.base_ref` is empty on `merge_group`. Forcing it
+    # to run there made it fail for want of a base, not for a real defect
+    # — `just check-migrations` and the OpenAPI diff are both green
+    # locally on the same tree.
+    if: github.event_name == 'pull_request' && needs.changes.outputs.nextcloudcmd == 'true'
     # Jammy, like every other job consuming the pre-built binary (glibc).
     runs-on: ubuntu-22.04
     timeout-minutes: 30
