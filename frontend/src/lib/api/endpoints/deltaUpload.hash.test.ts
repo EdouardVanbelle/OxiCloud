@@ -32,7 +32,7 @@ import { describe, it } from 'vitest';
  *
  * Neither of those is validated by a Node vitest. The real gate belongs
  * in a Playwright browser benchmark. Marked `.skip` (not deleted) so the
- * intent is discoverable — flag @Diocraft for follow-up.
+ * intent is discoverable.
  */
 describe('worker-pool hashing (architecture gate)', () => {
 	it.skip('a 3-lane pool beats sequential main-thread hashing on wall clock', () => {

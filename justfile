@@ -957,6 +957,17 @@ load-seed:
 test-docker-tags:
     @bash scripts/test-docker-publish-tags.sh
 
+# The container's runtime user must be one name across the Dockerfile and
+# entrypoint.sh (sub-second, static).
+#
+# A mismatched `chown user:group` fails the Docker build, so that half is
+# loud. The entrypoint's half is not: `su-exec <name>` and the /etc/passwd
+# sed anchors are only read at RUNTIME, so the image builds and ships and
+# then dies on start — or, if only the anchor drifts, PUID/PGID silently
+# stops working and volume ownership is quietly wrong.
+check-container-user:
+    @bash scripts/check-container-user.sh
+
 # Check and test everything
 # recommanded before pull request
-pre-pull-request: test-docker-tags check fe-check audit check-migrations check-asyncapi-gen check-openapi-gen check-openapi-lint test test-integration fe-test build test-bundle test-api fe-build-e2e  front-test
+pre-pull-request: test-docker-tags check-container-user check fe-check audit check-migrations check-asyncapi-gen check-openapi-gen check-openapi-lint test test-integration fe-test build test-bundle test-api fe-build-e2e  front-test

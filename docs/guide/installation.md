@@ -3,7 +3,7 @@
 ## Docker (recommended)
 
 ```bash
-git clone https://github.com/DioCrafts/OxiCloud.git
+git clone https://github.com/Enoiko/enoiko.git
 cd Enoiko
 cp example.env .env
 docker compose up -d
@@ -31,8 +31,9 @@ services:
       timeout: 5s
       retries: 5
 
-  oxicloud:
-    image: diocrafts/oxicloud:latest
+  enoiko:
+    # Also on Docker Hub as `enoiko/enoiko:latest` — the same image.
+    image: ghcr.io/enoiko/enoiko:latest
     build:
       context: .
       dockerfile: Dockerfile
@@ -56,7 +57,7 @@ volumes:
 Requires **Rust 1.93+** and **PostgreSQL 13+**.
 
 ```bash
-git clone https://github.com/DioCrafts/OxiCloud.git
+git clone https://github.com/Enoiko/enoiko.git
 cd Enoiko
 cp example.env .env
 

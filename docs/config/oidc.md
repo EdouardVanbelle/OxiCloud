@@ -115,7 +115,7 @@ Full decision tree and safety-check details in [`docs/plan/oidc-account-linking.
 ```yaml
 # docker-compose.yml
 services:
-  oxicloud:
+  enoiko:
     environment:
       OXICLOUD_OIDC_ENABLED: "true"
       OXICLOUD_OIDC_ISSUER_URL: "https://keycloak.example.com/realms/your-realm"

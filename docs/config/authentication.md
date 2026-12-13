@@ -155,7 +155,7 @@ Password-using deployments will opt in via three env vars:
 2. **`OXICLOUD_AUTH_OPAQUE_SERVER_SETUP`** — generated once and persisted like your JWT secret. Rotating this invalidates every user's registration; treat it as one of the crown jewels. Two ways to generate:
    ```bash
    # Docker (recommended in production — no toolchain needed):
-   docker run --rm ghcr.io/atalayalabs/oxicloud:latest enoiko opaque setup
+   docker run --rm ghcr.io/enoiko/enoiko:latest enoiko opaque setup
 
    # From a source checkout:
    cargo run --bin enoiko -- opaque setup

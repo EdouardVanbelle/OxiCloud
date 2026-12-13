@@ -41,8 +41,8 @@ services:
       timeout: 5s
       retries: 5
 
-  oxicloud:
-    image: diocrafts/oxicloud:latest
+  enoiko:
+    image: ghcr.io/enoiko/enoiko:latest
     restart: always
     build:
       context: .
@@ -60,7 +60,7 @@ services:
         condition: service_healthy
 
 networks:
-  oxicloud:
+  enoiko:
     driver: bridge
 
 volumes:
@@ -116,7 +116,7 @@ For a Prometheus `postgres_exporter` or similar on the same host, the same overr
 
 ### Matching the storage volume's UID/GID
 
-By default the container runs the application as `oxicloud:enoiko` (UID/GID **1001:1001**). The entrypoint runs as root on first boot, chowns `/app/storage` + `/app/static` to that user, then drops privileges via `su-exec`.
+By default the container runs the application as `enoiko:enoiko` (UID/GID **1001:1001**). The entrypoint runs as root on first boot, chowns `/app/storage` + `/app/static` to that user, then drops privileges via `su-exec`.
 
 On NAS deployments the host-side storage dataset is often already owned by a specific non-1001 UID that can't easily be changed (TrueNAS Scale apps run as `568:568`, Synology Container Manager assigns `1026:100`, Unraid uses whatever the share's `nobody:users` mapping says). Mounting such a dataset into `/app/storage` leaves the server unable to write to it — the application exits silently after service initialization and the container restarts in a loop.
 
@@ -125,8 +125,8 @@ Two ways to fix:
 **Option 1 — Set `PUID` / `PGID` env vars (recommended)**. The entrypoint rewrites the enoiko user's UID/GID to match before the chown. Idempotent across reboots.
 
 ```yaml
-  oxicloud:
-    image: diocrafts/oxicloud:latest
+  enoiko:
+    image: ghcr.io/enoiko/enoiko:latest
     environment:
       PUID: 568          # TrueNAS Scale app UID
       PGID: 568          # TrueNAS Scale app GID
@@ -138,8 +138,8 @@ Two ways to fix:
 **Option 2 — Use the Docker `user:` directive**. The container starts as the specified UID (not root), the entrypoint sees that and skips both the UID rewrite and the chown — you take responsibility for ensuring the host-side volume is already correctly owned.
 
 ```yaml
-  oxicloud:
-    image: diocrafts/oxicloud:latest
+  enoiko:
+    image: ghcr.io/enoiko/enoiko:latest
     user: 568:568
     volumes:
       - /mnt/pool/enoiko-data:/app/storage   # must be chowned 568:568 on the host first
@@ -232,7 +232,7 @@ Then alongside Enoiko's `docker-compose.yml`:
 ```yaml
 # docker-compose.override.yml — gitignored by Compose convention
 services:
-  oxicloud:
+  enoiko:
     # The committed compose maps 8086 to the host; with Traefik in
     # front, nothing outside the Docker network should reach Enoiko
     # directly. `!reset []` REPLACES the base ports list rather than
@@ -452,7 +452,7 @@ sudo systemctl restart enoiko
 #### Docker (recommended — rebuild the image)
 
 ```dockerfile
-FROM atalayalabs/oxicloud:latest
+FROM ghcr.io/enoiko/enoiko:latest
 COPY my-internal-root.crt /usr/local/share/ca-certificates/
 RUN update-ca-certificates
 ```
@@ -476,7 +476,7 @@ cat /etc/ssl/certs/ca-certificates.crt my-internal-root.crt \
 # Mount it over the container's bundle
 docker run -d --name enoiko \
   -v /etc/enoiko/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro \
-  atalayalabs/oxicloud:latest
+  ghcr.io/enoiko/enoiko:latest
 ```
 
 No custom image build. Trade-off: regenerate the bundle whenever the host's `ca-certificates` package updates — otherwise you lose Mozilla distrust propagation.
@@ -485,8 +485,8 @@ No custom image build. Trade-off: regenerate the bundle whenever the host's `ca-
 
 ```yaml
 services:
-  oxicloud:
-    image: atalayalabs/oxicloud:latest
+  enoiko:
+    image: ghcr.io/enoiko/enoiko:latest
     volumes:
       - /etc/enoiko/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro
     # …rest of the service config
@@ -592,7 +592,7 @@ survive a container replacement:
 
 ```yaml
 services:
-  oxicloud:
+  enoiko:
     environment:
       OXICLOUD_GEOIP_DATABASE_PATH: /app/storage/geoip/dbip-country-lite.mmdb
       # Days before the admin panel advises an update (default 35, 0 silences).

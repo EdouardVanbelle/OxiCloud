@@ -186,7 +186,7 @@ If an entry is renamed or removed from `.env` while the DB pointer still names t
 enoiko storage select <name>
 ```
 
-This one-shot repair command re-runs the same env-parse the server does at boot, verifies `<name>` is declared in `OXICLOUD_STORAGE_ENTRIES`, updates `admin_settings.storage.active_backend_name` in the DB, and exits. Operator then restarts normally. See [Environment Variables — Storage Entries](/config/env#storage-entries-multi-entry-recommended) for the model, and [`enoiko --help`](https://github.com/oxicloud/oxicloud/blob/main/src/main.rs) for the full flag list.
+This one-shot repair command re-runs the same env-parse the server does at boot, verifies `<name>` is declared in `OXICLOUD_STORAGE_ENTRIES`, updates `admin_settings.storage.active_backend_name` in the DB, and exits. Operator then restarts normally. See [Environment Variables — Storage Entries](/config/env#storage-entries-multi-entry-recommended) for the model, and [`enoiko --help`](https://github.com/Enoiko/enoiko/blob/main/src/main.rs) for the full flag list.
 
 ### Auditing entries other than the active one
 

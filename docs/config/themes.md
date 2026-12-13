@@ -72,7 +72,7 @@ Prepare a host directory, copy Slate into it if desired, and mount it read-only:
 
 ```yaml
 services:
-  oxicloud:
+  enoiko:
     environment:
       OXICLOUD_THEMES_PATH: /app/resources/themes
     volumes:

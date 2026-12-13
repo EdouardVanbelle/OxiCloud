@@ -78,7 +78,7 @@ pkgs.rustPlatform.buildRustPackage rec {
 
   meta = with pkgs.lib; {
     description = "Lightweight Rust-powered self-hosted cloud (Nextcloud alternative)";
-    homepage = "https://github.com/enoiko/enoiko";
+    homepage = "https://github.com/Enoiko/enoiko";
     license = licenses.mit;
     platforms = platforms.linux;
   };

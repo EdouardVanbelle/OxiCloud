@@ -1,7 +1,7 @@
 [package]
 name = "enoiko"
 description = "Self-hosted file sync and share with collaboration, calendars and contacts, speaking WebDAV, CalDAV, CardDAV and the NextCloud APIs. A fork of OxiCloud."
-repository = "https://github.com/enoiko/enoiko"
+repository = "https://github.com/Enoiko/enoiko"
 homepage = "https://enoiko.org"
 license = "MIT"
 # crates.io rejects a `.crate` over 10 MiB. Unfiltered this package is

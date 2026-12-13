@@ -11,9 +11,9 @@
   ·
   <a href="#quick-start">Quick Start</a>
   ·
-  <a href="https://github.com/enoiko/enoiko/stargazers">Star Enoiko</a>
+  <a href="https://github.com/Enoiko/enoiko/stargazers">Star Enoiko</a>
   ·
-  <a href="https://github.com/enoiko/enoiko/issues/new?template=feature_request.md">Request a Feature</a>
+  <a href="https://github.com/Enoiko/enoiko/issues/new?template=feature_request.md">Request a Feature</a>
   ·
   <a href="#supported-clients">Supported Clients</a>
   ·
@@ -21,17 +21,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/enoiko/enoiko/releases"><img src="https://img.shields.io/github/release/enoiko/enoiko.svg?style=for-the-badge" alt="Latest release" /></a>
-  <a href="https://github.com/enoiko/enoiko/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/enoiko/enoiko/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI" /></a>
-  <a href="https://github.com/enoiko/enoiko/stargazers"><img src="https://img.shields.io/github/stars/enoiko/enoiko?style=for-the-badge&logo=github" alt="GitHub stars" /></a>
+  <a href="https://github.com/Enoiko/enoiko/releases"><img src="https://img.shields.io/github/release/enoiko/enoiko.svg?style=for-the-badge" alt="Latest release" /></a>
+  <a href="https://github.com/Enoiko/enoiko/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/enoiko/enoiko/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI" /></a>
+  <a href="https://github.com/Enoiko/enoiko/stargazers"><img src="https://img.shields.io/github/stars/enoiko/enoiko?style=for-the-badge&logo=github" alt="GitHub stars" /></a>
   <a href="https://hub.docker.com/r/enoiko/enoiko"><img src="https://img.shields.io/docker/image-size/enoiko/enoiko?style=for-the-badge&logo=docker" alt="Docker image size" /></a>
   <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-1.93%2B-orange?style=for-the-badge&logo=rust" alt="Rust 1.93+" /></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT license" /></a>
 </p>
 
 <p align="center">
-  If Enoiko saves you setup time, RAM, or complexity, <a href="https://github.com/enoiko/enoiko/stargazers">give it a star</a>.
-  If something is missing, <a href="https://github.com/enoiko/enoiko/issues/new?template=feature_request.md">ask for a feature</a> or <a href="https://github.com/enoiko/enoiko/issues/new?template=documentation_request.md">request a docs improvement</a>.
+  If Enoiko saves you setup time, RAM, or complexity, <a href="https://github.com/Enoiko/enoiko/stargazers">give it a star</a>.
+  If something is missing, <a href="https://github.com/Enoiko/enoiko/issues/new?template=feature_request.md">ask for a feature</a> or <a href="https://github.com/Enoiko/enoiko/issues/new?template=documentation_request.md">request a docs improvement</a>.
 </p>
 
 ![Enoiko dashboard](<images/screenshot.png>)
@@ -57,7 +57,7 @@ What pulls people in:
 Requires Docker and Docker Compose.
 
 ```bash
-git clone https://github.com/enoiko/enoiko.git
+git clone https://github.com/Enoiko/enoiko.git
 cd Enoiko
 cp example.env .env
 
@@ -83,7 +83,7 @@ the download / verify / systemd walkthrough.
 Requires Rust 1.93+ and PostgreSQL.
 
 ```bash
-git clone https://github.com/enoiko/enoiko.git
+git clone https://github.com/Enoiko/enoiko.git
 cd Enoiko
 cp example.env .env
 
@@ -157,10 +157,10 @@ For the per-layer breakdown, see the [guide overview](docs/guide/index.md#testin
 
 If you want Enoiko to get better faster, use the repo like a product feedback loop, not just a code dump.
 
-- Give it a star if you want more people to discover the project: [Star Enoiko](https://github.com/enoiko/enoiko/stargazers)
-- Propose missing functionality: [feature request](https://github.com/enoiko/enoiko/issues/new?template=feature_request.md)
-- Point out confusing onboarding or weak docs: [documentation request](https://github.com/enoiko/enoiko/issues/new?template=documentation_request.md)
-- Report breakage or regressions: [bug report](https://github.com/enoiko/enoiko/issues/new?template=bug_report.md)
+- Give it a star if you want more people to discover the project: [Star Enoiko](https://github.com/Enoiko/enoiko/stargazers)
+- Propose missing functionality: [feature request](https://github.com/Enoiko/enoiko/issues/new?template=feature_request.md)
+- Point out confusing onboarding or weak docs: [documentation request](https://github.com/Enoiko/enoiko/issues/new?template=documentation_request.md)
+- Report breakage or regressions: [bug report](https://github.com/Enoiko/enoiko/issues/new?template=bug_report.md)
 - Build it with us: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 The best feature ideas usually come from real deployment pain. If you hit friction, open an issue and describe the workflow you want.
@@ -222,9 +222,9 @@ If you are not ready to code yet, starring the project and opening a precise fea
 
 ## Contributors
 
-Enoiko is a community-driven project, and we appreciate all contributions. Check out the [Contributors](https://github.com/enoiko/enoiko/graphs/contributors) page to see the amazing people who have helped make Enoiko better.
+Enoiko is a community-driven project, and we appreciate all contributions. Check out the [Contributors](https://github.com/Enoiko/enoiko/graphs/contributors) page to see the amazing people who have helped make Enoiko better.
 
-<a href="https://github.com/enoiko/enoiko/graphs/contributors">
+<a href="https://github.com/Enoiko/enoiko/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=enoiko/enoiko" alt="Contributors" />
 </a>
 

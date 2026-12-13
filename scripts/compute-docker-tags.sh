@@ -16,8 +16,8 @@
 #                        (required for the `push` event)
 #   DISPATCH_VERSION     workflow_dispatch only, e.g. v0.5.3 or 0.5.3
 #   RELEASE_TAG          release event only,      e.g. v0.8.7
-#   REGISTRY_IMAGE       Docker Hub image   (e.g. diocrafts/enoiko)
-#   GHCR_REGISTRY_IMAGE  GHCR image         (e.g. ghcr.io/atalayalabs/enoiko)
+#   REGISTRY_IMAGE       Docker Hub image   (e.g. enoiko/enoiko)
+#   GHCR_REGISTRY_IMAGE  GHCR image         (e.g. ghcr.io/enoiko/enoiko)
 #   SKIP_DOCKERHUB       optional. When "true", omits Docker Hub tags
 #                        from the output — used by forks whose
 #                        DOCKERHUB_TOKEN secret isn't configured. The

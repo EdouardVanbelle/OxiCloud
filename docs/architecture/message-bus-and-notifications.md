@@ -8,8 +8,8 @@ online." This document explains how both work, how they authenticate
 and authorize subscribers, and why the frontend deliberately drops
 the WebSocket while a tab is hidden.
 
-Design docs the shipped code implements: [`docs/plan/message-bus.md`](https://github.com/oxicloud/oxicloud/blob/main/docs/plan/message-bus.md)
-+ [`docs/plan/templated-messages.md`](https://github.com/oxicloud/oxicloud/blob/main/docs/plan/templated-messages.md).
+Design docs the shipped code implements: [`docs/plan/message-bus.md`](https://github.com/Enoiko/enoiko/blob/main/docs/plan/message-bus.md)
++ [`docs/plan/templated-messages.md`](https://github.com/Enoiko/enoiko/blob/main/docs/plan/templated-messages.md).
 
 ---
 
@@ -200,7 +200,7 @@ well under any future broker's message-size cap.
 
 ### Wire protocol
 
-JSON-RPC 2.0 over text frames. Full protocol in [`docs/plan/message-bus.md § Wire protocol`](https://github.com/oxicloud/oxicloud/blob/main/docs/plan/message-bus.md).
+JSON-RPC 2.0 over text frames. Full protocol in [`docs/plan/message-bus.md § Wire protocol`](https://github.com/Enoiko/enoiko/blob/main/docs/plan/message-bus.md).
 
 ```jsonc
 // Client → server
@@ -535,7 +535,7 @@ stays durable in `role_grants`, the recipient can still discover
 the share via `/api/grants/shared-with-me`.
 
 **Planned but not wired** (each needs a prerequisite subsystem
-listed in [`docs/plan/message-bus.md § Deferred`](https://github.com/oxicloud/oxicloud/blob/main/docs/plan/message-bus.md)):
+listed in [`docs/plan/message-bus.md § Deferred`](https://github.com/Enoiko/enoiko/blob/main/docs/plan/message-bus.md)):
 
 | Kind | Prerequisite |
 |---|---|
@@ -595,7 +595,7 @@ that also has a REST DTO — Rust is the source of truth; each spec
 projects the parts of Rust that travel on its transport.
 
 Design rationale + rejected alternatives (dual-spec, cross-`$ref`,
-per-kind Svelte components) in [`docs/plan/templated-messages.md § Schema ownership`](https://github.com/oxicloud/oxicloud/blob/main/docs/plan/templated-messages.md).
+per-kind Svelte components) in [`docs/plan/templated-messages.md § Schema ownership`](https://github.com/Enoiko/enoiko/blob/main/docs/plan/templated-messages.md).
 
 ### REST surface — `/api/notifications`
 
@@ -640,7 +640,7 @@ one `switch` on `row.kind`, one rich template per shipped kind
 (`share_granted` today; the others fall back to a generic string).
 Extraction into per-kind components is deferred until a single
 kind's block exceeds ~30 lines or two kinds start needing the same
-sub-component (see [`docs/plan/templated-messages.md § Rendering`](https://github.com/oxicloud/oxicloud/blob/main/docs/plan/templated-messages.md)).
+sub-component (see [`docs/plan/templated-messages.md § Rendering`](https://github.com/Enoiko/enoiko/blob/main/docs/plan/templated-messages.md)).
 
 ### Notification click routing
 
@@ -710,7 +710,7 @@ stale-read-at overwrite, mixed overlap).
 
 ## Further reading
 
-- Plan doc: [`docs/plan/message-bus.md`](https://github.com/oxicloud/oxicloud/blob/main/docs/plan/message-bus.md) — full design rationale, roadmap, and deferred slices (Yjs collab, broker replicator, SharedWorker, Web Push).
-- Plan doc: [`docs/plan/templated-messages.md`](https://github.com/oxicloud/oxicloud/blob/main/docs/plan/templated-messages.md) — schema-ownership rule, rendering shape, notification routing decision.
+- Plan doc: [`docs/plan/message-bus.md`](https://github.com/Enoiko/enoiko/blob/main/docs/plan/message-bus.md) — full design rationale, roadmap, and deferred slices (Yjs collab, broker replicator, SharedWorker, Web Push).
+- Plan doc: [`docs/plan/templated-messages.md`](https://github.com/Enoiko/enoiko/blob/main/docs/plan/templated-messages.md) — schema-ownership rule, rendering shape, notification routing decision.
 - [ReBAC Authorization](/architecture/rebac-authorization) — the engine every Class-1 topic gate calls.
 - [Background jobs](/architecture/jobs) — `notifications_cleanup` is one of them; `Topic::Job` publishes on job lifecycle.

@@ -234,7 +234,7 @@
 		// the SPA merely hides, and add the hide/show pins to
 		// `AppShell.test.ts` next to the contacts ones. Gate on
 		// `calendars`, NOT `caldav` — that is the sync protocol.
-		// https://github.com/enoiko/enoiko/pull/853
+		// https://github.com/Enoiko/enoiko/pull/853
 		if (serverConfig.features.trash) {
 			groups.push({
 				label: null,

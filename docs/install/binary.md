@@ -5,7 +5,8 @@ attached to every tagged release on GitHub. This page covers downloading,
 verifying, and running one.
 
 If you'd rather run Enoiko as a container, see the Docker image at
-`ghcr.io/atalayalabs/oxicloud`. If you're a Rust developer who just
+`ghcr.io/enoiko/enoiko` (or `enoiko/enoiko` on Docker Hub — the same
+image, published to both). If you're a Rust developer who just
 wants the binary without hand-fetching a tarball, `cargo binstall
 enoiko` picks the right archive for your host automatically.
 
@@ -29,7 +30,7 @@ prebuilt tarballs.** Intel Mac users have three fallbacks:
 
 1. `cargo install enoiko --locked --features bundled-assets` from
    source (needs the Rust toolchain).
-2. Docker: `docker pull --platform linux/amd64 ghcr.io/atalayalabs/oxicloud`.
+2. Docker: `docker pull --platform linux/amd64 ghcr.io/enoiko/enoiko`.
 3. Run one of the two Linux musl tarballs inside a Linux VM
    (Multipass, Lima, UTM, etc.).
 
@@ -168,7 +169,7 @@ sudo useradd --system --home /var/lib/enoiko --create-home --shell /usr/sbin/nol
 sudo install -m 0755 enoiko /usr/local/bin/oxicloud
 sudo mkdir -p /etc/enoiko
 sudo cp example.env /etc/enoiko/enoiko.env
-sudo chown -R oxicloud:enoiko /etc/enoiko
+sudo chown -R enoiko:enoiko /etc/enoiko
 sudo chmod 0640 /etc/enoiko/enoiko.env
 ```
 
@@ -358,4 +359,4 @@ hand.
   [`docs/config/storage.md`](../config/storage.md) if present, or the
   entries under `OXICLOUD_STORAGE_*` in the environment reference.
 - File a bug or a feature request — GitHub issues at
-  https://github.com/enoiko/enoiko.
+  https://github.com/Enoiko/enoiko.
