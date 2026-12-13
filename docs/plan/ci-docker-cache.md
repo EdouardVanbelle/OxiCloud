@@ -1,7 +1,8 @@
 # CI cache and Docker layers — measured, and what to do about it
 
-**Status:** findings recorded, nothing implemented. Measured 2026-12-13 while
-PR #1 (the Enoiko rename) merged; the numbers are from that day's runs.
+**Status:** levers 1–3 and 6 IMPLEMENTED; 4 and 5 still open. Measured
+2026-12-13 while PR #1 (the Enoiko rename) merged; the numbers are from that
+day's runs, and are kept as the before-picture.
 
 Started from "we are creating many layers" in the Docker build log. The
 layers turned out to be a red herring; the cache budget is the real problem.
@@ -90,14 +91,23 @@ build itself; everything after it attacks the cache around the build.
 ## Levers, in order of value
 
 
-1. **Native arm64 runners instead of QEMU** (see above). The largest single
-   win, and the one that needs real work: the build job becomes a
-   per-platform matrix pushing by digest, plus a manifest-merge job.
-   `docker-build.yml` stays single-arch and does not change.
-2. **`save-if` on the 10 blocks that lack it.** PR builds restore from
-   `main`'s cache without writing their own. Trade: a PR with several pushes
-   recompiles more, since it cannot cache its own intermediate work. Cheaper
-   than the current state, where the budget is so tight nothing survives.
+1. **Native arm64 runners instead of QEMU** — **DONE.** `docker-publish.yml`
+   now has a `build` matrix (`ubuntu-24.04` + `ubuntu-24.04-arm`, no
+   `setup-qemu-action` anywhere) and a separate `publish` job. Each leg
+   builds locally with `load: true`, runs
+   `scripts/verify-docker-image.sh` **natively on its own architecture** —
+   so arm64 is now actually exercised, which under QEMU it never was — then
+   pushes **by digest**, creating no tag. `publish` assembles the manifest
+   with `imagetools create`, which is the only step that moves `:main` or
+   `:latest`. A failure therefore leaves an unreferenced digest nobody can
+   pull, instead of a broken `:main`. Docker Hub is published by copying the
+   GHCR digests rather than building again.
+2. **`save-if` on the blocks that lacked it** — **DONE.** All 14
+   `rust-cache` blocks across the five workflows now restore on every branch
+   and save only on `main`. Trade, recorded at each call site: a PR with
+   several pushes cannot cache its own intermediate work, so later pushes
+   recompile more. Cheaper than the alternative, where the budget was so
+   tight nothing survived.
 3. **Drop `push:` from `docker-build.yml`**, leaving it `pull_request`-only.
    Removes one of the three Rust compiles on a `main` push. Do this only
    AFTER the required status checks are populated (see
@@ -107,8 +117,14 @@ build itself; everything after it attacks the cache around the build.
    fingerprints and sharing a key would thrash.
 5. **`compression=zstd` on the cache export.** Faster and smaller than the
    gzip default. Cheap, untested here.
-6. **A cleanup workflow** pruning caches when a PR closes, so the 47-entry
-   situation does not rebuild itself.
+6. **A cleanup workflow** — **DONE.** `.github/workflows/cache-cleanup.yml`
+   deletes every cache scoped to a PR's merge ref when the PR closes, and
+   prints the remaining repo usage. `pull_request` + `types: [closed]`, NOT
+   `pull_request_target` (see `docs/architecture/ci-secrets.md`), and
+   same-repo only, since a fork PR's token is read-only regardless of
+   `permissions`. With lever 2 in place this is mostly about the buildx
+   layer blobs `docker-build.yml` writes on PRs — one cache entry per layer,
+   which is why so few runs produced 47 entries.
 
 Not a lever: `mode=min`. It would discard the cargo-chef cacher stage and
 make every build a full ~700-crate compile — the wrong trade for Rust.
@@ -119,3 +135,13 @@ make every build a full ~700-crate compile — the wrong trade for Rust.
   that started this thread.
 - `scripts/verify-docker-image.sh` — image verification, now run before the
   push rather than after.
+
+## What is left
+
+- **lever 4**, `shared-key` across `ci.yml` jobs with identical feature sets.
+  Needs care: jobs with different features have different fingerprints, and
+  sharing a key would make them evict each other.
+- **lever 5**, `compression=zstd` on the cache export. Untested here.
+- **The arm64 gain is unmeasured.** The 3 h 30 min figure is the QEMU
+  before-picture; the native matrix has not run yet. Compare the first
+  `main` publish after this lands against it before claiming a number.

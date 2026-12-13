@@ -119,6 +119,20 @@ jobs:
           fetch-tags: true
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+        with:
+          # Restore on every branch, SAVE only on `main`.
+          #
+          # Each of these blocks writes a 0.5-1.4 GB cache entry keyed per
+          # job. Without this, every PR branch wrote a full set that `main`
+          # can never read (a cache is readable from the current branch or
+          # the default branch only), and the 10 GB per-repo limit then
+          # evicted whatever `main` had. Measured: 9.82 GB in use, 47 of 50
+          # entries belonging to one closed PR.
+          #
+          # The trade: a PR with several pushes cannot cache its own
+          # intermediate work, so later pushes recompile more. Cheaper than
+          # the alternative, where the budget is so tight nothing survives.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
 
       - name: Initialize test database
         run: psql -h localhost -U postgres -d oxicloud_test -f migrations/20260307000000_initial_schema.sql
@@ -128,24 +142,53 @@ jobs:
       - run: cargo test --workspace --lib --bins --tests
 
   # Build and push multi-arch image
-  build-and-push:
-    name: Build & Push Multi-Arch
-    runs-on: ubuntu-latest
-    timeout-minutes: 360
+
+  # ── one native runner per architecture ────────────────────────────────────
+  #
+  # This replaces a single `ubuntu-latest` job that built both platforms with
+  # `setup-qemu-action`. Measured cost of that: **3 h 30 min** for the two
+  # architectures, cold. arm64 was compiled under EMULATION, which for a
+  # compile-bound Rust workload is the dominant cost of the whole pipeline —
+  # far more than anything the build cache can recover.
+  #
+  # The repository is public, so GitHub's native arm64 runners
+  # (`ubuntu-24.04-arm`) are free. Each platform now compiles on its own
+  # architecture, and the two run in PARALLEL rather than sequentially with
+  # one emulated. No `setup-qemu-action` anywhere: if it reappears, something
+  # has regressed back to emulation.
+  #
+  # ## Why build twice per platform
+  #
+  # Step 1 builds with `load: true` so the image is in the local daemon and
+  # can be VERIFIED before anything reaches a registry. Step 2 pushes it. The
+  # second build is a cache hit on every layer — it is a push wearing a
+  # build's clothes — and this ordering is what makes the verification a gate
+  # rather than a post-mortem.
+  #
+  # `load: true` only works for a single platform, which is exactly what each
+  # matrix leg builds. That is a second reason the split is not optional.
+  #
+  # ## Why push by digest instead of by tag
+  #
+  # `push-by-digest=true` uploads the image without creating any tag, so
+  # `:main` and `:latest` do not move here. They move in the `publish` job
+  # below, only after BOTH architectures have been built and verified. A
+  # failure therefore leaves an unreferenced digest in the registry that no
+  # tag points at, instead of a broken `:main` that users would pull.
+  build:
+    name: Build ${{ matrix.platform }}
     needs: test
+    timeout-minutes: 180
     # Publish gate — TWO conditions must hold:
     #
-    # 1. The `test` job succeeded (or was skipped for push-to-main —
-    #    branch protection ensures PR CI already ran; see the test
-    #    job's `if:`). `always()` unblocks the `needs:` when test is
-    #    skipped; the result check still blocks on real failures.
+    # 1. The `test` job succeeded (or was skipped for push-to-main — branch
+    #    protection ensures PR CI already ran; see the test job's `if:`).
+    #    `always()` unblocks the `needs:` when test is skipped; the result
+    #    check still blocks on real failures.
     #
-    # 2. Publishing is enabled for THIS repo. Canonical
-    #    `enoiko/enoiko` always publishes. Forks stay quiet by
-    #    default (no accidental GHCR packages / wasted CI minutes when
-    #    someone forks just to read code); a fork owner who wants to
-    #    test-publish sets `ENABLE_DOCKER_PUBLISH=true` under
-    #    Settings → Secrets and variables → Actions → Variables.
+    # 2. Publishing is enabled for THIS repo. Canonical `Enoiko/enoiko`
+    #    always publishes. Forks stay quiet by default; a fork owner who
+    #    wants to test-publish sets `ENABLE_DOCKER_PUBLISH=true`.
     if: |
       always() &&
       (needs.test.result == 'success' || needs.test.result == 'skipped') &&
@@ -153,19 +196,22 @@ jobs:
     permissions:
       contents: read
       packages: write
-    # Job-level env — `secrets` context is legal here but NOT in
-    # step-level `if:` conditions. Precomputing the "is DH configured"
-    # signal as an env var lets downstream steps gate cleanly via
-    # `env.HAS_DOCKERHUB_TOKEN == 'true'` — see the DockerHub login
-    # step below.
+    strategy:
+      # Both legs run to completion: if arm64 fails, the amd64 result is
+      # still worth having in the log, and `publish` needs them both anyway.
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux/amd64
+            runner: ubuntu-24.04
+            arch: amd64
+          - platform: linux/arm64
+            runner: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
     env:
       HAS_DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN != '' && vars.DOCKERHUB_USERNAME != '' }}
     steps:
-      # OCI repository names must be lowercase, and `${OWNER,,}` is the
-      # only way to get there: Actions expressions cannot lowercase, so the
-      # workflow-level default above is wrong for any owner with a capital
-      # letter — `Enoiko/enoiko` among them. Writing to $GITHUB_ENV
-      # overrides that default for the rest of this job.
       - name: Resolve image names (OCI requires lowercase)
         env:
           OWNER: ${{ github.repository_owner }}
@@ -209,9 +255,8 @@ jobs:
           SKIP_DOCKERHUB: ${{ (secrets.DOCKERHUB_TOKEN == '' || vars.DOCKERHUB_USERNAME == '') && 'true' || 'false' }}
         run: bash "$GITHUB_WORKSPACE/scripts/compute-docker-tags.sh"
 
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
-
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -257,16 +302,21 @@ jobs:
       # while entrypoint.sh still said `su-exec oxicloud`. That builds
       # cleanly — the breakage is only reachable at container start — so
       # without this gate it would have published an image that dies on boot.
-      - name: Build native arch for verification
+
+      # Local build for verification. Single platform, native runner, so
+      # `load: true` works and no emulation is involved.
+      - name: Build ${{ matrix.platform }} locally
         uses: docker/build-push-action@v6
         with:
           context: .
-          platforms: linux/amd64
+          platforms: ${{ matrix.platform }}
           load: true
           push: false
           tags: enoiko:preflight
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # Cache scoped per architecture: the two legs share no layers, so
+          # one scope would make them evict each other on every run.
+          cache-from: type=gha,scope=publish-${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=publish-${{ matrix.arch }}
           build-args: |
             VERSION=${{ env.VERSION }}
             GITHUB_SHA=${{ github.sha }}
@@ -274,37 +324,22 @@ jobs:
             GITHUB_HEAD_REF=${{ github.head_ref }}
             OXICLOUD_VERSION=${{ env.VERSION }}
 
+      # Natively, on the architecture the image is for — so arm64 is now
+      # actually exercised, which under QEMU it never was.
       - name: Verify the image BEFORE pushing
-        # Same script `docker-build.yml` runs on every PR. It asserts the
-        # entrypoint resolves its user and execs (uid 1001), that PUID/PGID
-        # retargeting actually rewrites /etc/passwd — the silent failure
-        # mode, where the container starts as the WRONG uid with no error —
-        # and that the binary, SPA assets and version/OCI label are intact.
         run: bash scripts/verify-docker-image.sh enoiko:preflight "${{ env.VERSION }}"
 
-      - name: Build and Push Multi-Arch Image
+      # Every layer is already cached by the local build above, so this is
+      # effectively just the upload.
+      - name: Push ${{ matrix.platform }} by digest
+        id: push
+        if: github.event.inputs.dry_run != 'true'
         uses: docker/build-push-action@v6
         with:
           context: .
-          platforms: linux/amd64,linux/arm64
-          # `push` flips to `false` for a dry-run — the multi-arch
-          # build still runs (catches Dockerfile regressions), but
-          # nothing hits the registry. Only reachable via
-          # `workflow_dispatch` with `dry_run: true`. Real push
-          # events (release, branch push) always publish.
-          push: ${{ github.event.inputs.dry_run != 'true' }}
-          # Tag set computed in the meta step above — release channel
-          # publishes `:<version>` + `:latest`; main channel publishes
-          # just `:main`. Emitted to the build log either way so the
-          # dry-run mode surfaces "what would ship" in plain sight.
-          tags: ${{ steps.meta.outputs.tags }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-          # GitHub Actions env piped through so build.rs stamps
-          # GIT_HASH/GIT_BRANCH into the published binary — without
-          # these, `enoiko --version` would report "unknown" because
-          # the build container has no .git/ and the workflow env
-          # isn't auto-visible to RUN steps.
+          platforms: ${{ matrix.platform }}
+          cache-from: type=gha,scope=publish-${{ matrix.arch }}
+          outputs: type=image,name=${{ env.GHCR_REGISTRY_IMAGE }},push-by-digest=true,name-canonical=true,push=true
           build-args: |
             VERSION=${{ env.VERSION }}
             GITHUB_SHA=${{ github.sha }}
@@ -312,6 +347,188 @@ jobs:
             GITHUB_HEAD_REF=${{ github.head_ref }}
             OXICLOUD_VERSION=${{ env.VERSION }}
 
+      # One file per architecture, named by digest. The `publish` job
+      # collects them and turns them into a manifest list.
+      # The filename is the digest with its `sha256:` prefix stripped, which
+      # is how the `publish` job reassembles the references. Stripped in the
+      # SHELL, not the expression: GitHub expressions have no substring
+      # operator, so `${{ ... #sha256: }}` is a syntax error that only
+      # surfaces at run time.
+      - name: Record the digest
+        if: github.event.inputs.dry_run != 'true'
+        env:
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: |
+          set -euo pipefail
+          test -n "$DIGEST"
+          mkdir -p /tmp/digests
+          touch "/tmp/digests/${DIGEST#sha256:}"
+
+      - name: Upload the digest
+        if: github.event.inputs.dry_run != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: digest-${{ matrix.arch }}
+          path: /tmp/digests/*
+          if-no-files-found: error
+          retention-days: 1
+
+  # ── assemble the manifest, and only now move the tags ────────────────────
+  #
+  # Nothing user-visible has changed until this job runs: the `build` legs
+  # pushed by digest, which creates no tags. `imagetools create` is what
+  # points `:main` (or `:<version>` + `:latest`) at the two-architecture
+  # manifest list, and it runs only after both legs built AND verified.
+  #
+  # Docker Hub is published by copying from the GHCR digests rather than by
+  # building again — `imagetools create` copies cross-registry server side
+  # where it can, so the second registry costs a manifest write and not
+  # another 3 hours.
+  publish:
+    name: Publish manifest
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    if: |
+      always() &&
+      needs.build.result == 'success' &&
+      github.event.inputs.dry_run != 'true' &&
+      (github.repository == 'Enoiko/enoiko' || vars.ENABLE_DOCKER_PUBLISH == 'true')
+    permissions:
+      contents: read
+      packages: write
+    env:
+      HAS_DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN != '' && vars.DOCKERHUB_USERNAME != '' }}
+    steps:
+      - name: Resolve image names (OCI requires lowercase)
+        env:
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          echo "GHCR_REGISTRY_IMAGE=ghcr.io/${OWNER,,}/enoiko" >> "$GITHUB_ENV"
+          echo "resolved GHCR image: ghcr.io/${OWNER,,}/enoiko"
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Build the exact tag behind the published release or manual
+          # dispatch. On push-to-main, `github.ref` resolves to
+          # `refs/heads/main` and this checks out the freshly-merged
+          # commit — exactly what we want to publish as `:main`.
+          ref: ${{ github.event.inputs.version || github.event.release.tag_name || github.ref }}
+
+      - name: Resolve channel + version + tags
+        id: meta
+        # Delegates to `scripts/compute-docker-tags.sh` — logic is
+        # unit-tested via `scripts/test-docker-publish-tags.sh` so
+        # any change to the tag policy gets caught before hitting a
+        # runner. The script emits `version`, `channel`, and `tags`
+        # to $GITHUB_OUTPUT (for later `steps.meta.outputs.*`),
+        # plus `VERSION` / `CHANNEL` / `SKIP_DOCKERHUB` to
+        # $GITHUB_ENV (for later steps that read env directly), plus
+        # a human-readable trailer to stdout for the run log —
+        # useful in dry-run mode where the tag set is the deliverable.
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF: ${{ github.ref }}
+          DISPATCH_VERSION: ${{ github.event.inputs.version }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          # Either half missing → skip DH tags cleanly (forks that opted in
+          # via ENABLE_DOCKER_PUBLISH but didn't set up DockerHub still get
+          # their GHCR image published).
+          #
+          # BOTH are checked because they live in different places now — the
+          # namespace is a repo variable, the token a secret — so setting one
+          # and forgetting the other is an easy mistake with an ugly failure:
+          # an empty namespace makes REGISTRY_IMAGE `/enoiko`, which is not a
+          # valid reference, and the push fails late instead of skipping.
+          SKIP_DOCKERHUB: ${{ (secrets.DOCKERHUB_TOKEN == '' || vars.DOCKERHUB_USERNAME == '') && 'true' || 'false' }}
+        run: bash "$GITHUB_WORKSPACE/scripts/compute-docker-tags.sh"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to DockerHub
+        # Skipped cleanly when DOCKERHUB_TOKEN isn't configured on
+        # this repo — the meta step's SKIP_DOCKERHUB env drops DH
+        # tags from the push set in that case, so we don't need
+        # DH auth at all. Canonical repo always has the secret and
+        # always publishes; forks are opt-in via ENABLE_DOCKER_PUBLISH
+        # AND can further opt in / out of DH separately by
+        # adding / omitting DOCKERHUB_TOKEN.
+        #
+        # `secrets` context is not available in step-level `if:`
+        # conditions — we read it via the job-level env var
+        # `HAS_DOCKERHUB_TOKEN` computed above (which CAN reference
+        # secrets since it lives in `env:`, not `if:`).
+        if: env.HAS_DOCKERHUB_TOKEN == 'true'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # ── the gate ───────────────────────────────────────────────────────
+      #
+      # Build the RUNNER's architecture only, load it into the local daemon,
+      # and verify it before anything is pushed. The multi-arch build below
+      # then reuses these layers from cache, so the amd64 half is not
+      # compiled twice — only arm64 is fresh work, which it was anyway.
+      #
+      # Why this is needed even though "Verify published image" exists: that
+      # step runs AFTER the push, so by the time it fails the image is in the
+      # registry and `:main` (or `:latest`) has already moved. It confirms the
+      # push worked; it cannot stop a bad image shipping.
+      #
+      # The concrete case: a rename left the Dockerfile creating user `enoiko`
+      # while entrypoint.sh still said `su-exec oxicloud`. That builds
+      # cleanly — the breakage is only reachable at container start — so
+      # without this gate it would have published an image that dies on boot.
+
+      - name: Download the digests
+        uses: actions/download-artifact@v4
+        with:
+          path: /tmp/digests
+          pattern: digest-*
+          merge-multiple: true
+
+      # `tags` is a MULTILINE output (one `repo:tag` per line, across both
+      # registries), so it arrives via `env` and is read line by line.
+      # Interpolating it into the script would both be the documented
+      # injection antipattern and break on the newlines.
+      #
+      # The Docker Hub tag is simply absent from the list when
+      # `SKIP_DOCKERHUB` was true, so a missing credential needs no special
+      # case here — `compute-docker-tags.sh` already decided.
+      - name: Create the manifest list and move the tags
+        env:
+          TAGS: ${{ steps.meta.outputs.tags }}
+          GHCR_IMAGE: ${{ env.GHCR_REGISTRY_IMAGE }}
+        run: |
+          set -euo pipefail
+          cd /tmp/digests
+          # One file per architecture, named for its digest.
+          test "$(ls -1 | wc -l)" -ge 2 || {
+            echo "::error::expected a digest per architecture, found $(ls -1 | wc -l)"
+            exit 1
+          }
+          digests=$(printf "${GHCR_IMAGE}@sha256:%s " *)
+          echo "source digests: ${digests}"
+
+          # The release/main channel policy is unchanged — same
+          # `compute-docker-tags.sh` — only the mechanism applying it is.
+          while IFS= read -r tag; do
+            [ -n "$tag" ] || continue
+            echo "::group::${tag}"
+            docker buildx imagetools create -t "$tag" ${digests}
+            docker buildx imagetools inspect "$tag" | head -20
+            echo "::endgroup::"
+          done <<< "$TAGS"
       - name: Verify published image
         # Skipped on dry-run — nothing was pushed to pull back.
         # Verifies GHCR unconditionally (always pushed), then adds a

@@ -1,0 +1,73 @@
+name: Cache Cleanup
+
+# Delete a pull request's Actions caches when it closes.
+#
+# GitHub does NOT do this: a closed PR's caches linger until LRU eviction or
+# the 7-day unused expiry, and they occupy the SAME 10 GB per-repo budget as
+# `main`'s. Measured on this repo: 9.82 GB in use, 47 of 50 entries belonging
+# to a single closed PR — and a cache is readable from the current branch or
+# the default branch only, so `main` could not read one of them. The practical
+# effect was that `main`'s own cache was evicted on every run, which is how a
+# cold publish build ended up recompiling everything and then having nowhere
+# to store the result.
+#
+# `save-if` on the `rust-cache` blocks stops PR branches writing the big
+# Rust caches at all, so this workflow is mostly about the buildx layer blobs
+# that `docker-build.yml` writes on every PR — one cache entry per layer,
+# which is why so few runs produced so many entries.
+#
+# NOT `pull_request_target`, deliberately. That trigger runs in the base
+# repository's context WITH secrets, and is the usual source of
+# secret-exfiltration holes; see `docs/architecture/ci-secrets.md`. This
+# needs no secrets — only `actions: write` on its own repo — so the safe
+# trigger is enough.
+on:
+  pull_request:
+    types:
+      - closed
+
+permissions:
+  # Everything else stays default-read; cache deletion is the only write.
+  actions: write
+  contents: read
+
+jobs:
+  cleanup:
+    name: Delete the PR's caches
+    runs-on: ubuntu-latest
+    # Same-repo PRs only. A fork PR's `GITHUB_TOKEN` is read-only no matter
+    # what `permissions` says, so this would fail rather than clean — and a
+    # fork's caches are scoped to the fork, not to us.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - name: Delete every cache scoped to this PR's merge ref
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          REF: refs/pull/${{ github.event.pull_request.number }}/merge
+        run: |
+          set -euo pipefail
+
+          # The API pages at 100; a PR with many layer blobs can exceed that,
+          # so loop until a pass finds nothing left to delete.
+          total=0
+          for _ in $(seq 1 20); do
+            ids=$(gh api --paginate \
+                    "repos/${REPO}/actions/caches?per_page=100&ref=${REF}" \
+                    --jq '.actions_caches[].id' 2>/dev/null || true)
+            [ -n "$ids" ] || break
+            n=0
+            for id in $ids; do
+              gh api -X DELETE "repos/${REPO}/actions/caches/${id}" >/dev/null 2>&1 \
+                && n=$((n + 1)) || true
+            done
+            [ "$n" -gt 0 ] || break
+            total=$((total + n))
+          done
+
+          echo "deleted ${total} cache entr$([ "$total" = 1 ] && echo y || echo ies) for ${REF}"
+
+          # Report what the repo is left using, so the budget is visible in
+          # the log of the job that just freed some of it.
+          gh api "repos/${REPO}/actions/cache/usage" \
+            --jq '"remaining: \(.active_caches_count) entries, \(.active_caches_size_in_bytes / 1000000000 | .*100 | round / 100) GB of 10 GB"'

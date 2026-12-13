@@ -39,6 +39,19 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
         with:
+          # Restore on every branch, SAVE only on `main`.
+          #
+          # Each of these blocks writes a 0.5-1.4 GB cache entry keyed per
+          # job. Without this, every PR branch wrote a full set that `main`
+          # can never read (a cache is readable from the current branch or
+          # the default branch only), and the 10 GB per-repo limit then
+          # evicted whatever `main` had. Measured: 9.82 GB in use, 47 of 50
+          # entries belonging to one closed PR.
+          #
+          # The trade: a PR with several pushes cannot cache its own
+          # intermediate work, so later pushes recompile more. Cheaper than
+          # the alternative, where the budget is so tight nothing survives.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
           # Bumped suffix busts any existing cache poisoned with native-CPU
           # ISA from a prior build (see RUSTFLAGS note above).
           shared-key: load-v2

@@ -1,8 +1,28 @@
 name: Docker Build and Test
 
 on:
-  push:
-    branches: [ "main", "dev" ]
+  # PULL REQUESTS ONLY, deliberately.
+  #
+  # This job is the cheap gate: one architecture, `push: false`, `load:
+  # true`, then `scripts/verify-docker-image.sh`. It is what catches a
+  # Dockerfile or entrypoint regression before a publish is ever attempted —
+  # the `chown: unknown user/group oxicloud:enoiko` break was found exactly
+  # here.
+  #
+  # It used to run on `push` to main/dev as well, which made a push to main
+  # compile Rust THREE times: once in `ci.yml`, once here, and once in
+  # `docker-publish.yml`. The middle one is redundant on `main` because the
+  # merge queue already built and tested `main + PR` on its temp ref before
+  # merging, and a rebase preserves content exactly — so `main` carries the
+  # same tree this job already validated on the PR.
+  #
+  # `docker-publish.yml` also verifies each architecture natively before it
+  # pushes anything, so a `main` push is still gated — just not by a third
+  # full compile.
+  #
+  # NOTE: for this to be a gate rather than advice, `Build and Test Docker
+  # Image` must be a required status check. It has no path filter, so it
+  # reports on every PR and is safe to require.
   pull_request:
     branches: [ "main", "dev" ]
 
