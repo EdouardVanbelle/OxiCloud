@@ -7,10 +7,9 @@ private-disclosure channel integrated with this repository:
 
   <https://github.com/Enoiko/enoiko/security/advisories/new>
 
-If GitHub isn't a viable channel for you (organisational policy, no GH
-account, etc.), email a maintainer directly at
-<opensource+security@edouard.vanbelle.fr>. Please include the word `security`
-in the subject line so it routes ahead of general project mail.
+Private vulnerability reporting is enabled on this repository, so that link
+opens a private advisory visible only to you and the maintainers — not a
+public issue. It is the only channel we ask you to use.
 
 **Please do NOT open public GitHub issues for security vulnerabilities.**
 A public issue makes the finding available to attackers before the fix
@@ -48,8 +47,9 @@ Enoiko is maintained by a small volunteer team. Realistic timelines:
   the fix has been available on `main` long enough for downstream users
   to update
 
-If you don't hear back within 5 business days, please ping the private
-advisory or resend the email — reports occasionally get missed.
+If you don't hear back within 5 business days, please add a comment to the
+private advisory — it notifies the maintainers again, and reports
+occasionally get missed.
 
 ## Scope
 
