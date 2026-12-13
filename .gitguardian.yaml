@@ -1,0 +1,54 @@
+# ggshield configuration — secret-scanning exclusions for the test trees.
+#
+# Read ONLY by `ggshield`, the GitGuardian CLI (pre-commit hook or CI step).
+# The GitGuardian PLATFORM — the GitHub App that scans pushes server-side —
+# does not read this file; its exclusions live in the dashboard under
+# Settings → Secrets detection → Filepath exclusions. Both are needed if you
+# use both, though it is one-directional: a path excluded in the dashboard is
+# already honoured by ggshield, so the dashboard is the one to set first.
+#
+# `version: 2` is required. Without it the file is parsed as the deprecated
+# v1 format, where these keys do not exist — and it fails open, silently
+# scanning everything.
+version: 2
+
+secret:
+  # Why these two globs rather than `*.hurl` + `*.test.ts`: the credential-
+  # bearing surface is wider than those extensions. `tests/**` covers the
+  # 173 Hurl scenarios (all under tests/api, tests/oidc and
+  # tests/webdav-drive-root) AND the 46 Playwright `.spec.ts` files, which
+  # log in with the same fixture accounts. `**/*.test.*` covers the Vitest
+  # suites in frontend/src plus the odd `.test.mjs` / `.test.yml`.
+  #
+  # Both are shapes GitGuardian itself suggests under "Test and mock data".
+  #
+  # The trade, stated plainly: an excluded path is excluded for REAL secrets
+  # too. If a live credential ever lands in a fixture, nothing here will
+  # report it. That is the accepted cost for a test tree whose whole job is
+  # to hold plausible-looking credentials — every Hurl scenario logs in, and
+  # `tests/common/` seeds known passwords on purpose — but it is the reason
+  # to keep these globs pointed at test trees and never widen them to `src/`.
+  #
+  # `benches/**` is the same class: perf harnesses that authenticate. Three
+  # literals live there, and one — `Xk29-a83Q-p01M-77zL`, commented "NC
+  # app-password shape" in bench_round19_micro.rs — is deliberately shaped
+  # like a real Nextcloud app password, which is precisely what a generic
+  # high-entropy rule fires on. The other two name themselves
+  # (`wopi_secret_at_least_32_bytes_long!!`) and may pass anyway.
+  ignored_paths:
+    - 'tests/**'
+    - '**/*.test.*'
+    - 'benches/**'
+
+  # NOT solvable by path, deliberately: this repo keeps most Rust tests as
+  # inline `#[cfg(test)]` modules in the source file they test (~36 files),
+  # so their fixtures — `let password = "test_password_123"` in
+  # infrastructure/services/password_hasher.rs, for one — sit in `src/`
+  # beside production code. No glob can reach them without excluding `src/`,
+  # which would blind the scanner to the one tree that matters. Handle those
+  # individually with `ignored_matches` below, or by dismissing the incident
+  # in the dashboard; never by widening the globs above.
+  #
+  # ignored_matches:
+  #   - name: "password_hasher unit-test fixture"
+  #     match: <the sha256 the dashboard shows for it>
