@@ -318,10 +318,29 @@ fn git(args: &[&str]) -> Option<String> {
     (!s.is_empty()).then_some(s)
 }
 
-fn first_env(keys: &[&str]) -> Option<String> {
+/// First key that is set to a NON-EMPTY value.
+///
+/// The emptiness check belongs INSIDE the search, not after it. `find_map`
+/// stops at the first key that merely *exists*, so filtering its result
+/// discards the value without ever looking at the remaining keys.
+///
+/// That is not hypothetical. The Dockerfile threads all three GitHub
+/// variables into the build, and on a PUSH `GITHUB_HEAD_REF` is set but
+/// EMPTY (it only has a value for pull requests). `GITHUB_HEAD_REF` is
+/// first in the branch list, so the old form committed to `Some("")`, threw
+/// it away, fell through to `git rev-parse` — which finds no `.git` inside
+/// the container — and stamped every published image `branch=unknown`.
+///
+/// `GIT_HASH` escaped it only because `GITHUB_SHA` happens to be first in
+/// its own list and is never empty, which is why the bug looked like it
+/// could not exist.
+/// `pub` only so `tests/build_script.rs` can reach it. A build script is not
+/// a test target, so the way to test these helpers is to include this file
+/// as a module from a real test target — which cannot see private items.
+pub fn first_env(keys: &[&str]) -> Option<String> {
     keys.iter()
-        .find_map(|k| env::var(k).ok())
-        .filter(|s| !s.is_empty())
+        .filter_map(|k| env::var(k).ok())
+        .find(|s| !s.is_empty())
 }
 
 /// Strip `git describe`'s "commits past tag" suffix so only the tag
@@ -339,7 +358,9 @@ fn first_env(keys: &[&str]) -> Option<String> {
 /// strip a real prerelease segment like `-rc.1`. `-dirty` is stripped
 /// separately (peeled first) because a clean-tagged dirty tree yields
 /// `<tag>-dirty` with no ahead-count in between.
-fn strip_describe_suffix(v: &str) -> String {
+/// `pub` for the same reason as [`first_env`]: reachable from
+/// `tests/build_script.rs`, which includes this file as a module.
+pub fn strip_describe_suffix(v: &str) -> String {
     // Peel `-dirty` first — reduces the remaining problem to two
     // clean cases: a bare tag, or `<tag>-<ahead>-g<hex>`.
     let peeled = v.strip_suffix("-dirty").unwrap_or(v);
