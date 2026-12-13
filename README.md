@@ -228,16 +228,6 @@ Enoiko is a community-driven project, and we appreciate all contributions. Check
   <img src="https://contrib.rocks/image?repo=enoiko/enoiko" alt="Contributors" />
 </a>
 
-## Star History
-
-<a href="https://star-history.dera.page/#enoiko/enoiko&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=enoiko/enoiko&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=enoiko/enoiko&type=Date" />
-   <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=enoiko/enoiko&type=Date" />
- </picture>
-</a>
-
 ## License
 
 [MIT](https://opensource.org/licenses/MIT). See [LICENSE](LICENSE).
