@@ -1,0 +1,191 @@
+name: CodeQL
+
+# Replaces GitHub's CodeQL "default setup", which cannot be tuned.
+#
+# Default setup ran SIX languages — `actions`, `javascript`,
+# `javascript-typescript`, `python`, `rust`, `typescript` — on every pull
+# request, with no path filtering and no per-language control. Two of those
+# are redundant (`javascript-typescript` covers both `javascript` and
+# `typescript`), and the `rust` leg compiles the crate, which on this repo
+# is the expensive thing: `rust-test` alone is ~24 minutes.
+#
+# Worse, it analysed UNCHANGED code every time. The three `{@html}` sites in
+# the frontend are all deliberate and documented — `Banner.svelte` routes
+# through `renderOpsBannerMarkdown`, and the two brand components render
+# build-time constants — so a frontend scan on a PR that touches no frontend
+# produces the same three known findings again. That is triage cost with no
+# information.
+#
+# So: path-gate the cheap legs on pull requests, keep `rust` OFF pull
+# requests entirely, and keep a weekly FULL sweep.
+#
+# Rust is excluded from PRs rather than gated because a gate would not help:
+# nearly every PR touches `src/**`. Measured cost of that leg — the crate
+# compiles (~24 min), then CodeQL evaluates 38 queries, of which the first
+# nine cheap diagnostics alone took 2m08s. Findings are advisory, not
+# gating, so a week of latency is cheap and blocking every PR is not.
+#
+# The weekly sweep is not redundant with any of this — it is what catches a
+# newly published query against code that has not changed, which is most of
+# what CodeQL's value actually is over time.
+#
+# ## Enabling this
+#
+# Default setup must be TURNED OFF first (Settings → Code security → Code
+# scanning → CodeQL analysis → Disable), or both configurations run and the
+# duplication this file exists to remove gets worse. The check name also
+# changes from `Analyze (rust)`, which matters only if it is ever made a
+# required status check.
+
+on:
+  pull_request:
+    branches: [main, dev]
+  # On `main` too: CodeQL needs results on the default branch to establish
+  # the baseline that makes a PR's findings read as "new" rather than
+  # "pre-existing". Without it every PR re-reports the whole backlog.
+  push:
+    branches: [main]
+  # The full sweep. Every language, no path gate — see the note above.
+  schedule:
+    - cron: '27 4 * * 1'
+  workflow_dispatch:
+
+# A newer push supersedes an in-flight scan of the same ref. Scans are
+# advisory rather than gating, so cancelling a stale one costs nothing.
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    name: Which paths changed
+    runs-on: ubuntu-latest
+    outputs:
+      rust: ${{ steps.filter.outputs.rust }}
+      frontend: ${{ steps.filter.outputs.frontend }}
+      actions: ${{ steps.filter.outputs.actions }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            rust:
+              - 'src/**'
+              - 'wasm/**'
+              - 'build.rs'
+              - 'Cargo.toml'
+              - 'Cargo.lock'
+            frontend:
+              - 'frontend/**'
+            actions:
+              - '.github/workflows/**'
+              - '.github/actions/**'
+
+  analyze-actions:
+    name: Analyze actions
+    needs: changes
+    # Workflow script injection — untrusted input reaching a `run:` block.
+    # No build, no compile, and this repo has live exposure: several
+    # workflows interpolate `${{ }}` values, and the convention is to pass
+    # them via `env:` instead.
+    if: |
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'push' ||
+      needs.changes.outputs.actions == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: actions
+          # `default` is narrower; `security-extended` far noisier. An
+          # advisory scan nobody triages is worse than one that gets read.
+          queries: security-and-quality
+      - name: Analyze
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:actions"
+
+  analyze-frontend:
+    name: Analyze javascript-typescript
+    needs: changes
+    # The SvelteKit SPA — XSS and injection flows.
+    if: |
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'push' ||
+      needs.changes.outputs.frontend == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+          # `default` is narrower; `security-extended` far noisier. An
+          # advisory scan nobody triages is worse than one that gets read.
+          queries: security-and-quality
+      - name: Analyze
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:javascript-typescript"
+
+  analyze-rust:
+    name: Analyze rust
+    needs: changes
+    # NOT on pull requests — see the header. A path gate would not help
+    # (nearly every PR touches `src/**`) and this leg compiles the crate
+    # (~24 min) before evaluating 38 queries.
+    if: |
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      # The repo needs Rust 1.93+ (edition 2024); the runner's preinstalled
+      # toolchain is older, and CodeQL's extractor builds with cargo.
+      - name: Install the Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo artefacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          # Restore everywhere, save only on `main` — the same rule as every
+          # other `rust-cache` block here. PR branches writing their own
+          # 0.5-1.4 GB entries is what filled the 10 GB budget before.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+          shared-key: codeql
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: rust
+          # `default` is narrower; `security-extended` far noisier. An
+          # advisory scan nobody triages is worse than one that gets read.
+          queries: security-and-quality
+      - name: Autobuild
+        uses: github/codeql-action/autobuild@v3
+
+      - name: Analyze
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:rust"
