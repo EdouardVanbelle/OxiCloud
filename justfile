@@ -889,8 +889,8 @@ fe-test: gen-fe-api
 
 # ─────────────────────────── Docs (VitePress) ───────────────────────────
 #
-# The public-facing site at https://diocrafts.github.io/OxiCloud/,
-# built from `docs/`. Sibling to the frontend recipes above.
+# The public-facing site at https://enoiko.org/, built from `docs/`.
+# Sibling to the frontend recipes above.
 #
 # The `docs-*` recipes depend on both `openapi` and `asyncapi` so the
 # JSON specs under `resources/gen/` are always fresh before VitePress

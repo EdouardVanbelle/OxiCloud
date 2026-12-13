@@ -52,10 +52,12 @@ export default defineConfig({
   title: "Enoiko",
   description: "Self-hosted cloud storage, calendar & contacts — blazingly fast",
 
-  // Served at the ROOT of docs.enoiko.org, so no path prefix.
+  // Served at the ROOT of enoiko.org, so no path prefix.
   //
   // This was `/enoiko/` while the site lived at enoiko.github.io/enoiko —
-  // the project-site form. Setting `docs.enoiko.org` as the repo's custom
+  // the project-site form. Setting a custom domain on the repo (first
+  // `docs.enoiko.org`, now the apex `enoiko.org`) makes it a domain root,
+  // and both are roots — so this stayed `/` across that move. The original
   // domain moves it to a domain root, and leaving the prefix behind is the
   // classic broken-Pages symptom: the HTML loads and every asset 404s,
   // because each one is requested from /enoiko/assets/… which no longer
@@ -63,7 +65,7 @@ export default defineConfig({
   base: "/",
 
   sitemap: {
-    hostname: "https://docs.enoiko.org",
+    hostname: "https://enoiko.org",
     lastmodDateOnly: false,
   },
 
@@ -238,7 +240,19 @@ export default defineConfig({
 
     footer: {
       message: "Released under the MIT License.",
-      copyright: "Copyright © 2025-present DioCrafts",
+      // Both lines, because MIT requires the original notice to be retained
+      // and a fork's own site quietly replacing it with its name would drop
+      // exactly what the licence asks us to keep.
+      //
+      // OxiCloud's span is OPEN, not closed at 2025: upstream is still
+      // active and Enoiko still cherry-picks from it, so their
+      // contributions keep arriving rather than ending at the fork point.
+      //
+      // It previously said "DioCrafts" — not merely the wrong project but
+      // the stale upstream org name, which became AtalayaLabs before the
+      // fork even happened.
+      copyright:
+        "Copyright © 2025-present OxiCloud Contributors · © 2026-present Enoiko contributors",
     },
   },
 });

@@ -4,7 +4,7 @@ layout: home
 hero:
   name: "Enoiko"
   text: "Self-hosted cloud storage"
-  tagline: "Files, calendar & contacts — blazingly fast, written in Rust"
+  tagline: "Your data, inside your walls. Files, calendar & contacts — blazingly fast, written in Rust"
   image:
     src: /logo.svg
     alt: Enoiko Logo

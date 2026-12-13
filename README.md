@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://docs.enoiko.org/">Documentation</a>
+  <a href="https://enoiko.org/">Documentation</a>
   ·
   <a href="#quick-start">Quick Start</a>
   ·
@@ -191,7 +191,7 @@ Integration docs: [OIDC setup](docs/config/oidc.md) · [OIDC architecture](docs/
 
 ## Documentation
 
-- Docs site: [docs.enoiko.org](https://docs.enoiko.org/)
+- Docs site: [enoiko.org](https://enoiko.org/)
 - Deployment: [docs/config/deployment.md](docs/config/deployment.md)
 - Batch operations: [docs/guide/batch-operations.md](docs/guide/batch-operations.md)
 - Search: [docs/guide/search.md](docs/guide/search.md)
