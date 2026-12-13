@@ -136,12 +136,41 @@ make every build a full ~700-crate compile — the wrong trade for Rust.
 - `scripts/verify-docker-image.sh` — image verification, now run before the
   push rather than after.
 
+## The merge queue needs `merge_group`, and nothing told us
+
+Cost an unexplained 15-minute stall, and would have cost an hour: a merge
+queue builds a temporary `gh-readonly-queue/main/...` branch and fires the
+**`merge_group`** event. `ci.yml` listened only for `push` and
+`pull_request`, so on that branch NOTHING ran, the required `All checks` /
+`All tests` never reported, and the entry sat waiting out
+`check_response_timeout_minutes` (60) before being evicted — which presents
+as a mystery rejection an hour later, not as a missing trigger.
+
+Diagnosis evidence, for anyone who sees it again: `merge_group`-triggered
+runs, ever, was **0**.
+
+Two rules follow:
+
+- **Any workflow whose checks are REQUIRED must trigger on `merge_group`.**
+  `ci.yml` now does. `docker-build.yml` deliberately does NOT, which is why
+  `Build and Test Docker Image` must not be added to the required list until
+  it does — it would stall every queue entry exactly as above.
+- **On a merge group, run the full suite.** Every `changes`-gated job now
+  ORs in `github.event_name == 'merge_group'`. `dorny/paths-filter` keys off
+  a base ref, and rather than depend on how it resolves one for a merge
+  group, the last gate before `main` simply runs everything. A filter that
+  silently matched nothing there would turn the final gate into a false
+  green, which is a worse failure than spending the minutes.
+
 ## What is left
 
 - **lever 4**, `shared-key` across `ci.yml` jobs with identical feature sets.
   Needs care: jobs with different features have different fingerprints, and
   sharing a key would make them evict each other.
-- **lever 5**, `compression=zstd` on the cache export. Untested here.
+- **lever 5**, `compression=zstd` on the cache export. STILL OPEN and
+  deliberately not attempted: `compression` is documented for image and
+  registry exports, and whether the GHA cache backend honours it is
+  unconfirmed. An unverified flag here costs a CI cycle to disprove.
 - **The arm64 gain is unmeasured.** The 3 h 30 min figure is the QEMU
   before-picture; the native matrix has not run yet. Compare the first
   `main` publish after this lands against it before claiming a number.

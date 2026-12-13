@@ -1,6 +1,16 @@
 name: CI
 
 on:
+  # The merge QUEUE builds a temporary `gh-readonly-queue/main/...` branch and
+  # fires `merge_group`. Without this trigger nothing runs there, so a
+  # required check never reports, and the queue entry waits out
+  # `check_response_timeout_minutes` (60) before being EVICTED — which looks
+  # like an unexplained rejection an hour later rather than a missing
+  # trigger. Any workflow whose checks are required needs this line.
+  #
+  # No `branches:` filter: `merge_group` does not take one.
+  merge_group:
+
   push:
     branches:
         - main
@@ -114,7 +124,10 @@ jobs:
   frontend-check:
     name: Frontend — svelte-check, ESLint, Stylelint, Prettier
     needs: changes
-    if: needs.changes.outputs.frontend == 'true'
+    # Full suite on a merge group — see the `merge_group:` note at the top.
+    if: |
+      github.event_name == 'merge_group' ||
+      (needs.changes.outputs.frontend == 'true')
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -153,7 +166,10 @@ jobs:
   asyncapi-spec-drift:
     name: AsyncAPI spec — modelina + TS DTO drift
     needs: changes
-    if: needs.changes.outputs.asyncapi_spec == 'true'
+    # Full suite on a merge group — see the `merge_group:` note at the top.
+    if: |
+      github.event_name == 'merge_group' ||
+      (needs.changes.outputs.asyncapi_spec == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -254,7 +270,10 @@ jobs:
   openapi-spec-drift:
     name: OpenAPI spec — utoipa + TS SDK drift
     needs: changes
-    if: needs.changes.outputs.openapi_spec == 'true'
+    # Full suite on a merge group — see the `merge_group:` note at the top.
+    if: |
+      github.event_name == 'merge_group' ||
+      (needs.changes.outputs.openapi_spec == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -401,7 +420,10 @@ jobs:
   openapi-breaking-check:
     name: OpenAPI spec — breaking-change diff vs base
     needs: changes
-    if: github.event_name == 'pull_request' && needs.changes.outputs.openapi_spec == 'true'
+    # Full suite on a merge group — see the `merge_group:` note at the top.
+    if: |
+      github.event_name == 'merge_group' ||
+      (github.event_name == 'pull_request' && needs.changes.outputs.openapi_spec == 'true')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout PR with history
@@ -472,7 +494,10 @@ jobs:
     # a proposed migration against the TARGET branch's tip), so
     # scoping it to pull_request events is both correct and cheaper —
     # push-only events don't need the double-fire either.
-    if: github.event_name == 'pull_request' && needs.changes.outputs.migrations == 'true'
+    # Full suite on a merge group — see the `merge_group:` note at the top.
+    if: |
+      github.event_name == 'merge_group' ||
+      (github.event_name == 'pull_request' && needs.changes.outputs.migrations == 'true')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout PR branch with full history
@@ -519,7 +544,10 @@ jobs:
   rust-fmt:
     name: Rustfmt
     needs: changes
-    if: needs.changes.outputs.backend == 'true'
+    # Full suite on a merge group — see the `merge_group:` note at the top.
+    if: |
+      github.event_name == 'merge_group' ||
+      (needs.changes.outputs.backend == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -531,7 +559,10 @@ jobs:
   rust-clippy:
     name: Clippy
     needs: changes
-    if: needs.changes.outputs.backend == 'true'
+    # Full suite on a merge group — see the `merge_group:` note at the top.
+    if: |
+      github.event_name == 'merge_group' ||
+      (needs.changes.outputs.backend == 'true')
     runs-on: ubuntu-latest
     steps:
       # Same scope as the `tests` job below — `--all-targets
@@ -586,7 +617,10 @@ jobs:
   wasm-check:
     name: Wasm — fmt + clippy
     needs: changes
-    if: needs.changes.outputs.wasm == 'true'
+    # Full suite on a merge group — see the `merge_group:` note at the top.
+    if: |
+      github.event_name == 'merge_group' ||
+      (needs.changes.outputs.wasm == 'true')
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -624,7 +658,10 @@ jobs:
   wasm-test:
     name: Wasm — release tests
     needs: changes
-    if: needs.changes.outputs.wasm == 'true'
+    # Full suite on a merge group — see the `merge_group:` note at the top.
+    if: |
+      github.event_name == 'merge_group' ||
+      (needs.changes.outputs.wasm == 'true')
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -661,7 +698,10 @@ jobs:
   plugins:
     name: Plugins — fixtures + runtime tests
     needs: changes
-    if: needs.changes.outputs.plugins == 'true'
+    # Full suite on a merge group — see the `merge_group:` note at the top.
+    if: |
+      github.event_name == 'merge_group' ||
+      (needs.changes.outputs.plugins == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -716,7 +756,10 @@ jobs:
   rust-test:
     name: Server Unit and Functionnal Tests
     needs: changes
-    if: needs.changes.outputs.backend == 'true'
+    # Full suite on a merge group — see the `merge_group:` note at the top.
+    if: |
+      github.event_name == 'merge_group' ||
+      (needs.changes.outputs.backend == 'true')
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -822,7 +865,10 @@ jobs:
   rust-audit:
     name: Security Audit
     needs: changes
-    if: needs.changes.outputs.backend == 'true' || needs.changes.outputs.rust_audit == 'true'
+    # Full suite on a merge group — see the `merge_group:` note at the top.
+    if: |
+      github.event_name == 'merge_group' ||
+      (needs.changes.outputs.backend == 'true' || needs.changes.outputs.rust_audit == 'true')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -876,11 +922,10 @@ jobs:
     # a `skipped` conclusion, which satisfies branch protection. Only a
     # workflow that never RUNS leaves a check pending forever — which is why
     # this is a job-level `if:` and not a `paths:` filter on `on:`.
+    # Full suite on a merge group — see the `merge_group:` note at the top.
     if: |
-      (github.event_name == 'pull_request' &&
-       (needs.changes.outputs.backend == 'true' ||
-        needs.changes.outputs.frontend == 'true')) ||
-      (github.ref == 'refs/heads/main' && needs.changes.outputs.backend == 'true')
+      github.event_name == 'merge_group' ||
+      ((github.event_name == 'pull_request' && (needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true')) || (github.ref == 'refs/heads/main' && needs.changes.outputs.backend == 'true'))
     steps:
       # `cargo build --profile ci --features plugins` is the heaviest
       # link step in the workflow — release-profile linking emits
@@ -1054,9 +1099,10 @@ jobs:
     # keeps saving from PRs — with `save-if: main` it would never save.)
     name: Bundled-assets binary — embed + SPA-serve integration
     needs: changes
+    # Full suite on a merge group — see the `merge_group:` note at the top.
     if: |
-      github.event_name == 'pull_request' &&
-      (needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true')
+      github.event_name == 'merge_group' ||
+      (github.event_name == 'pull_request' && (needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true'))
     timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
@@ -1221,7 +1267,10 @@ jobs:
     # shares nothing with it but the binary.
     name: Sync convergence — nextcloudcmd
     needs: [changes, build]
-    if: github.event_name == 'pull_request' && needs.changes.outputs.nextcloudcmd == 'true'
+    # Full suite on a merge group — see the `merge_group:` note at the top.
+    if: |
+      github.event_name == 'merge_group' ||
+      (github.event_name == 'pull_request' && needs.changes.outputs.nextcloudcmd == 'true')
     # Jammy, like every other job consuming the pre-built binary (glibc).
     runs-on: ubuntu-22.04
     timeout-minutes: 30
