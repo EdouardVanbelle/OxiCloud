@@ -31,7 +31,43 @@ on:
 #  cancel-in-progress: false
 
 jobs:
+  # Which paths make the IMAGE different. A documentation-only PR used to
+  # build and boot a full container for two markdown files.
+  #
+  # A job-level `if:` on this output, NOT a `paths:` filter on `on:`. The
+  # difference decides whether the check can be REQUIRED: a job skipped by
+  # `if:` reports a `skipped` conclusion and satisfies branch protection,
+  # whereas a workflow that never runs leaves the check pending forever and
+  # blocks the PR — the trap that keeps `k6 smoke (load harness)` off the
+  # required list.
+  changes:
+    name: Which paths changed
+    runs-on: ubuntu-latest
+    outputs:
+      image: ${{ steps.filter.outputs.image }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            image:
+              - 'src/**'
+              - 'frontend/**'
+              - 'Cargo.toml'
+              - 'Cargo.lock'
+              - 'build.rs'
+              - 'Dockerfile'
+              - 'entrypoint.sh'
+              - 'resources/**'
+              - 'templates/**'
+              - 'migrations/**'
+              - 'scripts/verify-docker-image.sh'
+              - '.github/workflows/docker-build.yml'
+
   build-and-test:
+    needs: changes
+    if: needs.changes.outputs.image == 'true'
     name: Build and Test Docker Image
     runs-on: ubuntu-latest
     timeout-minutes: 45

@@ -859,8 +859,27 @@ jobs:
     # brings its own frontend (front-test builds an instrumented one) or
     # runs without one (api-test, see tests/api/web_static_cache_headers.hurl).
     needs: changes
+    # A PULL REQUEST used to build unconditionally — `github.event_name ==
+    # 'pull_request'` with no path check — so a documentation-only PR
+    # compiled the whole server. Worse, it cascaded: `api-test`, `litmus`
+    # and `front-test` all `needs: build`, and `caldav-test` needs `litmus`,
+    # so one unnecessary build dragged four test suites with it. Measured on
+    # a docs-only PR: Build, api-test, litmus, caldav-test and front-test
+    # all ran for two markdown files.
+    #
+    # Now the paths filter applies on PRs too. `frontend` counts as well as
+    # `backend` because `front-test` is a Playwright suite that needs a
+    # server to run against, so a frontend-only change still needs the
+    # binary.
+    #
+    # Skipping is safe for a required check: a job skipped by `if:` reports
+    # a `skipped` conclusion, which satisfies branch protection. Only a
+    # workflow that never RUNS leaves a check pending forever — which is why
+    # this is a job-level `if:` and not a `paths:` filter on `on:`.
     if: |
-      github.event_name == 'pull_request' ||
+      (github.event_name == 'pull_request' &&
+       (needs.changes.outputs.backend == 'true' ||
+        needs.changes.outputs.frontend == 'true')) ||
       (github.ref == 'refs/heads/main' && needs.changes.outputs.backend == 'true')
     steps:
       # `cargo build --profile ci --features plugins` is the heaviest
