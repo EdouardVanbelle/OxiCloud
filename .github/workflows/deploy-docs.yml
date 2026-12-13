@@ -5,6 +5,13 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      # …but NOT the plan directory. `docs/.vitepress/config.mts` has
+      # `srcExclude: ["plan/**"]`, so plan pages are not part of the built
+      # site: a plan-only commit rebuilt and republished BYTE-IDENTICAL
+      # output. Negation rather than `paths-ignore` because the two cannot
+      # both appear on one event, and order matters here — a later pattern
+      # wins, so this must stay below `docs/**`.
+      - '!docs/plan/**'
       # The two committed API specs the docs site embeds via
       # Scalar (OpenAPI) and the AsyncAPI HTML template. When a
       # backend PR regenerates them via `just openapi` / `just
