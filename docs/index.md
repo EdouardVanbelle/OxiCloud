@@ -22,7 +22,7 @@ hero:
 features:
   - icon: 🚀
     title: Blazingly Fast
-    details: Single Rust binary, ~40 MB Docker image, <1s cold start, 30–50 MB idle RAM.
+    details: Single Rust binary (~26 MB download), <1s cold start, 30–50 MB idle RAM.
   - icon: 📁
     title: Full File Management
     details: Chunked uploads, BLAKE3 deduplication, trash, favourites, full-text search, thumbnails.

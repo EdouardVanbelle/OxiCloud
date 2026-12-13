@@ -10,9 +10,21 @@ version: 2
 # cycles differ by two orders of magnitude:
 #
 #   .github/workflows/**  -> CodeQL's `actions` leg only      ~1 min
-#   docs/, tests/e2e/     -> the aggregates, nothing compiles ~1 min
+#   docs/**               -> the aggregates, nothing compiles ~1 min
+#   tests/**              -> the FULL backend suite           ~30 min
 #   frontend/**           -> fe checks + Playwright + image   ~20 min
 #   Cargo.toml / .lock    -> the full Rust suite + Docker      ~35 min
+#
+# `tests/**` is the surprising one, and it is deliberate in `ci.yml`: the
+# `backend` filter includes it, because the Hurl scenarios and fixtures under
+# `tests/` ARE backend tests. The side effect is that an npm lockfile bump
+# under `tests/e2e/` or `tests/oidc/fake_idp/` — which cannot affect Rust
+# behaviour — still triggers `build`, `api-test`, `litmus`, `caldav-test` and
+# `front-test`. PR #17 (a `brace-expansion` bump) demonstrated it.
+#
+# That makes the monthly schedule for those two ecosystems MORE justified,
+# not less: they are among the most expensive PRs in the repo, not the
+# cheapest.
 #
 # So the schedule is set by what a PR costs to validate, not by how often
 # upstream publishes. Weekly where it is nearly free, monthly where it is not.

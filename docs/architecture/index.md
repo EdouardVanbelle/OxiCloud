@@ -66,7 +66,8 @@ src/
 | Rust source files | ~170 |
 | Lines of code | ~50 000 |
 | Automated tests | 222+ |
-| Docker image | ~40 MB |
+| Standalone binary | ~64 MB on disk (~26 MB download, SPA embedded) |
+| Docker image | ~195 MB on disk (~85 MB download, adds ffmpeg) |
 
 ## Further Reading
 
