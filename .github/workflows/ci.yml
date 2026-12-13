@@ -1228,3 +1228,108 @@ jobs:
           name: playwright-report
           path: tests/e2e/playwright-report/
           retention-days: 30
+
+  # ── the two required status checks ────────────────────────────────────────
+  #
+  # GitHub has no "require all checks" option, and the reason is sound: a
+  # dynamic "all checks that reported" is satisfied by ZERO checks, so a PR
+  # whose CI never triggered would merge untested. A required check must be
+  # NAMED for it to assert that the check actually ran.
+  #
+  # Naming all 20 jobs in the ruleset puts the list in repo settings,
+  # where it drifts silently — add a job here, forget it there, and it gates
+  # nothing while the page still says "N required checks". These two jobs are
+  # the names to require instead, and their `needs:` lists are the real list:
+  # versioned with the code, visible in review, and checked by
+  # `scripts/check-ci-gate.sh`, which fails if a job is in neither or both.
+  #
+  # Split in two so the PR says WHICH kind of thing broke — a drifted
+  # generator reads differently from a failing test. `build` and `rust-audit`
+  # sit under checks (does it compile, does it have known CVEs); `changes`
+  # too, since every other job keys off it.
+
+  all-checks:
+    name: All checks
+    # Static gates: formatting, lint, generator drift, migration ordering, audit, build.
+    #
+    # `if: always()` so it still reports when a dependency failed — otherwise
+    # it would be skipped exactly when its verdict matters. A SKIPPED
+    # dependency passes deliberately: the path-filtered jobs skip on PRs that
+    # do not touch their area, which is not a failure. Only `failure` and
+    # `cancelled` fail the gate.
+    if: always()
+    runs-on: ubuntu-latest
+    needs:
+      - changes
+      - rust-fmt
+      - rust-clippy
+      - frontend-check
+      - wasm-check
+      - asyncapi-spec-drift
+      - openapi-spec-drift
+      - openapi-breaking-check
+      - migration-ordering
+      - rust-audit
+      - build
+    steps:
+      # The expression goes through `env` rather than being interpolated into
+      # the shell — the documented way to pass a `${{ }}` value to a script,
+      # and it keeps the quoting out of the YAML.
+      - name: Report every job's result
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          r = json.loads(os.environ["NEEDS_JSON"])
+          w = max(len(k) for k in r)
+          for k, v in sorted(r.items()):
+              print(f"{k:<{w}}  {v['result']}")
+          PY
+      - name: Fail if any job failed or was cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: |
+          echo "::error::at least one job did not succeed — see the table above"
+          exit 1
+
+  all-tests:
+    name: All tests
+    # Everything that executes the product: unit, API, DAV, sync, plugins, frontend.
+    #
+    # `if: always()` so it still reports when a dependency failed — otherwise
+    # it would be skipped exactly when its verdict matters. A SKIPPED
+    # dependency passes deliberately: the path-filtered jobs skip on PRs that
+    # do not touch their area, which is not a failure. Only `failure` and
+    # `cancelled` fail the gate.
+    if: always()
+    runs-on: ubuntu-latest
+    needs:
+      - rust-test
+      - wasm-test
+      - plugins
+      - api-test
+      - bundled-binary-test
+      - litmus
+      - caldav-test
+      - nextcloudcmd-test
+      - front-test
+    steps:
+      # The expression goes through `env` rather than being interpolated into
+      # the shell — the documented way to pass a `${{ }}` value to a script,
+      # and it keeps the quoting out of the YAML.
+      - name: Report every job's result
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          r = json.loads(os.environ["NEEDS_JSON"])
+          w = max(len(k) for k in r)
+          for k, v in sorted(r.items()):
+              print(f"{k:<{w}}  {v['result']}")
+          PY
+      - name: Fail if any job failed or was cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: |
+          echo "::error::at least one job did not succeed — see the table above"
+          exit 1

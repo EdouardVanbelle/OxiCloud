@@ -967,6 +967,15 @@ test-docker-tags:
 test-docker-verify:
     @bash scripts/test-verify-docker-image.sh
 
+# `all-checks` + `all-tests` must partition every job in ci.yml (sub-second).
+#
+# Those two are the only required status checks in the branch ruleset, so a
+# job in neither gates nothing — while the settings page still reads "2
+# required checks". In both is also an error: a failure would block twice and
+# the PR could not say which category broke, which is why the list is split.
+check-ci-gate:
+    @bash scripts/check-ci-gate.sh
+
 # The container's runtime user must be one name across the Dockerfile and
 # entrypoint.sh (sub-second, static).
 #
@@ -980,4 +989,4 @@ check-container-user:
 
 # Check and test everything
 # recommanded before pull request
-pre-pull-request: test-docker-tags test-docker-verify check-container-user check fe-check audit check-migrations check-asyncapi-gen check-openapi-gen check-openapi-lint test test-integration fe-test build test-bundle test-api fe-build-e2e  front-test
+pre-pull-request: test-docker-tags test-docker-verify check-ci-gate check-container-user check fe-check audit check-migrations check-asyncapi-gen check-openapi-gen check-openapi-lint test test-integration fe-test build test-bundle test-api fe-build-e2e front-test
