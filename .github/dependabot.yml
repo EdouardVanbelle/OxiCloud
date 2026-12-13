@@ -1,0 +1,173 @@
+version: 2
+
+# VERSION updates. Security updates are a separate repository setting and are
+# already on — they fire regardless of this file, for vulnerable dependencies
+# only. This file adds routine "a newer version exists" bumps.
+#
+# ## Why the intervals differ so much
+#
+# Every Dependabot PR costs a CI cycle, and after the path-gating work those
+# cycles differ by two orders of magnitude:
+#
+#   .github/workflows/**  -> CodeQL's `actions` leg only      ~1 min
+#   docs/, tests/e2e/     -> the aggregates, nothing compiles ~1 min
+#   frontend/**           -> fe checks + Playwright + image   ~20 min
+#   Cargo.toml / .lock    -> the full Rust suite + Docker      ~35 min
+#
+# So the schedule is set by what a PR costs to validate, not by how often
+# upstream publishes. Weekly where it is nearly free, monthly where it is not.
+#
+# ## Why `groups` everywhere
+#
+# Without grouping, Dependabot opens ONE PR PER DEPENDENCY. The frontend tree
+# alone would produce a dozen a month, each triggering Playwright. Grouping
+# collapses an ecosystem into a single PR, which is the difference between
+# this file being useful and being a denial-of-service on your own CI.
+#
+# ## What is deliberately NOT here
+#
+# `tools/perf-audit/`, `wasm/enoiko-hash/` and `wasm/enoiko-plugin-hello/`
+# each have their own Cargo.toml. They are left out on purpose: they are
+# build-time and benchmark tooling, their dependency surface is tiny, and
+# three more ecosystems would triple the PR volume to patch things that never
+# ship. Security updates still cover them, which is the part that matters.
+
+updates:
+  # ── GitHub Actions — weekly, because it is the cheapest and the most
+  # security-relevant. A compromised third-party action runs with repository
+  # credentials, and this repo uses five of them (dorny/paths-filter,
+  # softprops/action-gh-release, Swatinem/rust-cache, dtolnay/rust-toolchain,
+  # github/codeql-action).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    groups:
+      # SECURITY updates are a separate stream from version updates and
+      # ignore any group that does not name them — `applies-to` defaults
+      # to version-updates. Enabling Dependabot opened SEVEN individual
+      # PRs here before this file existed; without this, the next batch
+      # of alerts would do the same again.
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci(deps)"
+
+  # ── Rust — monthly. The most expensive to validate, and `cargo audit`
+  # already runs in CI for advisories, so routine bumps are the only thing
+  # this adds.
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    groups:
+      # SECURITY updates are a separate stream from version updates and
+      # ignore any group that does not name them — `applies-to` defaults
+      # to version-updates. Enabling Dependabot opened SEVEN individual
+      # PRs here before this file existed; without this, the next batch
+      # of alerts would do the same again.
+      cargo-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      # Patch and minor together: these are the ones worth taking without
+      # reading a changelog.
+      cargo-minor-patch:
+        update-types: ["minor", "patch"]
+      # Majors get their own PR — they need a human to read release notes,
+      # and bundling one with twelve safe bumps makes the safe ones
+      # un-mergeable until the major is understood.
+      cargo-major:
+        update-types: ["major"]
+    commit-message:
+      prefix: "build(deps)"
+
+  # ── Frontend — monthly. Triggers the frontend checks, Playwright and the
+  # image build.
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    groups:
+      # SECURITY updates are a separate stream from version updates and
+      # ignore any group that does not name them — `applies-to` defaults
+      # to version-updates. Enabling Dependabot opened SEVEN individual
+      # PRs here before this file existed; without this, the next batch
+      # of alerts would do the same again.
+      frontend-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      frontend-minor-patch:
+        update-types: ["minor", "patch"]
+      frontend-major:
+        update-types: ["major"]
+    commit-message:
+      prefix: "build(deps)"
+
+  # ── Docs toolchain — monthly. A docs-only change now validates in about a
+  # minute, so this is cheap; it is monthly only because VitePress churns.
+  - package-ecosystem: npm
+    directory: /docs
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      # SECURITY updates are a separate stream from version updates and
+      # ignore any group that does not name them — `applies-to` defaults
+      # to version-updates. Enabling Dependabot opened SEVEN individual
+      # PRs here before this file existed; without this, the next batch
+      # of alerts would do the same again.
+      docs-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      docs:
+        patterns: ["*"]
+    commit-message:
+      prefix: "docs(deps)"
+
+  # ── Playwright and the mock IdP — monthly, grouped hard. These are the
+  # trees the first Dependabot scan lit up (cross-spawn, undici, glob,
+  # minimatch), all development-scope and none shipped.
+  - package-ecosystem: npm
+    directory: /tests/e2e
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      # SECURITY updates are a separate stream from version updates and
+      # ignore any group that does not name them — `applies-to` defaults
+      # to version-updates. Enabling Dependabot opened SEVEN individual
+      # PRs here before this file existed; without this, the next batch
+      # of alerts would do the same again.
+      e2e-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      e2e:
+        patterns: ["*"]
+    commit-message:
+      prefix: "test(deps)"
+
+  - package-ecosystem: npm
+    directory: /tests/oidc/fake_idp
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      # SECURITY updates are a separate stream from version updates and
+      # ignore any group that does not name them — `applies-to` defaults
+      # to version-updates. Enabling Dependabot opened SEVEN individual
+      # PRs here before this file existed; without this, the next batch
+      # of alerts would do the same again.
+      fake-idp-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      fake-idp:
+        patterns: ["*"]
+    commit-message:
+      prefix: "test(deps)"
