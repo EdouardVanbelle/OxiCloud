@@ -1,0 +1,92 @@
+# CI cache and Docker layers — measured, and what to do about it
+
+**Status:** findings recorded, nothing implemented. Measured 2026-12-13 while
+PR #1 (the Enoiko rename) merged; the numbers are from that day's runs.
+
+Started from "we are creating many layers" in the Docker build log. The
+layers turned out to be a red herring; the cache budget is the real problem.
+
+## The shipped image is fine
+
+Eight layer-creating instructions in the final stage. The ~34 layers in the
+build log are the **cache export**, not the image — `cache-to:
+type=gha,mode=max` writes every layer of every builder stage, and the
+42s/48s/23s entries are Rust build artefacts. Nothing to optimise there.
+
+## The cache was 98% full of garbage
+
+| measurement | value |
+|---|---|
+| GitHub Actions cache, per-repo limit | **10 GB** (hard) |
+| in use when measured | **9.82 GB** |
+| entries scoped to `refs/pull/1/merge` | **47** |
+| entries scoped to `refs/heads/main` | **3** (0.11 GB) |
+
+A cache is readable from the current branch or the default branch only. So a
+PR's caches can read `main`'s, but **`main` can never read a PR's**. PR #1's
+47 entries — including every Docker layer blob — were unreadable from `main`
+and occupying ~9.7 GB of the 10 GB budget, which evicted anything `main`
+tried to write. The cold build on `main` after the merge therefore recompiled
+everything, then had nowhere to store the result.
+
+Those 47 were deleted by hand (the API, `DELETE
+/repos/.../actions/caches/{id}`), taking the repo to 0.11 GB. **GitHub does
+not delete a closed PR's caches** — they linger until LRU eviction or the
+7-day unused expiry, so this recurs on every PR.
+
+`mode=max` also creates **one cache entry per layer blob**, not one per
+build, which is why 47 entries came from so few runs.
+
+## Root cause: 10 of 14 `rust-cache` blocks save on every branch
+
+| workflow | uses | `save-if` | `shared-key` |
+|---|---|---|---|
+| `ci.yml` | 10 | 4 | 0 |
+| `docker-publish.yml` | 1 | 0 | 0 |
+| `release-binaries.yml` | 1 | 0 | 0 |
+| `load-nightly.yml` | 1 | 0 | 1 |
+| `load-smoke.yml` | 1 | 0 | 1 |
+
+Each writes its own 0.5–1.4 GB entry, keyed per job. Every PR branch writes a
+full set that `main` can never read. Four blocks in `ci.yml` already use
+`save-if: ${{ github.ref == 'refs/heads/main' }}`, so the pattern is
+established here — it is simply not applied to the other ten.
+
+## A push to `main` compiles Rust three times
+
+- `ci.yml` — the test and check matrix
+- `docker-build.yml` — single-arch validation build (`push: false`, `load: true`)
+- `docker-publish.yml` — two-arch publish build
+
+The second is redundant on `main`: the merge queue already built and tested
+`main + PR` on its temp ref before merging, and a rebase preserves content
+exactly. It remains valuable on **pull requests**, where publishing does not
+run — it is what would have caught the `chown: unknown user/group` break.
+
+## Levers, in order of value
+
+1. **`save-if` on the 10 blocks that lack it.** PR builds restore from
+   `main`'s cache without writing their own. Trade: a PR with several pushes
+   recompiles more, since it cannot cache its own intermediate work. Cheaper
+   than the current state, where the budget is so tight nothing survives.
+2. **Drop `push:` from `docker-build.yml`**, leaving it `pull_request`-only.
+   Removes one of the three Rust compiles on a `main` push. Do this only
+   AFTER the required status checks are populated (see
+   `ci/aggregate-required-checks`), or coverage drops from advisory to none.
+3. **`shared-key` across `ci.yml` jobs with identical feature sets.** Biggest
+   single win, needs care: jobs with different features have different
+   fingerprints and sharing a key would thrash.
+4. **`compression=zstd` on the cache export.** Faster and smaller than the
+   gzip default. Cheap, untested here.
+5. **A cleanup workflow** pruning caches when a PR closes, so the 47-entry
+   situation does not rebuild itself.
+
+Not a lever: `mode=min`. It would discard the cargo-chef cacher stage and
+make every build a full ~700-crate compile — the wrong trade for Rust.
+
+## Related
+
+- `scripts/check-container-user.sh` — the static gate for the user:group drift
+  that started this thread.
+- `scripts/verify-docker-image.sh` — image verification, now run before the
+  push rather than after.
