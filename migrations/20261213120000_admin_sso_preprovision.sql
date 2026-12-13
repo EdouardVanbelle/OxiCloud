@@ -1,0 +1,20 @@
+-- PostgreSQL13+ constant-default ADD COLUMN is metadata-only; no user backfill.
+--
+-- `IF NOT EXISTS` is a DELIBERATE deviation from upstream, forced by the
+-- renumbering of this file.
+--
+-- Upstream ships this as `20261209120000`. Enoiko's `20261212200000`
+-- (scope namespace) already post-dates it, and sqlx requires monotonic
+-- versions, so the file had to move to `20261213120000`. That renumbering
+-- is irreversible — a migration's version is recorded once applied — and it
+-- creates one path that would otherwise break on boot:
+--
+--   an operator migrating an existing OxiCloud database to Enoiko already
+--   has `20261209120000` recorded AND the `sso_pending` column present.
+--   sqlx sees `20261213120000` as new, runs it, and a bare `ADD COLUMN`
+--   fails because the column exists.
+--
+-- That is precisely the audience the fork commits to supporting, so the
+-- statement is made idempotent rather than the migration path broken. A
+-- fresh install is unaffected: the column does not exist, so it is added.
+ALTER TABLE auth.users ADD COLUMN IF NOT EXISTS sso_pending BOOLEAN NOT NULL DEFAULT FALSE;
