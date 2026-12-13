@@ -129,15 +129,45 @@ tags:
   ghcr.io/enoiko/enoiko:latest" \
     EVENT_NAME=workflow_dispatch DISPATCH_VERSION=1.0.0
 
-expect "release with pre-release version" \
+# A PRERELEASE must not move `:latest`.
+#
+# This fixture previously asserted the opposite — `0.9.0-rc1` claiming
+# `:latest` — which meant shipping a release candidate for people to test
+# would silently become the version every `docker pull` returned. A one-way
+# mistake: by the time anyone notices, they have already pulled it.
+#
+# Caught while preparing a deliberate `v0.10.2-test1` tag to exercise the
+# release flow, which would have created `:latest` pointing at a test build.
+expect "prerelease publishes its own tag only, never :latest" \
 "version=0.9.0-rc1
 channel=release
 tags:
   enoiko/enoiko:0.9.0-rc1
-  enoiko/enoiko:latest
-  ghcr.io/enoiko/enoiko:0.9.0-rc1
-  ghcr.io/enoiko/enoiko:latest" \
+  ghcr.io/enoiko/enoiko:0.9.0-rc1" \
     EVENT_NAME=release RELEASE_TAG=v0.9.0-rc1
+
+# The shape Ed is about to push, pinned explicitly: a `-test1` suffix is a
+# prerelease like any other.
+expect "a -test tag is a prerelease too" \
+"version=0.10.2-test1
+channel=release
+tags:
+  enoiko/enoiko:0.10.2-test1
+  ghcr.io/enoiko/enoiko:0.10.2-test1" \
+    EVENT_NAME=push GITHUB_REF=refs/tags/v0.10.2-test1
+
+# And a STABLE release still moves it — the behaviour being narrowed, not
+# removed. Without this the change could be over-applied and nothing would
+# notice that `:latest` had stopped moving at all.
+expect "stable release still moves :latest" \
+"version=2.0.0
+channel=release
+tags:
+  enoiko/enoiko:2.0.0
+  enoiko/enoiko:latest
+  ghcr.io/enoiko/enoiko:2.0.0
+  ghcr.io/enoiko/enoiko:latest" \
+    EVENT_NAME=push GITHUB_REF=refs/tags/v2.0.0
 
 # ── SKIP_DOCKERHUB path (forks without DOCKERHUB_TOKEN) ─────────
 

@@ -35,7 +35,10 @@
 #
 # Channel semantics (mirrors the workflow's tag policy):
 #   release   — tag push / release event / manual dispatch:
-#               publish `:<version>` AND move `:latest`.
+#               publish `:<version>`, and move `:latest` ONLY for a
+#               stable version. A prerelease (a hyphen in the version,
+#               e.g. `1.0.0-rc1`) publishes its own tag alone, so a
+#               candidate never becomes what `docker pull` returns.
 #   main      — push to `main` branch: publish `:main` (mutable
 #               tip) only. Never touches `:latest`, never emits a
 #               per-commit `:main-<sha>` (would balloon the
@@ -107,14 +110,33 @@ if [ "$CHANNEL" = "main" ]; then
 ${GHCR_REGISTRY_IMAGE}:main"
     fi
 else
+    # PRERELEASE versions publish their own tag and do NOT move `:latest`.
+    #
+    # A SemVer prerelease is identified by a hyphen in the version —
+    # `1.0.0-rc1`, `0.10.2-test1`, `2.0.0-beta.3`. Without this, every `v*`
+    # tag claimed `:latest`, so shipping a release candidate for people to
+    # test would silently make it the version every `docker pull` returns.
+    # That is the opposite of what a candidate is for, and it is a one-way
+    # mistake: by the time anyone notices, they have already pulled it.
+    #
+    # Stable releases are unaffected and still move `:latest`.
+    case "$VERSION" in
+        *-*) LATEST="" ;;
+        *)   LATEST="latest" ;;
+    esac
+
     if [ "$SKIP_DOCKERHUB" = "true" ]; then
-        TAGS="${GHCR_REGISTRY_IMAGE}:${VERSION}
-${GHCR_REGISTRY_IMAGE}:latest"
+        TAGS="${GHCR_REGISTRY_IMAGE}:${VERSION}"
+        [ -n "$LATEST" ] && TAGS="${TAGS}
+${GHCR_REGISTRY_IMAGE}:${LATEST}"
     else
-        TAGS="${REGISTRY_IMAGE}:${VERSION}
-${REGISTRY_IMAGE}:latest
-${GHCR_REGISTRY_IMAGE}:${VERSION}
-${GHCR_REGISTRY_IMAGE}:latest"
+        TAGS="${REGISTRY_IMAGE}:${VERSION}"
+        [ -n "$LATEST" ] && TAGS="${TAGS}
+${REGISTRY_IMAGE}:${LATEST}"
+        TAGS="${TAGS}
+${GHCR_REGISTRY_IMAGE}:${VERSION}"
+        [ -n "$LATEST" ] && TAGS="${TAGS}
+${GHCR_REGISTRY_IMAGE}:${LATEST}"
     fi
 fi
 
