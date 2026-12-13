@@ -308,5 +308,11 @@ jobs:
             dist/*.tar.gz
             dist/SHA256SUMS
           fail_on_unmatched_files: true
+          # Set here too, because this job can CREATE the Release when it
+          # wins the race against release.yml (see the note above). Without
+          # it, which workflow happened to finish first would decide whether
+          # a prerelease got promoted to "Latest".
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          make_latest: ${{ contains(github.ref_name, '-') && 'false' || 'true' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

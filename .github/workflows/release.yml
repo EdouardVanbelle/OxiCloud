@@ -34,6 +34,20 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          make_latest: true
+          # A PRERELEASE must not become the repository's headline release.
+          #
+          # `make_latest: true` was hardcoded, and no `prerelease` key was
+          # set at all — so `v0.10.2-test1`, a deliberate pipeline test,
+          # was created with `prerelease: false` and immediately became
+          # GitHub's "Latest release". The Docker side already refuses to
+          # move `:latest` for a prerelease; this is the same rule in the
+          # other surface, which that fix did not cover.
+          #
+          # Same test as the tag policy: a hyphen in the version marks a
+          # SemVer prerelease (`1.0.0-rc1`, `0.10.2-test1`). GitHub
+          # excludes prereleases from "Latest release", so the two keys
+          # together keep a candidate findable without promoting it.
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          make_latest: ${{ contains(github.ref_name, '-') && 'false' || 'true' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
