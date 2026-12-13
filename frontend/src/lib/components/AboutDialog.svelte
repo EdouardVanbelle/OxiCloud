@@ -61,7 +61,7 @@
 			<div class="about-modal__links">
 				<a
 					class="about-modal__link"
-					href="https://github.com/enoiko/enoiko/"
+					href="https://github.com/Enoiko/enoiko/"
 					target="_blank"
 					rel="noopener"
 					data-testid="appshell-about-github-link"
@@ -70,7 +70,7 @@
 				</a>
 				<a
 					class="about-modal__link"
-					href="https://github.com/enoiko/enoiko/blob/main/LICENSE"
+					href="https://github.com/Enoiko/enoiko/blob/main/LICENSE"
 					target="_blank"
 					rel="noopener"
 					data-testid="appshell-about-license-link"

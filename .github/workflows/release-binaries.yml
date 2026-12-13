@@ -226,7 +226,7 @@ jobs:
             cat > "dist/${DIST}/README-install.md" <<'MD'
           # Enoiko — Installation
 
-          Full documentation: https://github.com/enoiko/enoiko/tree/main/docs
+          Full documentation: https://github.com/Enoiko/enoiko/tree/main/docs
 
           Quickstart:
             1. Set DATABASE_URL to a PostgreSQL 13+ instance

@@ -55,7 +55,7 @@ services:
     cap_add:
       - MKNOD
 
-  oxicloud:
+  enoiko:
     environment:
       OXICLOUD_WOPI_ENABLED: "true"
       OXICLOUD_WOPI_DISCOVERY_URL: "http://collabora:9980/hosting/discovery"
@@ -72,7 +72,7 @@ services:
     ports:
       - "8443:443"
 
-  oxicloud:
+  enoiko:
     environment:
       OXICLOUD_WOPI_ENABLED: "true"
       OXICLOUD_WOPI_DISCOVERY_URL: "http://onlyoffice/hosting/discovery"

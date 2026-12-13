@@ -2,11 +2,13 @@
 replicaCount: 1
 
 image:
-  repository: diocrafts/enoiko
+  # Canonical registry. The same image is on Docker Hub as `enoiko/enoiko`
+  # if you would rather pull from there.
+  repository: ghcr.io/enoiko/enoiko
   pullPolicy: IfNotPresent
   tag: "0.9.1"
 
-# cf : https://github.com/enoiko/enoiko/blob/main/example.env
+# cf : https://github.com/Enoiko/enoiko/blob/main/example.env
 envs:
   - name: OXICLOUD_DB_CONNECTION_STRING
     value: "postgres://postgres:postgres@postgres/enoiko"

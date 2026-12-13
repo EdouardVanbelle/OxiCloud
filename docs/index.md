@@ -14,7 +14,7 @@ hero:
       link: /guide/installation
     - theme: alt
       text: View on GitHub
-      link: https://github.com/DioCrafts/OxiCloud
+      link: https://github.com/Enoiko/enoiko
     - theme: alt
       text: Why Enoiko?
       link: /guide/

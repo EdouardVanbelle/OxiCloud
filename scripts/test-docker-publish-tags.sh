@@ -22,8 +22,8 @@ if [ ! -f "$SCRIPT" ]; then
     exit 2
 fi
 
-REGISTRY_IMAGE=diocrafts/enoiko
-GHCR_REGISTRY_IMAGE=ghcr.io/atalayalabs/enoiko
+REGISTRY_IMAGE=enoiko/enoiko
+GHCR_REGISTRY_IMAGE=ghcr.io/enoiko/enoiko
 
 pass=0
 fail=0
@@ -85,58 +85,58 @@ expect "push to main → :main only, no :latest" \
 "version=main
 channel=main
 tags:
-  diocrafts/enoiko:main
-  ghcr.io/atalayalabs/enoiko:main" \
+  enoiko/enoiko:main
+  ghcr.io/enoiko/enoiko:main" \
     EVENT_NAME=push GITHUB_REF=refs/heads/main
 
 expect "push of version tag → :<v> + :latest" \
 "version=0.8.7
 channel=release
 tags:
-  diocrafts/enoiko:0.8.7
-  diocrafts/enoiko:latest
-  ghcr.io/atalayalabs/enoiko:0.8.7
-  ghcr.io/atalayalabs/enoiko:latest" \
+  enoiko/enoiko:0.8.7
+  enoiko/enoiko:latest
+  ghcr.io/enoiko/enoiko:0.8.7
+  ghcr.io/enoiko/enoiko:latest" \
     EVENT_NAME=push GITHUB_REF=refs/tags/v0.8.7
 
 expect "release event → :<v> + :latest" \
 "version=0.9.0
 channel=release
 tags:
-  diocrafts/enoiko:0.9.0
-  diocrafts/enoiko:latest
-  ghcr.io/atalayalabs/enoiko:0.9.0
-  ghcr.io/atalayalabs/enoiko:latest" \
+  enoiko/enoiko:0.9.0
+  enoiko/enoiko:latest
+  ghcr.io/enoiko/enoiko:0.9.0
+  ghcr.io/enoiko/enoiko:latest" \
     EVENT_NAME=release RELEASE_TAG=v0.9.0
 
 expect "workflow_dispatch with 'v' prefix" \
 "version=1.0.0
 channel=release
 tags:
-  diocrafts/enoiko:1.0.0
-  diocrafts/enoiko:latest
-  ghcr.io/atalayalabs/enoiko:1.0.0
-  ghcr.io/atalayalabs/enoiko:latest" \
+  enoiko/enoiko:1.0.0
+  enoiko/enoiko:latest
+  ghcr.io/enoiko/enoiko:1.0.0
+  ghcr.io/enoiko/enoiko:latest" \
     EVENT_NAME=workflow_dispatch DISPATCH_VERSION=v1.0.0
 
 expect "workflow_dispatch without 'v' prefix (permissive)" \
 "version=1.0.0
 channel=release
 tags:
-  diocrafts/enoiko:1.0.0
-  diocrafts/enoiko:latest
-  ghcr.io/atalayalabs/enoiko:1.0.0
-  ghcr.io/atalayalabs/enoiko:latest" \
+  enoiko/enoiko:1.0.0
+  enoiko/enoiko:latest
+  ghcr.io/enoiko/enoiko:1.0.0
+  ghcr.io/enoiko/enoiko:latest" \
     EVENT_NAME=workflow_dispatch DISPATCH_VERSION=1.0.0
 
 expect "release with pre-release version" \
 "version=0.9.0-rc1
 channel=release
 tags:
-  diocrafts/enoiko:0.9.0-rc1
-  diocrafts/enoiko:latest
-  ghcr.io/atalayalabs/enoiko:0.9.0-rc1
-  ghcr.io/atalayalabs/enoiko:latest" \
+  enoiko/enoiko:0.9.0-rc1
+  enoiko/enoiko:latest
+  ghcr.io/enoiko/enoiko:0.9.0-rc1
+  ghcr.io/enoiko/enoiko:latest" \
     EVENT_NAME=release RELEASE_TAG=v0.9.0-rc1
 
 # ── SKIP_DOCKERHUB path (forks without DOCKERHUB_TOKEN) ─────────
@@ -145,31 +145,31 @@ expect "push to main + SKIP_DOCKERHUB → GHCR only" \
 "version=main
 channel=main
 tags:
-  ghcr.io/atalayalabs/enoiko:main" \
+  ghcr.io/enoiko/enoiko:main" \
     EVENT_NAME=push GITHUB_REF=refs/heads/main SKIP_DOCKERHUB=true
 
 expect "release + SKIP_DOCKERHUB → GHCR :<v> + :latest only" \
 "version=0.9.0
 channel=release
 tags:
-  ghcr.io/atalayalabs/enoiko:0.9.0
-  ghcr.io/atalayalabs/enoiko:latest" \
+  ghcr.io/enoiko/enoiko:0.9.0
+  ghcr.io/enoiko/enoiko:latest" \
     EVENT_NAME=release RELEASE_TAG=v0.9.0 SKIP_DOCKERHUB=true
 
 expect "dispatch + SKIP_DOCKERHUB → GHCR :<v> + :latest only" \
 "version=1.0.0
 channel=release
 tags:
-  ghcr.io/atalayalabs/enoiko:1.0.0
-  ghcr.io/atalayalabs/enoiko:latest" \
+  ghcr.io/enoiko/enoiko:1.0.0
+  ghcr.io/enoiko/enoiko:latest" \
     EVENT_NAME=workflow_dispatch DISPATCH_VERSION=v1.0.0 SKIP_DOCKERHUB=true
 
 expect "explicit SKIP_DOCKERHUB=false behaves like default (both registries)" \
 "version=main
 channel=main
 tags:
-  diocrafts/enoiko:main
-  ghcr.io/atalayalabs/enoiko:main" \
+  enoiko/enoiko:main
+  ghcr.io/enoiko/enoiko:main" \
     EVENT_NAME=push GITHUB_REF=refs/heads/main SKIP_DOCKERHUB=false
 
 # ── Case-safety — GHCR / DH reject mixed-case names ─────────────
@@ -201,8 +201,8 @@ expect "release with mixed-case DH namespace lowercased" \
 "version=0.8.7
 channel=release
 tags:
-  diocrafts/enoiko:0.8.7
-  diocrafts/enoiko:latest
+  enoiko/enoiko:0.8.7
+  enoiko/enoiko:latest
   ghcr.io/edouardvanbelle/enoiko:0.8.7
   ghcr.io/edouardvanbelle/enoiko:latest" \
     EVENT_NAME=release RELEASE_TAG=v0.8.7 \

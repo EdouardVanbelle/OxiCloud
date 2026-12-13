@@ -185,9 +185,9 @@ ARG OXICLOUD_VERSION=""
 # the OpenAPI / AsyncAPI spec `info.version` fields.
 LABEL org.opencontainers.image.title="Enoiko" \
       org.opencontainers.image.description="Ultra-fast, secure & lightweight self-hosted cloud storage built in Rust" \
-      org.opencontainers.image.url="https://github.com/enoiko/enoiko" \
-      org.opencontainers.image.source="https://github.com/enoiko/enoiko" \
-      org.opencontainers.image.vendor="DioCrafts" \
+      org.opencontainers.image.url="https://github.com/Enoiko/enoiko" \
+      org.opencontainers.image.source="https://github.com/Enoiko/enoiko" \
+      org.opencontainers.image.vendor="Enoiko" \
       org.opencontainers.image.version="${OXICLOUD_VERSION}" \
       org.opencontainers.image.licenses="MIT"
 
@@ -218,11 +218,11 @@ RUN sed -i 's/\r//' /usr/local/bin/entrypoint.sh && \
     chmod 755 /usr/local/bin/entrypoint.sh
 
 # Copy the built SPA (produced by the Vite frontend stage)
-COPY --from=app --chown=oxicloud:enoiko /app/static-dist /app/static
+COPY --from=app --chown=enoiko:enoiko /app/static-dist /app/static
 # Themes remain operator-editable files, independent of the binary.
-COPY --from=app --chown=oxicloud:enoiko /app/resources/themes /app/resources/themes
+COPY --from=app --chown=enoiko:enoiko /app/resources/themes /app/resources/themes
 # Create storage directory with proper permissions
-RUN mkdir -p /app/storage && chown -R oxicloud:enoiko /app/storage
+RUN mkdir -p /app/storage && chown -R enoiko:enoiko /app/storage
 
 # Allocator tuning — make RSS track the live working set.
 # mimalloc retains freed pages by default, so process RSS clamps at the peak

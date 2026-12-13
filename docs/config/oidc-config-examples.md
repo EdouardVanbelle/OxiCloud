@@ -26,8 +26,8 @@ OXICLOUD_OIDC_DISABLE_PASSWORD_LOGIN="false"
 
 ```yaml
 services:
-  oxicloud:
-    image: diocrafts/oxicloud:latest
+  enoiko:
+    image: ghcr.io/enoiko/enoiko:latest
     environment:
       OXICLOUD_OIDC_ENABLED: "true"
       OXICLOUD_OIDC_PROVIDER_NAME: "Authentik"
@@ -57,8 +57,8 @@ identity_providers:
 
 ```yaml
 services:
-  oxicloud:
-    image: diocrafts/oxicloud:latest
+  enoiko:
+    image: ghcr.io/enoiko/enoiko:latest
     environment:
       OXICLOUD_OIDC_PROVIDER_NAME: "Authelia"
       OXICLOUD_OIDC_ISSUER_URL: "https://authelia.example.com"
@@ -74,8 +74,8 @@ services:
 
 ```yaml
 services:
-  oxicloud:
-    image: diocrafts/oxicloud:latest
+  enoiko:
+    image: ghcr.io/enoiko/enoiko:latest
     environment:
       OXICLOUD_OIDC_PROVIDER_NAME: "Keycloak"
       OXICLOUD_OIDC_ISSUER_URL: "https://keycloak.example.com/realms/your-realm"
