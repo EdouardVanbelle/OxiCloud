@@ -52,10 +52,18 @@ export default defineConfig({
   title: "Enoiko",
   description: "Self-hosted cloud storage, calendar & contacts — blazingly fast",
 
-  base: "/enoiko/",
+  // Served at the ROOT of docs.enoiko.org, so no path prefix.
+  //
+  // This was `/enoiko/` while the site lived at enoiko.github.io/enoiko —
+  // the project-site form. Setting `docs.enoiko.org` as the repo's custom
+  // domain moves it to a domain root, and leaving the prefix behind is the
+  // classic broken-Pages symptom: the HTML loads and every asset 404s,
+  // because each one is requested from /enoiko/assets/… which no longer
+  // exists.
+  base: "/",
 
   sitemap: {
-    hostname: "https://enoiko.github.io/enoiko",
+    hostname: "https://docs.enoiko.org",
     lastmodDateOnly: false,
   },
 
