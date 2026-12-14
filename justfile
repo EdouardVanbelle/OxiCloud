@@ -843,6 +843,25 @@ test-nextcloudcmd *ARGS:
 fe-install:
     cd frontend && npm ci
 
+# Audit only what the browser actually RECEIVES.
+#
+# `--omit=dev` is the whole point. The full tree currently reports 23
+# advisories, 6 of them critical — every one in build tooling
+# (@asyncapi/parser, @hey-api/openapi-ts, jsonpath-plus, js-yaml …), which
+# are generators run against this repo's OWN spec files. Their threat model
+# is "attacker controls the input document"; here the input is our source.
+# Shipped dependencies report ZERO, which is what makes this gate meaningful:
+# a failure is a real regression, not a weather report.
+#
+# `--audit-level=high` so moderates in a transitive dependency do not block a
+# merge. Advisories appear with NO code change, so a stricter gate turns a
+# PR that touched nothing red overnight — which is how `|| true` ends up
+# appended and the signal is lost for good.
+#
+# Run the full picture by hand when curious: `cd frontend && npm audit`.
+fe-audit:
+    cd frontend && npm audit --omit=dev --audit-level=high
+
 # Vite dev server only (HMR) — backend must already be running on :8086.
 # `gen-fe-api` prereq runs once at start; Vite's watcher picks up
 # any subsequent regenerations for HMR.
