@@ -218,6 +218,14 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before openin
 
 If you are not ready to code yet, starring the project and opening a precise feature request is still a meaningful contribution.
 
+## Origins
+
+Enoiko is the continuity of [OxiCloud](https://github.com/AtalayaLabs/OxiCloud), and exists out of respect for that work rather than disagreement with it. The hexagonal architecture, the NextCloud-compatible API surface, and a large shar
+e of this codebase originate there, under the same MIT licence Enoiko keeps — and will keep.
+
+Upstream is still active, and Enoiko still tracks it. Commits carried across keep their original author and record the upstream commit they came from, so the lineage is checkable rather than merely claimed. Fixes that apply to both proje
+cts are offered back where we can.
+
 <div align="center">
 
 ## Contributors
