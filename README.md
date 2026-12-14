@@ -139,8 +139,8 @@ Enoiko is actively developed and already covers the core self-hosted cloud workf
 | OIDC / SSO | Ready | Documentation and config examples included |
 | WOPI office editing | Ready | Works with Collabora or OnlyOffice |
 | DAVx5 Android support | Partial | File sync works well; calendar and contact behavior is still being refined |
-| Desktop sync client | Planned | Not yet available |
-| Mobile apps | Planned | Not yet available |
+| Desktop sync client | Planned | Not yet available, you can use Nextcloud client |
+| Mobile apps | Planned | Not yet available, you can use Nextcloud client |
 | End-to-end encryption | Planned | Roadmap item |
 
 Roadmap: [TODO-LIST.md](TODO-LIST.md)
