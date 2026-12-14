@@ -717,7 +717,7 @@ jobs:
       # Reproducibility of the committed .wasm fixtures depends on both
       # sides using the same rustc — even a patch bump shifts codegen.
       # Bump both together.
-      - uses: dtolnay/rust-toolchain@1.120.0
+      - uses: dtolnay/rust-toolchain@1.96.1
         with:
           targets: wasm32-unknown-unknown
       # Saves from PRs too, unlike the backend jobs (see rust-clippy):
