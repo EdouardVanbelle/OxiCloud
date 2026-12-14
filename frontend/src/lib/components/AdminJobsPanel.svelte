@@ -1227,13 +1227,13 @@
 															}}
 														>
 															<Icon name="play" />
-															<span
-																>{t(
+															<span>
+																{t(
 																	'admin.jobs.run_with_param',
 																	{ param: p.name },
 																	'Run with {{param}}'
-																)}</span
-															>
+																)}
+															</span>
 														</button>
 													{/each}
 												</div>
@@ -1574,26 +1574,27 @@
 																								>
 																									{#if label}
 																										<div class="jobs-panel__resource">
-																											<code class="jobs-panel__resource-name"
-																												>{label}</code
-																											>
+																											<code class="jobs-panel__resource-name">
+																												{label}
+																											</code>
 																											{#if f.resource_id}
-																												<code class="jobs-panel__resource-uuid"
-																													>{f.resource_id}</code
-																												>
+																												<code class="jobs-panel__resource-uuid">
+																													{f.resource_id}
+																												</code>
 																											{/if}
 																										</div>
 																									{:else}
-																										<code class="muted">{f.resource_id ?? '—'}</code
-																										>
+																										<code class="muted">
+																											{f.resource_id ?? '—'}
+																										</code>
 																									{/if}
 																								</td>
 																								<td
 																									data-label={t('admin.jobs.col_detail', 'Detail')}
 																								>
-																									<code class="jobs-panel__detail"
-																										>{JSON.stringify(f.detail)}</code
-																									>
+																									<code class="jobs-panel__detail">
+																										{JSON.stringify(f.detail)}
+																									</code>
 																								</td>
 																							</tr>
 																						{/each}

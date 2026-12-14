@@ -373,9 +373,9 @@
 					autocomplete="off"
 				/>
 				{#if pwError}<p class="share__error" role="alert">{pwError}</p>{/if}
-				<button type="submit" data-testid="public-share-unlock-btn" disabled={pwBusy}
-					>{t('share.unlock', 'Unlock')}</button
-				>
+				<button type="submit" data-testid="public-share-unlock-btn" disabled={pwBusy}>
+					{t('share.unlock', 'Unlock')}
+				</button>
 			</form>
 		</div>
 	{:else if view === 'file' && viewerFile}

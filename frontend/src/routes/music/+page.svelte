@@ -439,14 +439,14 @@
 						>
 							<div class="music-playlist-icon"><Icon name="music" /></div>
 							<div class="music-playlist-item-info">
-								<span class="music-playlist-item-name" data-testid="music-playlist-name"
-									>{p.name}</span
-								>
+								<span class="music-playlist-item-name" data-testid="music-playlist-name">
+									{p.name}
+								</span>
 								{#if p.track_count != null}
-									<span class="music-playlist-item-count"
-										>{p.track_count}
-										{t('music.tracks', 'tracks')}</span
-									>
+									<span class="music-playlist-item-count">
+										{p.track_count}
+										{t('music.tracks', 'tracks')}
+									</span>
 								{/if}
 							</div>
 						</div>
@@ -546,9 +546,9 @@
 									<span class="music-track-col music-track-drag"></span>
 									<span class="music-track-col music-track-play"></span>
 									<span class="music-track-col music-track-title">{t('music.title', 'Title')}</span>
-									<span class="music-track-col music-track-artist"
-										>{t('music.artist', 'Artist')}</span
-									>
+									<span class="music-track-col music-track-artist">
+										{t('music.artist', 'Artist')}
+									</span>
 									<span class="music-track-col music-track-album">{t('music.album', 'Album')}</span>
 									<!-- No clock glyph: `3:41` needs no label, and the column is
 									     also where the row's action buttons appear. -->
@@ -637,8 +637,10 @@
 											     actions without giving up a column. -->
 											<span
 												class="music-track-col music-track-duration"
-												class:is-hidden={state.hovered}>{fmtDuration(track.duration_secs)}</span
+												class:is-hidden={state.hovered}
 											>
+												{fmtDuration(track.duration_secs)}
+											</span>
 										</div>
 									{/snippet}
 								</GestureList>
@@ -690,8 +692,10 @@
 					class="music-picker-close"
 					aria-label={t('common.close', 'Close')}
 					data-testid="music-add-tracks-close-btn"
-					onclick={() => (addOpen = false)}>&times;</button
+					onclick={() => (addOpen = false)}
 				>
+					&times;
+				</button>
 			</div>
 			<div class="music-picker-search">
 				<Icon name="search" />

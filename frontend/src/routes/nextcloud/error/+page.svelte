@@ -74,8 +74,10 @@
 		type="button"
 		class="nc-status__action"
 		data-testid="nextcloud-error-action-btn"
-		onclick={onAction}>{view.actionLabel}</button
+		onclick={onAction}
 	>
+		{view.actionLabel}
+	</button>
 </main>
 
 <style>

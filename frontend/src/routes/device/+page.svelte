@@ -175,9 +175,9 @@
 						maxlength={FULL_CODE_LENGTH}
 					/>
 				</label>
-				<button type="submit" data-testid="device-continue-btn" disabled={!code}
-					>{t('device.continue', 'Continue')}</button
-				>
+				<button type="submit" data-testid="device-continue-btn" disabled={!code}>
+					{t('device.continue', 'Continue')}
+				</button>
 			</form>
 		{:else if step === 'loading'}
 			<p>{t('common.loading', 'Loading…')}</p>
@@ -236,9 +236,9 @@
 			<p>{t('device.denied', 'Device access denied.')}</p>
 		{:else if step === 'error'}
 			<p class="device__error" role="alert">{errorText}</p>
-			<button data-testid="device-retry-btn" onclick={backToCode}
-				>{t('common.retry', 'Try again')}</button
-			>
+			<button data-testid="device-retry-btn" onclick={backToCode}>
+				{t('common.retry', 'Try again')}
+			</button>
 		{/if}
 	</div>
 </main>

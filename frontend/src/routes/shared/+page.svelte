@@ -192,41 +192,40 @@
 	// instead of re-bucketing the whole accumulated list. `emit` reproduces the
 	// old derive exactly — `open` is the old unconditional `ensure` (a by-files
 	// lane exists even with zero grants); `push` is `ensure(...).rows.push`.
-	const laneGrouping = $derived.by(
-		(): LaneGrouping<OutgoingGrantItem, Lane['header'], LaneRow> =>
-			groupBy === 'items'
-				? {
-						groupKey: 'items',
-						emit: (item, sink) => {
-							const key = `resource:${item.resource.id}`;
-							const header: Lane['header'] = { kind: 'resource', item };
-							sink.open(key, header);
-							for (const grant of item.grants) sink.push(key, header, { grant, item });
-						}
+	const laneGrouping = $derived.by((): LaneGrouping<OutgoingGrantItem, Lane['header'], LaneRow> =>
+		groupBy === 'items'
+			? {
+					groupKey: 'items',
+					emit: (item, sink) => {
+						const key = `resource:${item.resource.id}`;
+						const header: Lane['header'] = { kind: 'resource', item };
+						sink.open(key, header);
+						for (const grant of item.grants) sink.push(key, header, { grant, item });
 					}
-				: {
-						groupKey: 'sharedWith',
-						emit: (item, sink) => {
-							for (const grant of item.grants) {
-								let key: string;
-								let header: Lane['header'];
-								if (grant.subject_type === 'user') {
-									key = `user:${grant.subject_id}`;
-									header = { kind: 'user', id: grant.subject_id };
-								} else if (grant.subject_type === 'group') {
-									key = `group:${grant.subject_id}`;
-									header = { kind: 'group', id: grant.subject_id };
-								} else if (grant.has_password) {
-									key = 'links:password';
-									header = { kind: 'linkPassword' };
-								} else {
-									key = 'links:public';
-									header = { kind: 'linkPublic' };
-								}
-								sink.push(key, header, { grant, item });
+				}
+			: {
+					groupKey: 'sharedWith',
+					emit: (item, sink) => {
+						for (const grant of item.grants) {
+							let key: string;
+							let header: Lane['header'];
+							if (grant.subject_type === 'user') {
+								key = `user:${grant.subject_id}`;
+								header = { kind: 'user', id: grant.subject_id };
+							} else if (grant.subject_type === 'group') {
+								key = `group:${grant.subject_id}`;
+								header = { kind: 'group', id: grant.subject_id };
+							} else if (grant.has_password) {
+								key = 'links:password';
+								header = { kind: 'linkPassword' };
+							} else {
+								key = 'links:public';
+								header = { kind: 'linkPublic' };
 							}
+							sink.push(key, header, { grant, item });
 						}
 					}
+				}
 	);
 
 	// Persistent across reactive ticks: re-buckets only the freshly-appended page
@@ -749,8 +748,10 @@
 									onclick={(e) => {
 										e.stopPropagation();
 										toggleMenu(grant.grant_id);
-									}}><Icon name="ellipsis-v" /></button
+									}}
 								>
+									<Icon name="ellipsis-v" />
+								</button>
 								{#if menuFor === grant.grant_id}
 									<div
 										class="ms-menu"

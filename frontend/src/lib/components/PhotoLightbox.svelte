@@ -286,8 +286,10 @@
 			class="lb__close"
 			aria-label={t('common.close', 'Close')}
 			data-testid="photo-lightbox-close-btn"
-			onclick={close}>×</button
+			onclick={close}
 		>
+			×
+		</button>
 
 		<button
 			class="lb__nav lb__nav--prev"
@@ -297,8 +299,10 @@
 			onclick={(e) => {
 				e.stopPropagation();
 				prev();
-			}}><Icon name="chevron-left" /></button
+			}}
 		>
+			<Icon name="chevron-left" />
+		</button>
 
 		<div class="lb__content">
 			{#if isVideo(item)}
@@ -326,8 +330,10 @@
 			onclick={(e) => {
 				e.stopPropagation();
 				next();
-			}}><Icon name="chevron-right" /></button
+			}}
 		>
+			<Icon name="chevron-right" />
+		</button>
 
 		<div class="lb__toolbar">
 			{#if !isVideo(item) && item.mime_type !== 'image/gif' && !showingOriginal}
@@ -335,8 +341,10 @@
 					class="lb__tool"
 					title={t('photos.full_resolution', 'Full resolution')}
 					disabled={fullResBusy}
-					onclick={expandFullRes}><Icon name={fullResBusy ? 'spinner' : 'expand'} /></button
+					onclick={expandFullRes}
 				>
+					<Icon name={fullResBusy ? 'spinner' : 'expand'} />
+				</button>
 			{/if}
 			<button class="lb__tool" title={t('common.download', 'Download')} onclick={download}>
 				<Icon name="download" />
@@ -346,8 +354,10 @@
 					class="lb__tool"
 					class:active={favorited}
 					title={t('common.favorite', 'Favorite')}
-					onclick={toggleFavorite}><Icon name={favorited ? 'star' : 'star-outline'} /></button
+					onclick={toggleFavorite}
 				>
+					<Icon name={favorited ? 'star' : 'star-outline'} />
+				</button>
 				<ConfirmButton
 					variant="icon"
 					title={t('common.delete', 'Delete')}

@@ -467,17 +467,17 @@
 							data-testid="profile-hide-dotfiles-checkbox"
 							bind:checked={hideDotfiles}
 						/>
-						<span
-							>{t(
+						<span>
+							{t(
 								'profile.hide_dotfiles',
 								'Hide files whose name starts with a dot (.env, .git, …)'
-							)}</span
-						>
+							)}
+						</span>
 					</label>
 					<div class="section-card__actions">
-						<button type="submit" data-testid="profile-save-btn" disabled={savingProfile}
-							>{t('profile.save_profile', 'Save changes')}</button
-						>
+						<button type="submit" data-testid="profile-save-btn" disabled={savingProfile}>
+							{t('profile.save_profile', 'Save changes')}
+						</button>
 					</div>
 				</form>
 			{/if}

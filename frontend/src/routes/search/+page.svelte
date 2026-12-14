@@ -643,8 +643,9 @@
 				aria-label={t('search.type_label', 'Type')}
 				data-testid="search-type-filter-select"
 			>
-				{#each TYPES as o (o.v)}<option value={o.v} data-testid={`search-type-${o.v}`}>{o.l}</option
-					>{/each}
+				{#each TYPES as o (o.v)}<option value={o.v} data-testid={`search-type-${o.v}`}>
+						{o.l}
+					</option>{/each}
 			</select>
 			<select
 				class="sort-select"
@@ -652,8 +653,9 @@
 				aria-label={t('search.size_label', 'Size')}
 				data-testid="search-size-filter-select"
 			>
-				{#each SIZES as o (o.v)}<option value={o.v} data-testid={`search-size-${o.v}`}>{o.l}</option
-					>{/each}
+				{#each SIZES as o (o.v)}<option value={o.v} data-testid={`search-size-${o.v}`}>
+						{o.l}
+					</option>{/each}
 			</select>
 			<select
 				class="sort-select"
@@ -661,8 +663,9 @@
 				aria-label={t('search.date_label', 'Date')}
 				data-testid="search-date-filter-select"
 			>
-				{#each DATES as o (o.v)}<option value={o.v} data-testid={`search-date-${o.v}`}>{o.l}</option
-					>{/each}
+				{#each DATES as o (o.v)}<option value={o.v} data-testid={`search-date-${o.v}`}>
+						{o.l}
+					</option>{/each}
 			</select>
 			<!--
 				NOTE: sort dimension + asc/desc live in ResourceList's

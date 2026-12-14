@@ -910,8 +910,10 @@
 				class="chip-edit__clear"
 				title={t('actions.clear', 'Clear')}
 				onclick={() => onchange(null)}
-				aria-label={t('actions.clear', 'Clear')}>×</button
+				aria-label={t('actions.clear', 'Clear')}
 			>
+				×
+			</button>
 		{:else}
 			<span class="chip-edit__ghost">
 				<button
@@ -1026,8 +1028,10 @@
 												class="btn-action"
 												data-testid={`share-dialog-unpick-${p.type}-${p.id}`}
 												title={t('share.remove_pick', 'Remove from the list')}
-												onclick={() => unpick(p)}><Icon name="times" /></button
+												onclick={() => unpick(p)}
 											>
+												<Icon name="times" />
+											</button>
 										</span>
 									{/each}
 								</div>
@@ -1060,9 +1064,9 @@
 												/>
 												<span class="result__label">{r.label}</span>
 												{#if r.type === 'email'}
-													<span class="result__sub"
-														>{t('share.inviteByEmail', 'Invite by email')}</span
-													>
+													<span class="result__sub">
+														{t('share.inviteByEmail', 'Invite by email')}
+													</span>
 												{:else if r.sublabel}
 													<span class="result__sub">{r.sublabel}</span>
 												{/if}
@@ -1187,9 +1191,9 @@
 										<span class="member__group-badge"><Icon name="user-group" /></span>
 										<span class="member__label">
 											{m.recipient.label}
-											{#if m.recipient.sublabel}<span class="member__sub"
-													>{m.recipient.sublabel}</span
-												>{/if}
+											{#if m.recipient.sublabel}<span class="member__sub">
+													{m.recipient.sublabel}
+												</span>{/if}
 										</span>
 									{/if}
 									{#if m.inherited}
@@ -1269,14 +1273,18 @@
 											class="btn-action"
 											data-testid={`share-dialog-member-notify-${m.subject.type}-${m.subject.id}`}
 											title={t('share.notifyByEmail', 'Notify by email')}
-											onclick={() => notifyMember(m)}><Icon name="paper-plane" /></button
+											onclick={() => notifyMember(m)}
 										>
+											<Icon name="paper-plane" />
+										</button>
 										<button
 											class="btn-action btn-action--delete"
 											data-testid={`share-dialog-member-remove-${m.subject.type}-${m.subject.id}`}
 											title={t('share.revoke', 'Remove')}
-											onclick={() => removeMember(m)}><Icon name="user-xmark" /></button
+											onclick={() => removeMember(m)}
 										>
+											<Icon name="user-xmark" />
+										</button>
 									{/if}
 								</li>
 							{/each}
@@ -1417,9 +1425,9 @@
 						<li class="link-row">
 							<span class="link-row__title">
 								<Icon name={s.has_password ? 'lock' : 'link'} />
-								<span class="link-row__name"
-									>{s.item_name || t('share.sharedLink', 'Shared link')}</span
-								>
+								<span class="link-row__name">
+									{s.item_name || t('share.sharedLink', 'Shared link')}
+								</span>
 							</span>
 							{#if s.max_downloads !== null}
 								<span
@@ -1448,8 +1456,10 @@
 											: t('share.passwordPrompt', 'Set a password:')
 									);
 									if (pw !== null) editLinkPassword(s, pw || null);
-								}}><Icon name={s.has_password ? 'lock' : 'lock-open'} /></button
+								}}
 							>
+								<Icon name={s.has_password ? 'lock' : 'lock-open'} />
+							</button>
 							<button
 								class="btn-action"
 								data-testid={`share-dialog-link-copy-btn-${s.id}`}
@@ -1462,8 +1472,10 @@
 								class="btn-action btn-action--delete"
 								data-testid={`share-dialog-link-delete-btn-${s.id}`}
 								title={t('common.delete', 'Delete')}
-								onclick={() => removeLink(s)}><Icon name="trash" /></button
+								onclick={() => removeLink(s)}
 							>
+								<Icon name="trash" />
+							</button>
 						</li>
 					{/each}
 				</ul>

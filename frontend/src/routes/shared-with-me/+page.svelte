@@ -307,12 +307,12 @@
 	<div class="upgrade-banner" role="region" aria-label={t('upgrade.banner_aria', 'Upgrade prompt')}>
 		<div class="upgrade-banner__body">
 			<strong>{t('upgrade.banner_title', 'Get your own storage')}</strong>
-			<span
-				>{t(
+			<span>
+				{t(
 					'upgrade.banner_body',
 					"You're using a guest account. Upgrade to get a personal drive and start uploading files."
-				)}</span
-			>
+				)}
+			</span>
 		</div>
 		<a
 			class="upgrade-banner__cta"

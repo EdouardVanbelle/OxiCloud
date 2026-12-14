@@ -160,8 +160,10 @@
 						class="modal__close"
 						aria-label={t('common.close', 'Close')}
 						data-testid="modal-close-btn"
-						onclick={close}>×</button
+						onclick={close}
 					>
+						×
+					</button>
 				</header>
 			{/if}
 			<div class="modal__body">

@@ -2268,8 +2268,10 @@
 	{#if on}
 		<span
 			class="section-chip section-chip--env"
-			title={t('admin.env_locked', 'Set by an environment variable')}>ENV</span
+			title={t('admin.env_locked', 'Set by an environment variable')}
 		>
+			ENV
+		</span>
 	{/if}
 {/snippet}
 
@@ -2648,26 +2650,26 @@
 							bind:checked={oidc.enabled}
 							disabled={isEnvLocked(oidc.env_overrides, 'enabled')}
 						/>
-						<span
-							>{t('admin.oidc_enabled', 'Enable OIDC login')}{@render envBadge(
+						<span>
+							{t('admin.oidc_enabled', 'Enable OIDC login')}{@render envBadge(
 								isEnvLocked(oidc.env_overrides, 'enabled')
-							)}</span
-						>
+							)}
+						</span>
 					</label>
 					<div class="section-form__issuer">
-						<label
-							><span
-								>{t('admin.oidc_issuer', 'Issuer URL')}{@render envBadge(
+						<label>
+							<span>
+								{t('admin.oidc_issuer', 'Issuer URL')}{@render envBadge(
 									isEnvLocked(oidc.env_overrides, 'issuer_url')
-								)}</span
-							>
+								)}
+							</span>
 							<input
 								bind:value={oidc.issuer_url}
 								data-testid="admin-oidc-issuer-input"
 								placeholder="https://idp.example.com"
 								disabled={isEnvLocked(oidc.env_overrides, 'issuer_url')}
-							/></label
-						>
+							/>
+						</label>
 						<button
 							type="button"
 							class="btn btn-secondary"
@@ -2698,24 +2700,24 @@
 							{/if}
 						</div>
 					{/if}
-					<label
-						><span
-							>{t('admin.oidc_client_id', 'Client ID')}{@render envBadge(
+					<label>
+						<span>
+							{t('admin.oidc_client_id', 'Client ID')}{@render envBadge(
 								isEnvLocked(oidc.env_overrides, 'client_id')
-							)}</span
-						>
+							)}
+						</span>
 						<input
 							bind:value={oidc.client_id}
 							data-testid="admin-oidc-client-id-input"
 							disabled={isEnvLocked(oidc.env_overrides, 'client_id')}
-						/></label
-					>
-					<label
-						><span
-							>{t('admin.oidc_client_secret', 'Client secret')}{@render envBadge(
+						/>
+					</label>
+					<label>
+						<span>
+							{t('admin.oidc_client_secret', 'Client secret')}{@render envBadge(
 								isEnvLocked(oidc.env_overrides, 'client_secret')
-							)}</span
-						>
+							)}
+						</span>
 						<input
 							type="password"
 							data-testid="admin-oidc-client-secret-input"
@@ -2730,45 +2732,45 @@
 								<Icon name="check-circle" />
 								{t('admin.oidc_secret_set', 'A client secret is already configured.')}
 							</span>
-						{/if}</label
-					>
-					<label
-						><span
-							>{t('admin.oidc_scopes', 'Scopes')}{@render envBadge(
+						{/if}
+					</label>
+					<label>
+						<span>
+							{t('admin.oidc_scopes', 'Scopes')}{@render envBadge(
 								isEnvLocked(oidc.env_overrides, 'scopes')
-							)}</span
-						>
+							)}
+						</span>
 						<input
 							bind:value={oidc.scopes}
 							data-testid="admin-oidc-scopes-input"
 							placeholder="openid profile email"
 							disabled={isEnvLocked(oidc.env_overrides, 'scopes')}
-						/></label
-					>
-					<label
-						><span
-							>{t('admin.oidc_provider_name', 'Provider name')}{@render envBadge(
+						/>
+					</label>
+					<label>
+						<span>
+							{t('admin.oidc_provider_name', 'Provider name')}{@render envBadge(
 								isEnvLocked(oidc.env_overrides, 'provider_name')
-							)}</span
-						>
+							)}
+						</span>
 						<input
 							bind:value={oidc.provider_name}
 							data-testid="admin-oidc-provider-name-input"
 							disabled={isEnvLocked(oidc.env_overrides, 'provider_name')}
-						/></label
-					>
-					<label
-						><span
-							>{t('admin.oidc_admin_groups', 'Admin groups')}{@render envBadge(
+						/>
+					</label>
+					<label>
+						<span>
+							{t('admin.oidc_admin_groups', 'Admin groups')}{@render envBadge(
 								isEnvLocked(oidc.env_overrides, 'admin_groups')
-							)}</span
-						>
+							)}
+						</span>
 						<input
 							bind:value={oidc.admin_groups}
 							data-testid="admin-oidc-admin-groups-input"
 							disabled={isEnvLocked(oidc.env_overrides, 'admin_groups')}
-						/></label
-					>
+						/>
+					</label>
 					<label class="section-check">
 						<input
 							type="checkbox"
@@ -2776,12 +2778,12 @@
 							bind:checked={oidc.auto_provision}
 							disabled={isEnvLocked(oidc.env_overrides, 'auto_provision')}
 						/>
-						<span
-							>{t(
+						<span>
+							{t(
 								'admin.oidc_auto_provision',
 								'Auto-provision users on first login'
-							)}{@render envBadge(isEnvLocked(oidc.env_overrides, 'auto_provision'))}</span
-						>
+							)}{@render envBadge(isEnvLocked(oidc.env_overrides, 'auto_provision'))}
+						</span>
 					</label>
 					<label class="section-check">
 						<input
@@ -2790,19 +2792,19 @@
 							bind:checked={oidc.disable_password_login}
 							disabled={isEnvLocked(oidc.env_overrides, 'disable_password_login')}
 						/>
-						<span
-							>{t('admin.oidc_disable_pw', 'Disable password login (OIDC only)')}{@render envBadge(
+						<span>
+							{t('admin.oidc_disable_pw', 'Disable password login (OIDC only)')}{@render envBadge(
 								isEnvLocked(oidc.env_overrides, 'disable_password_login')
-							)}</span
-						>
+							)}
+						</span>
 					</label>
 					{#each oidcCallbackUrls as cbUrl, i (cbUrl)}
 						<p class="muted callback-row">
-							<span
-								>{oidcCallbackUrls.length > 1
+							<span>
+								{oidcCallbackUrls.length > 1
 									? t('admin.oidc_callbacks', 'Callback URLs')
-									: t('admin.oidc_callback', 'Callback URL')}:</span
-							>
+									: t('admin.oidc_callback', 'Callback URL')}:
+							</span>
 							<code title={cbUrl}>{cbUrl}</code>
 							<button
 								type="button"
@@ -2964,9 +2966,9 @@
 							<div class="section-subcard cache-card">
 								<div class="cache-card__header">
 									<Icon name="bullseye" />
-									<span
-										>{t('admin.cache_memory_thumbnails', 'Memory (moka) · Thumbnail cache')}</span
-									>
+									<span>
+										{t('admin.cache_memory_thumbnails', 'Memory (moka) · Thumbnail cache')}
+									</span>
 								</div>
 								<div class="storage-bar cache-card__bar">
 									<div
@@ -2999,9 +3001,9 @@
 						</div>
 						{#if dashboard.backend_cache}
 							<div class="cache-card__path">
-								<span class="cache-card__path-label"
-									>{t('admin.cache_disk_location', 'Location')}</span
-								>
+								<span class="cache-card__path-label">
+									{t('admin.cache_disk_location', 'Location')}
+								</span>
 								<code>{dashboard.backend_cache.cache_dir}</code>
 							</div>
 							<div class="storage-bar cache-card__bar">
@@ -3337,9 +3339,10 @@
 							{#if test?.result != null || test?.error != null}
 								<footer class="entry-card__test-result">
 									{#if test.error}
-										<span class="section-result section-result--error"
-											><Icon name="times-circle" /> {test.error}</span
-										>
+										<span class="section-result section-result--error">
+											<Icon name="times-circle" />
+											{test.error}
+										</span>
 									{:else if test.result}
 										{@const ok = test.result.connected ?? false}
 										{@const rt = test.result.roundtrip_elapsed_ms}
@@ -3678,9 +3681,9 @@
 										{scheduled
 											? t('admin.ops_banner_scheduled_future', 'Scheduled for')
 											: t('admin.ops_banner_scheduled_past', 'Visible since')}
-										<time datetime={banner.starts_at}
-											>{new Date(banner.starts_at).toLocaleString()}</time
-										>
+										<time datetime={banner.starts_at}>
+											{new Date(banner.starts_at).toLocaleString()}
+										</time>
 									</span>
 								{/if}
 								{#if banner.expires_at}
@@ -3689,9 +3692,9 @@
 										{expired
 											? t('admin.ops_banner_expired_at', 'Expired')
 											: t('admin.ops_banner_expires_at_row', 'Auto-hides')}
-										<time datetime={banner.expires_at}
-											>{new Date(banner.expires_at).toLocaleString()}</time
-										>
+										<time datetime={banner.expires_at}>
+											{new Date(banner.expires_at).toLocaleString()}
+										</time>
 									</span>
 								{/if}
 								<button
@@ -3727,9 +3730,9 @@
 						<span>{t('admin.ops_banner_severity_label', 'Severity')}</span>
 						<select bind:value={newBannerSeverity} data-testid="admin-ops-banner-severity">
 							<option value="warning">{t('admin.ops_banner_severity_warning', 'Warning')}</option>
-							<option value="notification"
-								>{t('admin.ops_banner_severity_notification', 'Notification')}</option
-							>
+							<option value="notification">
+								{t('admin.ops_banner_severity_notification', 'Notification')}
+							</option>
 						</select>
 					</label>
 					<label class="ops-banner-editor__field">
@@ -3990,9 +3993,9 @@
 				{:else}
 					<p class="section-result section-result--error">
 						<strong>{t('admin.smtp_fail', 'Send failed.')}</strong><br />
-						<code
-							>{smtpResult.error || smtpResult.message || t('common.error', 'unknown error')}</code
-						>
+						<code>
+							{smtpResult.error || smtpResult.message || t('common.error', 'unknown error')}
+						</code>
 					</p>
 				{/if}
 			{/if}
@@ -4058,10 +4061,10 @@
 				{:else}
 					<p class="section-result section-result--error">
 						<strong>{t('admin.webhook_fail', 'Delivery failed.')}</strong><br />
-						<code
-							>{webhookResult.code ?? ''}
-							{webhookResult.message || t('common.error', 'unknown error')}</code
-						>
+						<code>
+							{webhookResult.code ?? ''}
+							{webhookResult.message || t('common.error', 'unknown error')}
+						</code>
 					</p>
 				{/if}
 			{/if}
@@ -4235,8 +4238,10 @@
 						title={t(
 							'admin.no_storage_for_external',
 							'External accounts have no storage envelope.'
-						)}>—</span
+						)}
 					>
+						—
+					</span>
 				{:else}
 					<div class="quota-cell">
 						<div class="quota-bar">
@@ -4275,8 +4280,10 @@
 						title={t(
 							'admin.last_seen_login_fallback',
 							'Showing the last sign-in: it is more recent than the last observed request.'
-						)}>{coarseTimeAgo(activity.at)}</span
+						)}
 					>
+						{coarseTimeAgo(activity.at)}
+					</span>
 				{:else}
 					<span>{coarseTimeAgo(activity.at)}</span>
 				{/if}
@@ -4843,46 +4850,46 @@
 			onsubmit={submitCreate}
 			class="section-form"
 		>
-			<label
-				><span>{t('admin.username', 'Username')}</span>
+			<label>
+				<span>{t('admin.username', 'Username')}</span>
 				<input
 					bind:value={newUser.username}
 					data-testid="admin-create-user-username-input"
 					minlength="2"
 					required
-				/></label
-			>
-			<label
-				><span
-					>{t('admin.email', 'Email')}
-					<span class="muted">({t('common.optional', 'optional')})</span></span
-				>
+				/>
+			</label>
+			<label>
+				<span>
+					{t('admin.email', 'Email')}
+					<span class="muted">({t('common.optional', 'optional')})</span>
+				</span>
 				<input
 					type="email"
 					data-testid="admin-create-user-email-input"
 					bind:value={newUser.email}
 					placeholder={t('admin.email_auto', 'Auto-generated if left blank')}
-				/></label
-			>
-			<label
-				><span>{t('admin.password', 'Password')}</span>
+				/>
+			</label>
+			<label>
+				<span>{t('admin.password', 'Password')}</span>
 				<input
 					type="password"
 					data-testid="admin-create-user-password-input"
 					bind:value={newUser.password}
 					minlength="8"
 					required
-				/></label
-			>
-			<label
-				><span>{t('admin.role', 'Role')}</span>
+				/>
+			</label>
+			<label>
+				<span>{t('admin.role', 'Role')}</span>
 				<select bind:value={newUser.role} data-testid="admin-create-user-role-select">
 					<option value="user">user</option>
 					<option value="admin">admin</option>
-				</select></label
-			>
-			<label
-				><span>{t('admin.quota', 'Quota')}</span>
+				</select>
+			</label>
+			<label>
+				<span>{t('admin.quota', 'Quota')}</span>
 				<div class="quota-input">
 					<input
 						type="number"
@@ -4892,20 +4899,23 @@
 						bind:value={newUser.quotaValue}
 					/>
 					<select bind:value={newUser.quotaUnit} data-testid="admin-create-user-quota-unit-select">
-						{#each QUOTA_UNITS as unit (unit.label)}<option value={unit.value}>{unit.label}</option
-							>{/each}
+						{#each QUOTA_UNITS as unit (unit.label)}<option value={unit.value}>
+								{unit.label}
+							</option>{/each}
 					</select>
 				</div>
-				<span class="muted">{t('admin.quota_unlimited_hint', '0 = unlimited')}</span></label
-			>
+				<span class="muted">{t('admin.quota_unlimited_hint', '0 = unlimited')}</span>
+			</label>
 			{#if createError}<p class="section-result section-result--error">{createError}</p>{/if}
 		</form>
 		{#snippet footer()}
 			<button
 				class="btn btn-secondary"
 				data-testid="admin-create-user-cancel-btn"
-				onclick={() => (createOpen = false)}>{t('common.cancel', 'Cancel')}</button
+				onclick={() => (createOpen = false)}
 			>
+				{t('common.cancel', 'Cancel')}
+			</button>
 			<button
 				class="btn btn-primary"
 				type="submit"
@@ -5199,16 +5209,16 @@
 				<p class="muted">
 					{t('admin.reset_pw_for', 'New password for')} <strong>{resetModal.username}</strong>
 				</p>
-				<label
-					><span>{t('admin.new_password', 'New password')}</span>
+				<label>
+					<span>{t('admin.new_password', 'New password')}</span>
 					<input
 						type="password"
 						data-testid="admin-reset-password-input"
 						bind:value={resetPassword}
 						minlength="8"
 						required
-					/></label
-				>
+					/>
+				</label>
 				{#if resetError}<p class="section-result section-result--error">{resetError}</p>{/if}
 			</form>
 		{/if}
@@ -5216,8 +5226,10 @@
 			<button
 				class="btn btn-secondary"
 				data-testid="admin-reset-password-cancel-btn"
-				onclick={() => (resetModal = null)}>{t('common.cancel', 'Cancel')}</button
+				onclick={() => (resetModal = null)}
 			>
+				{t('common.cancel', 'Cancel')}
+			</button>
 			<button
 				class="btn btn-primary"
 				type="submit"
@@ -5308,8 +5320,10 @@
 			<button
 				class="btn btn-secondary"
 				data-testid="admin-confirm-cancel-btn"
-				onclick={() => resolveConfirm(false)}>{t('common.cancel', 'Cancel')}</button
+				onclick={() => resolveConfirm(false)}
 			>
+				{t('common.cancel', 'Cancel')}
+			</button>
 			<button
 				class="btn btn-primary"
 				data-testid="admin-confirm-ok-btn"
@@ -5360,28 +5374,28 @@
 				onsubmit={(e) => (e.preventDefault(), saveRetention())}
 			>
 				<h3>{t('admin.plugins_retention', 'Log retention')}</h3>
-				<label
-					><span>{t('admin.plugins_retention_days', 'Keep for (days)')}</span>
+				<label>
+					<span>{t('admin.plugins_retention_days', 'Keep for (days)')}</span>
 					<input
 						type="number"
 						data-testid="admin-plugin-retention-days-input"
 						min="0"
 						bind:value={retentionDays}
-					/></label
-				>
-				<label
-					><span>{t('admin.plugins_retention_max', 'Max size (MB)')}</span>
+					/>
+				</label>
+				<label>
+					<span>{t('admin.plugins_retention_max', 'Max size (MB)')}</span>
 					<input
 						type="number"
 						data-testid="admin-plugin-retention-max-input"
 						min="0"
 						bind:value={retentionMb}
-					/></label
-				>
+					/>
+				</label>
 				{#if retentionMsg}<p class="muted">{retentionMsg}</p>{/if}
-				<button class="btn btn-primary" type="submit" data-testid="admin-plugin-retention-save-btn"
-					>{t('admin.plugins_retention_save', 'Save retention')}</button
-				>
+				<button class="btn btn-primary" type="submit" data-testid="admin-plugin-retention-save-btn">
+					{t('admin.plugins_retention_save', 'Save retention')}
+				</button>
 			</form>
 		{/if}
 
@@ -5405,8 +5419,10 @@
 			<button
 				class="btn btn-secondary"
 				data-testid="admin-plugin-logs-search-btn"
-				onclick={reloadLogsFromStart}>{t('common.search', 'Search')}</button
+				onclick={reloadLogsFromStart}
 			>
+				{t('common.search', 'Search')}
+			</button>
 			<label class="live-toggle">
 				<input
 					type="checkbox"
@@ -5438,9 +5454,9 @@
 							<tr class="log-row log-row--{(entry.level ?? 'info').toLowerCase()}">
 								<td class="log-time">{coarseTimeAgo(entry.ts ?? entry.timestamp)}</td>
 								<td>
-									<span class="log-level log-level--{(entry.level ?? 'info').toLowerCase()}"
-										>{entry.level ?? 'info'}</span
-									>
+									<span class="log-level log-level--{(entry.level ?? 'info').toLowerCase()}">
+										{entry.level ?? 'info'}
+									</span>
 								</td>
 								<td><code>{logKind(entry)}</code></td>
 								<td><code class="log-inv">{entry.invocation_id ?? '—'}</code></td>
@@ -5485,9 +5501,9 @@
 			/>
 		</div>
 		{#snippet footer()}
-			<button class="btn btn-danger" data-testid="admin-plugin-logs-clear-btn" onclick={purgeLogs}
-				>{t('admin.plugins_clear_logs', 'Clear logs')}</button
-			>
+			<button class="btn btn-danger" data-testid="admin-plugin-logs-clear-btn" onclick={purgeLogs}>
+				{t('admin.plugins_clear_logs', 'Clear logs')}
+			</button>
 			<button
 				class="btn btn-secondary"
 				data-testid="admin-plugin-logs-close-btn"

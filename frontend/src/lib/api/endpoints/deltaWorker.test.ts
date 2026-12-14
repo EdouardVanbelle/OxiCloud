@@ -80,7 +80,7 @@ async function runWorker({
 				const wire = init.body as Uint8Array;
 				const view = new DataView(wire.buffer, wire.byteOffset, wire.byteLength);
 				const frames: number[][] = [];
-				for (let offset = 0; offset < wire.byteLength; ) {
+				for (let offset = 0; offset < wire.byteLength;) {
 					const length = view.getUint32(offset, false);
 					offset += 4;
 					expect(offset + length).toBeLessThanOrEqual(wire.byteLength);

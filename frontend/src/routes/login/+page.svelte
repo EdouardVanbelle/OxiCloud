@@ -868,8 +868,10 @@
 							class="auth-notice-dismiss"
 							aria-label={t('common.dismiss', 'Dismiss')}
 							data-testid="login-session-expired-dismiss-btn"
-							onclick={() => (sessionExpiredNotice = false)}>×</button
+							onclick={() => (sessionExpiredNotice = false)}
 						>
+							×
+						</button>
 					</div>
 				{/if}
 
@@ -886,8 +888,10 @@
 							class="auth-notice-dismiss"
 							aria-label={t('common.dismiss', 'Dismiss')}
 							data-testid="login-logged-out-dismiss-btn"
-							onclick={() => (loggedOutNotice = false)}>×</button
+							onclick={() => (loggedOutNotice = false)}
 						>
+							×
+						</button>
 					</div>
 				{/if}
 
@@ -967,8 +971,10 @@
 								class="auth-notice-dismiss"
 								aria-label={t('common.dismiss', 'Dismiss')}
 								data-testid="login-post-register-dismiss-btn"
-								onclick={() => (postRegisterNotice = null)}>×</button
+								onclick={() => (postRegisterNotice = null)}
 							>
+								×
+							</button>
 						</div>
 					{/if}
 
@@ -1217,9 +1223,9 @@
 								</div>
 								{#if !regEmailOnly}
 									<div class="auth-input-group">
-										<label class="auth-label" for="reg-confirm"
-											>{t('auth.confirm_password', 'Confirm password')}</label
-										>
+										<label class="auth-label" for="reg-confirm">
+											{t('auth.confirm_password', 'Confirm password')}
+										</label>
 										<div class="auth-input-wrap auth-input-wrap--lock has-toggle">
 											<input
 												id="reg-confirm"

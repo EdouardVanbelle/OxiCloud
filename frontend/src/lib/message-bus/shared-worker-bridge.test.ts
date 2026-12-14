@@ -220,8 +220,7 @@ describe('SharedWorkerBridge — on-demand ticket flow (post-regression wiring)'
 		await vi.advanceTimersByTimeAsync(2_100);
 
 		const failed = received.find((m) => m.kind === 'ticket-fetch-failed') as
-			| { kind: string; nonce: number }
-			| undefined;
+			{ kind: string; nonce: number } | undefined;
 		expect(failed).toBeDefined();
 		expect(failed?.nonce).toBe(42);
 

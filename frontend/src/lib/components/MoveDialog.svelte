@@ -217,24 +217,30 @@
 				title={t('breadcrumb.home', 'Home')}
 				aria-label={t('breadcrumb.home', 'Home')}
 				disabled={atHome}
-				onclick={goHome}><Icon name="home" /></button
+				onclick={goHome}
 			>
+				<Icon name="home" />
+			</button>
 			<button
 				class="mv-nav-btn"
 				data-testid="move-dialog-parent-btn"
 				title={t('dialogs.go_to_parent', 'Go to parent')}
 				aria-label={t('dialogs.go_to_parent', 'Go to parent')}
 				disabled={atHome}
-				onclick={goParent}><Icon name="level-up-alt" /></button
+				onclick={goParent}
 			>
+				<Icon name="level-up-alt" />
+			</button>
 			<nav class="mv-crumbs" aria-label="Breadcrumb">
 				{#each crumbs as c, i (c.id)}
 					{#if i > 0}<span class="mv-sep">/</span>{/if}
 					<button
 						class="mv-crumb"
 						data-testid={`move-dialog-crumb-${c.id}`}
-						onclick={() => gotoCrumb(i)}>{c.name}</button
+						onclick={() => gotoCrumb(i)}
 					>
+						{c.name}
+					</button>
 				{/each}
 			</nav>
 		</div>

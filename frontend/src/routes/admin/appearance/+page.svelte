@@ -111,9 +111,9 @@
 					</select>
 					<span class="appearance__chevron" aria-hidden="true"><Icon name="chevron-down" /></span>
 				</div>
-				<Button onclick={() => void refresh()} disabled={action.busy}
-					>{t('admin.appearance.refresh', 'Refresh')}</Button
-				>
+				<Button onclick={() => void refresh()} disabled={action.busy}>
+					{t('admin.appearance.refresh', 'Refresh')}
+				</Button>
 			</div>
 			{#if refreshed}<p role="status">
 					{t(
@@ -124,9 +124,9 @@
 			{#if action.error}<p id="appearance-error" role="alert" class="form-error">
 					{action.error}
 				</p>{/if}
-			<Button type="submit" variant="primary" disabled={action.busy || forcedDefault}
-				>{t('common.save', 'Save')}</Button
-			>
+			<Button type="submit" variant="primary" disabled={action.busy || forcedDefault}>
+				{t('common.save', 'Save')}
+			</Button>
 			{#if saved}<p role="status">
 					{t('admin.appearance.saved', 'Saved. The theme will apply on the next full page load.')}
 				</p>{/if}
@@ -138,8 +138,7 @@
 					)}
 				</p>
 				<ul>
-					{#each appearance.theme_diagnostics as diagnostic, index (diagnostic.theme_id ?? index)}<li
-						>
+					{#each appearance.theme_diagnostics as diagnostic, index (diagnostic.theme_id ?? index)}<li>
 							{diagnostic.theme_id ?? '—'}: {diagnostic.reason}
 						</li>{/each}
 				</ul>

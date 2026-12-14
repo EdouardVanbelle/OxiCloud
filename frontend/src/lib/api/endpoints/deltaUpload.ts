@@ -425,8 +425,7 @@ function parseOwnedBlobErrorAnswer(
 	fallbackMessage: string
 ): DeltaUploadAnswer {
 	const body = res.errorBody as
-		| { message?: unknown; error?: unknown; error_type?: unknown }
-		| undefined;
+		{ message?: unknown; error?: unknown; error_type?: unknown } | undefined;
 	const serverMessage =
 		typeof body?.message === 'string'
 			? body.message

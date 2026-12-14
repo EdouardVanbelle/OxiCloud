@@ -526,9 +526,9 @@
 			{t('profile.new_password_for', 'New password for')}
 			<strong>{dialog.label}</strong>:
 		</p>
-		<code class="app-pw-dialog__secret" data-testid="profile-app-pw-dialog-secret"
-			>{dialog.password}</code
-		>
+		<code class="app-pw-dialog__secret" data-testid="profile-app-pw-dialog-secret">
+			{dialog.password}
+		</code>
 		<p class="muted">
 			{t('profile.copy_warning', "Copy this password now. You won't be able to see it again.")}
 		</p>

@@ -1561,9 +1561,9 @@
 							>
 								<Icon name="times" />
 							</button>
-							<span class="batch-bar-count"
-								>{t('files.selected_count', { count: selected.size }, '{{count}} selected')}</span
-							>
+							<span class="batch-bar-count">
+								{t('files.selected_count', { count: selected.size }, '{{count}} selected')}
+							</span>
 							<div class="batch-bar-actions">
 								{@render batchActions(selectedItems)}
 							</div>

@@ -40,9 +40,9 @@
 		-->
 		<div class="errpage__art">
 			<svg viewBox="95 125 320 200" role="img" aria-labelledby="errpage-art-title">
-				<title id="errpage-art-title"
-					>{t('error.not_found.art_alt', 'A small cloud that has drifted too far')}</title
-				>
+				<title id="errpage-art-title">
+					{t('error.not_found.art_alt', 'A small cloud that has drifted too far')}
+				</title>
 				<path
 					class="errpage__cloud"
 					d="M345 310c32 0 58-26 58-58s-26-58-58-58c-6.2 0-12 0.9-17.5 2.7C318 166 289 143 255 143c-34.3 0-63.1 22.6-73 53.7C176.9 195.7 171 195 165 195c-32 0-58 26-58 58s26 58 58 58h180z"

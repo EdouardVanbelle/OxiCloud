@@ -68,14 +68,7 @@ export function ownerLabel(
 }
 
 export type Section =
-	| 'files'
-	| 'shared'
-	| 'shared-with-me'
-	| 'recent'
-	| 'favorites'
-	| 'trash'
-	| 'photos'
-	| 'music';
+	'files' | 'shared' | 'shared-with-me' | 'recent' | 'favorites' | 'trash' | 'photos' | 'music';
 
 const VIEW_KEY = 'oxi-view-mode';
 

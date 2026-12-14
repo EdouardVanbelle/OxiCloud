@@ -229,9 +229,9 @@
 <div class="groups">
 	<header class="groups__head">
 		<h1>{t('nav.groups', 'Groups')}</h1>
-		<button class="btn btn--primary" data-testid="groups-create-btn" onclick={onCreate}
-			>{t('groups.create', 'Create group')}</button
-		>
+		<button class="btn btn--primary" data-testid="groups-create-btn" onclick={onCreate}>
+			{t('groups.create', 'Create group')}
+		</button>
 	</header>
 
 	{#if error}
@@ -255,9 +255,9 @@
 							<span class="group__text">
 								<span class="group__title">
 									{groupDisplayName(g)}
-									{#if g.is_virtual}<span class="badge badge--system"
-											>{t('groups.virtual_badge', 'System')}</span
-										>{/if}
+									{#if g.is_virtual}<span class="badge badge--system">
+											{t('groups.virtual_badge', 'System')}
+										</span>{/if}
 								</span>
 								{#if description}<span class="muted">{description}</span>{/if}
 								{#if !g.is_virtual && g.member_count != null}
@@ -270,8 +270,10 @@
 								<button
 									class="link-btn"
 									data-testid={`groups-rename-${g.id}`}
-									onclick={() => onRename(g)}>{t('common.rename', 'Rename')}</button
+									onclick={() => onRename(g)}
 								>
+									{t('common.rename', 'Rename')}
+								</button>
 								<button
 									class="link-btn link-btn--danger"
 									data-testid={`groups-delete-${g.id}`}
@@ -343,9 +345,9 @@
 											<span class="vignette__text">
 												<span class="vignette__name">
 													{info.label}
-													{#if m.kind === 'group'}<span class="badge badge--nested"
-															>{t('groups.nested', 'Group')}</span
-														>{/if}
+													{#if m.kind === 'group'}<span class="badge badge--nested">
+															{t('groups.nested', 'Group')}
+														</span>{/if}
 												</span>
 												{#if info.sublabel}<span class="muted">{info.sublabel}</span>{/if}
 											</span>

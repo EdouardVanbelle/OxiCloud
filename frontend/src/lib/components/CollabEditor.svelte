@@ -816,9 +816,13 @@
 						title={peers.map((p) => p.name).join(', ')}
 					>
 						{#each peers as peer (peer.id)}
-							<span class="collab-editor__peer" style:background={peer.color} aria-label={peer.name}
-								>{initials(peer.name)}</span
+							<span
+								class="collab-editor__peer"
+								style:background={peer.color}
+								aria-label={peer.name}
 							>
+								{initials(peer.name)}
+							</span>
 						{/each}
 					</div>
 				{/if}

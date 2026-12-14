@@ -145,8 +145,9 @@
 					aria-pressed={preferences.hideDotfiles}
 					data-testid="list-toolbar-dotfile-toggle-btn"
 					onclick={() => preferences.toggleHideDotfiles()}
-					><Icon name={preferences.hideDotfiles ? 'eye-slash' : 'eye'} /></button
 				>
+					<Icon name={preferences.hideDotfiles ? 'eye-slash' : 'eye'} />
+				</button>
 			{/if}
 			{#if showViewToggle && showDotfileToggle}
 				<span class="view-toggle-separator"></span>
@@ -158,16 +159,20 @@
 					title={t('view.grid', 'Grid view')}
 					aria-pressed={filesStore.viewMode === 'grid'}
 					data-testid="list-toolbar-view-grid-btn"
-					onclick={() => filesStore.setViewMode('grid')}><Icon name="th" /></button
+					onclick={() => filesStore.setViewMode('grid')}
 				>
+					<Icon name="th" />
+				</button>
 				<button
 					class="toggle-btn"
 					class:active={filesStore.viewMode === 'list'}
 					title={t('view.list', 'List view')}
 					aria-pressed={filesStore.viewMode === 'list'}
 					data-testid="list-toolbar-view-list-btn"
-					onclick={() => filesStore.setViewMode('list')}><Icon name="list" /></button
+					onclick={() => filesStore.setViewMode('list')}
 				>
+					<Icon name="list" />
+				</button>
 			{/if}
 		</div>
 	{/if}
