@@ -90,6 +90,12 @@ updates:
       # only once this is on `main`. Reverting the bump inside a Dependabot PR
       # does not hold: the branch is recreated from scratch on the next run.
       - dependency-name: "dtolnay/rust-toolchain"
+      # NO MAJORS — see the cargo block. Note this does NOT subsume the
+      # rust-toolchain rule above: `@1.96.1` → `@1.97.0` is a MINOR in semver
+      # terms, so it would still flow and still break fixture reproducibility.
+      # Both rules are load-bearing.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "ci(deps)"
 
@@ -114,11 +120,13 @@ updates:
       # reading a changelog.
       cargo-minor-patch:
         update-types: ["minor", "patch"]
-      # Majors get their own PR — they need a human to read release notes,
-      # and bundling one with twelve safe bumps makes the safe ones
-      # un-mergeable until the major is understood.
-      cargo-major:
-        update-types: ["major"]
+    ignore:
+      # NO MAJORS. A bump needs a reason — a security issue or a bug it fixes.
+      # "A newer version exists" is not one, and a major is where the breaking
+      # changes live, so proposing one unprompted generates work that gets
+      # declined. Majors happen when WE decide one is needed.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "build(deps)"
 
@@ -140,8 +148,27 @@ updates:
         patterns: ["*"]
       frontend-minor-patch:
         update-types: ["minor", "patch"]
-      frontend-major:
-        update-types: ["major"]
+    ignore:
+      # NO MAJORS — see the cargo block. PR #39 is why: nine majors at once
+      # (SvelteKit 3, TypeScript 7, Stylelint 18, …) where ONE unsatisfiable
+      # peer — `svelte-check@4.7.9` wants `typescript@^5 || ^6` — killed
+      # `npm ci` with ERESOLVE and took all nine checks down with it, because
+      # the Rust binary embeds the SPA built from this tree.
+      #
+      # The install failure was the quiet part. A failed `npm ci` leaves the
+      # PREVIOUS node_modules standing instead of clearing it, so `just
+      # fe-check` then reported "svelte-check found 0 errors" from TypeScript
+      # 6 and flagged 6 files with Prettier 3.8.4 — objecting to formatting
+      # Prettier 3.10.2 had correctly produced. Both readings were
+      # meaningless, and neither looked it. After any dependency PR, confirm
+      # the toolchain is real: `npx prettier --version && npx tsc --version`.
+      #
+      # SvelteKit 3 was the other half of the lesson: no capability we lacked,
+      # in exchange for `$lib` → `#lib` across every import, the removal of
+      # `$service-worker` (the DPoP worker uses it), and re-expressing a
+      # security-critical hash-based CSP. Pure cost — declined.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "build(deps)"
 
@@ -163,6 +190,12 @@ updates:
         patterns: ["*"]
       docs:
         patterns: ["*"]
+    ignore:
+      # NO MAJORS — see the cargo block. A catch-all `patterns: ["*"]` group
+      # includes them silently, which is how a VitePress major would arrive
+      # unannounced in a group named for routine bumps.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "docs(deps)"
 
@@ -185,6 +218,11 @@ updates:
         patterns: ["*"]
       e2e:
         patterns: ["*"]
+    ignore:
+      # NO MAJORS — see the cargo block. A Playwright major changes test
+      # semantics, not just the runner.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "test(deps)"
 
@@ -204,5 +242,9 @@ updates:
         patterns: ["*"]
       fake-idp:
         patterns: ["*"]
+    ignore:
+      # NO MAJORS — see the cargo block.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "test(deps)"
