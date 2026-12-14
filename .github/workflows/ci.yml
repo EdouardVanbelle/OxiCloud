@@ -41,8 +41,8 @@ jobs:
       openapi_spec: ${{ steps.filter.outputs.openapi_spec }}
       nextcloudcmd: ${{ steps.filter.outputs.nextcloudcmd }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: dorny/paths-filter@v3
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v4
         id: filter
         with:
           filters: |
@@ -133,10 +133,10 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 26.3.0
           cache: npm
@@ -172,7 +172,7 @@ jobs:
       (needs.changes.outputs.asyncapi_spec == 'true')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # build.rs derives the spec's `info.version` from the nearest
           # tag via `git describe`. A shallow no-tags checkout falls
@@ -208,7 +208,7 @@ jobs:
       # Node for `just gen-asyncapi` — Modelina projects the spec into
       # the FE `src/lib/api/generated/asyncapi/` folder.
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 26.3.0
           cache: npm
@@ -276,7 +276,7 @@ jobs:
       (needs.changes.outputs.openapi_spec == 'true')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Same reason as asyncapi-spec-drift above: build.rs feeds
           # `git describe`'s nearest-tag output into the spec's
@@ -312,7 +312,7 @@ jobs:
       # so both halves of the spec/SDK pipeline are reproducibility-
       # checked uniformly.
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 26.3.0
           cache: npm
@@ -431,7 +431,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout PR with history
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # Need the base commit to materialise the base version of
           # the spec. Shallow clone wouldn't carry it.
@@ -509,7 +509,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout PR branch with full history
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Fetch target branch
@@ -558,7 +558,7 @@ jobs:
       (needs.changes.outputs.backend == 'true')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt
@@ -585,7 +585,7 @@ jobs:
           haskell: true
           large-packages: false
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
@@ -604,7 +604,7 @@ jobs:
       # scans the folder). Build the SPA first so the lint pass covers
       # the embed code paths without needing to enumerate features
       # around it. ~90 s once, cached by npm-cache on repeats.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 26.3.0
           cache: npm
@@ -634,7 +634,7 @@ jobs:
       run:
         working-directory: wasm/enoiko-hash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -675,7 +675,7 @@ jobs:
       run:
         working-directory: wasm/enoiko-hash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -712,12 +712,12 @@ jobs:
       (needs.changes.outputs.plugins == 'true')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Pinned to match wasm/enoiko-plugin-hello/rust-toolchain.toml.
       # Reproducibility of the committed .wasm fixtures depends on both
       # sides using the same rustc — even a patch bump shifts codegen.
       # Bump both together.
-      - uses: dtolnay/rust-toolchain@1.96.1
+      - uses: dtolnay/rust-toolchain@1.120.0
         with:
           targets: wasm32-unknown-unknown
       # Saves from PRs too, unlike the backend jobs (see rust-clippy):
@@ -803,7 +803,7 @@ jobs:
           haskell: true
           large-packages: false
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -826,7 +826,7 @@ jobs:
       # `--all-features` enables `bundled-assets`, whose build.rs guard
       # requires `static-dist/index.html` at compile time. Build the SPA
       # first so tests can compile the embed code paths. ~90 s, cached.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 26.3.0
           cache: npm
@@ -881,7 +881,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Install cargo-audit
@@ -952,7 +952,7 @@ jobs:
           haskell: true
           large-packages: false
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -980,7 +980,7 @@ jobs:
       # download it to `target/release/enoiko` and run with
       # `BUILD_TARGET=release`.
       - run: cargo build --profile ci --features plugins
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: github.event_name == 'pull_request'
         with:
           name: enoiko-release
@@ -1004,9 +1004,9 @@ jobs:
     # or Orange-OpenSource publishes a Noble-compatible .deb).
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: enoiko-release
           path: target/release/
@@ -1035,7 +1035,7 @@ jobs:
       # panva/node-oidc-provider wrapper). Pinned to match the version
       # used elsewhere in this workflow (frontend Playwright job uses
       # 26.3.0 too).
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 26.3.0
           cache: npm
@@ -1078,7 +1078,7 @@ jobs:
         env:
           BUILD_TARGET: release
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: hurl-report
@@ -1133,7 +1133,7 @@ jobs:
           haskell: true
           large-packages: false
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -1150,7 +1150,7 @@ jobs:
           # intermediate work, so later pushes recompile more. Cheaper than
           # the alternative, where the budget is so tight nothing survives.
           save-if: ${{ github.ref == 'refs/heads/main' }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 26.3.0
           cache: npm
@@ -1171,7 +1171,7 @@ jobs:
 
       # Preserve the server log even on failure so a red run doesn't
       # require re-running locally to see what happened at boot.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: bundled-binary-server-log
@@ -1195,9 +1195,9 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: enoiko-release
           path: target/release/
@@ -1239,9 +1239,9 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: enoiko-release
           path: target/release/
@@ -1262,7 +1262,7 @@ jobs:
 
       - name: Upload server log on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: caldav-server-log
           path: tests/caldav/server.log
@@ -1295,9 +1295,9 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: enoiko-release
           path: target/release/
@@ -1315,7 +1315,7 @@ jobs:
 
       - name: Upload server log, sync logs and local trees on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nextcloudcmd-logs
           path: |
@@ -1349,9 +1349,9 @@ jobs:
     # build job.
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: enoiko-release
           path: target/release/
@@ -1359,7 +1359,7 @@ jobs:
       - name: Set execute bit on pre-built binary
         run: chmod +x target/release/enoiko
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 26.3.0
 
@@ -1392,7 +1392,7 @@ jobs:
         if: always()
         run: cat tests/e2e/server-startup.log || echo "no server-startup.log produced"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: playwright-report

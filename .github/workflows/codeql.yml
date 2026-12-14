@@ -68,8 +68,8 @@ jobs:
       frontend: ${{ steps.filter.outputs.frontend }}
       actions: ${{ steps.filter.outputs.actions }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: dorny/paths-filter@v3
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v4
         id: filter
         with:
           filters: |
@@ -103,16 +103,16 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v3
+        uses: github/codeql-action/init@v4
         with:
           languages: actions
           # `default` is narrower; `security-extended` far noisier. An
           # advisory scan nobody triages is worse than one that gets read.
           queries: security-and-quality
       - name: Analyze
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@v4
         with:
           category: "/language:actions"
 
@@ -131,16 +131,16 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v3
+        uses: github/codeql-action/init@v4
         with:
           languages: javascript-typescript
           # `default` is narrower; `security-extended` far noisier. An
           # advisory scan nobody triages is worse than one that gets read.
           queries: security-and-quality
       - name: Analyze
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@v4
         with:
           category: "/language:javascript-typescript"
 
@@ -160,7 +160,7 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # The repo needs Rust 1.93+ (edition 2024); the runner's preinstalled
       # toolchain is older, and CodeQL's extractor builds with cargo.
       - name: Install the Rust toolchain
@@ -176,16 +176,16 @@ jobs:
           shared-key: codeql
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v3
+        uses: github/codeql-action/init@v4
         with:
           languages: rust
           # `default` is narrower; `security-extended` far noisier. An
           # advisory scan nobody triages is worse than one that gets read.
           queries: security-and-quality
       - name: Autobuild
-        uses: github/codeql-action/autobuild@v3
+        uses: github/codeql-action/autobuild@v4
 
       - name: Analyze
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@v4
         with:
           category: "/language:rust"

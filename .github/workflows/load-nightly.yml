@@ -38,7 +38,7 @@ jobs:
     runs-on: [self-hosted, nuc-loadtest]
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # `inputs.ref` is set only for workflow_dispatch with a non-empty
           # value; for cron and bare dispatch it's empty, in which case the
@@ -84,7 +84,7 @@ jobs:
         # The self-hosted runner image ships Node 12, which can't parse the
         # ES-module `.mjs` helpers (compare.mjs / merge-summaries.mjs /
         # bake-baseline.mjs). Pin to a current LTS for both runners.
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '20'
 
@@ -106,7 +106,7 @@ jobs:
 
       - name: Upload raw k6 summaries
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: load-results-${{ github.run_id }}
           path: tests/load/results/*.json
@@ -135,7 +135,7 @@ jobs:
         # as failed regardless. Forks that want issue notifications can enable
         # issues on their repo and remove this condition.
         if: steps.load.outcome == 'failure' && github.repository == 'Enoiko/enoiko'
-        uses: peter-evans/create-issue-from-file@v5
+        uses: peter-evans/create-issue-from-file@v6
         with:
           # `github.sha` resolves to the workflow's ref, not the tested ref,
           # so when dispatched against a non-default branch we surface the
