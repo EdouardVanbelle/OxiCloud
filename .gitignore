@@ -123,6 +123,11 @@ tests/e2e/playwright/.auth/
 
 tests/webdav/storage-litmus/
 tests/oidc-manual/
+# Python bytecode, anywhere. The two `tests/*/__pycache__/` rules below
+# predate `scripts/` having an importable module (`upstream_provenance.py`),
+# which regenerates one on every import — including from its own test run.
+__pycache__/
+
 tests/caldav/storage/
 tests/caldav/.venv/
 tests/caldav/__pycache__/
