@@ -67,6 +67,29 @@ updates:
         patterns: ["*"]
       actions:
         patterns: ["*"]
+    ignore:
+      # `dtolnay/rust-toolchain`'s REF IS THE RUST VERSION — `@1.96.1` means
+      # "install Rust 1.96.1". So what Dependabot reads as an action bump is
+      # really a toolchain bump, and it picks the numerically highest tag in
+      # that repo with no notion of which Rust releases exist. It proposed
+      # `@1.120.0` twice, and the `plugins` job died on `could not download
+      # nonexistent rust version 1.120.0` (404 from static.rust-lang.org). A
+      # rerun cannot help — the bogus version is in the commit.
+      #
+      # A VALID bump would be worse, because it would fail quietly later: the
+      # committed .wasm fixtures only reproduce under one exact rustc (see the
+      # pin's own comment in ci.yml's `plugins` job, and
+      # scripts/build-plugin-hello.sh), so a change here has to be made
+      # deliberately and together with the plugin crate. Dependabot cannot
+      # know that, which is why this is `ignore` rather than a group.
+      #
+      # Only the `plugins` job pins a version; ci.yml's nine other uses are
+      # `@stable`, which Dependabot never bumps — so this costs nothing else.
+      #
+      # Dependabot reads this file from the DEFAULT BRANCH, so it takes effect
+      # only once this is on `main`. Reverting the bump inside a Dependabot PR
+      # does not hold: the branch is recreated from scratch on the next run.
+      - dependency-name: "dtolnay/rust-toolchain"
     commit-message:
       prefix: "ci(deps)"
 
